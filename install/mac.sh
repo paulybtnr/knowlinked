@@ -9,6 +9,9 @@
 # Was das Skript tut, steht in install/README.md. Es überschreibt nichts,
 # fragt kein Passwort ab und installiert kein Homebrew.
 
+# Deutsche Anführungszeichen in den Meldungen sind Absicht.
+# shellcheck disable=SC1111
+
 set -euo pipefail
 
 REPO="paulybtnr/knowlinked"

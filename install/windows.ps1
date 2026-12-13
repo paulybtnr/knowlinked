@@ -39,8 +39,10 @@ function Start-KnowLinkedEinrichtung {
     $oe = [string][char]0xF6
     $ue = [string][char]0xFC
     $ss = [string][char]0xDF
-    $Ue = [string][char]0xDC
-    $Oe = [string][char]0xD6
+    # PowerShell unterscheidet bei Variablen nicht zwischen Gross und Klein,
+    # darum eigene Namen fuer die grossen Umlaute.
+    $grossUe = [string][char]0xDC
+    $grossOe = [string][char]0xD6
 
     $repo = 'paulybtnr/knowlinked'
     $archivUrl = "https://github.com/$repo/archive/refs/heads/main.zip"
@@ -206,7 +208,7 @@ function Start-KnowLinkedEinrichtung {
 
         Schritt '3. Obsidian und Claude'
         if ($OhneApps) {
-            Sag "  ${Ue}bersprungen (-OhneApps)."
+            Sag "  ${grossUe}bersprungen (-OhneApps)."
         }
         else {
             Install-App 'Obsidian' 'Obsidian.Obsidian' $seiteObsidian
@@ -215,7 +217,7 @@ function Start-KnowLinkedEinrichtung {
 
         Schritt "4. Plugin $plugin"
         if ($OhnePlugin) {
-            Sag "  ${Ue}bersprungen (-OhnePlugin)."
+            Sag "  ${grossUe}bersprungen (-OhnePlugin)."
         }
         else {
             try {
@@ -234,7 +236,7 @@ function Start-KnowLinkedEinrichtung {
                 Sag '  Obsidian zeigt die Vault-Verwaltung.'
             }
             catch {
-                Sag "  ${Oe}ffne Obsidian ${ue}ber das Startmen${ue}."
+                Sag "  ${grossOe}ffne Obsidian ${ue}ber das Startmen${ue}."
             }
         }
         Sag "  W${ae}hle dort 'Ordner als Vault ${oe}ffnen' und dann diesen Ordner:"
