@@ -11,7 +11,7 @@ Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, kopieren). Du führ
 
 ## Eiserne Regel
 
-Die Quelle wird **nur gelesen**. Du bearbeitest, benennst, verschiebst und löschst keine Datei in `Quellen/` und keine Mitschrift. Musst du eine Datei nach `Quellen/` holen, kopierst du sie; das Original bleibt, wo es ist.
+Die Quelle wird **nur gelesen**. Du bearbeitest, benennst, verschiebst und löschst keine Datei in `Quellen/` und keine Mitschrift. Musst du eine Datei nach `Quellen/` holen, kopierst du sie; das Original bleibt, wo es ist. Einzige Ausnahme: Eine Mitschrift, die noch im Eingang liegt, darfst du nach ausdrücklichem Ja in den Ordner ihres Fachs verschieben, bevor du sie einliest (Abschnitt 1).
 
 ## 1. Die Quelle finden
 
