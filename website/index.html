@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  Schalter für den Stand der Seite, an genau dieser Stelle:
+    data-stand="bald"   Das Projekt ist noch nicht öffentlich. Der Knopf heißt
+                        „Bald verfügbar“, die Zeilen fürs Terminal und alle
+                        Links auf GitHub bleiben verborgen.
+    data-stand="offen"  Das Projekt ist öffentlich. Die Seite zeigt die Zeilen
+                        fürs Terminal und die Links auf GitHub.
+  Mehr dazu in README.md in diesem Ordner.
+-->
+<html lang="de" data-stand="bald">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>knowLinked: Obsidian und KI fürs Studium</title>
+  <meta name="description" content="knowLinked macht aus Skripten, Folien und Altklausuren ein verlinktes Wiki auf deinem Laptop. Du fragst, die KI antwortet aus deinem eigenen Stoff, mit Quelle.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#15161c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ece5d8" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stil.css">
+  <script src="graph.js" defer></script>
+  <script src="seite.js" defer></script>
+</head>
+<body>
+  <canvas id="graph" class="graph" aria-hidden="true"></canvas>
+  <div class="schleier" aria-hidden="true"></div>
+
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="marke" href="#inhalt" aria-label="knowLinked, zum Seitenanfang">know<span>Linked</span></a>
+    <nav aria-label="Seite">
+      <a href="#so-gehts">So funktioniert es</a>
+      <a href="#einrichten">Einrichten</a>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <section class="buehne" aria-labelledby="titel">
+      <p class="vorzeile">Obsidian und KI fürs Studium</p>
+      <h1 id="titel">Deine Unterlagen antworten dir.</h1>
+      <p class="einstieg">Du legst Skripte, Folien und Altklausuren in einen Ordner. Die KI baut daraus ein verlinktes Wiki auf deinem Laptop. Dann fragst du einfach, und die Antwort kommt aus deinem eigenen Stoff, mit Quelle und Seitenzahl.</p>
+
+      <div class="aktionen">
+        <a class="knopf nur-offen" href="#einrichten">Herunterladen und einrichten</a>
+        <a class="knopf nur-bald" href="#einrichten">Bald verfügbar</a>
+        <a class="textlink" href="#so-gehts">So funktioniert es</a>
+      </div>
+      <p class="hinweis">Kostenlos und quelloffen. Voraussetzung ist ein KI-Abo für rund 20&nbsp;€ im Monat (Claude Pro oder ChatGPT Plus).</p>
+    </section>
+
+    <section class="beispiel" aria-labelledby="beispiel-titel">
+      <h2 id="beispiel-titel" class="klein">So sieht eine Antwort aus</h2>
+      <div class="gespraech">
+        <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
+        <div class="ki">
+          <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
+          <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
+          <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
+            <li>Bindungstypen</li>
+            <li>Fremde-Situations-Test</li>
+            <li>Altklausur, Aufgabe 3</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
+    </section>
+
+    <section id="so-gehts" aria-labelledby="so-gehts-titel">
+      <h2 id="so-gehts-titel">In drei Schritten</h2>
+      <ol class="schritte">
+        <li>
+          <h3>Ablegen</h3>
+          <p>Skripte, Folien, PDFs und Fotos vom Tafelbild kommen in einen Ordner. Dort bleiben sie unverändert.</p>
+        </li>
+        <li>
+          <h3>Einlesen lassen</h3>
+          <p>Die KI schreibt eine Zusammenfassung und legt Seiten zu Themen und Begriffen an. Die Seiten sind miteinander verlinkt, wie die Punkte im Hintergrund dieser Seite.</p>
+        </li>
+        <li>
+          <h3>Fragen</h3>
+          <p>Du fragst in ganzen Sätzen. Die Antwort kommt aus deinem Wiki, mit Link zur Seite und Angabe der Quelle.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="stand-titel">
+      <h2 id="stand-titel">Was schon geht und was kommt</h2>
+      <p>knowLinked wächst Schritt für Schritt. Hier steht ehrlich, was du heute bekommst.</p>
+      <!--
+        Stand der Befehle. Ist ein Befehl fertig, wandert sein Listenpunkt
+        von der zweiten in die erste Liste.
+      -->
+      <div class="zwei">
+        <div class="karte">
+          <h3>Schon da</h3>
+          <ul class="liste da">
+            <li><strong>Einrichten:</strong> Studiengang, Semester und Fächer anlegen</li>
+            <li><strong>Einlesen:</strong> aus einer Quelle werden Wiki-Seiten mit Quellenangabe</li>
+            <li><strong>Fragen:</strong> Antworten aus dem eigenen Wiki</li>
+          </ul>
+        </div>
+        <div class="karte">
+          <h3>In Arbeit oder geplant</h3>
+          <ul class="liste kommt">
+            <li><strong>Lernen:</strong> Abfrage im Chat und Probeklausur im Stil deiner Altklausuren</li>
+            <li><strong>Präsentation:</strong> PowerPoint aus den Inhalten deines Wikis</li>
+            <li><strong>Alte KI-Chats:</strong> Uni-Wissen aus früheren Chats ins Wiki holen</li>
+            <li><strong>Stundenplan:</strong> Kurse und Termine aus der Uni-Seite lesen (dafür brauchst du Google Chrome am Laptop)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="wissen-titel">
+      <h2 id="wissen-titel">Gut zu wissen</h2>
+      <div class="drei">
+        <div>
+          <h3>Dein Wiki gehört dir</h3>
+          <p>Es besteht aus Textdateien auf deinem Gerät. Du kannst alles auch ohne KI lesen. Die KI aus deinem Abo liest darin, wenn du mit ihr arbeitest. Ob deine Gespräche zum Training genutzt werden dürfen, legst du bei deinem Anbieter fest.</p>
+        </div>
+        <div>
+          <h3>Laptop und Tablet</h3>
+          <p>Die Arbeit mit der KI läuft am Laptop mit Windows oder macOS. Auf dem Tablet liest du in Obsidian. Wie deine Geräte denselben Ordner sehen, schlägt dir die Einrichtung vor.</p>
+        </div>
+        <div>
+          <h3>Regeln deiner Hochschule</h3>
+          <p>Schau vor einer Hausarbeit oder einem Referat nach, was deine Hochschule zur Nutzung von KI vorschreibt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="einrichten" class="einrichten" aria-labelledby="einrichten-titel">
+      <h2 id="einrichten-titel">Einrichten</h2>
+
+      <h3>Was du brauchst</h3>
+      <ul class="liste">
+        <li>einen Laptop mit Windows oder macOS</li>
+        <li>ein KI-Abo für rund 20&nbsp;€ im Monat: Claude Pro oder ChatGPT Plus</li>
+        <li>Obsidian (kostenlos). Fehlt es, hilft dir die Einrichtung beim Installieren.</li>
+      </ul>
+
+      <div class="nur-bald karte">
+        <h3>Noch nicht veröffentlicht</h3>
+        <p>knowLinked ist fast fertig. Zum Start steht hier eine Zeile, die du ins Terminal deines Laptops kopierst. Sie richtet Obsidian, die Claude-App, deinen Studien-Ordner und die Befehle in einem Durchgang ein.</p>
+      </div>
+
+      <div class="nur-offen">
+        <h3>Eine Zeile kopieren</h3>
+        <p>Ein Programm zum Doppelklicken gibt es nicht. Du kopierst eine Zeile in das Terminal deines Laptops, der Rest läuft in einem Durchgang.</p>
+
+        <div class="wahl" id="wahl">
+          <div class="reiter" role="tablist" aria-label="Betriebssystem">
+            <button type="button" role="tab" id="reiter-mac" aria-controls="feld-mac" aria-selected="true">Mac</button>
+            <button type="button" role="tab" id="reiter-windows" aria-controls="feld-windows" aria-selected="false">Windows</button>
+          </div>
+
+          <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac">
+            <p><span class="nur-ohne-reiter"><strong>Mac:</strong> </span>Programm „Terminal“ öffnen, Zeile einfügen, Enter.</p>
+            <div class="zeile">
+              <pre><code id="zeile-mac">curl -fsSL https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/mac.sh | bash</code></pre>
+              <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
+            </div>
+            <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>.</p>
+          </div>
+
+          <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
+            <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>„PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter.</p>
+            <div class="zeile">
+              <pre><code id="zeile-windows">irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.ps1 | iex</code></pre>
+              <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
+            </div>
+            <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+          </div>
+          <p class="meldung" id="meldung" role="status"></p>
+        </div>
+
+        <p>Das Skript überschreibt und löscht nichts und fragt kein Passwort ab. Was es genau tut, und wie du dich lieber Schritt für Schritt von der KI führen lässt, steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
+
+        <h3>Danach</h3>
+        <ol class="liste">
+          <li>In Obsidian „Ordner als Vault öffnen“ wählen und die Notiz „Start hier“ lesen.</li>
+          <li>Claude öffnen, anmelden und im Code-Tab deinen Studien-Ordner wählen.</li>
+          <li><code>/uni:start</code> eingeben oder schreiben: „richte meinen Vault ein“.</li>
+        </ol>
+        <p class="fussnote">Mit ChatGPT arbeitest du in Codex. Dort heißt der Befehl <code>$start</code>, und es ist nichts zusätzlich zu installieren.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p>knowLinked ist kostenlos und quelloffen (MIT-Lizenz). Diese Seite setzt keine Cookies und lädt nichts von fremden Servern.</p>
+    <ul class="fusslinks">
+      <li class="nur-offen"><a href="https://github.com/paulybtnr/knowlinked">Quelltext auf GitHub</a></li>
+      <li><a href="https://btwob.solutions/impressum/">Impressum</a></li>
+      <li><a href="https://btwob.solutions/datenschutz/">Datenschutz</a></li>
+    </ul>
+    <p class="fussnote">Obsidian, Claude und ChatGPT sind Marken ihrer jeweiligen Inhaber. knowLinked ist ein unabhängiges Projekt.</p>
+  </footer>
+</body>
+</html>
