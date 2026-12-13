@@ -16,11 +16,11 @@
 set -euo pipefail
 
 BASE="${1:-}"
-if [[ ! "$BASE" =~ ^/[A-Za-z0-9._/-]+$ || "$BASE" == *..* ]]; then
-	echo "Aufruf: $0 <absoluter ordner>" >&2
+BASE="${BASE%/}"
+if [[ ! "$BASE" =~ ^/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$ || "$BASE" == *..* ]]; then
+	echo "Aufruf: $0 <absoluter ordner> (nicht die Wurzel)" >&2
 	exit 2
 fi
-BASE="${BASE%/}"
 if [[ ! -t 0 ]]; then
 	echo "Das Skript stellt Fragen und braucht ein Terminal (ssh -t)." >&2
 	exit 2
