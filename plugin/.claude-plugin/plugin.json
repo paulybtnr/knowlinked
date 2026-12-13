@@ -1,13 +1,13 @@
 {
-  "name": "thinkahead",
+  "name": "uni",
   "version": "0.1.0",
-  "description": "Befehle für den thinkAhead-Studien-Vault in Obsidian: einrichten, Quellen ins Wiki einlesen und Fragen aus dem eigenen Wiki beantworten, jede Aussage mit Quellenangabe. Besteht nur aus Skills, ohne Skripte.",
+  "description": "Befehle für den knowLinked-Studien-Vault in Obsidian: einrichten, Quellen ins Wiki einlesen und Fragen aus dem eigenen Wiki beantworten, jede Aussage mit Quellenangabe. Besteht nur aus Skills, ohne Skripte.",
   "author": {
-    "name": "thinkAhead",
-    "url": "https://github.com/paulybtnr/thinkahead"
+    "name": "knowLinked",
+    "url": "https://github.com/paulybtnr/knowlinked"
   },
-  "homepage": "https://github.com/paulybtnr/thinkahead",
-  "repository": "https://github.com/paulybtnr/thinkahead",
+  "homepage": "https://github.com/paulybtnr/knowlinked",
+  "repository": "https://github.com/paulybtnr/knowlinked",
   "license": "MIT",
   "keywords": ["obsidian", "studium", "wiki", "lernen", "deutsch"]
 }

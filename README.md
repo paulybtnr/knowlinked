@@ -1,4 +1,4 @@
-# thinkAhead
+# knowLinked
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
@@ -38,14 +38,14 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 
 Drei Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki) und `frage` (Antwort aus dem eigenen Wiki). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
-- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/thinkahead:start`, `/thinkahead:einlesen`, `/thinkahead:frage`. Anleitung in [plugin/README.md](plugin/README.md).
+- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`. Anleitung in [plugin/README.md](plugin/README.md).
 - **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`.
 
 Die Skills liegen dafür zweimal im Repo (`plugin/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass beide Ordner gleich sind.
 
 ## Herkunft
 
-Der Aufbau des Wikis folgt Ideen aus [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) von AgriciDaniel (MIT-Lizenz): unveränderte Quellen, Beleg an jeder Aussage, Index, Log und Gesundheitscheck. Nicht übernommen sind Suchindex, Transaktionen und Methodik-Modi. thinkAhead enthält keinen Code aus diesem Projekt und kommt ohne Skripte aus.
+Der Aufbau des Wikis folgt Ideen aus [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) von AgriciDaniel (MIT-Lizenz): unveränderte Quellen, Beleg an jeder Aussage, Index, Log und Gesundheitscheck. Nicht übernommen sind Suchindex, Transaktionen und Methodik-Modi. knowLinked enthält keinen Code aus diesem Projekt und kommt ohne Skripte aus.
 
 ## Lizenz
 

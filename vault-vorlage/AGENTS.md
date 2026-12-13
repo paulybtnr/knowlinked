@@ -77,7 +77,7 @@ Ablage:
 
 ## Abläufe
 
-Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie über das Plugin als `/thinkahead:name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen` und `frage` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
+Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie über das Plugin als `/uni:name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen` und `frage` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
 
 ### Einrichten (`start`)
 
