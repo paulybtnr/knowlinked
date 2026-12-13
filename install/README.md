@@ -28,7 +28,7 @@ irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.
 
 1. Es fragt, wohin dein Studien-Vault soll (Enter übernimmt `Studium` im Benutzerordner).
 2. Es holt die Vorlage und kopiert sie dorthin. Gibt es den Ordner schon und ist er nicht leer, bricht es ab und ändert nichts.
-3. Es installiert Obsidian und die Claude-App, wenn sie fehlen: unter Windows mit `winget` (dabei werden die Lizenzbedingungen der Pakete angenommen), auf dem Mac mit Homebrew, falls Homebrew schon da ist. Sonst öffnet es die Download-Seiten und wartet auf dich.
+3. Es installiert Obsidian und die Claude-App, wenn sie fehlen: unter Windows mit `winget` (dabei werden die Lizenzbedingungen der Pakete angenommen), auf dem Mac mit Homebrew, falls Homebrew schon da ist. Sonst öffnet es die Download-Seiten und wartet auf dich. Ohne `winget` kann das Skript unter Windows nicht erkennen, was schon installiert ist; es öffnet dann die Seiten in jedem Fall.
 4. Es installiert das Plugin, wenn der Befehl `claude` (Claude Code) vorhanden ist. Sonst zeigt es dir die zwei Zeilen, die du in Claude eingibst.
 5. Es öffnet in Obsidian die Vault-Verwaltung. Dort wählst du „Ordner als Vault öffnen“ und deinen Ordner. Diesen Klick kann kein Skript übernehmen: Obsidian bietet keinen Weg an, einen neuen Ordner von außen als Vault anzumelden.
 
@@ -38,7 +38,7 @@ irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.
 - Es fragt kein Passwort ab und meldet dich nirgends an.
 - Es installiert weder Homebrew noch Claude Code noch Git.
 - Es richtet keinen Sync ein. Den Weg dafür schlägt dir `/uni:start` vor.
-- Es ändert keine Einstellungen von Obsidian oder Claude.
+- Es ändert keine Einstellungen von Obsidian. In Claude trägt es nur das Plugin ein (über `claude plugin`), sonst nichts.
 
 ### Aus einer Kopie des Projekts starten
 
@@ -64,7 +64,7 @@ Das Skript nimmt dann die Vorlage aus der Kopie und lädt nichts herunter.
 | `--ohne-plugin` | `-OhnePlugin` | `KNOWLINKED_OHNE_PLUGIN=1` | Plugin nicht installieren |
 | `--ja` | `-Ja` | `KNOWLINKED_JA=1` | keine Rückfragen, Vorgaben gelten |
 
-Beim Start über die eine Zeile gibt es keine Schalter; dort nimmst du die Umgebungsvariablen.
+Beim Start über die eine Zeile gibt es keine Schalter; dort nimmst du die Umgebungsvariablen. Nur für die Prüfung im Repo und für Kopien des Projekts gibt es zwei weitere: `KNOWLINKED_ARCHIV_URL` (Adresse des Archivs mit der Vorlage) und auf dem Mac `KNOWLINKED_APP_ORDNER` (Ordner, in dem das Skript nach den Apps sucht).
 
 ## Weg 2: Mit der KI
 

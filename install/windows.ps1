@@ -44,7 +44,8 @@ function Start-KnowLinkedEinrichtung {
 
     $repo = 'paulybtnr/knowlinked'
     $archivUrl = "https://github.com/$repo/archive/refs/heads/main.zip"
-    # KNOWLINKED_ARCHIV_URL ist fuer Tests und fuer Kopien des Projekts (Forks) da.
+    # KNOWLINKED_ARCHIV_URL ist fuer Tests und fuer Kopien des Projekts (Forks) da:
+    # ein ZIP, das einen Ordner "vault-vorlage" enthaelt.
     if ($env:KNOWLINKED_ARCHIV_URL) { $archivUrl = $env:KNOWLINKED_ARCHIV_URL }
     $plugin = 'uni@knowlinked'
     $seiteObsidian = 'https://obsidian.md/download'
@@ -62,7 +63,7 @@ function Start-KnowLinkedEinrichtung {
         if ($Ja) { return $Vorgabe }
         $antwort = Read-Host $Text
         if ([string]::IsNullOrWhiteSpace($antwort)) { return $Vorgabe }
-        return $antwort.Trim()
+        return $antwort.Trim().Trim('"').Trim()
     }
 
     function Test-Befehl([string]$Name) {
@@ -81,7 +82,7 @@ function Start-KnowLinkedEinrichtung {
                 return
             }
             Sag "  $Name wird mit winget installiert (winget install --id $Id) ..."
-            & winget install --id $Id -e --source winget --accept-source-agreements --accept-package-agreements
+            & winget install --id $Id -e --source winget --accept-source-agreements --accept-package-agreements | Out-Host
             if ($LASTEXITCODE -eq 0) {
                 Gut "$Name ist installiert."
                 return
@@ -111,9 +112,9 @@ function Start-KnowLinkedEinrichtung {
             return
         }
         $liste = (& claude plugin marketplace list | Out-String)
-        if ($liste -notmatch 'knowlinked') {
+        if ($liste -notmatch '(^|[^\w/.-])knowlinked($|[^\w/.-])') {
             Sag "  claude plugin marketplace add $repo"
-            & claude plugin marketplace add $repo
+            & claude plugin marketplace add $repo | Out-Host
             if ($LASTEXITCODE -ne 0) {
                 Warne "Der Marketplace 'knowlinked' lie${ss} sich nicht hinzuf${ue}gen."
                 Add-PluginHinweis
@@ -121,7 +122,7 @@ function Start-KnowLinkedEinrichtung {
             }
         }
         Sag "  claude plugin install $plugin"
-        & claude plugin install $plugin
+        & claude plugin install $plugin | Out-Host
         if ($LASTEXITCODE -eq 0) {
             Gut "Plugin $plugin ist installiert. Die Befehle hei${ss}en /uni:start, /uni:einlesen und /uni:frage."
         }
@@ -184,8 +185,12 @@ function Start-KnowLinkedEinrichtung {
                 return $false
             }
             Expand-Archive -LiteralPath $zip -DestinationPath $tmp
-            $vorlage = Join-Path $tmp 'knowlinked-main\vault-vorlage'
-            if (-not (Test-Path -LiteralPath (Join-Path $vorlage 'CLAUDE.md'))) {
+            # Der oberste Ordner im Archiv heisst nach Projekt und Zweig, darum suchen.
+            $vorlage = Get-ChildItem -LiteralPath $tmp -Directory |
+                ForEach-Object { Join-Path $_.FullName 'vault-vorlage' } |
+                Where-Object { Test-Path -LiteralPath (Join-Path $_ 'CLAUDE.md') } |
+                Select-Object -First 1
+            if (-not $vorlage) {
                 Warne 'Im geladenen Archiv fehlt die Vorlage.'
                 return $false
             }
@@ -213,7 +218,13 @@ function Start-KnowLinkedEinrichtung {
             Sag "  ${Ue}bersprungen (-OhnePlugin)."
         }
         else {
-            Install-Plugin
+            try {
+                Install-Plugin
+            }
+            catch {
+                Warne "Das Plugin $plugin lie${ss} sich nicht installieren: $($_.Exception.Message)"
+                Add-PluginHinweis
+            }
         }
 
         Schritt "5. Vault in Obsidian ${oe}ffnen"

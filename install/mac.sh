@@ -12,7 +12,8 @@
 set -euo pipefail
 
 REPO="paulybtnr/knowlinked"
-# KNOWLINKED_ARCHIV_URL ist für Tests und für Kopien des Projekts (Forks) da.
+# KNOWLINKED_ARCHIV_URL ist für Tests und für Kopien des Projekts (Forks) da:
+# ein tar.gz, das einen Ordner „vault-vorlage“ enthält.
 ARCHIV_URL="${KNOWLINKED_ARCHIV_URL:-https://github.com/${REPO}/archive/refs/heads/main.tar.gz}"
 PLUGIN="uni@knowlinked"
 SEITE_OBSIDIAN="https://obsidian.md/download"
@@ -20,9 +21,12 @@ SEITE_CLAUDE="https://claude.com/download"
 
 ZIEL="${KNOWLINKED_ZIEL:-}"
 QUELLE="${KNOWLINKED_QUELLE:-}"
-OHNE_APPS="${KNOWLINKED_OHNE_APPS:-}"
-OHNE_PLUGIN="${KNOWLINKED_OHNE_PLUGIN:-}"
-JA="${KNOWLINKED_JA:-}"
+OHNE_APPS=""
+OHNE_PLUGIN=""
+JA=""
+if [ "${KNOWLINKED_OHNE_APPS:-}" = "1" ]; then OHNE_APPS=1; fi
+if [ "${KNOWLINKED_OHNE_PLUGIN:-}" = "1" ]; then OHNE_PLUGIN=1; fi
+if [ "${KNOWLINKED_JA:-}" = "1" ]; then JA=1; fi
 
 TMP=""
 OFFEN=""
@@ -118,13 +122,15 @@ plugin_hinweis() {
 }
 
 plugin_einrichten() {
+  local liste=""
   if ! command -v claude >/dev/null 2>&1; then
     sag "  Der Befehl „claude“ (Claude Code) ist auf diesem Mac nicht vorhanden."
     sag "  Das Plugin installierst du mit zwei Zeilen in Claude, sie stehen unten."
     plugin_hinweis
     return 0
   fi
-  if ! claude plugin marketplace list 2>/dev/null | grep -q "knowlinked"; then
+  liste="$(claude plugin marketplace list 2>/dev/null || true)"
+  if ! printf '%s\n' "$liste" | grep -Eq '(^|[^[:alnum:]_/.-])knowlinked($|[^[:alnum:]_/.-])'; then
     sag "  claude plugin marketplace add ${REPO}"
     if ! claude plugin marketplace add "$REPO"; then
       warn "Der Marketplace „knowlinked“ ließ sich nicht hinzufügen."
@@ -170,8 +176,9 @@ vorlage_finden() { # setzt VORLAGE
     return 1
   fi
   tar -xzf "${TMP}/knowlinked.tar.gz" -C "$TMP"
-  VORLAGE="${TMP}/knowlinked-main/vault-vorlage"
-  if [ ! -f "${VORLAGE}/CLAUDE.md" ]; then
+  # Der oberste Ordner im Archiv heißt nach Projekt und Zweig, darum suchen.
+  VORLAGE="$(find "$TMP" -maxdepth 2 -type d -name "vault-vorlage" | head -n 1)"
+  if [ -z "$VORLAGE" ] || [ ! -f "${VORLAGE}/CLAUDE.md" ]; then
     warn "Im geladenen Archiv fehlt die Vorlage."
     return 1
   fi
@@ -206,11 +213,17 @@ main() {
   schritt "1. Wohin soll dein Studien-Vault?"
   if [ -z "$ZIEL" ]; then
     eingabe="$(frage "  Ordner (Enter für ${HOME}/Studium):" "")"
+    # Aus dem Finder ins Terminal gezogene Ordner kommen mit "\ " und einem
+    # Leerzeichen am Ende an, kopierte Pfade manchmal in Anführungszeichen.
+    eingabe="${eingabe%"${eingabe##*[![:space:]]}"}"
+    eingabe="${eingabe//\\ / }"
+    eingabe="${eingabe#[\"\']}"
+    eingabe="${eingabe%[\"\']}"
     ZIEL="${eingabe:-${HOME}/Studium}"
   fi
   case "$ZIEL" in
-    "~") ZIEL="$HOME" ;;
-    "~/"*) ZIEL="${HOME}/${ZIEL#\~/}" ;;
+    \~) ZIEL="$HOME" ;;
+    \~/*) ZIEL="${HOME}/${ZIEL#\~/}" ;;
     /*) ;;
     *) ZIEL="${PWD}/${ZIEL}" ;;
   esac
