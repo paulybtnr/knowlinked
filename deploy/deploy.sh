@@ -59,7 +59,7 @@ for ARG in "$@"; do
 		--stack)       STACK=1 ;;
 		--einrichten)  EINRICHTEN=1 ;;
 		--dry-run)     DRY=1 ;;
-		-h|--help)     sed -n '5,37p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+		-h|--help)     sed -n '5,35p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
 		*)             echo "Unbekannter Parameter: $ARG" >&2; exit 2 ;;
 	esac
 done
