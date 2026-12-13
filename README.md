@@ -2,15 +2,15 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage (`vault-vorlage/`) und der Kern des Plugins (`plugin/`: einrichten, einlesen, fragen) liegen vor. Weitere Befehle, Installer und Website folgen.
+> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), der Kern des Plugins (`plugin/`: einrichten, einlesen, fragen) und die Einrichtung für Windows und Mac (`install/`) liegen vor. Weitere Befehle und Website folgen.
 
-## Inhalt (Vorlage und Plugin-Kern fertig, Rest geplant)
+## Inhalt (Vorlage, Plugin-Kern und Einrichtung fertig, Rest geplant)
 
 | Ordner | Inhalt |
 |---|---|
 | `vault-vorlage/` | Ordnerstruktur fürs Studium, Regeldatei für die KI, Vorlagen |
 | `plugin/` | Befehle als Skills: einrichten, einlesen, fragen, lernen, Probeklausur, Präsentation, Chats importieren, Stundenplan |
-| `install/` | Installer für Windows und Mac |
+| `install/` | Einrichtung für Windows und Mac: als Skript oder als geführter Prompt |
 | `fachpakete/` | Zusätzliche Vorlagen und Befehle pro Studiengang |
 | `website/` | Landingpage mit Download |
 
@@ -28,7 +28,11 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 - Ein KI-Abo, mit dem die KI im eigenen Ordner lesen und schreiben kann (z. B. Claude Pro)
 - Windows oder macOS für die KI-Arbeit; Tablets zum Lesen, Mitschreiben und Lernen
 
-## Vault-Vorlage ausprobieren
+## Einrichten
+
+Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App, den Studien-Vault und das Plugin in einem Durchgang ein. Wer lieber geführt wird, nimmt den Prompt für die KI. Beides steht in [install/README.md](install/README.md).
+
+## Vault-Vorlage von Hand ausprobieren
 
 1. Den Ordner `vault-vorlage/` an einen Ort deiner Wahl kopieren und umbenennen, zum Beispiel in `Studium`.
 2. In Obsidian „Ordner als Vault öffnen“ wählen und `Start hier.md` lesen.
