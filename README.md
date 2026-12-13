@@ -2,9 +2,9 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage liegt vor (`vault-vorlage/`). Befehle, Installer und Website folgen.
+> **Stand:** Die Vault-Vorlage (`vault-vorlage/`) und der Kern des Plugins (`plugin/`: einrichten, einlesen, fragen) liegen vor. Weitere Befehle, Installer und Website folgen.
 
-## Inhalt (Vorlage fertig, Rest geplant)
+## Inhalt (Vorlage und Plugin-Kern fertig, Rest geplant)
 
 | Ordner | Inhalt |
 |---|---|
@@ -33,6 +33,15 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 1. Den Ordner `vault-vorlage/` an einen Ort deiner Wahl kopieren und umbenennen, zum Beispiel in `Studium`.
 2. In Obsidian „Ordner als Vault öffnen“ wählen und `Start hier.md` lesen.
 3. Die KI in diesem Ordner starten. Claude liest `CLAUDE.md`, ChatGPT/Codex liest `AGENTS.md`. Beide Dateien haben denselben Inhalt.
+
+## Befehle
+
+Drei Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki) und `frage` (Antwort aus dem eigenen Wiki). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
+
+- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/thinkahead:start`, `/thinkahead:einlesen`, `/thinkahead:frage`. Anleitung in [plugin/README.md](plugin/README.md).
+- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`.
+
+Die Skills liegen dafür zweimal im Repo (`plugin/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass beide Ordner gleich sind.
 
 ## Herkunft
 

@@ -22,10 +22,19 @@ Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein
 | `Wiki/` | Das Wissen, das die KI aus deinen Quellen gebaut hat |
 | `Vorlagen/` | Vorlagen für neue Notizen |
 
+## Die Befehle
+
+Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gibt es zusätzlich Befehle:
+
+| Aufgabe | Claude (mit dem thinkAhead-Plugin) | ChatGPT/Codex |
+|---|---|---|
+| Vault einrichten, Semester und Fächer anlegen | `/thinkahead:start` | `$start` |
+| Eine Quelle ins Wiki aufnehmen | `/thinkahead:einlesen` | `$einlesen` |
+| Eine Frage aus dem eigenen Wiki beantworten | `/thinkahead:frage` | `$frage` |
+
 ## Erste Schritte
 
-- [ ] Lege in `01-Semester/` einen Ordner für dein aktuelles Semester an, zum Beispiel `Semester 1`.
-- [ ] Lege darin pro Fach einen Ordner an und erstelle eine Fach-Notiz mit der Vorlage `Fach`.
+- [ ] Starte die KI in diesem Ordner und lass den Vault einrichten: Befehl `start` oder der Satz „richte meinen Vault ein“. Die KI fragt nach Studiengang, Semester, Fächern und Geräten, legt die Ordner und Fach-Notizen an und schlägt vor, wie deine Geräte denselben Vault sehen.
 - [ ] Lege ein erstes Skript in `Quellen/` und lass es einlesen.
 - [ ] Stell eine Frage dazu und prüfe, ob die Quellenangabe stimmt.
 

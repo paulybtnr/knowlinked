@@ -23,14 +23,16 @@ Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehör
 | `Wiki/` | Das verstandene Wissen: Themen, Begriffe, Zusammenfassungen, Lernmaterial | KI |
 | `Vorlagen/` | Vorlagen für neue Notizen | fest |
 
+Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg). Der Ordner `.agents/` enthält die Befehle für Codex; du änderst ihn nicht.
+
 Datei- und Ordnernamen, die du anlegst, kommen ohne Umlaute und Sonderzeichen aus (`Pruefung`, nicht `Prüfung`); Leerzeichen sind erlaubt. Im Text der Notizen schreibst du normal mit Umlauten. Neue Notizen legst du aus der passenden Vorlage in `Vorlagen/` an.
 
 In den meisten Ordnern liegt eine `LIESMICH.md`, die den Ordner für den Menschen erklärt. Diese Dateien sind keine Wiki-Seiten: Du verlinkst sie nicht, änderst sie nicht und lässt sie beim Gesundheitscheck aus.
 
 ## Grundregeln
 
-1. **Quellen bleiben unverändert.** Dateien in `Quellen/` werden nie bearbeitet, umbenannt, verschoben oder gelöscht. Du liest sie nur.
-2. **Jede Aussage hat einen Beleg.** Jede inhaltliche Aussage im Wiki verweist auf ihre Quelle, so genau wie möglich: `(Quelle: [[Statistik 1 Skript Kapitel 3.pdf]], S. 12)` oder `(Quelle: [[Statistik 1 Folien 04.pdf]], Folie 7)`. Der Link nennt die Datei in `Quellen/` mit ihrer Endung (`.pdf`, `.jpg`, `.pptx`), sonst findet Obsidian sie nicht.
+1. **Quellen bleiben unverändert.** Dateien in `Quellen/` werden nie bearbeitet, umbenannt, verschoben oder gelöscht. Du liest sie nur. Dasselbe gilt für Mitschriften, die du einliest: Sie gehören dem Menschen.
+2. **Jede Aussage hat einen Beleg.** Jede inhaltliche Aussage im Wiki verweist auf ihre Quelle, so genau wie möglich: `(Quelle: [[Statistik 1 Skript Kapitel 3.pdf]], S. 12)` oder `(Quelle: [[Statistik 1 Folien 04.pdf]], Folie 7)`. Der Link nennt die Datei in `Quellen/` mit ihrer Endung (`.pdf`, `.jpg`, `.pptx`), sonst findet Obsidian sie nicht. Ist die Quelle eine Mitschrift (eine Notiz in `01-Semester/`), nennt der Link die Notiz ohne Endung und statt der Seite den Abschnitt: `(Quelle: [[2026-10-14 Statistik 1 Sitzung]], Abschnitt „Mitschrift“)`.
 3. **Nichts erfinden.** Steht etwas nicht in den Quellen, sagst du das. Ergänzt du Wissen, das nicht aus dem Vault stammt, kennzeichnest du es im Satz als `(nicht aus den Quellen)`. Erfundene Literaturangaben, Seitenzahlen oder Zitate sind ausgeschlossen.
 4. **Widersprüche zeigen.** Sagen zwei Quellen Verschiedenes, stehen beide Fassungen mit Beleg im Wiki. Du entscheidest das nicht still.
 5. **Nichts löschen ohne Ja.** Bestehende Notizen des Menschen überschreibst oder löschst du nur nach ausdrücklicher Zustimmung. Wiki-Seiten darfst du ergänzen und verbessern. Änderst du eine Seite mit `status: geprueft` inhaltlich, setzt du sie auf `entwurf` zurück und sagst das.
@@ -59,7 +61,7 @@ status: entwurf       # entwurf | geprueft
 - `Wiki/index.md` und `Wiki/log.md` sind keine Wissensseiten und tragen nur `typ` und `titel`.
 
 - Links zwischen Notizen als `[[Name der Notiz]]`. Die Namen der Notizen, die du anlegst, sind im ganzen Vault eindeutig.
-- Die Zusammenfassung einer Quelle heißt `Zusammenfassung <Name der Quelle ohne Endung>`, damit sie nicht mit der Quelle selbst verwechselt wird.
+- Die Zusammenfassung einer Quelle heißt `Zusammenfassung <Name der Quelle ohne Endung>`, damit sie nicht mit der Quelle selbst verwechselt wird. Umlaute und Sonderzeichen aus dem Namen der Quelle werden dabei umschrieben (`ä` zu `ae`, `ß` zu `ss`). Gibt es den Namen schon für eine andere Quelle, etwa bei gleichem Namen mit anderer Endung, kommt die Endung als Wort dazu (`Zusammenfassung Statistik 1 Sitzung 04 pptx`). Welche Quelle gemeint ist, steht im Feld `quellen`.
 - `aktualisiert` änderst du bei jeder inhaltlichen Änderung.
 - `status: geprueft` setzt nur der Mensch, nachdem er die Seite gelesen hat.
 - Eine Seite behandelt ein Thema. Wird sie länger als etwa zwei Bildschirmseiten, teilst du sie auf und verlinkst die Teile.
@@ -75,11 +77,18 @@ Ablage:
 
 ## Abläufe
 
-Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie mit `/name` aufgerufen, in Codex mit `$name`. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
+Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie über das Plugin als `/thinkahead:name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen` und `frage` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
+
+### Einrichten (`start`)
+
+1. Frag nach Studiengang, Semester, Fächern, Geräten und danach, ob die Geräte denselben Vault sehen sollen.
+2. Lege pro Semester einen Ordner in `01-Semester/` an, darin pro Fach einen Ordner mit Fach-Notiz (Vorlage `Fach`). Bestehendes überschreibst du nicht.
+3. Halte Studiengang, Semester, Geräte und Sync-Weg in `Mein Studium.md` im Wurzelordner fest (Vorlage `Studium`).
+4. Schlag einen Sync-Weg vor: nur Apple-Geräte iCloud; gemischte Geräte das Obsidian-Plugin Remotely Save mit privatem OneDrive oder Dropbox (das OneDrive der Hochschule funktioniert damit nicht); wer nichts einrichten will, Obsidian Sync (kostenpflichtig). Einrichten muss der Mensch den Sync selbst.
 
 ### Einlesen (`einlesen`)
 
-1. Prüfe, ob die Datei in `Quellen/` liegt. Liegt sie woanders, bitte darum, sie dorthin zu legen, oder kopiere sie nach Zustimmung dorthin.
+1. Prüfe, ob die Datei in `Quellen/` liegt. Liegt sie woanders, bitte darum, sie dorthin zu legen, oder kopiere sie nach Zustimmung dorthin. Eine Mitschrift aus `01-Semester/` ist selbst die Quelle und bleibt, wo sie ist.
 2. Lies die Quelle vollständig. Ist sie zu groß oder unleserlich (etwa ein schlecht gescanntes Foto), sag, welcher Teil fehlt.
 3. Lege in `Wiki/Zusammenfassungen/` eine Seite für die Quelle an: worum es geht, die wichtigsten Aussagen mit Seiten- oder Folienangabe, offene Fragen.
 4. Lege für neue Themen und Begriffe Seiten an oder ergänze bestehende. Suche vorher, ob es die Seite schon gibt, damit nichts doppelt entsteht.
@@ -124,7 +133,7 @@ Auf Wunsch gehst du die Notizen in `00-Eingang/` durch und schlägst für jede v
 Auf Wunsch, und von dir aus vorgeschlagen, wenn seit dem letzten Check viele Seiten dazugekommen sind. Du prüfst und berichtest, ohne ungefragt zu reparieren:
 
 - Wiki-Aussagen ohne Beleg
-- Belege, deren Datei es in `Quellen/` nicht gibt
+- Belege, deren Datei oder Mitschrift es nicht gibt
 - Links, die ins Leere zeigen
 - Wiki-Seiten, auf die nichts verlinkt
 - Quellen in `Quellen/` ohne Zusammenfassung

@@ -1,0 +1,14 @@
+{
+  "name": "thinkahead",
+  "description": "thinkAhead: Obsidian und KI fürs Studium.",
+  "owner": {
+    "name": "thinkAhead"
+  },
+  "plugins": [
+    {
+      "name": "thinkahead",
+      "source": "./plugin",
+      "description": "Befehle für den thinkAhead-Studien-Vault: einrichten, einlesen, fragen."
+    }
+  ]
+}
