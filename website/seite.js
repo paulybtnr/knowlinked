@@ -47,7 +47,10 @@
   zeigen(document.getElementById(windows ? 'reiter-windows' : 'reiter-mac'), false);
 
   function melden(text) {
-    if (meldung) { meldung.textContent = text; }
+    if (!meldung) { return; }
+    // erst leeren, damit auch derselbe Text ein zweites Mal angesagt wird
+    meldung.textContent = '';
+    setTimeout(function () { meldung.textContent = text; }, 60);
   }
 
   function markieren(element) {

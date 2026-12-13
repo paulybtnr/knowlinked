@@ -41,6 +41,8 @@ class Seite(HTMLParser):
         self.csp = None
         self.text = []
         self.im_script = False
+        self.zeilen_ids = set()
+        self.text_aussen = []    # Text außerhalb von .nur-offen
 
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
@@ -80,6 +82,11 @@ class Seite(HTMLParser):
                     umgebung = [k for _, ks in self.offen for k in ks] + klassen
                     if "nur-offen" not in umgebung:
                         melde(f"Zeile {zeile}: Link auf GitHub außerhalb von .nur-offen: {ziel}")
+        if a.get("id") in ("zeile-mac", "zeile-windows"):
+            self.zeilen_ids.add(a["id"])
+            umgebung = [k for _, ks in self.offen for k in ks] + klassen
+            if "nur-offen" not in umgebung:
+                melde(f"Zeile {zeile}: #{a['id']} steht außerhalb von .nur-offen")
         if name not in OHNE_ENDE:
             self.offen.append((name, klassen))
 
@@ -96,6 +103,8 @@ class Seite(HTMLParser):
         if self.im_script and daten.strip():
             melde(f"Zeile {self.getpos()[0]}: Skript im Dokument")
         self.text.append(daten)
+        if not any("nur-offen" in ks for _, ks in self.offen):
+            self.text_aussen.append(daten)
 
 
 def main():
@@ -130,6 +139,13 @@ def main():
               if z.startswith("curl -fsSL ") or z.startswith("irm ")]
     if len(zeilen) != 2:
         melde(f"install/README.md: zwei Zeilen fürs Terminal erwartet, gefunden: {len(zeilen)}")
+    if seite.zeilen_ids != {"zeile-mac", "zeile-windows"}:
+        melde("index.html braucht die Elemente #zeile-mac und #zeile-windows")
+    if "raw.githubusercontent.com" in "".join(seite.text_aussen):
+        melde("Eine Zeile fürs Terminal steht außerhalb von .nur-offen")
+    stil = (ORDNER / "stil.css").read_text(encoding="utf-8")
+    if not re.search(r'\[data-stand="bald"\]\s+\.nur-offen\s*,\s*\[data-stand="offen"\]\s+\.nur-bald\s*\{\s*display:\s*none\s*!important;?\s*\}', stil):
+        melde("stil.css: die Regel für den Schalter data-stand fehlt oder ist verändert")
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")

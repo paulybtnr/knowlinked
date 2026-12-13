@@ -1,8 +1,9 @@
 /*
   Hintergrund der knowLinked-Seite: ein Wissensgraph im Zeitraffer.
   Punkte erscheinen, Kanten wachsen von Punkt zu Punkt, verbundene Punkte
-  rücken zusammen. Danach atmet das Bild ruhig weiter, ab und zu leuchtet
-  ein Knoten mit seinen Nachbarn auf.
+  rücken zusammen. Danach kommt das Bild zur Ruhe und steht. Nur ab und zu
+  leuchtet ein Knoten mit seinen Nachbarn kurz auf; dazwischen läuft keine
+  Schleife, das schont den Akku.
 
   Bei "prefers-reduced-motion: reduce" entsteht ein stehendes Bild.
   Keine Abhängigkeiten, keine Netzwerkzugriffe.
@@ -35,6 +36,8 @@
   let naechsterPuls = 0;
   let letztesBild = 0;
   let bildId = 0;
+  let fertigSeit = 0;        // Zeitpunkt, zu dem der Aufbau abgeschlossen war
+  let pulsUhr = 0;
   let farben = { punkt: '#999', kante: '#555', akzent: '#f0b860' };
 
   function farbenLesen() {
@@ -206,8 +209,8 @@
     const py = new Array(n);
     for (let i = 0; i < n; i++) {
       const p = punkte[i];
-      px[i] = p.x + (atmen ? Math.sin(zeit * 0.00042 + p.phase) * 3.5 : 0);
-      py[i] = p.y + (atmen ? Math.cos(zeit * 0.00035 + p.phase * 1.7) * 3.5 : 0);
+      px[i] = p.x + Math.sin(zeit * 0.00042 + p.phase) * 3.5 * atmen;
+      py[i] = p.y + Math.cos(zeit * 0.00035 + p.phase * 1.7) * 3.5 * atmen;
     }
 
     ctx.lineWidth = 1;
@@ -254,7 +257,8 @@
 
   function bild(zeit) {
     bildId = requestAnimationFrame(bild);
-    const dt = zeit - letztesBild;
+    // nach einer Pause zählt das erste Bild als ein gewöhnliches
+    const dt = letztesBild ? zeit - letztesBild : BILD_MS;
     if (dt < BILD_MS) { return; }
     letztesBild = zeit;
     const schrittweite = Math.min(dt, 1000);
@@ -270,18 +274,49 @@
       }
       if (zeit >= naechsterSchritt) { naechsterSchritt = zeit + schrittMs; }
       naechsterPuls = zeit + 5000;
-    } else if (zeit >= naechsterPuls) {
-      puls();
-      naechsterPuls = zeit + 4500 + Math.random() * 3000;
+    } else {
+      if (!fertigSeit) { fertigSeit = zeit; }
+      if (zeit >= naechsterPuls) {
+        puls();
+        naechsterPuls = zeit + 4500 + Math.random() * 3000;
+      }
     }
+
+    // Nach dem Aufbau wiegt sich das Bild noch acht Sekunden und kommt dann
+    // über sechs Sekunden zum Stehen.
+    const atmen = fertigSeit ? 1 - Math.min(1, Math.max(0, zeit - fertigSeit - 8000) / 6000) : 1;
 
     if (waerme > 0) { kraefte(); }
     altern(schrittweite);
-    zeichnen(zeit, true);
+    zeichnen(zeit, atmen);
+
+    if (atmen === 0 && waerme === 0 && !glueht()) {
+      // Ruhe: Schleife beenden, den nächsten Puls über eine Uhr anstoßen
+      anhalten();
+      naechsterPuls = Infinity;
+      pulsUhr = setTimeout(function () {
+        pulsUhr = 0;
+        if (document.hidden || ruhig.matches) { return; }
+        puls();
+        letztesBild = 0;
+        bildId = requestAnimationFrame(bild);
+      }, 7000 + Math.random() * 5000);
+    }
+  }
+
+  function glueht() {
+    for (let i = 0; i < punkte.length; i++) {
+      if (punkte[i].glut > 0 || punkte[i].alter < 1) { return true; }
+    }
+    for (let k = 0; k < kanten.length; k++) {
+      if (kanten[k].glut > 0 || kanten[k].weg < 1) { return true; }
+    }
+    return false;
   }
 
   function anhalten() {
     if (bildId) { cancelAnimationFrame(bildId); bildId = 0; }
+    if (pulsUhr) { clearTimeout(pulsUhr); pulsUhr = 0; }
   }
 
   function starten() {
@@ -291,6 +326,7 @@
     punkte = [];
     kanten = [];
     waerme = 0;
+    fertigSeit = 0;
     zielPunkte = Math.max(28, Math.min(120, Math.round(breite * hoehe / 11500)));
     zielKanten = Math.round(zielPunkte * 1.25);
 
@@ -301,7 +337,7 @@
       waerme = 0;
       altern(100000);
       for (let i = 0; i < 60; i++) { altern(16); }
-      zeichnen(0, false);
+      zeichnen(0, 0);
       return;
     }
 
@@ -321,12 +357,13 @@
     warten = setTimeout(function () {
       const neu = window.innerWidth;
       const stark = Math.abs(neu - merkBreite) / merkBreite > 0.2;
-      if (stark || ruhig.matches) {
+      if (!breite || !hoehe || !merkBreite || stark) {
         merkBreite = neu;
         starten();
         return;
       }
-      // kleine Änderung (etwa die Adressleiste am Handy): nur anpassen
+      // kleine Änderung (etwa die Adressleiste am Handy): das Bild bleibt,
+      // es wird nur an die neue Größe angepasst
       const fx = neu / breite;
       const fy = window.innerHeight / hoehe;
       groesseSetzen();
@@ -335,13 +372,14 @@
         p.x *= fx; p.hx *= fx;
         p.y *= fy; p.hy *= fy;
       }
+      if (!bildId) { zeichnen(0, 0); }
     }, 200);
   });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       anhalten();
-    } else if (!ruhig.matches && !bildId) {
+    } else if (!ruhig.matches && !bildId && !pulsUhr) {
       letztesBild = 0;
       bildId = requestAnimationFrame(bild);
     }
@@ -357,7 +395,7 @@
   beiWechsel(ruhig, starten);
   beiWechsel(hell, function () {
     farbenLesen();
-    if (ruhig.matches) { zeichnen(0, false); }
+    if (!bildId) { zeichnen(0, 0); }
   });
 
   starten();
