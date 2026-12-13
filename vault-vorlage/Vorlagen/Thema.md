@@ -14,7 +14,7 @@ status: entwurf
 ## Kurz gesagt
 
 ## Erklärung
-<!-- Jede Aussage mit Beleg: (Quelle: [[Dateiname]], S. 12) -->
+<!-- Jede Aussage mit Beleg: (Quelle: [[Dateiname.pdf]], S. 12) -->
 
 ## Beispiel
 

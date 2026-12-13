@@ -2,7 +2,6 @@
 typ: zusammenfassung
 titel: "{{title}}"
 fach: ""
-quelle_datei: ""
 art: ""
 erstellt: {{date}}
 aktualisiert: {{date}}

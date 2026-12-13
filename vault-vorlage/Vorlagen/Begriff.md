@@ -12,7 +12,7 @@ status: entwurf
 # {{title}}
 
 ## Definition
-<!-- Mit Beleg: (Quelle: [[Dateiname]], S. 12) -->
+<!-- Mit Beleg: (Quelle: [[Dateiname.pdf]], S. 12) -->
 
 ## Beispiel
 

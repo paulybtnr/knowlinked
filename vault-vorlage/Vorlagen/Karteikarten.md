@@ -10,5 +10,5 @@ tags:
 
 # {{title}}
 
-<!-- Eine Karte pro Zeile: Frage::Antwort (Quelle: [[Dateiname]], S. 12) -->
+<!-- Eine Karte pro Zeile: Frage::Antwort (Quelle: [[Dateiname.pdf]], S. 12) -->
 

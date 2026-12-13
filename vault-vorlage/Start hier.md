@@ -34,6 +34,7 @@ Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein
 - Die Regeln, an die sich die KI hält, stehen in `CLAUDE.md` und `AGENTS.md`. Beide Dateien haben denselben Inhalt. Du kannst sie anpassen, dann aber immer beide.
 - Die KI kann sich irren. Die Quellenangabe an jeder Aussage ist dafür da, dass du nachschlagen kannst.
 - Dein Vault besteht nur aus Textdateien auf deinem Gerät. Du kannst alles auch ohne KI lesen.
+- Karteikarten schreibt die KI im Format des Obsidian-Plugins „Spaced Repetition“. Zum Wiederholen ohne KI installierst du es in Obsidian unter Einstellungen, Community-Plugins.
 - Vor einer Hausarbeit oder einem Referat: Schau nach, was deine Hochschule zur Nutzung von KI vorschreibt.
 
 ## Herkunft
