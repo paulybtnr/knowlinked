@@ -20,3 +20,26 @@ jobs:
       - name: JSON ist gültig
         run: |
           for f in vault-vorlage/.obsidian/*.json; do python3 -m json.tool "$f" > /dev/null; done
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON ist gültig
+        run: |
+          python3 -m json.tool plugin/.claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+      - name: Skills für Claude und Codex sind gleich
+        run: diff -r plugin/skills vault-vorlage/.agents/skills
+      - name: Plugin besteht nur aus Markdown und Manifest
+        run: |
+          fremd="$(find plugin vault-vorlage/.agents -type f ! -name '*.md' ! -path 'plugin/.claude-plugin/plugin.json')"
+          if [ -n "$fremd" ]; then echo "Nicht erlaubt:"; echo "$fremd"; exit 1; fi
+      - name: Jeder Skill hat name und description
+        run: |
+          for d in plugin/skills/*/; do
+            n="$(basename "$d")"
+            test -f "$d/SKILL.md" || { echo "$n: SKILL.md fehlt"; exit 1; }
+            test "$(head -n 1 "$d/SKILL.md")" = "---" || { echo "$n: Kopf fehlt"; exit 1; }
+            grep -qx "name: $n" "$d/SKILL.md" || { echo "$n: name passt nicht zum Ordner"; exit 1; }
+            grep -q '^description: ' "$d/SKILL.md" || { echo "$n: description fehlt"; exit 1; }
+          done
