@@ -26,13 +26,13 @@ Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein
 
 Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gibt es zusätzlich Befehle:
 
-| Aufgabe | Claude (mit dem thinkAhead-Plugin) | ChatGPT/Codex |
+| Aufgabe | Claude (mit dem knowLinked-Plugin) | ChatGPT/Codex |
 |---|---|---|
-| Vault einrichten, Semester und Fächer anlegen | `/thinkahead:start` | `$start` |
-| Eine Quelle ins Wiki aufnehmen | `/thinkahead:einlesen` | `$einlesen` |
-| Eine Frage aus dem eigenen Wiki beantworten | `/thinkahead:frage` | `$frage` |
+| Vault einrichten, Semester und Fächer anlegen | `/uni:start` | `$start` |
+| Eine Quelle ins Wiki aufnehmen | `/uni:einlesen` | `$einlesen` |
+| Eine Frage aus dem eigenen Wiki beantworten | `/uni:frage` | `$frage` |
 
-Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das thinkAhead-Plugin; die Anleitung steht in der Projektbeschreibung von thinkAhead. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
+Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das knowLinked-Plugin; die Anleitung steht in der Projektbeschreibung von knowLinked. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
 
 ## Erste Schritte
 
@@ -50,4 +50,4 @@ Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claud
 
 ## Herkunft
 
-Der Aufbau (unveränderte Quellen, Beleg an jeder Aussage, Index, Log, Gesundheitscheck) folgt Ideen aus dem Projekt claude-obsidian von AgriciDaniel (MIT-Lizenz). thinkAhead ist eine eigene, auf das Studium zugeschnittene Umsetzung.
+Der Aufbau (unveränderte Quellen, Beleg an jeder Aussage, Index, Log, Gesundheitscheck) folgt Ideen aus dem Projekt claude-obsidian von AgriciDaniel (MIT-Lizenz). knowLinked ist eine eigene, auf das Studium zugeschnittene Umsetzung.

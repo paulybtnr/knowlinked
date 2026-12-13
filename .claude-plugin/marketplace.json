@@ -1,14 +1,14 @@
 {
-  "name": "thinkahead",
-  "description": "thinkAhead: Obsidian und KI fürs Studium.",
+  "name": "knowlinked",
+  "description": "knowLinked: Obsidian und KI fürs Studium.",
   "owner": {
-    "name": "thinkAhead"
+    "name": "knowLinked"
   },
   "plugins": [
     {
-      "name": "thinkahead",
+      "name": "uni",
       "source": "./plugin",
-      "description": "Befehle für den thinkAhead-Studien-Vault: einrichten, einlesen, fragen."
+      "description": "Befehle für den knowLinked-Studien-Vault: einrichten, einlesen, fragen."
     }
   ]
 }

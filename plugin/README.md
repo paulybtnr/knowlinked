@@ -1,4 +1,4 @@
-# thinkAhead-Plugin
+# knowLinked-Plugin
 
 Die Befehle für den Studien-Vault. Das Plugin besteht nur aus Skills, also aus Anleitungen in Markdown. Es enthält keine Skripte und braucht unter Windows weder WSL noch Python.
 
@@ -12,7 +12,7 @@ Die Befehle für den Studien-Vault. Das Plugin besteht nur aus Skills, also aus 
 
 | KI | Aufruf | Woher die Befehle kommen |
 |---|---|---|
-| Claude (Claude Code, Code-Tab der Desktop-App) | `/thinkahead:start`, `/thinkahead:einlesen`, `/thinkahead:frage` | dieses Plugin |
+| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage` | dieses Plugin |
 | ChatGPT/Codex | `$start`, `$einlesen`, `$frage` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
 
 Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, die Abläufe stehen zusätzlich in der Regeldatei des Vaults.
@@ -22,8 +22,8 @@ Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, d
 In Claude Code, gestartet im Vault-Ordner:
 
 ```
-/plugin marketplace add paulybtnr/thinkahead
-/plugin install thinkahead@thinkahead
+/plugin marketplace add paulybtnr/knowlinked
+/plugin install uni@knowlinked
 ```
 
 Zum Ausprobieren aus einem lokalen Klon, ohne Installation:
