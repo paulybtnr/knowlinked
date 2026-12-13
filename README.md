@@ -2,9 +2,9 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), der Kern des Plugins (`plugin/`: einrichten, einlesen, fragen) und die Einrichtung für Windows und Mac (`install/`) liegen vor. Weitere Befehle und Website folgen.
+> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), das Plugin (`plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur) und die Einrichtung für Windows und Mac (`install/`) liegen vor. Weitere Befehle und Website folgen.
 
-## Inhalt (Vorlage, Plugin-Kern und Einrichtung fertig, Rest geplant)
+## Inhalt (Vorlage, Einrichtung und fünf Befehle fertig, Rest geplant)
 
 | Ordner | Inhalt |
 |---|---|
@@ -40,10 +40,10 @@ Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App,
 
 ## Befehle
 
-Drei Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki) und `frage` (Antwort aus dem eigenen Wiki). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
+Fünf Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten) und `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
-- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`. Anleitung in [plugin/README.md](plugin/README.md).
-- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`.
+- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`. Anleitung in [plugin/README.md](plugin/README.md).
+- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`.
 
 Die Skills liegen dafür zweimal im Repo (`plugin/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass beide Ordner gleich sind.
 

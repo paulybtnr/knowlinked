@@ -7,15 +7,23 @@ Die Befehle für den Studien-Vault. Das Plugin besteht nur aus Skills, also aus 
 | `start` | Einrichtung: Studiengang, Semester, Fächer, Geräte, Sync-Weg. Legt Semester- und Fach-Ordner mit Fach-Notiz an. |
 | `einlesen` | Skript, Folien, PDF, Foto oder Mitschrift wird zu Wiki-Seiten mit Quellenangabe. Das Original bleibt unverändert. |
 | `frage` | Antwort aus dem eigenen Wiki, mit Verweis auf Wiki-Seite und Quelle. |
+| `lernen` | Abfrage im Chat zu einem Fach oder Thema, mit sofortiger Rückmeldung und Verweis auf die Wiki-Seite. Führt den Lernstand des Fachs, fragt schwache Themen bevorzugt und schreibt auf Wunsch Karteikarten. |
+| `klausur` | Probeklausur aus dem eigenen Stoff, im Aufbau der vorhandenen Altklausuren, mit Auswertung. |
 
 ## Aufruf
 
 | KI | Aufruf | Woher die Befehle kommen |
 |---|---|---|
-| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage` | dieses Plugin |
-| ChatGPT/Codex | `$start`, `$einlesen`, `$frage` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
+| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur` | dieses Plugin |
+| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
 
 Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, die Abläufe stehen zusätzlich in der Regeldatei des Vaults.
+
+## Lernstand und Karteikarten
+
+- Der Lernstand eines Fachs steht in `Wiki/Lernen/Lernstand <Fach>.md`: pro Thema, wann zuletzt gefragt, wie oft gefragt und wie oft richtig. Themen mit einer Trefferquote unter 70 Prozent gelten als schwach und kommen beim Abfragen zuerst dran.
+- Karteikarten stehen in `Wiki/Lernen/Karteikarten <Fach>.md`, eine Karte pro Zeile im Format `Frage::Antwort` des Obsidian-Plugins [Spaced Repetition](https://github.com/st3v3nmw/obsidian-spaced-repetition). Wer sie ohne KI wiederholen will, installiert dieses Plugin selbst in Obsidian; der Tag `flashcards` im Kopf der Notiz passt zu dessen Standardeinstellung.
+- Probeklausuren liegen in `03-Klausuren/<Fach>/`, die Auswertung steht am Ende derselben Notiz.
 
 ## Installieren in Claude
 

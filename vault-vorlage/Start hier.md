@@ -31,6 +31,8 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 | Vault einrichten, Semester und Fächer anlegen | `/uni:start` | `$start` |
 | Eine Quelle ins Wiki aufnehmen | `/uni:einlesen` | `$einlesen` |
 | Eine Frage aus dem eigenen Wiki beantworten | `/uni:frage` | `$frage` |
+| Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/uni:lernen` | `$lernen` |
+| Probeklausur bauen und auswerten lassen | `/uni:klausur` | `$klausur` |
 
 Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das knowLinked-Plugin; die Anleitung steht in der Projektbeschreibung von knowLinked. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
 
@@ -39,6 +41,7 @@ Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claud
 - [ ] Starte die KI in diesem Ordner und lass den Vault einrichten: Befehl `start` oder der Satz „richte meinen Vault ein“. Die KI fragt nach Studiengang, Semester, Fächern und Geräten, legt die Ordner und Fach-Notizen an und schlägt vor, wie deine Geräte denselben Vault sehen.
 - [ ] Lege ein erstes Skript in `Quellen/` und lass es einlesen.
 - [ ] Stell eine Frage dazu und prüfe, ob die Quellenangabe stimmt.
+- [ ] Lass dich zu dem Skript abfragen. Hast du eine Altklausur, leg sie in `Quellen/` und lass dir eine Probeklausur bauen.
 
 ## Gut zu wissen
 
