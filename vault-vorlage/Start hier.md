@@ -1,0 +1,41 @@
+# Start hier
+
+Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein Wiki, und du fragst und lernst daraus.
+
+## So funktioniert es
+
+1. **Ablegen:** Skripte, Folien, PDFs, Fotos von Tafelbildern und Altklausuren kommen in den Ordner `Quellen/`. Dort bleiben sie unverändert.
+2. **Einlesen lassen:** Sag der KI „lies das neue Skript ein“. Sie schreibt eine Zusammenfassung und legt Seiten zu Themen und Begriffen im Ordner `Wiki/` an. An jeder Aussage steht, aus welcher Quelle und von welcher Seite sie stammt.
+3. **Fragen:** „Was steht bei mir zu …?“ Die Antwort kommt aus deinem Wiki, mit Link zur Seite.
+4. **Lernen:** „Frag mich zu … ab“ oder „Bau mir eine Probeklausur“. Was nicht sitzt, merkt sich die KI im Lernstand des Fachs.
+
+## Die Ordner
+
+| Ordner | Wofür |
+|---|---|
+| `00-Eingang/` | Schnelle Notizen, die noch keinen Platz haben |
+| `01-Semester/` | Pro Semester ein Ordner, darin pro Fach ein Ordner |
+| `02-Arbeiten/` | Hausarbeiten, Referate, Präsentationen |
+| `03-Klausuren/` | Probeklausuren und Auswertungen |
+| `Quellen/` | Deine Originale. Hier ändert niemand etwas |
+| `Import/` | Exporte alter KI-Chats |
+| `Wiki/` | Das Wissen, das die KI aus deinen Quellen gebaut hat |
+| `Vorlagen/` | Vorlagen für neue Notizen |
+
+## Erste Schritte
+
+- [ ] Lege in `01-Semester/` einen Ordner für dein aktuelles Semester an, zum Beispiel `Semester 1`.
+- [ ] Lege darin pro Fach einen Ordner an und erstelle eine Fach-Notiz mit der Vorlage `Fach`.
+- [ ] Lege ein erstes Skript in `Quellen/` und lass es einlesen.
+- [ ] Stell eine Frage dazu und prüfe, ob die Quellenangabe stimmt.
+
+## Gut zu wissen
+
+- Die Regeln, an die sich die KI hält, stehen in `CLAUDE.md` und `AGENTS.md`. Beide Dateien haben denselben Inhalt. Du kannst sie anpassen, dann aber immer beide.
+- Die KI kann sich irren. Die Quellenangabe an jeder Aussage ist dafür da, dass du nachschlagen kannst.
+- Dein Vault besteht nur aus Textdateien auf deinem Gerät. Du kannst alles auch ohne KI lesen.
+- Vor einer Hausarbeit oder einem Referat: Schau nach, was deine Hochschule zur Nutzung von KI vorschreibt.
+
+## Herkunft
+
+Der Aufbau (unveränderte Quellen, Beleg an jeder Aussage, Index, Log, Gesundheitscheck) folgt Ideen aus dem Projekt claude-obsidian von AgriciDaniel (MIT-Lizenz). thinkAhead ist eine eigene, auf das Studium zugeschnittene Umsetzung.

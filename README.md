@@ -2,9 +2,9 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Repo angelegt, Inhalt folgt. Noch nichts davon ist benutzbar.
+> **Stand:** Die Vault-Vorlage liegt vor (`vault-vorlage/`). Befehle, Installer und Website folgen.
 
-## Geplanter Inhalt
+## Inhalt (Vorlage fertig, Rest geplant)
 
 | Ordner | Inhalt |
 |---|---|
@@ -27,6 +27,16 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 - Obsidian (kostenlos)
 - Ein KI-Abo, mit dem die KI im eigenen Ordner lesen und schreiben kann (z. B. Claude Pro)
 - Windows oder macOS für die KI-Arbeit; Tablets zum Lesen, Mitschreiben und Lernen
+
+## Vault-Vorlage ausprobieren
+
+1. Den Ordner `vault-vorlage/` an einen Ort deiner Wahl kopieren und umbenennen, zum Beispiel in `Studium`.
+2. In Obsidian „Ordner als Vault öffnen“ wählen und `Start hier.md` lesen.
+3. Die KI in diesem Ordner starten. Claude liest `CLAUDE.md`, ChatGPT/Codex liest `AGENTS.md`. Beide Dateien haben denselben Inhalt.
+
+## Herkunft
+
+Der Aufbau des Wikis folgt Ideen aus [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) von AgriciDaniel (MIT-Lizenz): unveränderte Quellen, Beleg an jeder Aussage, Index, Log und Gesundheitscheck. Nicht übernommen sind Suchindex, Transaktionen und Methodik-Modi. thinkAhead enthält keinen Code aus diesem Projekt und kommt ohne Skripte aus.
 
 ## Lizenz
 
