@@ -112,7 +112,7 @@ Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle ins
 
 ### Karteikarten
 
-Karteikarten stehen in `Wiki/Lernen/Karteikarten <Fach>.md` im Format des Obsidian-Plugins Spaced Repetition, damit sie auch ohne KI wiederholbar sind:
+Karteikarten entstehen im Ablauf `lernen`, auf Wunsch. Sie stehen in `Wiki/Lernen/Karteikarten <Fach>.md` im Format des Obsidian-Plugins Spaced Repetition, damit sie auch ohne KI wiederholbar sind:
 
 ```markdown
 Was misst die Reliabilität?::Wie zuverlässig ein Verfahren bei Wiederholung dasselbe Ergebnis liefert. (Quelle: [[Methoden 1 Skript.pdf]], S. 34)
@@ -151,7 +151,7 @@ Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Reparie
 ## Index und Log
 
 - **`Wiki/index.md`** ist das Inhaltsverzeichnis: alle Wiki-Seiten nach Fach gruppiert, je eine Zeile mit Link und einem halben Satz. Du hältst es bei jeder neuen oder umbenannten Seite aktuell. Du liest es zuerst, wenn du etwas suchst.
-- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check), welche Seiten betroffen sind.
+- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check, Lernstand oder Karteikarten angelegt, Probeklausur ausgewertet), welche Seiten betroffen sind.
 
 ## Datenschutz
 

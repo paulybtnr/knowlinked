@@ -6,7 +6,7 @@ Am Ende hast du:
 
 - **Obsidian** und die **Claude-App** auf dem Rechner (was schon da ist, bleibt, wie es ist),
 - deinen **Studien-Vault** als Ordner `Studium` in deinem Benutzerordner (oder dort, wo du ihn haben willst),
-- das **Plugin** `uni@knowlinked` in Claude mit den Befehlen `/uni:start`, `/uni:einlesen` und `/uni:frage`, sofern der Befehl `claude` auf dem Rechner vorhanden ist.
+- das **Plugin** `uni@knowlinked` in Claude mit den Befehlen `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen` und `/uni:klausur`, sofern der Befehl `claude` auf dem Rechner vorhanden ist.
 
 ## Weg 1: Skript
 

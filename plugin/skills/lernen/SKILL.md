@@ -7,7 +7,7 @@ description: "Fragt den eigenen Stoff aus dem Wiki des Studien-Vaults ab: stellt
 
 Du fragst die Person aus ihrem eigenen Stoff ab. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
-Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben). Du führst keine Skripte aus und installierst nichts. Du schreibst nur in zwei Notizen des Fachs: den Lernstand und, auf Wunsch, die Karteikarten. Wiki-Seiten und Quellen änderst du dabei nicht.
+Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben). Du führst keine Skripte aus und installierst nichts. Du schreibst nur in zwei Notizen des Fachs: den Lernstand und, auf Wunsch, die Karteikarten. Legst du eine davon neu an, kommen ein Eintrag in `Wiki/index.md` und einer in `Wiki/log.md` dazu. Themen, Begriffe, Zusammenfassungen und Quellen änderst du dabei nicht.
 
 ## 1. Fach und Umfang klären
 
@@ -26,7 +26,7 @@ Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben). Du führst keine S
 
 ## 3. Welche Themen drankommen
 
-Lies `Wiki/Lernen/Lernstand <Fach>.md`, falls es die Notiz gibt. Ein Thema ist eine Wiki-Seite des Fachs (Thema oder Begriff).
+Lies `Wiki/Lernen/Lernstand <Fach>.md`, falls es die Notiz gibt. Ein Thema ist eine Wiki-Seite des Fachs (Thema oder Begriff). Steht der Stoff einer Frage nur in einer Zusammenfassung, zählt diese Zusammenfassung als Thema.
 
 Die **Trefferquote** eines Themas ist „Richtig“ geteilt durch „Gefragt“. Ein Thema gilt als **schwach**, wenn es mindestens einmal gefragt wurde und die Quote unter 70 Prozent liegt.
 

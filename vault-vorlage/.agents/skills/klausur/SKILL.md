@@ -7,7 +7,7 @@ description: "Baut im Studien-Vault eine Probeklausur aus dem eigenen Stoff, der
 
 Du baust eine Probeklausur aus dem Stoff der Person und wertest sie aus. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
-Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Du führst keine Skripte aus und installierst nichts. Du schreibst nur in `03-Klausuren/` und in den Lernstand des Fachs. Quellen und Wiki-Seiten änderst du nicht.
+Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Du führst keine Skripte aus und installierst nichts. Du schreibst nur in `03-Klausuren/` und, bei der Auswertung, in den Lernstand des Fachs samt Eintrag in `Wiki/log.md` (und in `Wiki/index.md`, wenn der Lernstand neu ist). Quellen, Themen, Begriffe und Zusammenfassungen änderst du nicht.
 
 Der Befehl hat zwei Teile, die oft in getrennten Gesprächen laufen: **erstellen** (Abschnitte 1 bis 4) und **auswerten** (Abschnitte 5 und 6). Sagt die Person „werte meine Probeklausur aus“, gehst du direkt zu Abschnitt 5.
 
@@ -59,7 +59,7 @@ Du löst die Klausur nicht selbst und gibst vor der Abgabe keine Lösungen herau
 
 ## 5. Auswerten
 
-1. **Die richtige Klausur finden:** Ist keine genannt, nimmst du im Ordner des Fachs die neueste mit `stand: offen`. Gibt es mehrere oder keine, fragst du nach.
+1. **Die richtige Klausur finden:** Ist keine genannt, suchst du in `03-Klausuren/` nach Klausuren mit `stand: offen`; nennt die Person ein Fach, nur in dessen Ordner. Gibt es genau eine, nimmst du sie. Gibt es mehrere, nennst du sie und fragst, welche gemeint ist. Gibt es keine, sagst du das.
 2. **Antworten lesen:** aus der Notiz (unter `**Antwort:**`) oder aus dem Chat. Antworten aus dem Chat trägst du wortgetreu unter die jeweilige Aufgabe ein. Was die Person in der Notiz geschrieben hat, änderst du nicht, auch keine Tippfehler.
 3. **Lösung aus dem Wiki:** Für jede Aufgabe liest du die passende Wiki-Seite noch einmal und bildest daraus die erwartete Antwort mit Beleg. Du bewertest nicht aus dem Gedächtnis.
 4. **Punkte vergeben, ehrlich:** volle Punkte nur, wenn alles Verlangte da und richtig ist; Teilpunkte nach dem, was stimmt; keine Punkte für leere oder falsche Antworten. Eine halb richtige Antwort bekommt nicht die volle Punktzahl. Ist eine Antwort richtig, steht aber so nicht im Wiki, gibst du die Punkte und kennzeichnest das als `(nicht aus den Quellen)`. Bei offenen Aufgaben sagst du, woran du die Punkte festmachst.
