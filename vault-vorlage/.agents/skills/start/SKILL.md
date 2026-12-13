@@ -34,8 +34,8 @@ Nenne vor dem Schreiben kurz, was du anlegst (Ordner und Notizen). Bei bis zu et
 - **Semester-Ordner:** `01-Semester/Semester <Zahl>/`, zum Beispiel `01-Semester/Semester 3/`. Nennt die Person keine Zahl, nimmst du ihre Bezeichnung (`Wintersemester 2026-27`).
 - **Fach-Ordner und Fach-Notiz:** pro Fach `01-Semester/<Semester>/<Fach>/<Fach>.md` aus der Vorlage `Vorlagen/Fach.md`. Lies die Vorlage und ersetze `{{title}}` durch den Namen des Fachs (mit Umlauten) und `{{date}}` durch das heutige Datum als `JJJJ-MM-TT`. Trag ein, was du weißt (`semester`, `dozent`, `ects`, `pruefungsform`, `pruefungstermin`); der Rest bleibt leer. `ki_regeln` füllst du nur, wenn die Person sagt, was ihre Hochschule zur KI-Nutzung vorschreibt.
 - **Nichts überschreiben:** Gibt es einen Ordner oder eine Fach-Notiz schon, lässt du sie, wie sie ist, und sagst das. Der Name einer Fach-Notiz muss im Vault eindeutig sein; gibt es ihn schon in einem anderen Semester, hängst du das Semester an (`Statistik Semester 3`).
-- **`Mein Studium.md`** im Wurzelordner aus der Vorlage `Vorlagen/Studium.md`: Studiengang, Hochschule, aktuelles Semester, Geräte, gewählter Sync-Weg, Links zu den Fach-Notizen. Gibt es die Notiz schon, ergänzt du sie, statt sie neu zu schreiben.
-- **Log:** ein Eintrag oben in `Wiki/log.md` (Datum, „eingerichtet“, angelegte Fächer). Den Platzhalter „Noch leer.“ ersetzt du beim ersten Eintrag.
+- **`Mein Studium.md`** im Wurzelordner aus der Vorlage `Vorlagen/Studium.md`: Studiengang, Hochschule, aktuelles Semester, Geräte, gewählter Sync-Weg, Links zu den Fach-Notizen. `{{date}}` ersetzt du durch das heutige Datum, auch in der Zeile „Eingerichtet am“. Was die Person nicht genannt hat, bleibt leer. Gibt es die Notiz schon, ergänzt du sie, statt sie neu zu schreiben, und setzt `aktualisiert` auf heute.
+- **Log:** ein Eintrag oben in `Wiki/log.md` (Datum, „eingerichtet“, angelegte Fächer). Die Platzhalter-Zeile „Noch leer.“ ersetzt du beim ersten Eintrag.
 
 ## 4. Sync-Weg vorschlagen
 

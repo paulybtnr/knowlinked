@@ -7,7 +7,7 @@ description: "Liest eine Quelle in das Wiki des Studien-Vaults ein: Aus Skript, 
 
 Du machst aus einer Quelle Wiki-Seiten. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt): Aufbau der Wiki-Seiten, Belege, Namen, Index und Log. Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
-Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, kopieren). Du führst keine Skripte aus und installierst nichts.
+Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, kopieren). Du führst keine Skripte aus und installierst nichts. Kannst du eine Datei nur mit einem einzelnen Kopierbefehl des Systems kopieren, ist das in Ordnung; sonst legt die Person sie selbst nach `Quellen/`.
 
 ## Eiserne Regel
 
@@ -16,8 +16,8 @@ Die Quelle wird **nur gelesen**. Du bearbeitest, benennst, verschiebst und lösc
 ## 1. Die Quelle finden
 
 1. Hinter dem Befehl steht ein Dateiname, ein Pfad oder eine Beschreibung („das neue Statistik-Skript“). Ist nichts angegeben, zeigst du, welche Dateien in `Quellen/` noch keine Zusammenfassung haben (Abgleich mit dem Feld `quellen` der Seiten in `Wiki/Zusammenfassungen/`), und fragst, welche gemeint ist. Mehrere Quellen liest du nacheinander ein, jede vollständig.
-2. **Datei** (PDF, Folien, Foto, Scan, Textdatei, Altklausur): Sie muss in `Quellen/` liegen, am besten in einem Unterordner des Fachs. Liegt sie woanders im Vault, etwa in `00-Eingang/`, fragst du, ob du sie nach `Quellen/<Fach>/` kopieren sollst, und arbeitest erst nach dem Ja mit der Kopie. Dateien außerhalb des Vaults fasst du nicht an; die Person legt sie selbst hinein.
-3. **Mitschrift** (eigene Markdown-Notiz in `01-Semester/<Semester>/<Fach>/`): Sie ist selbst die Quelle und bleibt, wo sie ist. Sie wird nicht nach `Quellen/` kopiert. Das Foto einer handschriftlichen Mitschrift ist dagegen eine Datei und gehört nach `Quellen/`.
+2. **Datei** (PDF, Folien, Foto, Scan, Textdatei, Altklausur): Sie muss in `Quellen/` liegen, am besten in einem Unterordner des Fachs. Liegt sie woanders im Vault, etwa in `00-Eingang/`, fragst du, ob du sie nach `Quellen/<Fach>/` kopieren sollst, und arbeitest erst nach dem Ja mit der Kopie. Sag danach dazu, dass die Person die Datei am alten Ort löschen kann, damit der Name im Vault eindeutig bleibt; du löschst sie nicht selbst. Dateien außerhalb des Vaults fasst du nicht an; die Person legt sie selbst hinein.
+3. **Mitschrift** (eigene Markdown-Notiz in `01-Semester/<Semester>/<Fach>/`): Sie ist selbst die Quelle und bleibt, wo sie ist. Sie wird nicht nach `Quellen/` kopiert. Liegt eine Mitschrift als Markdown-Notiz noch woanders, etwa in `00-Eingang/`, kopierst du sie ebenfalls nicht nach `Quellen/`: Du schlägst vor, sie in den Ordner ihres Fachs zu verschieben, und liest sie nach dem Ja von dort ein. Ohne Ja liest du sie dort ein, wo sie liegt. Das Foto einer handschriftlichen Mitschrift ist dagegen eine Datei und gehört nach `Quellen/`.
 4. **Schon eingelesen?** Suche in `Wiki/Zusammenfassungen/` nach einer Seite, deren Feld `quellen` diese Quelle nennt. Gibt es sie, legst du keine zweite an, sondern sagst das und fragst, ob du die bestehende Seite ergänzen sollst.
 5. **Fach:** Ordne die Quelle einem Fach zu (Unterordner, Dateiname, Fach-Notizen in `01-Semester/`). Ist es nicht eindeutig, frag nach. Gibt es für das Fach noch keine Fach-Notiz, weise darauf hin, dass sie sich mit dem Befehl `start` anlegen lässt, und lies trotzdem ein.
 
@@ -41,7 +41,7 @@ Eine Seite pro Quelle in `Wiki/Zusammenfassungen/`, aus der Vorlage `Vorlagen/Zu
 2. Umlaute und Sonderzeichen werden umschrieben oder weggelassen: `ä` zu `ae`, `ö` zu `oe`, `ü` zu `ue`, `ß` zu `ss`; Zeichen wie `: / \ ? * | # ^ [ ]` entfallen. Aus `Einführung Kapitel 1.pdf` wird `Zusammenfassung Einfuehrung Kapitel 1`.
 3. Gibt es den Namen schon für eine **andere** Quelle (gleicher Name, andere Endung oder anderer Unterordner), hängst du die Endung als Wort an: `Zusammenfassung Statistik 1 Sitzung 04 pptx`. Reicht das nicht, zusätzlich das Fach.
 
-Welche Quelle zu einer Zusammenfassung gehört, steht im Feld `quellen`, nicht im Namen. Der Link dort nennt die Quelle mit ihrem echten Dateinamen, auch wenn er Umlaute enthält.
+Welche Quelle zu einer Zusammenfassung gehört, steht im Feld `quellen`, nicht im Namen. Der Link dort nennt die Quelle mit ihrem echten Dateinamen, auch wenn er Umlaute enthält: bei Dateien mit Endung, bei Mitschriften ohne. Im Feld `fach` steht der Name des Fachs so wie im `titel` der Fach-Notiz, also mit Umlauten.
 
 **Kopf:** `typ: zusammenfassung`, `titel`, `fach`, `art` (Skript, Folien, Altklausur, Mitschrift oder Foto), `erstellt`, `aktualisiert`, `quellen` mit genau dieser Quelle, `status: entwurf`.
 
@@ -70,8 +70,8 @@ Würden mehr als etwa zehn Seiten neu entstehen oder geändert, nennst du vorher
 
 1. Verlinke die neuen Seiten untereinander und von der Zusammenfassung aus.
 2. Ergänze in der Fach-Notiz unter „Quellen“ den Link zur Zusammenfassung und unter „Themen des Fachs“ die neuen Themen. Bestehende Einträge der Person bleiben stehen.
-3. Trage jede neue Seite in `Wiki/index.md` unter ihrem Fach ein: Link und ein halber Satz. Den Platzhalter „Noch leer.“ ersetzt du beim ersten Eintrag.
-4. Schreibe oben in `Wiki/log.md` einen Eintrag: Datum, „eingelesen“, die Quelle, neue und ergänzte Seiten. Alte Einträge änderst du nicht; nur der Platzhalter „Noch leer.“ entfällt beim ersten Eintrag.
+3. Trage jede neue Seite in `Wiki/index.md` unter ihrem Fach ein: Link und ein halber Satz. Die Platzhalter-Zeile, die mit „Noch leer.“ beginnt, ersetzt du beim ersten Eintrag vollständig.
+4. Schreibe oben in `Wiki/log.md` einen Eintrag: Datum, „eingelesen“, die Quelle, neue und ergänzte Seiten. Alte Einträge änderst du nicht; nur die Platzhalter-Zeile „Noch leer.“ entfällt beim ersten Eintrag.
 
 ## 7. Rückmeldung
 

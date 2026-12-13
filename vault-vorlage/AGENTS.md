@@ -83,7 +83,7 @@ Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle ins
 
 1. Frag nach Studiengang, Semester, Fächern, Geräten und danach, ob die Geräte denselben Vault sehen sollen.
 2. Lege pro Semester einen Ordner in `01-Semester/` an, darin pro Fach einen Ordner mit Fach-Notiz (Vorlage `Fach`). Bestehendes überschreibst du nicht.
-3. Halte Studiengang, Semester, Geräte und Sync-Weg in `Mein Studium.md` im Wurzelordner fest (Vorlage `Studium`).
+3. Halte Studiengang, Semester, Geräte und Sync-Weg in `Mein Studium.md` im Wurzelordner fest (Vorlage `Studium`) und schreibe einen Eintrag ins Log.
 4. Schlag einen Sync-Weg vor: nur Apple-Geräte iCloud; gemischte Geräte das Obsidian-Plugin Remotely Save mit privatem OneDrive oder Dropbox (das OneDrive der Hochschule funktioniert damit nicht); wer nichts einrichten will, Obsidian Sync (kostenpflichtig). Einrichten muss der Mensch den Sync selbst.
 
 ### Einlesen (`einlesen`)
@@ -146,7 +146,7 @@ Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Reparie
 ## Index und Log
 
 - **`Wiki/index.md`** ist das Inhaltsverzeichnis: alle Wiki-Seiten nach Fach gruppiert, je eine Zeile mit Link und einem halben Satz. Du hältst es bei jeder neuen oder umbenannten Seite aktuell. Du liest es zuerst, wenn du etwas suchst.
-- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingelesen, ergänzt, Check), welche Seiten betroffen sind.
+- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check), welche Seiten betroffen sind.
 
 ## Datenschutz
 

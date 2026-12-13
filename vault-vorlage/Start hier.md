@@ -32,6 +32,8 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 | Eine Quelle ins Wiki aufnehmen | `/thinkahead:einlesen` | `$einlesen` |
 | Eine Frage aus dem eigenen Wiki beantworten | `/thinkahead:frage` | `$frage` |
 
+Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das thinkAhead-Plugin; die Anleitung steht in der Projektbeschreibung von thinkAhead. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
+
 ## Erste Schritte
 
 - [ ] Starte die KI in diesem Ordner und lass den Vault einrichten: Befehl `start` oder der Satz „richte meinen Vault ein“. Die KI fragt nach Studiengang, Semester, Fächern und Geräten, legt die Ordner und Fach-Notizen an und schlägt vor, wie deine Geräte denselben Vault sehen.
