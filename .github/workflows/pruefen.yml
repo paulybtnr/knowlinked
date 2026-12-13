@@ -43,3 +43,100 @@ jobs:
             grep -qx "name: $n" "$d/SKILL.md" || { echo "$n: name passt nicht zum Ordner"; exit 1; }
             grep -q '^description: ' "$d/SKILL.md" || { echo "$n: description fehlt"; exit 1; }
           done
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: mac.sh hat gültige Syntax
+        run: bash -n install/mac.sh
+      - name: mac.sh besteht shellcheck
+        run: shellcheck install/mac.sh
+      - name: windows.ps1 hat gültige Syntax
+        shell: pwsh
+        run: |
+          $fehler = $null
+          $datei = (Resolve-Path install/windows.ps1).Path
+          [void][System.Management.Automation.Language.Parser]::ParseFile($datei, [ref]$null, [ref]$fehler)
+          if ($fehler.Count -gt 0) { $fehler | ForEach-Object { Write-Host $_ }; exit 1 }
+      - name: windows.ps1 enthält nur ASCII
+        run: |
+          if LC_ALL=C grep -n '[^[:print:][:space:]]' install/windows.ps1; then
+            echo "Nur ASCII erlaubt, Umlaute über die Variablen im Skript."; exit 1
+          fi
+      - name: Installer nennt Plugin und Marketplace richtig
+        run: |
+          for f in install/mac.sh install/windows.ps1 install/EINRICHTEN-MIT-KI.md install/README.md; do
+            grep -q 'uni@knowlinked' "$f" || { echo "$f: uni@knowlinked fehlt"; exit 1; }
+            grep -q 'paulybtnr/knowlinked' "$f" || { echo "$f: Marketplace-Quelle fehlt"; exit 1; }
+          done
+  installer-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probelauf aus der Kopie
+        run: |
+          bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ohne-plugin --ja
+          diff -r vault-vorlage "$RUNNER_TEMP/Studium"
+      - name: Zweiter Lauf überschreibt nichts
+        run: |
+          echo "meins" > "$RUNNER_TEMP/Studium/eigene.md"
+          if bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ohne-plugin --ja; then
+            echo "Das Skript hätte abbrechen müssen."; exit 1
+          fi
+          test "$(cat "$RUNNER_TEMP/Studium/eigene.md")" = "meins"
+      - name: Probelauf über die Pipe mit Download
+        run: |
+          git archive --format=tar.gz --prefix=knowlinked-main/ -o "$RUNNER_TEMP/main.tar.gz" HEAD
+          export KNOWLINKED_ARCHIV_URL="file://$RUNNER_TEMP/main.tar.gz"
+          export KNOWLINKED_ZIEL="$RUNNER_TEMP/Studium-Pipe"
+          export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_OHNE_PLUGIN=1 KNOWLINKED_JA=1
+          bash < install/mac.sh
+          diff -r vault-vorlage "$RUNNER_TEMP/Studium-Pipe"
+  installer-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probelauf aus der Kopie (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -OhnePlugin -Ja
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Probelauf aus der Kopie (PowerShell 7)
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-7" -OhneApps -OhnePlugin -Ja
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Zweiter Lauf überschreibt nichts
+        shell: powershell
+        run: |
+          Set-Content -Path "$env:RUNNER_TEMP\Studium-51\eigene.md" -Value 'meins'
+          powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -OhnePlugin -Ja
+          if ($LASTEXITCODE -eq 0) { Write-Host 'Das Skript haette abbrechen muessen.'; exit 1 }
+          if ((Get-Content "$env:RUNNER_TEMP\Studium-51\eigene.md") -ne 'meins') { exit 1 }
+          Remove-Item "$env:RUNNER_TEMP\Studium-51\eigene.md"
+          exit 0
+      - name: Probelauf wie irm | iex mit Download (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          git archive --format=zip --prefix=knowlinked-main/ -o "$env:RUNNER_TEMP\main.zip" HEAD
+          Copy-Item install\windows.ps1 "$env:RUNNER_TEMP\windows.ps1"
+          $server = Start-Process python -ArgumentList '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', $env:RUNNER_TEMP -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 3
+          try {
+            $env:KNOWLINKED_ARCHIV_URL = 'http://127.0.0.1:8765/main.zip'
+            $env:KNOWLINKED_ZIEL = "$env:RUNNER_TEMP\Studium-iex"
+            $env:KNOWLINKED_OHNE_APPS = '1'
+            $env:KNOWLINKED_OHNE_PLUGIN = '1'
+            $env:KNOWLINKED_JA = '1'
+            Invoke-RestMethod 'http://127.0.0.1:8765/windows.ps1' | Invoke-Expression
+          }
+          finally {
+            Stop-Process -Id $server.Id -Force
+          }
+      - name: Ergebnis gleicht der Vorlage
+        shell: bash
+        run: |
+          tmp="${RUNNER_TEMP//\\//}"
+          diff -r vault-vorlage "$tmp/Studium-51"
+          diff -r vault-vorlage "$tmp/Studium-7"
+          diff -r --strip-trailing-cr vault-vorlage "$tmp/Studium-iex"
