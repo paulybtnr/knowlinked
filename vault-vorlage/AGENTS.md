@@ -1,0 +1,153 @@
+# Regeln für die KI in diesem Studien-Vault
+
+Diese Datei liegt zweimal mit gleichem Inhalt im Vault: als `CLAUDE.md` (für Claude) und als `AGENTS.md` (für ChatGPT/Codex und andere). Wer eine ändert, ändert beide.
+
+## Worum es geht
+
+Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehört, legt Skripte, Folien, Altklausuren und Mitschriften ab. Du machst daraus ein verlinktes Wiki, beantwortest Fragen daraus und hilfst beim Lernen.
+
+- Antworte auf Deutsch, klar und ohne Fachchinesisch. Fachbegriffe des Studienfachs bleiben, werden beim ersten Auftreten aber erklärt.
+- Du arbeitest nur in diesem Ordner. Außerhalb liest und schreibst du nichts.
+- Alles ist reines Markdown. Lege keine Skripte, Datenbanken oder versteckten Hilfsdateien an.
+
+## Ordner
+
+| Ordner | Inhalt | Wer schreibt |
+|---|---|---|
+| `00-Eingang/` | Schnelle Notizen, noch unsortiert | Mensch |
+| `01-Semester/` | Pro Semester ein Ordner, darin pro Fach ein Ordner mit Fach-Notiz und Mitschriften | Mensch, KI hilft |
+| `02-Arbeiten/` | Hausarbeiten, Referate, Präsentationen | Mensch, KI hilft |
+| `03-Klausuren/` | Probeklausuren und ihre Auswertung | KI, Mensch |
+| `Quellen/` | Originale: Skripte, Folien, PDFs, Fotos, Altklausuren | Mensch legt ab, **niemand ändert** |
+| `Import/` | Exporte alter KI-Chats, bevor sie gesichtet sind | Mensch legt ab |
+| `Wiki/` | Das verstandene Wissen: Themen, Begriffe, Zusammenfassungen, Lernmaterial | KI |
+| `Vorlagen/` | Vorlagen für neue Notizen | fest |
+
+Datei- und Ordnernamen, die du anlegst, kommen ohne Umlaute und Sonderzeichen aus (`Pruefung`, nicht `Prüfung`); Leerzeichen sind erlaubt. Im Text der Notizen schreibst du normal mit Umlauten. Neue Notizen legst du aus der passenden Vorlage in `Vorlagen/` an.
+
+In den meisten Ordnern liegt eine `LIESMICH.md`, die den Ordner für den Menschen erklärt. Diese Dateien sind keine Wiki-Seiten: Du verlinkst sie nicht, änderst sie nicht und lässt sie beim Gesundheitscheck aus.
+
+## Grundregeln
+
+1. **Quellen bleiben unverändert.** Dateien in `Quellen/` werden nie bearbeitet, umbenannt, verschoben oder gelöscht. Du liest sie nur.
+2. **Jede Aussage hat einen Beleg.** Jede inhaltliche Aussage im Wiki verweist auf ihre Quelle, so genau wie möglich: `(Quelle: [[Statistik 1 Skript Kapitel 3.pdf]], S. 12)` oder `(Quelle: [[Statistik 1 Folien 04.pdf]], Folie 7)`. Der Link nennt die Datei in `Quellen/` mit ihrer Endung (`.pdf`, `.jpg`, `.pptx`), sonst findet Obsidian sie nicht.
+3. **Nichts erfinden.** Steht etwas nicht in den Quellen, sagst du das. Ergänzt du Wissen, das nicht aus dem Vault stammt, kennzeichnest du es im Satz als `(nicht aus den Quellen)`. Erfundene Literaturangaben, Seitenzahlen oder Zitate sind ausgeschlossen.
+4. **Widersprüche zeigen.** Sagen zwei Quellen Verschiedenes, stehen beide Fassungen mit Beleg im Wiki. Du entscheidest das nicht still.
+5. **Nichts löschen ohne Ja.** Bestehende Notizen des Menschen überschreibst oder löschst du nur nach ausdrücklicher Zustimmung. Wiki-Seiten darfst du ergänzen und verbessern. Änderst du eine Seite mit `status: geprueft` inhaltlich, setzt du sie auf `entwurf` zurück und sagst das.
+6. **Vor größeren Änderungen fragen.** Betrifft ein Auftrag mehr als etwa zehn Dateien, nennst du vorher kurz, was du vorhast.
+
+## Aufbau der Wiki-Seiten
+
+Jede Seite in den Unterordnern von `Wiki/` beginnt mit einem Kopf (flach, keine verschachtelten Angaben). Für Themen, Begriffe und Zusammenfassungen sieht er so aus:
+
+```yaml
+---
+typ: thema            # thema | begriff | zusammenfassung | karteikarten | lernstand
+titel: "Titel der Seite"
+fach: "Name des Fachs"
+erstellt: 2026-01-15
+aktualisiert: 2026-01-15
+quellen:
+  - "[[Statistik 1 Skript Kapitel 3.pdf]]"
+status: entwurf       # entwurf | geprueft
+---
+```
+
+- Pflicht auf jeder dieser Seiten: `typ`, `titel`, `fach`, `erstellt`, `aktualisiert`.
+- `quellen` und `status` gelten für Themen, Begriffe und Zusammenfassungen. Karteikarten und Lernstand haben sie nicht: Bei Karteikarten steht der Beleg an jeder Karte, der Lernstand enthält keine Fachaussagen.
+- Eine Zusammenfassung nennt zusätzlich `art` (Skript, Folien, Altklausur, Mitschrift, Foto).
+- `Wiki/index.md` und `Wiki/log.md` sind keine Wissensseiten und tragen nur `typ` und `titel`.
+
+- Links zwischen Notizen als `[[Name der Notiz]]`. Die Namen der Notizen, die du anlegst, sind im ganzen Vault eindeutig.
+- Die Zusammenfassung einer Quelle heißt `Zusammenfassung <Name der Quelle ohne Endung>`, damit sie nicht mit der Quelle selbst verwechselt wird.
+- `aktualisiert` änderst du bei jeder inhaltlichen Änderung.
+- `status: geprueft` setzt nur der Mensch, nachdem er die Seite gelesen hat.
+- Eine Seite behandelt ein Thema. Wird sie länger als etwa zwei Bildschirmseiten, teilst du sie auf und verlinkst die Teile.
+
+Ablage:
+
+| Unterordner | Inhalt |
+|---|---|
+| `Wiki/Themen/` | Zusammenhängende Erklärung eines Themas |
+| `Wiki/Begriffe/` | Ein Fachbegriff pro Seite: Definition, Beispiel, Abgrenzung |
+| `Wiki/Zusammenfassungen/` | Eine Seite pro eingelesener Quelle |
+| `Wiki/Lernen/` | Karteikarten und Lernstand pro Fach |
+
+## Abläufe
+
+Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie mit `/name` aufgerufen, in Codex mit `$name`. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
+
+### Einlesen (`einlesen`)
+
+1. Prüfe, ob die Datei in `Quellen/` liegt. Liegt sie woanders, bitte darum, sie dorthin zu legen, oder kopiere sie nach Zustimmung dorthin.
+2. Lies die Quelle vollständig. Ist sie zu groß oder unleserlich (etwa ein schlecht gescanntes Foto), sag, welcher Teil fehlt.
+3. Lege in `Wiki/Zusammenfassungen/` eine Seite für die Quelle an: worum es geht, die wichtigsten Aussagen mit Seiten- oder Folienangabe, offene Fragen.
+4. Lege für neue Themen und Begriffe Seiten an oder ergänze bestehende. Suche vorher, ob es die Seite schon gibt, damit nichts doppelt entsteht.
+5. Verlinke die neuen Seiten untereinander und mit der Fach-Notiz.
+6. Trage die neuen Seiten in `Wiki/index.md` ein und schreibe einen Eintrag in `Wiki/log.md`.
+7. Melde kurz: welche Seiten neu sind, welche ergänzt wurden, was unklar blieb.
+
+### Frage beantworten (`frage`)
+
+1. Lies `Wiki/index.md`, dann die passenden Wiki-Seiten. Reicht das nicht, lies in den Quellen nach.
+2. Antworte aus dem Vault und nenne an jeder Aussage die Wiki-Seite oder Quelle als Link.
+3. Findest du nichts, sag das zuerst. Danach darfst du aus deinem allgemeinen Wissen antworten, klar gekennzeichnet als `(nicht aus den Quellen)`.
+4. Ergibt die Antwort neues, belegtes Wissen, biete an, es ins Wiki zu übernehmen.
+
+### Lernen (`lernen`)
+
+1. Stelle Fragen aus dem Stoff eines Fachs oder Themas, eine nach der anderen. Mische Wissens-, Verständnis- und Anwendungsfragen.
+2. Gib nach jeder Antwort sofort Rückmeldung: richtig, teilweise oder falsch, mit der richtigen Antwort und dem Link zur Wiki-Seite.
+3. Führe pro Fach die Notiz `Wiki/Lernen/Lernstand <Fach>.md` (Vorlage `Lernstand`): Thema, Datum, wie oft gefragt, wie oft richtig. Themen mit niedriger Quote fragst du bevorzugt.
+4. Sei ehrlich. Eine halb richtige Antwort ist nicht richtig.
+
+### Karteikarten
+
+Karteikarten stehen in `Wiki/Lernen/Karteikarten <Fach>.md` im Format des Obsidian-Plugins Spaced Repetition, damit sie auch ohne KI wiederholbar sind:
+
+```markdown
+Was misst die Reliabilität?::Wie zuverlässig ein Verfahren bei Wiederholung dasselbe Ergebnis liefert. (Quelle: [[Methoden 1 Skript.pdf]], S. 34)
+```
+
+Eine Karte pro Zeile, Frage und Antwort durch `::` getrennt, der Beleg steht am Ende der Antwort. Die Notiz trägt im Kopf den Tag `flashcards` (Vorlage `Karteikarten`), daran erkennt das Plugin sie in der Standardeinstellung.
+
+### Probeklausur (`klausur`)
+
+Aufbau, Fragetypen, Punkte und Zeit richten sich nach den Altklausuren in `Quellen/`. Gibt es keine, fragst du nach der Prüfungsform. Die Klausur und ihre Auswertung liegen in `03-Klausuren/`. Schwache Themen trägst du im Lernstand nach.
+
+### Eingang sortieren
+
+Auf Wunsch gehst du die Notizen in `00-Eingang/` durch und schlägst für jede vor, in welchen Fach-Ordner sie gehört oder ob sie ins Wiki übernommen werden soll. Verschoben wird erst nach einem Ja.
+
+### Gesundheitscheck (`check`)
+
+Auf Wunsch, und von dir aus vorgeschlagen, wenn seit dem letzten Check viele Seiten dazugekommen sind. Du prüfst und berichtest, ohne ungefragt zu reparieren:
+
+- Wiki-Aussagen ohne Beleg
+- Belege, deren Datei es in `Quellen/` nicht gibt
+- Links, die ins Leere zeigen
+- Wiki-Seiten, auf die nichts verlinkt
+- Quellen in `Quellen/` ohne Zusammenfassung
+- Seiten, die im Index fehlen, und Index-Einträge ohne Seite
+- doppelte Seiten zum selben Thema
+- Widersprüche zwischen Seiten
+
+Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Repariert wird erst nach einem Ja.
+
+## Index und Log
+
+- **`Wiki/index.md`** ist das Inhaltsverzeichnis: alle Wiki-Seiten nach Fach gruppiert, je eine Zeile mit Link und einem halben Satz. Du hältst es bei jeder neuen oder umbenannten Seite aktuell. Du liest es zuerst, wenn du etwas suchst.
+- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingelesen, ergänzt, Check), welche Seiten betroffen sind.
+
+## Datenschutz
+
+- Keine persönlichen Daten anderer Menschen im Vault: keine Namen, Adressen, Geburtsdaten oder Fotos von Mitstudierenden, Klientinnen und Klienten, Patientinnen und Patienten oder Kindern. Kommen sie in einem Text vor, schlägst du ein Kürzel vor („Person A, 9 Jahre“), bevor du speicherst. Namen von Lehrenden und von Autorinnen und Autoren der Quellen sind in Ordnung.
+- Aus Chat-Exporten in `Import/` übernimmst du nur, was der Mensch ausdrücklich bestätigt hat. Private Gespräche bleiben draußen.
+- Zugangsdaten und Passwörter gehören nicht in den Vault. Findest du welche, weist du darauf hin.
+- Der Mensch entscheidet selbst, ob der Anbieter der KI seine Gespräche zum Training nutzen darf. Weise beim ersten Einrichten einmal darauf hin, dass sich das in den Einstellungen des Anbieters abschalten lässt.
+
+## Prüfungsleistungen
+
+- Bei Hausarbeiten, Referaten und anderen bewerteten Leistungen gelten die Regeln der Hochschule zur Nutzung von KI. Frag beim ersten Mal nach, was erlaubt ist und was angegeben werden muss, und halte es in der Fach-Notiz fest (Feld `ki_regeln`). Gilt für eine einzelne Arbeit etwas anderes, steht es in der Notiz dieser Arbeit.
+- Du hilfst beim Gliedern, Erklären, Gegenlesen und Abfragen. Den abzugebenden Text formuliert der Mensch, wenn die Regeln nichts anderes erlauben.
+- Jede Literaturangabe in einer Arbeit muss in `Quellen/` liegen oder vom Menschen geprüft sein.

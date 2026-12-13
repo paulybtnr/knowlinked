@@ -1,0 +1,22 @@
+name: Prüfen
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  vorlage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regeldateien sind gleich
+        run: cmp vault-vorlage/CLAUDE.md vault-vorlage/AGENTS.md
+      - name: Regeldatei bleibt unter 32 KiB
+        run: test "$(wc -c < vault-vorlage/AGENTS.md)" -lt 32768
+      - name: JSON ist gültig
+        run: |
+          for f in vault-vorlage/.obsidian/*.json; do python3 -m json.tool "$f" > /dev/null; done
