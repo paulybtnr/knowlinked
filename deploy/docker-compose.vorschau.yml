@@ -1,0 +1,25 @@
+# deploy/docker-compose.vorschau.yml – Vorschau-Modus bis zum öffentlichen Start.
+#
+# Legt Basic Auth und "noindex" vor die ganze Seite. Eingeschaltet wird die
+# Datei über diese Zeile in der .env auf dem Server:
+#
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.vorschau.yml
+#
+# Zum Start die Zeile entfernen und "docker compose up -d" ausführen.
+#
+# Zeichen-Falle: Docker Compose ersetzt "$". Der bcrypt-Hash in BASICAUTH_USERS
+# braucht in der .env verdoppelte Dollarzeichen ($$). deploy/einrichten.sh
+# erledigt das. Prüfen mit "docker inspect" (Label), nicht mit
+# "docker compose config" (zeigt immer $$).
+
+services:
+
+  knowlinked:
+    labels:
+      - "traefik.http.routers.knowlinked.middlewares=${TRAEFIK_MIDDLEWARES_SERVER:?TRAEFIK_MIDDLEWARES_SERVER fehlt in der .env},knowlinked-headers,knowlinked-noindex,knowlinked-auth"
+
+      - "traefik.http.middlewares.knowlinked-noindex.headers.customResponseHeaders.X-Robots-Tag=noindex, nofollow, noarchive"
+
+      - "traefik.http.middlewares.knowlinked-auth.basicauth.users=${BASICAUTH_USERS:?BASICAUTH_USERS fehlt in der .env}"
+      - "traefik.http.middlewares.knowlinked-auth.basicauth.realm=knowLinked-Vorschau"
+      - "traefik.http.middlewares.knowlinked-auth.basicauth.removeheader=true"

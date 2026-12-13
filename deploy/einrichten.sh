@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+#
+# deploy/einrichten.sh – erste Einrichtung auf dem Server. Läuft AUF dem Server:
+#
+#   deploy/deploy.sh --einrichten                 # kopiert das Skript nach ~
+#   ~/knowlinked-einrichten.sh <ordner>           # startet, wer den Server betreibt
+#
+#   1. Ordner anlegen (sudo, falls nötig) und dem angemeldeten Benutzer geben
+#   2. .env anlegen (chmod 600) mit den Angaben zum Traefik des Servers
+#
+# Die Angaben lassen sich als Umgebungsvariablen mitgeben (SITE_HOST,
+# TRAEFIK_NETZ, TRAEFIK_CERTRESOLVER, TRAEFIK_MIDDLEWARES_SERVER), sonst fragt
+# das Skript danach. Im Vorschau-Modus tippst du Benutzer und Kennwort selbst
+# ein; das Kennwort wird nirgends angezeigt oder gespeichert, in der .env landet
+# nur der bcrypt-Hash. Eine vorhandene .env überschreibt das Skript nie.
+set -euo pipefail
+
+BASE="${1:-}"
+if [[ ! "$BASE" =~ ^/[A-Za-z0-9._/-]+$ || "$BASE" == *..* ]]; then
+	echo "Aufruf: $0 <absoluter ordner>" >&2
+	exit 2
+fi
+BASE="${BASE%/}"
+ICH="$(id -un)"
+
+echo "» 1/2 Ordner $BASE"
+if [[ -d "$BASE" && -w "$BASE" ]]; then
+	echo "   steht schon und ist beschreibbar"
+else
+	sudo mkdir -p "$BASE"
+	sudo chown "$ICH:$ICH" "$BASE"
+	sudo chmod 755 "$BASE"
+	echo "   angelegt, Eigentümer $ICH"
+fi
+mkdir -p "$BASE/www/releases"
+chmod 755 "$BASE/www" "$BASE/www/releases"
+
+echo "» 2/2 .env"
+if [[ -e "$BASE/.env" ]]; then
+	echo "   $BASE/.env gibt es schon, ich lasse sie unverändert."
+	exit 0
+fi
+
+frage() {
+	# frage <variable> <text> [vorgabe]: nimmt den Wert aus der Umgebung oder fragt.
+	local name="$1" text="$2" vorgabe="${3:-}" wert="${!1:-}"
+	while [[ -z "$wert" ]]; do
+		if [[ -n "$vorgabe" ]]; then
+			read -r -p "   $text [$vorgabe]: " wert
+			wert="${wert:-$vorgabe}"
+		else
+			read -r -p "   $text: " wert
+		fi
+	done
+	if [[ ! "$wert" =~ ^[A-Za-z0-9.,_@-]+$ ]]; then
+		echo "   $name enthält unerwartete Zeichen." >&2
+		exit 2
+	fi
+	printf -v "$name" '%s' "$wert"
+}
+
+frage SITE_HOST "Adresse der Seite" "knowlinked.btwob.solutions"
+frage TRAEFIK_NETZ "Docker-Netz von Traefik"
+frage TRAEFIK_CERTRESOLVER "Zertifikats-Resolver von Traefik"
+frage TRAEFIK_MIDDLEWARES_SERVER "Middleware-Kette des Servers"
+
+VORSCHAU="${VORSCHAU:-}"
+while [[ "$VORSCHAU" != "j" && "$VORSCHAU" != "n" ]]; do
+	read -r -p "   Vorschau-Modus mit Kennwort und noindex? [j/n]: " VORSCHAU
+done
+
+VORSCHAU_ZEILEN=""
+if [[ "$VORSCHAU" == "j" ]]; then
+	if ! command -v htpasswd >/dev/null 2>&1; then
+		echo "   htpasswd fehlt (Paket apache2-utils)." >&2
+		exit 1
+	fi
+	read -r -p "   Benutzername für die Vorschau [knowlinked]: " AUTH_USER
+	AUTH_USER="${AUTH_USER:-knowlinked}"
+	if [[ ! "$AUTH_USER" =~ ^[A-Za-z0-9._-]+$ ]]; then
+		echo "   Der Benutzername enthält unerwartete Zeichen." >&2
+		exit 2
+	fi
+	while true; do
+		read -r -s -p "   Kennwort für die Vorschau (mind. 12 Zeichen): " PW1; echo
+		read -r -s -p "   Kennwort wiederholen: " PW2; echo
+		if [[ "$PW1" != "$PW2" ]]; then echo "   Stimmt nicht überein, nochmal."; continue; fi
+		if [[ ${#PW1} -lt 12 ]]; then echo "   Zu kurz, nochmal."; continue; fi
+		break
+	done
+	# printf ist ein Shell-Builtin: Das Kennwort taucht nicht in der Prozessliste auf.
+	HASH="$(printf '%s\n' "$PW1" | htpasswd -niB "$AUTH_USER")"
+	unset PW1 PW2
+	# Docker Compose ersetzt "$", deshalb jedes Dollarzeichen verdoppeln.
+	HASH_ESC="${HASH//\$/\$\$}"
+	VORSCHAU_ZEILEN="COMPOSE_FILE=docker-compose.yml:docker-compose.vorschau.yml
+BASICAUTH_USERS=$HASH_ESC"
+	unset HASH HASH_ESC
+fi
+
+umask 077
+cat > "$BASE/.env" <<ENV
+# .env für knowLinked, angelegt $(date +%F) mit deploy/einrichten.sh
+SITE_HOST=$SITE_HOST
+TRAEFIK_NETZ=$TRAEFIK_NETZ
+TRAEFIK_CERTRESOLVER=$TRAEFIK_CERTRESOLVER
+TRAEFIK_MIDDLEWARES_SERVER=$TRAEFIK_MIDDLEWARES_SERVER
+$VORSCHAU_ZEILEN
+ENV
+chmod 600 "$BASE/.env"
+unset VORSCHAU_ZEILEN
+echo "   angelegt (chmod 600)"
+if [[ "$VORSCHAU" == "j" ]]; then
+	echo "» Fertig. Vorschau-Modus ist an, Benutzer: $AUTH_USER. Kennwort bitte im Passwort-Manager ablegen."
+else
+	echo "» Fertig. Die Seite ist öffentlich, sobald der Container läuft."
+fi
