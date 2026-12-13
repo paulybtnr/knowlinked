@@ -16,7 +16,7 @@ if [[ ! "$SITE" =~ ^[A-Za-z0-9.-]+$ ]]; then
 fi
 
 echo "» DNS (A-Record über einen öffentlichen Resolver)"
-IP="$(dig +short A "$SITE" @1.1.1.1 | tail -n 1)"
+IP="$(dig +short A "$SITE" @1.1.1.1 | tail -n 1 || true)"
 if [[ -z "$IP" ]]; then
 	echo "   kein A-Record. Entweder fehlt der Eintrag oder er ist noch nicht verteilt."
 	exit 1
@@ -27,8 +27,9 @@ echo "» HTTP leitet auf HTTPS um"
 curl -sS -o /dev/null -m 15 --resolve "$SITE:80:$IP" -w '   http  → %{http_code} %{redirect_url}\n' "http://$SITE/" || true
 
 echo "» HTTPS-Antwort"
-# --resolve umgeht den DNS-Zwischenspeicher des eigenen Rechners.
-KOPF="$(curl -sS -I -m 15 --resolve "$SITE:443:$IP" "https://$SITE/")"
+# --resolve umgeht den DNS-Zwischenspeicher des eigenen Rechners. -k: Das
+# Zertifikat beurteilt der Abschnitt darunter, nicht curl.
+KOPF="$(curl -sS -k -I -m 15 --resolve "$SITE:443:$IP" "https://$SITE/")"
 echo "$KOPF" | grep -i -E '^(HTTP/|strict-transport-security|x-robots-tag|www-authenticate|cache-control|content-type)' | sed 's/^/   /'
 CODE="$(echo "$KOPF" | head -n 1 | awk '{print $2}')"
 case "$CODE" in

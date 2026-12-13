@@ -2,8 +2,10 @@ name: Deploy prüfen
 
 on:
   pull_request:
+    paths: ['deploy/**', '.github/workflows/deploy-pruefen.yml']
   push:
     branches: [main]
+    paths: ['deploy/**', '.github/workflows/deploy-pruefen.yml']
 
 permissions:
   contents: read

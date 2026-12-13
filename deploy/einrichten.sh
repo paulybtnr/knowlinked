@@ -21,6 +21,10 @@ if [[ ! "$BASE" =~ ^/[A-Za-z0-9._/-]+$ || "$BASE" == *..* ]]; then
 	exit 2
 fi
 BASE="${BASE%/}"
+if [[ ! -t 0 ]]; then
+	echo "Das Skript stellt Fragen und braucht ein Terminal (ssh -t)." >&2
+	exit 2
+fi
 ICH="$(id -un)"
 
 echo "» 1/2 Ordner $BASE"
@@ -28,7 +32,7 @@ if [[ -d "$BASE" && -w "$BASE" ]]; then
 	echo "   steht schon und ist beschreibbar"
 else
 	sudo mkdir -p "$BASE"
-	sudo chown "$ICH:$ICH" "$BASE"
+	sudo chown "$ICH:" "$BASE"
 	sudo chmod 755 "$BASE"
 	echo "   angelegt, Eigentümer $ICH"
 fi
@@ -82,8 +86,8 @@ if [[ "$VORSCHAU" == "j" ]]; then
 		exit 2
 	fi
 	while true; do
-		read -r -s -p "   Kennwort für die Vorschau (mind. 12 Zeichen): " PW1; echo
-		read -r -s -p "   Kennwort wiederholen: " PW2; echo
+		IFS= read -r -s -p "   Kennwort für die Vorschau (mind. 12 Zeichen): " PW1; echo
+		IFS= read -r -s -p "   Kennwort wiederholen: " PW2; echo
 		if [[ "$PW1" != "$PW2" ]]; then echo "   Stimmt nicht überein, nochmal."; continue; fi
 		if [[ ${#PW1} -lt 12 ]]; then echo "   Zu kurz, nochmal."; continue; fi
 		break

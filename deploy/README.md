@@ -21,7 +21,7 @@ Die Landingpage aus `website/` ist eine statische Seite ohne Build-Schritt. Ver√
 
 ## Ziel angeben
 
-Entweder als Umgebungsvariablen oder in der Datei `deploy/ziel.env` (steht in `.gitignore`):
+Als Umgebungsvariablen oder in der Datei `deploy/ziel.env` (steht in `.gitignore`); gesetzte Umgebungsvariablen gehen vor:
 
 ```bash
 KNOWLINKED_DEPLOY_HOST=<ssh-ziel>

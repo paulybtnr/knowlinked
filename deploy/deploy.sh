@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2029  # Befehle für den Server werden bewusst hier zusammengesetzt
+# Die Befehle für den Server werden bewusst hier zusammengesetzt (SC2029).
+# shellcheck disable=SC2029
 #
 # deploy/deploy.sh – veröffentlicht die Landingpage aus website/ auf dem Server.
 #
@@ -12,8 +13,8 @@
 #   --platzhalter  veröffentlicht deploy/platzhalter/ statt website/ (solange es
 #                  die Landingpage noch nicht gibt).
 #   --stack        kopiert zusätzlich docker-compose.yml, docker-compose.vorschau.yml
-#                  und nginx.conf und führt "docker compose up -d" aus. Für die
-#                  erste Einrichtung und nach Änderungen an diesen Dateien.
+#                  und nginx.conf und erstellt den Container neu. Für die erste
+#                  Einrichtung und nach Änderungen an diesen Dateien.
 #   --einrichten   kopiert nur deploy/einrichten.sh als ~/knowlinked-einrichten.sh
 #                  auf den Server und beendet sich. Das Skript legt dort Ordner
 #                  und .env an; wer den Server betreibt, startet es selbst.
@@ -22,6 +23,7 @@
 # Ziel (steht nie im Repo), als Umgebungsvariablen oder in deploy/ziel.env:
 #   KNOWLINKED_DEPLOY_HOST   SSH-Ziel, zum Beispiel ein Alias aus ~/.ssh/config
 #   KNOWLINKED_DEPLOY_PATH   absoluter Ordner auf dem Server
+# Gesetzte Umgebungsvariablen gehen vor, deploy/ziel.env füllt nur Lücken.
 #
 # Ablauf:
 #   1. "git archive <ref>" exportiert website/ (oder deploy/platzhalter/).
@@ -36,6 +38,8 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+UMGEBUNG_HOST="${KNOWLINKED_DEPLOY_HOST:-}"
+UMGEBUNG_PATH="${KNOWLINKED_DEPLOY_PATH:-}"
 if [[ -f "$REPO_ROOT/deploy/ziel.env" ]]; then
 	# shellcheck source=/dev/null
 	source "$REPO_ROOT/deploy/ziel.env"
@@ -60,22 +64,22 @@ for ARG in "$@"; do
 	esac
 done
 
-HOST="${KNOWLINKED_DEPLOY_HOST:-}"
-BASE="${KNOWLINKED_DEPLOY_PATH:-}"
+HOST="${UMGEBUNG_HOST:-${KNOWLINKED_DEPLOY_HOST:-}}"
+BASE="${UMGEBUNG_PATH:-${KNOWLINKED_DEPLOY_PATH:-}}"
 
 if [[ -z "$HOST" || -z "$BASE" ]]; then
 	echo "KNOWLINKED_DEPLOY_HOST und KNOWLINKED_DEPLOY_PATH müssen gesetzt sein (Umgebung oder deploy/ziel.env)." >&2
 	exit 2
 fi
-if [[ ! "$HOST" =~ ^[A-Za-z0-9._@-]+$ ]]; then
+if [[ ! "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9._@-]*$ ]]; then
 	echo "KNOWLINKED_DEPLOY_HOST enthält unerwartete Zeichen." >&2
 	exit 2
 fi
-if [[ ! "$BASE" =~ ^/[A-Za-z0-9._/-]+$ || "$BASE" == *..* ]]; then
-	echo "KNOWLINKED_DEPLOY_PATH muss ein absoluter Pfad aus Buchstaben, Ziffern, Punkt, Strich und / sein." >&2
+BASE="${BASE%/}"
+if [[ ! "$BASE" =~ ^/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$ || "$BASE" == *..* ]]; then
+	echo "KNOWLINKED_DEPLOY_PATH muss ein absoluter Ordner aus Buchstaben, Ziffern, Punkt, Strich und / sein (nicht die Wurzel)." >&2
 	exit 2
 fi
-BASE="${BASE%/}"
 
 say() { echo "» $*"; }
 remote() {
@@ -136,7 +140,7 @@ if [[ "$STACK" -eq 1 ]]; then
 	remote "test -f '$BASE/.env' || { echo 'Die .env fehlt (deploy/einrichten.sh).' >&2; exit 1; }"
 	say "Stack-Dateien kopieren (docker-compose.yml, docker-compose.vorschau.yml, nginx.conf)"
 	if [[ "$DRY" -eq 0 ]]; then
-		COPYFILE_DISABLE=1 tar -C "$TMP/deploy" -cf - docker-compose.yml docker-compose.vorschau.yml nginx.conf \
+		COPYFILE_DISABLE=1 tar --no-xattrs -C "$TMP/deploy" -cf - docker-compose.yml docker-compose.vorschau.yml nginx.conf \
 			| ssh "$HOST" "tar -xf - -C '$BASE'"
 	fi
 fi
@@ -144,7 +148,7 @@ fi
 # 4. Neuen Stand ablegen und den Link umstellen
 say "Dateien übertragen"
 if [[ "$DRY" -eq 0 ]]; then
-	COPYFILE_DISABLE=1 tar -C "$TMP/$QUELLE" -cf - . \
+	COPYFILE_DISABLE=1 tar --no-xattrs -C "$TMP/$QUELLE" -cf - . \
 		| ssh "$HOST" "mkdir -p '$REL' && tar -xf - -C '$REL' && chmod -R a+rX '$REL'"
 else
 	echo "   [dry-run] tar $QUELLE/ → ssh: $REL"
@@ -154,12 +158,14 @@ say "Link current → releases/$STAND"
 remote "test -f '$REL/index.html' && ln -sfn 'releases/$STAND' '$BASE/www/current' && printf '%s %s\n' '$STAND' '$SHA' > '$BASE/DEPLOYED'"
 
 say "Alte Stände aufräumen (die $BEHALTEN neuesten bleiben)"
-remote "cd '$BASE/www/releases' && ls -1 | sort -r | tail -n +$((BEHALTEN + 1)) | xargs -r rm -rf --"
+# Nur eigene Stände (Name beginnt mit dem Zeitstempel), nie den gerade verlinkten.
+remote "cd '$BASE/www/releases' && ls -1 | grep -E '^[0-9]{8}T[0-9]{6}Z-' | grep -vxF '$STAND' | sort -r | tail -n +$BEHALTEN | xargs -r rm -rf --"
 
 # 5. Container (optional)
 if [[ "$STACK" -eq 1 ]]; then
-	say "docker compose up -d"
-	remote "cd '$BASE' && docker compose up -d"
+	# --force-recreate: Eine geänderte nginx.conf allein baut den Container sonst nicht neu.
+	say "docker compose up -d --force-recreate"
+	remote "cd '$BASE' && docker compose up -d --force-recreate"
 fi
 
 # 6. Kontrolle
