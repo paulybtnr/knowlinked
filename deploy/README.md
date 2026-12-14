@@ -61,6 +61,8 @@ NEBENADRESSEN_REGEL=Host(`www.knowlinked.de`) || Host(`alt.example.org`)
 COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml
 ```
 
+**Im Vorschau-Modus** ersetzt die zweite Zeile die vorhandene `COMPOSE_FILE`-Zeile und endet weiter mit `:docker-compose.vorschau.yml`, also `COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml:docker-compose.vorschau.yml`. Fehlt dieser Teil, ist die Seite ohne Kennwort öffentlich. Steht `COMPOSE_FILE` zweimal in der `.env`, gilt die letzte Zeile.
+
 Danach `deploy/deploy.sh --stack`. Zu beachten:
 
 - **Erst der DNS-Eintrag jeder Nebenadresse.** Der Router bestellt ein Zertifikat für alle Adressen der Regel zusammen. Zeigt eine davon nicht auf den Server, schlägt die Bestellung für alle fehl, und Fehlversuche sind bei Let's Encrypt begrenzt.

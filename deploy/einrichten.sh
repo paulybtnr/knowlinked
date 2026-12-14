@@ -11,9 +11,10 @@
 # Die Angaben lassen sich als Umgebungsvariablen mitgeben (SITE_HOST,
 # TRAEFIK_NETZ, TRAEFIK_CERTRESOLVER, TRAEFIK_MIDDLEWARES_SERVER, NEBENADRESSEN),
 # sonst fragt das Skript danach. NEBENADRESSEN sind Adressen, die dauerhaft auf
-# die Seite umleiten, durch Komma getrennt; leer heißt: keine. Im Vorschau-Modus tippst du Benutzer und Kennwort selbst
-# ein; das Kennwort wird nirgends angezeigt oder gespeichert, in der .env landet
-# nur der bcrypt-Hash. Eine vorhandene .env überschreibt das Skript nie.
+# die Seite umleiten, durch Komma getrennt; leer heißt: keine. Im Vorschau-Modus
+# tippst du Benutzer und Kennwort selbst ein; das Kennwort wird nirgends
+# angezeigt oder gespeichert, in der .env landet nur der bcrypt-Hash. Eine
+# vorhandene .env überschreibt das Skript nie.
 set -euo pipefail
 
 BASE="${1:-}"
@@ -73,7 +74,8 @@ frage TRAEFIK_MIDDLEWARES_SERVER "Middleware-Kette des Servers"
 if [[ -z "${NEBENADRESSEN+gesetzt}" ]]; then
 	read -r -p "   Nebenadressen, die auf die Seite umleiten (durch Komma getrennt, leer = keine): " NEBENADRESSEN
 fi
-NEBENADRESSEN="${NEBENADRESSEN// /}"
+# Ohne Leerzeichen und klein geschrieben, damit der Vergleich mit der Adresse der Seite greift.
+NEBENADRESSEN="$(printf '%s' "${NEBENADRESSEN// /}" | tr '[:upper:]' '[:lower:]')"
 if [[ -n "$NEBENADRESSEN" && ! "$NEBENADRESSEN" =~ ^[A-Za-z0-9.-]+(,[A-Za-z0-9.-]+)*$ ]]; then
 	echo "   NEBENADRESSEN enthält unerwartete Zeichen." >&2
 	exit 2
@@ -82,7 +84,7 @@ NEBEN_REGEL=""
 if [[ -n "$NEBENADRESSEN" ]]; then
 	IFS=',' read -r -a NEBEN_LISTE <<< "$NEBENADRESSEN"
 	for NAME in "${NEBEN_LISTE[@]}"; do
-		if [[ "$NAME" == "$SITE_HOST" ]]; then
+		if [[ "$NAME" == "$(printf '%s' "$SITE_HOST" | tr '[:upper:]' '[:lower:]')" ]]; then
 			echo "   $NAME ist die Adresse der Seite und kann keine Nebenadresse sein." >&2
 			exit 2
 		fi

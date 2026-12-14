@@ -79,6 +79,10 @@ for NAME in "$@"; do
 		continue
 	fi
 	echo "   $NAME → $NIP"
+	if [[ "$NIP" != "$IP" ]]; then
+		echo "   Hinweis: zeigt auf einen anderen Server als $SITE"
+	fi
+	curl -sS -o /dev/null -m 15 --resolve "$NAME:80:$NIP" -w '   http  → %{http_code} %{redirect_url}\n' "http://$NAME/" || true
 	if ! zertifikat "$NAME" "$NIP"; then
 		FEHLER=$((FEHLER + 1))
 	fi

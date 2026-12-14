@@ -139,8 +139,13 @@ remote "test -d '$BASE' && test -w '$BASE' || { echo 'Der Ordner fehlt oder ist 
 if [[ "$STACK" -eq 1 ]]; then
 	remote "test -f '$BASE/.env' || { echo 'Die .env fehlt (deploy/einrichten.sh).' >&2; exit 1; }"
 	say "Stack-Dateien kopieren (docker-compose.yml, docker-compose.nebenadressen.yml, docker-compose.vorschau.yml, nginx.conf)"
+	# Ältere Stände (--ref) kennen docker-compose.nebenadressen.yml noch nicht.
+	STACK_DATEIEN=(docker-compose.yml docker-compose.vorschau.yml nginx.conf)
+	if [[ -f "$TMP/deploy/docker-compose.nebenadressen.yml" ]]; then
+		STACK_DATEIEN+=(docker-compose.nebenadressen.yml)
+	fi
 	if [[ "$DRY" -eq 0 ]]; then
-		COPYFILE_DISABLE=1 tar --no-xattrs -C "$TMP/deploy" -cf - docker-compose.yml docker-compose.nebenadressen.yml docker-compose.vorschau.yml nginx.conf \
+		COPYFILE_DISABLE=1 tar --no-xattrs -C "$TMP/deploy" -cf - "${STACK_DATEIEN[@]}" \
 			| ssh "$HOST" "tar -xf - -C '$BASE'"
 	fi
 fi

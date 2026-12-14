@@ -35,7 +35,7 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.
 - **Adresse der Seite:** Sie steht im Kopf von `index.html` als `<link rel="canonical">`. Ändert sich die Adresse, ändern sich diese Zeile, `HAUPTADRESSE` in `.github/scripts/website-pruefen.py` und die Vorgaben in `deploy/`.
-- **Impressum und Datenschutz:** Die Links im Fuß zeigen auf die Seiten von btwob.solutions.
+- **Impressum und Datenschutz:** Die Links im Fuß zeigen auf die Seiten von btwob.solutions. Die Seite läuft inzwischen unter eigener Adresse; vor dem öffentlichen Start prüfen, ob die Texte dort `knowlinked.de` nennen.
 
 ## Regeln für diese Seite
 
