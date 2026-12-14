@@ -1,5 +1,16 @@
 /* knowLinked Landingpage. Keine fremden Schriften, keine fremden Adressen. */
 
+/* Schrift der Überschriften, ein Schnitt (700), Latin, aus dem eigenen Ordner.
+   Lizenz: schrift/OFL.txt. "optional": Ist die Datei im ersten Moment nicht
+   da, bleibt die Seite bei der Systemschrift und springt nicht um. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("schrift/familjen-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
 :root {
   color-scheme: dark;
   --grund: #15161c;
@@ -22,6 +33,7 @@
      festen Begriffe nur dorthin. */
   --graph-frei: 26.5rem;
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --titel: "Familjen Grotesk", var(--schrift);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
@@ -137,7 +149,6 @@ body {
   color: var(--text);
   text-decoration: none;
 }
-.marke span { color: var(--akzent); }
 
 .kopf nav {
   display: flex;
@@ -159,12 +170,17 @@ a { color: var(--akzent); text-underline-offset: 0.18em; }
   border-radius: 0.3rem;
 }
 
-h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+h1, h2, h3 {
+  font-family: var(--titel);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
 
 h1 {
   font-size: clamp(2.35rem, 1.4rem + 4.6vw, 4.4rem);
   letter-spacing: -0.03em;
-  font-weight: 750;
 }
 
 h2 {
@@ -177,7 +193,6 @@ h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
 
 h2.klein {
   font-size: 0.875rem;
-  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--leise);

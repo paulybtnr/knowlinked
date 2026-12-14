@@ -3,9 +3,10 @@
 
 Die Seiten dürfen nichts von fremden Servern laden, keine Cookies und keinen
 Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder
-im PNG- oder ICO-Format werden nicht als Text gelesen, nur ihr Dateikopf
-und ihre Maße geprüft. Die Zeilen
-fürs Terminal müssen denen in install/README.md gleichen.
+im PNG- oder ICO-Format und Schriften im WOFF2-Format werden nicht als Text
+gelesen, nur ihr Dateikopf, ihre Maße oder ihre Größe geprüft. url() im CSS
+darf nur auf Dateien in website/ zeigen. Die Zeilen fürs Terminal müssen
+denen in install/README.md gleichen.
 
 Die Fehlerseite (404.html) liefert der Webserver unter jeder Adresse aus, die
 es nicht gibt. Deshalb gelten für sie zusätzliche Regeln: noindex, kein
@@ -32,8 +33,11 @@ LADEN = {
     ("video", "poster"), ("audio", "src"), ("object", "data"), ("embed", "src"),
     ("form", "action"), ("track", "src"), ("use", "href"),
 }
-# Bilder, die keine Textdateien sind: Endung und die ersten Bytes der Datei
-BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00"}
+# Dateien, die keine Textdateien sind: Endung und die ersten Bytes der Datei
+BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00", ".woff2": b"wOF2"}
+# Höchstgröße in Bytes. Eine Schrift ist ein Schnitt mit Latin-Zeichen, rund
+# 12 KB; was deutlich größer ist, hat zu viele Zeichen oder Schnitte.
+GROESSE = {".woff2": 20 * 1024}
 # Feste Maße einzelner Bilder (Breite, Höhe)
 MASSE = {"apple-touch-icon.png": (180, 180), "link-vorschau.png": (1200, 630)}
 OHNE_ENDE = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
@@ -169,12 +173,58 @@ def lies_seite(name):
     if seite.csp is None:
         melde(f"{name}: Content-Security-Policy fehlt im Kopf")
     else:
-        for teil in ("default-src 'none'", "script-src 'self'", "style-src 'self'"):
-            if teil not in seite.csp:
-                melde(f"{name}: Content-Security-Policy ohne {teil}")
+        # Jede Direktive einzeln: genau diese, jede einmal, mit genau einer Quelle.
+        # Doppelte zählen nicht, denn der Browser wertet nur die erste.
+        soll = {"default-src": "'none'", "script-src": "'self'", "style-src": "'self'",
+                "img-src": "'self'", "font-src": "'self'", "base-uri": "'none'", "form-action": "'none'"}
+        direktiven = {}
+        for teil in seite.csp.split(";"):
+            woerter = teil.split()
+            if not woerter:
+                continue
+            direktive = woerter[0].lower()
+            if direktive in direktiven:
+                melde(f"{name}: Content-Security-Policy nennt {direktive} doppelt")
+            elif direktive not in soll:
+                melde(f"{name}: Content-Security-Policy mit {direktive}, die Prüfung kennt nur {', '.join(soll)}")
+            direktiven.setdefault(direktive, woerter[1:])
+        for direktive, quelle in soll.items():
+            if direktiven.get(direktive) != [quelle]:
+                melde(f"{name}: Content-Security-Policy braucht genau {direktive} {quelle}")
         if "unsafe" in seite.csp or "http" in seite.csp or "*" in seite.csp:
             melde(f"{name}: Content-Security-Policy ist aufgeweicht")
     return seite
+
+
+URL_IM_CSS = re.compile(r"""url\(\s*(['"]?)([^'"()]*)\1\s*\)""", re.IGNORECASE)
+
+
+def pruefe_css(datei, inhalt):
+    """@import ist verboten, url() nur mit relativem Pfad auf eine Datei in website/."""
+    if re.search(r"@import", inhalt, re.IGNORECASE):
+        melde(f"{datei}: @import, nichts nachladen")
+    # Mit einem Escape ließe sich url( tarnen, etwa als \75 rl(
+    if "\\" in inhalt:
+        melde(f"{datei}: Backslash im CSS, Escapes sind nicht vorgesehen")
+    # Auch ohne url() lädt CSS Dateien, etwa über image-set("…") oder src("…")
+    if re.search(r"image-set\(|\bsrc\(", inhalt, re.IGNORECASE):
+        melde(f"{datei}: image-set() oder src(), Dateien nur über url()")
+    # Protokoll-relative Adressen (//host, //1.2.3.4) außerhalb von Kommentaren
+    if "//" in re.sub(r"/\*.*?\*/", "", inhalt, flags=re.DOTALL):
+        melde(f"{datei}: // im CSS außerhalb eines Kommentars")
+    treffer = URL_IM_CSS.findall(inhalt)
+    # Jedes url( muss in der erwarteten Form stehen, sonst prüft hier nichts mit
+    if len(treffer) != len(re.findall(r"url\(", inhalt, re.IGNORECASE)):
+        melde(f"{datei}: url() in einer Form, die die Prüfung nicht kennt")
+    ordner = ORDNER.resolve()
+    for _, pfad in treffer:
+        pfad = pfad.strip()
+        if not pfad or re.match(r"^([a-zA-Z][a-zA-Z0-9+.-]*:|/)", pfad) or ".." in pfad:
+            melde(f"{datei}: url() nur mit Pfad im eigenen Ordner, ohne Adresse, / oder ..: {pfad}")
+            continue
+        ziel = (datei.parent / pfad).resolve()
+        if not ziel.is_relative_to(ordner) or not ziel.is_file():
+            melde(f"{datei}: url() zeigt auf eine Datei, die es in website/ nicht gibt: {pfad}")
 
 
 def pruefe_fehlerseite():
@@ -240,10 +290,14 @@ def main():
         if not datei.is_file():
             continue
         if datei.suffix in BINAER:
-            # Bilder nicht als Text lesen, nur Kopf und Maße prüfen
+            # Nicht als Text lesen, nur Kopf, Maße und Größe prüfen
             kopf = datei.read_bytes()[:24]
+            if datei.suffix == ".woff2" and not (datei.parent / "OFL.txt").is_file():
+                melde(f"{datei}: die Lizenz der Schrift (OFL.txt) fehlt daneben")
             if not kopf.startswith(BINAER[datei.suffix]):
                 melde(f"{datei}: Inhalt passt nicht zur Endung {datei.suffix}")
+            elif datei.suffix in GROESSE and datei.stat().st_size > GROESSE[datei.suffix]:
+                melde(f"{datei}: {datei.stat().st_size} Bytes, höchstens {GROESSE[datei.suffix]} vorgesehen")
             elif datei.name in MASSE and datei.suffix == ".png":
                 masse = (int.from_bytes(kopf[16:20], "big"), int.from_bytes(kopf[20:24], "big"))
                 if masse != MASSE[datei.name]:
@@ -260,8 +314,8 @@ def main():
         if datei.suffix in (".css", ".js"):
             if re.search(r"https?:|(?<![:/])//[a-z0-9-]+\.[a-z]", inhalt, re.IGNORECASE):
                 melde(f"{datei}: Adresse im Code")
-            if re.search(r"@import|url\(", inhalt) and datei.suffix == ".css":
-                melde(f"{datei}: @import oder url(), nichts nachladen")
+        if datei.suffix == ".css":
+            pruefe_css(datei, inhalt)
         if datei.suffix == ".js":
             for wort in ("document.cookie", "localStorage", "sessionStorage", "indexedDB",
                          "fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket",

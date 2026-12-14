@@ -97,6 +97,9 @@ jobs:
             code="$(curl -s -o /dev/null -w '%{http_code}' "http://$ip$pfad")"
             if [ "$code" != "200" ]; then echo "$pfad: erwartet war 200, bekommen: $code"; exit 1; fi
           done
+          # Die Schrift kommt mit dem Typ, den der Browser für @font-face erwartet
+          typ="$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://$ip/schrift/familjen-grotesk-700.woff2")"
+          if [ "$typ" != "200 font/woff2" ]; then echo "Schrift: erwartet war 200 font/woff2, bekommen: $typ"; exit 1; fi
       - name: Öffentlicher Modus hat keine Kennwort-Middleware
         run: |
           kette="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.routers.knowlinked.middlewares"}}')"

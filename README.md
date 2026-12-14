@@ -68,7 +68,7 @@ Das Zeichen ist ein k aus drei Kanten und vier Knoten, der Knoten am Gelenk in B
 | `marke-hell.svg`, `marke-dunkel.svg` | Zeichen und Wortmarke zusammen, so steht es im Kopf der Seite |
 | `link-vorschau.png` | Vorschaubild für geteilte Links, 1200 × 630 px |
 
-Die Wortmarke ist aus der Schrift [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) (SIL Open Font License 1.1) in Pfade umgewandelt und braucht die Schrift selbst nicht. Farben: Bernstein `#f0b860` auf dunklem Grund `#15161c`, auf hellem Grund `#a05a0c` und `#ece5d8`.
+Die Wortmarke ist aus der Schrift [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) (SIL Open Font License 1.1) in Pfade umgewandelt und braucht die Schrift selbst nicht. Die Überschriften der Landingpage nutzen dieselbe Schrift als Datei, siehe [website/README.md](website/README.md). Farben: Bernstein `#f0b860` auf dunklem Grund `#15161c`, auf hellem Grund `#a05a0c` und `#ece5d8`.
 
 ## Herkunft
 
@@ -76,4 +76,4 @@ Der Aufbau des Wikis folgt Ideen aus [claude-obsidian](https://github.com/Agrici
 
 ## Lizenz
 
-[MIT](LICENSE)
+[MIT](LICENSE). Ausgenommen ist die Schrift in `website/schrift/`: Familjen Grotesk, Copyright 2021 The Familjen Grotesk Project Authors, unter der SIL Open Font License 1.1 ([website/schrift/OFL.txt](website/schrift/OFL.txt)).
