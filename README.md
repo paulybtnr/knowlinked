@@ -43,7 +43,7 @@ Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App,
 
 ## Befehle
 
-Sieben Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung) `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren) und `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
+Sieben Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren) und `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
 - **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats`. Anleitung in [plugin/README.md](plugin/README.md).
 - **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`.

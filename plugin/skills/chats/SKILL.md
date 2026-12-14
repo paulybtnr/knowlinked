@@ -36,7 +36,7 @@ Außerdem:
 
 Ein Export enthält alle Chats, auch private (Gesundheit, Beziehungen, Bewerbungen, Geld, Familie). Die Person entscheidet, was ins Wiki kommt, du nicht.
 
-- **Zum Sichten liest du so wenig wie möglich:** Kopf, Titel und den Anfang des Chats, bis klar ist, ob er mit dem Studium zu tun hat, meist die erste Nachricht der Person und den Anfang der ersten Antwort. Je Chat sind das höchstens die ersten rund 25 Zeilen, nie die ganze Datei; mehr liest du nur, wenn der Bezug danach noch unklar ist. Vollständig liest du nur Chats, die die Person ausgewählt hat.
+- **Zum Sichten liest du so wenig wie möglich:** Kopf, Titel und den Anfang des Chats, bis klar ist, ob er mit dem Studium zu tun hat, meist die erste Nachricht der Person und den Anfang der ersten Antwort. Je Chat sind das höchstens die ersten rund 25 Zeilen, nie die ganze Datei. Ist der Bezug danach noch unklar, liest du nicht weiter: Der Chat kommt in die Gruppe „Uni, Fach unklar“ mit dem Vermerk „Bezug unklar“, und die Person entscheidet. Vollständig liest du nur Chats, die die Person ausgewählt hat.
 - Chats ohne Uni-Bezug nennst du nur als Zahl. Titel zeigst du nur, wenn die Person danach fragt. Du fasst sie nicht zusammen und zitierst nicht daraus.
 - Steht in einem ausgewählten Chat neben dem Studium auch Privates, übernimmst du nur das Fachliche. Verrät schon der Titel des Chats Privates („Lernplan und Wohnungssuche“), nimmst du für die Zusammenfassung, den Index, das Log und `Chats.md` einen neutralen Titel („Lernplan Statistik 1“); hinter dem Strich im Link auf die Chat-Notiz steht dann ebenfalls der neutrale Titel.
 - Persönliche Daten anderer Menschen (Mitstudierende, Klientinnen und Klienten, Kinder, Lehrende in privatem Zusammenhang) übernimmst du nicht; brauchst du sie für das Verständnis, schlägst du ein Kürzel vor („Person A, 9 Jahre“).
@@ -90,22 +90,22 @@ Alte KI-Chats, die ich ins Wiki übernommen habe. Die Chats selbst liegen in `Im
 
 ## Gesichtet bis
 
-| Anbieter | Gesichtet bis | Am |
+| Anbieter | Gesichtet bis (update_time) | Am |
 |---|---|---|
 
 ## Übernommen
 
-| Chat | Anbieter | Datum | Fach | Wiki-Seiten | Übernommen am |
+| Chat | Anbieter | Stand (update_time) | Fach | Wiki-Seiten | Übernommen am |
 |---|---|---|---|---|---|
 ```
 
-- **Gesichtet bis:** je Anbieter das neueste `update_time` (als Datum `JJJJ-MM-TT`) aller Chats, die in Schritt A in der Liste standen, und das Datum der Sichtung. Von Hand abgelegte Chats führst du hier nicht; sie erkennst du daran, ob sie unter „Übernommen“ stehen.
-- **Übernommen:** eine Zeile pro übernommenem Chat. „Chat“ ist der Link auf die Chat-Notiz mit Pfad ab dem Vault-Ordner und dem Titel hinter dem Strich, „Datum“ das Datum aus `update_time` beim Übernehmen.
+- **Gesichtet bis:** je Anbieter das neueste `update_time` aller Chats, die in Schritt A in der Liste standen, und das Datum der Sichtung. Du schreibst `update_time` immer vollständig, so wie es im Kopf steht (`2026-04-02T11:21:00.000Z`), nicht nur das Datum: Sonst fiele ein Chat vom selben Tag beim nächsten Mal heraus. Von Hand abgelegte Chats führst du hier nicht; sie erkennst du daran, ob sie unter „Übernommen“ stehen.
+- **Übernommen:** eine Zeile pro übernommenem Chat. „Chat“ ist der Link auf die Chat-Notiz mit Pfad ab dem Vault-Ordner und dem Titel hinter dem Strich, „Stand“ das vollständige `update_time` des Chats beim Übernehmen.
 - Du änderst nur die Zeilen, um die es geht, und setzt `aktualisiert` auf heute. Anmerkungen der Person bleiben stehen.
 
 ## 3. Schritt A: Sichten (du schreibst nichts ins Wiki)
 
-1. **Welche Chats sind neu?** Ein Chat kommt in die Liste, wenn er noch nicht unter „Übernommen“ steht und sein `update_time` neuer ist als „Gesichtet bis“ seines Anbieters (gibt es dort keinen Eintrag, ist jeder Chat neu). Ein übernommener Chat, dessen `update_time` neuer ist als das Datum in seiner Zeile, hat neue Nachrichten: Er kommt in die Gruppe „Neue Nachrichten in übernommenen Chats“. Will die Person ausdrücklich alles noch einmal sehen, nimmst du alle Chats; das ist auch der Weg, wenn sie ältere Chats nachträglich importiert hat, denn deren `update_time` liegt vor „Gesichtet bis“.
+1. **Welche Chats sind neu?** Ein Chat kommt in die Liste, wenn er noch nicht unter „Übernommen“ steht und sein `update_time` später liegt als „Gesichtet bis“ seines Anbieters (gibt es dort keinen Eintrag, ist jeder Chat neu). Verglichen wird der volle Zeitpunkt, nicht nur das Datum. Ein übernommener Chat, dessen `update_time` später liegt als der „Stand“ in seiner Zeile, hat neue Nachrichten: Er kommt in die Gruppe „Neue Nachrichten in übernommenen Chats“. Will die Person ausdrücklich alles noch einmal sehen, nimmst du alle Chats außer den übernommenen; das ist auch der Weg, wenn sie ältere Chats nachträglich importiert hat, denn deren `update_time` liegt vor „Gesichtet bis“.
 2. **Wie viele?** Sind es mehr als etwa 60, sagst du die Zahl je Anbieter und Jahr und schlägst vor, in Etappen zu sichten (zum Beispiel ein Jahr oder ein Semester nach dem anderen). „Gesichtet bis“ gilt dann erst, wenn alle Etappen durch sind; bis dahin merkst du dir den Stand nicht in `Chats.md`, sondern sagst, welche Etappe als nächste dran ist.
 3. **Fächer kennen:** Lies `Mein Studium.md`, die Fach-Notizen in `01-Semester/` und `Wiki/index.md`. Fehlen sie, ordnest du nach Themen und schlägst vor, die Fächer mit `start` anzulegen.
 4. **Einordnen**, je Chat nur so viel lesen wie in „Privatsphäre“ beschrieben.
@@ -146,10 +146,10 @@ Für jeden ausgewählten Chat:
 **Chat-Vermerk.** Jede Aussage aus einem Chat trägt ihn im selben Satz:
 
 ```markdown
-(Chat: [[Import/Chats/claude/2026/03/Regression einfach erklaert|Regression einfach erklärt]], Claude, 2026-03-04; Antwort der KI ohne Beleg)
+(Chat: [[Import/Chats/claude/2026/03/Regression einfach erklaert|Regression einfach erklaert]], Claude, 2026-03-04; Antwort der KI ohne Beleg)
 ```
 
-- Der Link nennt die Chat-Notiz **mit Pfad ab dem Vault-Ordner**, dahinter den Titel. Dann Anbieter und Datum der Nachricht.
+- Der Link nennt die Chat-Notiz **mit Pfad ab dem Vault-Ordner**, genau so, wie Ordner und Datei heißen (Nexus lässt Akzente weg, aus „erklärt“ wird „erklart“; den Pfad rätst du nicht), dahinter den Titel. Dann Anbieter und Datum der Nachricht.
 - Am Ende steht, wer es gesagt hat und womit es belegt ist: `Antwort der KI ohne Beleg`, `Antwort der KI; dort belegt mit: Skript Statistik 1, S. 12` (Beleg als reiner Text ohne Link; du erfindest keinen) oder `eigene Notiz im Chat`, wenn die Person selbst etwas festgehalten hat, etwa aus der Vorlesung.
 - Liegt die genannte Quelle im Vault (`Quellen/`), nennst du zusätzlich den normalen Beleg und schlägst vor, sie mit `einlesen` einzulesen.
 - Ein Chat-Vermerk ist ein Beleg aus zweiter Hand: Die Aussage gilt damit als belegt, geprüft ist sie nicht. `status: geprueft` setzt nur der Mensch.
