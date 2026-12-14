@@ -1,7 +1,7 @@
 {
   "name": "uni",
   "version": "0.1.0",
-  "description": "Befehle für den knowLinked-Studien-Vault in Obsidian: einrichten, Quellen ins Wiki einlesen, Fragen aus dem eigenen Wiki beantworten, abfragen mit Lernstand und Karteikarten, Probeklausur mit Auswertung, Wissenspakete anderer einarbeiten, Uni-Wissen aus alten Chats mit ChatGPT und Claude übernehmen. Jede Aussage mit Quellenangabe. Besteht nur aus Skills, ohne Skripte.",
+  "description": "Befehle für den knowLinked-Studien-Vault in Obsidian: einrichten, Quellen ins Wiki einlesen, Fragen aus dem eigenen Wiki beantworten, abfragen mit Lernstand und Karteikarten, Probeklausur mit Auswertung, Wissenspakete anderer einarbeiten, Uni-Wissen aus alten Chats mit ChatGPT und Claude übernehmen, Kurse, Stundenplan und Fristen von der Uni-Seite oder aus dem Modulhandbuch eintragen. Jede Aussage mit Quellenangabe. Besteht nur aus Skills, ohne Skripte.",
   "author": {
     "name": "knowLinked",
     "url": "https://github.com/paulybtnr/knowlinked"

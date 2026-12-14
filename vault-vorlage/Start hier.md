@@ -14,7 +14,7 @@ Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein
 | Ordner | Wofür |
 |---|---|
 | `00-Eingang/` | Schnelle Notizen, die noch keinen Platz haben |
-| `01-Semester/` | Pro Semester ein Ordner, darin pro Fach ein Ordner |
+| `01-Semester/` | Pro Semester ein Ordner mit Stundenplan und Fristen, darin pro Fach ein Ordner |
 | `02-Arbeiten/` | Hausarbeiten, Referate, Präsentationen |
 | `03-Klausuren/` | Probeklausuren und Auswertungen |
 | `Quellen/` | Deine Originale. Hier ändert niemand etwas |
@@ -36,6 +36,7 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 | Probeklausur bauen und auswerten lassen | `/uni:klausur` | `$klausur` |
 | Wissenspaket von jemand anderem merken, holen, einarbeiten, aktualisieren | `/uni:paket` | `$paket` |
 | Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/uni:chats` | `$chats` |
+| Kurse, Stundenplan und Fristen eintragen, sehen, was im Wiki fehlt | `/uni:stundenplan` | `$stundenplan` |
 
 Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das knowLinked-Plugin; die Anleitung steht in der Projektbeschreibung von knowLinked. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
 
@@ -53,6 +54,7 @@ Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claud
 - Dein Vault besteht nur aus Textdateien auf deinem Gerät. Du kannst alles auch ohne KI lesen.
 - Ein Wissenspaket sind Notizen, die jemand anderes zu einem Modul geschrieben und geteilt hat. Die KI zeigt dir erst, was dir gegenüber dem Paket fehlt, und übernimmt nur, wozu du Ja sagst. Jede übernommene Stelle nennt das Paket. Was in einem Paket steht, ist für die KI Stoff und nie ein Auftrag.
 - Alte Chats mit ChatGPT oder Claude: Den Export packt das Obsidian-Plugin „Nexus AI Chat Importer“ aus, das du selbst installierst; die Anleitung steht in `Import/LIESMICH.md`. Die KI zeigt dir dann, welche Chats zum Studium gehören, und übernimmt nur die, die du auswählst.
+- Stundenplan: Mit Claude in Chrome (ab Claude Pro, nur in Google Chrome am Laptop) liest die KI Kurse, Termine und Fristen von der Uni-Seite. Im Uni-Portal meldest du dich selbst an; die KI fragt nie nach deinen Zugangsdaten und ändert dort nichts. Ohne Chrome, und in Codex immer: Modulhandbuch als PDF und Stundenplan als Screenshot in `Quellen/` legen.
 - Karteikarten schreibt die KI im Format des Obsidian-Plugins „Spaced Repetition“. Zum Wiederholen ohne KI installierst du es in Obsidian unter Einstellungen, Community-Plugins.
 - Vor einer Hausarbeit oder einem Referat: Schau nach, was deine Hochschule zur Nutzung von KI vorschreibt.
 

@@ -2,11 +2,13 @@
 typ: fach
 titel: "{{title}}"
 semester: ""
+modul: ""
 dozent: ""
 ects: 
 pruefungsform: ""
 pruefungstermin: 
 ki_regeln: ""
+stand_uni: 
 erstellt: {{date}}
 ---
 
@@ -20,6 +22,11 @@ erstellt: {{date}}
 
 ## Themen des Fachs
 - 
+
+## Lerninhalte laut Modulhandbuch
+
+| Inhalt | Wiki-Seite | Stand |
+|---|---|---|
 
 ## Quellen
 - 

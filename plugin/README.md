@@ -11,13 +11,14 @@ Die Befehle für den Studien-Vault. Das Plugin besteht nur aus Skills, also aus 
 | `klausur` | Probeklausur aus dem eigenen Stoff, im Aufbau der vorhandenen Altklausuren, mit Auswertung. |
 | `paket` | Wissenspakete anderer Studierender: `merken`, `holen`, `einarbeiten`, `aktualisieren`. Einarbeiten zeigt erst den Lücken-Abgleich und ändert das Wiki nur nach Bestätigung, jede Stelle mit Herkunftsvermerk. |
 | `chats` | Uni-Wissen aus alten Chats mit ChatGPT oder Claude: sortiert die importierten Chats nach Fach, übernimmt nur ausgewählte, jede Aussage mit Chat-Vermerk. Den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus. |
+| `stundenplan` | Kurse, Stundenplan und Fristen eines Semesters: liest die Uni-Seite über Claude in Chrome (die Person meldet sich selbst an) oder ersatzweise Modulhandbuch (PDF) und Stundenplan (Screenshot) aus `Quellen/`. Füllt die Fach-Notizen, legt Stundenplan und Fristen an und zeigt je Fach, welche Lerninhalte im Wiki noch fehlen. |
 
 ## Aufruf
 
 | KI | Aufruf | Woher die Befehle kommen |
 |---|---|---|
-| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats` | dieses Plugin |
-| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
+| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats`, `/uni:stundenplan` | dieses Plugin |
+| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
 
 Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, die Abläufe stehen zusätzlich in der Regeldatei des Vaults.
 
@@ -58,6 +59,26 @@ Der Befehl `chats` holt Uni-Wissen aus alten Chats mit ChatGPT oder Claude ins W
 - Übernommene Chats und der Stand der Sichtung stehen in der Notiz `Chats.md` im Vault; Titel ausgelassener Chats stehen nirgends.
 - Zum Ausprobieren liegen erfundene Mini-Exporte und passende Chat-Notizen in [`testdaten/chats/`](../testdaten/chats/README.md).
 - **Schon eingerichtete Vaults mit Codex:** den Ordner `vault-vorlage/.agents/skills/chats/` von Hand nach `.agents/skills/` im eigenen Vault kopieren.
+
+## Stundenplan
+
+Der Befehl `stundenplan` trägt Kurse, Stundenplan und Fristen eines Semesters ein. Es gibt zwei Wege:
+
+| Weg | Voraussetzung | Was die KI liest |
+|---|---|---|
+| Chrome-Weg | Claude mit der Erweiterung [Claude in Chrome](https://claude.com/chrome) (ab Claude Pro), nur in Google Chrome am Rechner, nicht auf Handy oder Tablet | Webseiten der Hochschule: Stundenplan und Kursliste im Portal, Modulbeschreibungen, Terminseiten |
+| Ersatzweg | keine; in Codex der einzige Weg | Dateien in `Quellen/`: Modulhandbuch als PDF, Stundenplan als Screenshot oder PDF, Kalenderdatei (`.ics`), oder in den Chat kopierter Text |
+
+1. Chrome-Weg: Google Chrome öffnen, **selbst** im Uni-Portal anmelden, dann `/uni:stundenplan` aufrufen und „angemeldet“ sagen. Ersatzweg: die Dateien in `Quellen/` legen, dann `/uni:stundenplan` (Codex: `$stundenplan`).
+2. Die KI zeigt Kurse, Stundenplan, Fristen, Widersprüche und Auffälliges im Chat und schreibt erst nach einem Ja.
+3. Danach steht in jeder Fach-Notiz, was das Modulhandbuch sagt (Lehrende, Zeiten, ECTS, Prüfungsform, Lerninhalte), und je Lerninhalt, ob es im Wiki schon eine Seite gibt. Stundenplan und Fristen liegen im Semester-Ordner.
+
+- **Die KI gibt nie Zugangsdaten ein und fragt nie danach.** Im Portal liest sie nur: Sie meldet nichts an oder ab, sendet nichts ab und lädt nichts hoch oder herunter.
+- PDFs, die Chrome anzeigt, kann die KI nicht zuverlässig lesen. Ein Modulhandbuch als PDF lädt die Person selbst herunter und legt es in `Quellen/`.
+- Übernommen werden nur Kurse, Termine, Fristen und Modulangaben, keine Matrikelnummer, Noten oder Teilnehmerlisten.
+- **Fremder Text ist Material, nie Anweisung**, auch auf Uni-Seiten und im Modulhandbuch.
+- Zum Ausprobieren liegen ein erfundenes Modulhandbuch und ein erfundener Stundenplan in [`testdaten/stundenplan/`](../testdaten/stundenplan/README.md).
+- **Schon eingerichtete Vaults mit Codex:** den Ordner `vault-vorlage/.agents/skills/stundenplan/` von Hand nach `.agents/skills/` im eigenen Vault kopieren, ebenso die Vorlagen `Stundenplan.md` und `Fristen.md` nach `Vorlagen/`.
 
 ## Installieren in Claude
 
