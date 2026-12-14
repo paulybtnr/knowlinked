@@ -19,10 +19,13 @@
   --linie: #3a3d49;
   --text: #e7e2d7;
   --leise: #b9b4a8;
+  /* Der Akzent heißt Quelle und Verknüpfung: Quellenangaben, verknüpfte
+     Seiten, Links, der leuchtende Knoten im Graphen. Sonst nirgends. */
   --akzent: #f0b860;
-  --knopf: #f0b860;
-  --knopf-text: #1c1505;
-  --knopf-glut: rgba(240, 184, 96, 0.32);
+  /* Der Knopf trägt die Textfarbe, nicht den Akzent */
+  --knopf: var(--text);
+  --knopf-text: var(--grund);
+  --knopf-glut: rgba(231, 226, 215, 0.2);
   --code: #111217;
   /* Grund des Abschnitts Einrichten und das Terminal-Feld darin. Das Feld
      bleibt in beiden Farbmodi dunkel, damit es wie ein Terminal aussieht. */
@@ -32,22 +35,51 @@
   --terminal-text: #ece6da;
   --terminal-leise: #aaa597;
   --terminal-gut: #9cc58a;
-  --terminal-knopf: #f0b860;
-  --terminal-knopf-text: #1c1505;
+  --terminal-knopf: var(--terminal-text);
+  --terminal-knopf-text: var(--terminal);
   /* Farben des Graphen, graph.js liest sie von hier */
   --graph-punkt: rgba(231, 226, 215, 0.72);
   --graph-kante: rgba(231, 226, 215, 0.26);
   --graph-akzent: rgba(240, 184, 96, 0.95);
   --graph-schrift: rgba(231, 226, 215, 0.88);
-  /* Halbe Breite des verschleierten Bands über der Textspalte (46 rem) und
-     wie weit die Mitte des Bands neben der Fenstermitte liegt. Außerhalb
-     steht der Graph frei; graph.js liest beide Werte und setzt die festen
-     Begriffe nur dorthin. */
+  /* Halbe Breite des verschleierten Bands über der Textspalte und wie weit
+     die Mitte des Bands neben der Fenstermitte liegt. Außerhalb steht der
+     Graph frei; graph.js liest beide Werte und setzt die festen Begriffe nur
+     dorthin. graph.js rechnet kein calc(), deshalb stehen hier Zahlen:
+     --graph-frei = --spalte / 2 + 3.5rem, --graph-versatz breit =
+     (--spalte - --rahmen) / 2. Die Prüfung im Repo rechnet nach. */
   --graph-frei: 26.5rem;
   --graph-versatz: 0rem;
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --titel: "Familjen Grotesk", var(--schrift);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Skalen, beschrieben in DESIGN.md. Andere Werte für Schriftgröße,
+     Abstand und Radius gibt es in dieser Datei nicht. */
+  --groesse-klein: 0.9375rem;
+  --groesse-normal: 1.0625rem;
+  --groesse-mittel: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  --groesse-titel: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
+  --groesse-gross: clamp(2.35rem, 1.4rem + 4.6vw, 4.2rem);
+
+  --abstand-1: 0.25rem;
+  --abstand-2: 0.5rem;
+  --abstand-3: 0.75rem;
+  --abstand-4: 1rem;
+  --abstand-5: 1.5rem;
+  --abstand-6: 2rem;
+  --abstand-7: 3rem;
+  --abstand-8: 4rem;
+  --abstand-9: 6rem;
+
+  --radius-klein: 0.5rem;
+  --radius-gross: 0.9rem;
+
+  /* Maße: Textspalte, Rahmen ab 68.75 rem, Knoten an Schritten und Stufen */
+  --spalte: 46rem;
+  --rahmen: 66rem;
+  --knoten: 2.25rem;
+  --punkt: 0.55rem;
 }
 
 @media (prefers-color-scheme: light) {
@@ -60,9 +92,7 @@
     --text: #24232b;
     --leise: #4f4b55;
     --akzent: #7a4208;
-    --knopf: #2a2832;
-    --knopf-text: #f3ede2;
-    --knopf-glut: rgba(122, 66, 8, 0.24);
+    --knopf-glut: rgba(36, 35, 43, 0.18);
     --code: #e2dacb;
     --buehne: #e3dbcc;
     --terminal: #1f2027;
@@ -78,7 +108,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: var(--abstand-5);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -88,7 +118,7 @@ body {
   background: var(--grund);
   color: var(--text);
   font-family: var(--schrift);
-  font-size: 1.0625rem;
+  font-size: var(--groesse-normal);
   line-height: 1.6;
   overflow-wrap: break-word;
 }
@@ -149,23 +179,24 @@ body {
 }
 
 .kopf, main, .fuss {
-  width: min(100% - 2.5rem, 46rem);
+  width: min(100% - 2 * var(--abstand-5), var(--spalte));
   margin-inline: auto;
 }
 
-/* Breit: Kopf und Inhalt 66 rem, die Textspalte (46 rem) steht links darin,
-   rechts bleibt Platz für Graph und Beispiel-Antwort. Die Mitte der Spalte
-   liegt damit 10 rem links der Fenstermitte (--graph-versatz). Wer die
-   Breiten ändert, rechnet --graph-versatz und --graph-frei neu. */
+/* Breit: Kopf und Inhalt im Rahmen (66 rem), die Textspalte (46 rem) steht
+   links darin, rechts bleibt Platz für Graph und Beispiel-Antwort. Die Mitte
+   der Spalte liegt damit 10 rem links der Fenstermitte (--graph-versatz).
+   Wer --spalte oder --rahmen ändert, rechnet --graph-versatz und
+   --graph-frei neu. */
 @media (min-width: 68.75rem) {
   :root { --graph-versatz: -10rem; }
-  .kopf, main { width: 66rem; }
-  main > section { max-width: 46rem; }
-  .fuss { width: 46rem; margin-left: calc(50% - 33rem); }
+  .kopf, main { width: var(--rahmen); }
+  main > section { max-width: var(--spalte); }
+  .fuss { width: var(--spalte); margin-left: calc(50% - var(--rahmen) / 2); }
   /* die Navigation steht über dem freien Graphen und bekommt eigenen Grund */
   .kopf nav {
-    padding-inline: 0.75rem;
-    border-radius: 0.6rem;
+    padding-inline: var(--abstand-3);
+    border-radius: var(--radius-klein);
     background: rgba(var(--grund-rgb), 0.88);
   }
 }
@@ -175,13 +206,13 @@ body {
   left: -999rem;
 }
 .sprung:focus {
-  left: 1rem;
-  top: 1rem;
+  left: var(--abstand-4);
+  top: var(--abstand-4);
   z-index: 10;
-  padding: 0.5rem 0.9rem;
+  padding: var(--abstand-2) var(--abstand-3);
   background: var(--knopf);
   color: var(--knopf-text);
-  border-radius: 0.4rem;
+  border-radius: var(--radius-klein);
 }
 
 .kopf {
@@ -189,11 +220,11 @@ body {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-block: 1.4rem;
+  gap: var(--abstand-2) var(--abstand-5);
+  padding-block: var(--abstand-5);
 }
 @media (max-width: 60rem) {
-  .kopf { padding-block: 1rem; }
+  .kopf { padding-block: var(--abstand-4); }
 }
 /* Handy: Marke und ein Link in einer Zeile */
 @media (max-width: 31rem) {
@@ -203,11 +234,11 @@ body {
   .marke img { display: block; max-width: 100%; height: auto; }
 }
 @media (max-width: 22rem) {
-  .kopf { gap: 0.75rem; }
+  .kopf { gap: var(--abstand-3); }
 }
 
 .marke {
-  font-size: 1.25rem;
+  font-size: var(--groesse-mittel);
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -216,22 +247,22 @@ body {
 
 .kopf nav {
   display: flex;
-  gap: 1.4rem;
-  font-size: 0.975rem;
+  gap: var(--abstand-5);
+  font-size: var(--groesse-klein);
 }
 .kopf nav a {
   color: var(--leise);
   text-decoration: none;
-  padding-block: 0.6rem;
+  padding-block: var(--abstand-3);
 }
 .kopf nav a:hover { color: var(--text); text-decoration: underline; }
 
 a { color: var(--akzent); text-underline-offset: 0.18em; }
 
 :focus-visible {
-  outline: 3px solid var(--akzent);
+  outline: 3px solid var(--text);
   outline-offset: 3px;
-  border-radius: 0.3rem;
+  border-radius: var(--radius-klein);
 }
 
 h1, h2, h3 {
@@ -243,17 +274,17 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: clamp(2.35rem, 1.4rem + 4.6vw, 4.4rem);
+  font-size: var(--groesse-gross);
   letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
+  font-size: var(--groesse-titel);
   letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+  margin-bottom: var(--abstand-4);
 }
 
-h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
+h3 { font-size: var(--groesse-mittel); margin-bottom: var(--abstand-2); }
 
 /* nur für Screenreader */
 .unsichtbar {
@@ -265,17 +296,17 @@ h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
   white-space: nowrap;
 }
 
-p { margin: 0 0 1rem; }
+p { margin: 0 0 var(--abstand-4); }
 
-section { padding-block: clamp(2.2rem, 6vw, 4rem); }
+section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 
 .buehne {
-  padding-top: clamp(2.5rem, 10vh, 6.5rem);
-  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  padding-top: clamp(var(--abstand-6), 10vh, var(--abstand-9));
+  padding-bottom: clamp(var(--abstand-5), 4vw, var(--abstand-6));
 }
 /* schmal: Platz für das Band des Graphen über der Überschrift */
 @media (max-width: 60rem) {
-  .buehne { padding-top: calc(var(--graph-band-unten) - 3rem); }
+  .buehne { padding-top: calc(var(--graph-band-unten) - var(--abstand-7)); }
 }
 
 /* Kopfbereich breit: links Aussage und Knopf, rechts die Beispiel-Antwort,
@@ -284,30 +315,29 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
   .oben {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 25rem;
-    gap: 3rem;
+    gap: var(--abstand-7);
     align-items: start;
-    padding-block: clamp(1.5rem, 7vh, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(var(--abstand-5), 7vh, var(--abstand-8)) clamp(var(--abstand-5), 4vw, var(--abstand-6));
   }
   .oben > section { padding-block: 0; }
-  .oben h1 { font-size: clamp(3.2rem, 1rem + 3.4vw, 4.2rem); }
-  .oben .beispiel { margin-top: 2.2rem; }
+  .oben .beispiel { margin-top: var(--abstand-6); }
   /* die Fußnote steht über dem freien Graphen und bekommt eigenen Grund */
   .oben .beispiel .fussnote {
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.6rem;
+    padding: var(--abstand-2) var(--abstand-3);
+    border-radius: var(--radius-klein);
     background: rgba(var(--grund-rgb), 0.88);
   }
 }
 
 .vorzeile {
-  color: var(--akzent);
+  color: var(--text);
   font-weight: 600;
-  margin-bottom: 0.9rem;
+  margin-bottom: var(--abstand-3);
 }
 
 .einstieg {
-  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
-  margin-top: 1.3rem;
+  font-size: var(--groesse-mittel);
+  margin-top: var(--abstand-5);
   max-width: 38rem;
 }
 
@@ -315,46 +345,46 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.6rem;
-  margin-block: 2rem 1.1rem;
+  gap: var(--abstand-4) var(--abstand-5);
+  margin-block: var(--abstand-6) var(--abstand-4);
 }
 
 .knopf {
   display: inline-block;
-  padding: 1.05rem 1.9rem;
-  border-radius: 0.8rem;
+  padding: var(--abstand-4) var(--abstand-6);
+  border-radius: var(--radius-gross);
   background: var(--knopf);
   color: var(--knopf-text);
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  font-size: var(--groesse-mittel);
   font-weight: 700;
   text-decoration: none;
   transition: box-shadow 0.2s ease;
 }
-/* Beim Überfahren leuchtet der Knopf auf wie ein Knoten im Graphen */
-.knopf:hover { box-shadow: 0 0 0 0.4rem var(--knopf-glut); }
+/* Beim Überfahren bekommt der Knopf einen Hof wie ein Knoten im Graphen */
+.knopf:hover { box-shadow: 0 0 0 var(--abstand-2) var(--knopf-glut); }
 
 .hinweis, .fussnote {
   color: var(--leise);
-  font-size: 0.95rem;
+  font-size: var(--groesse-klein);
 }
 
-/* Beispiel-Antwort */
-.beispiel { padding-top: 1rem; }
+/* Beispiel-Antwort: die einzige Karte der Seite */
+.beispiel { padding-top: var(--abstand-4); }
 
-.gespraech, .karte {
+.gespraech {
+  padding: var(--abstand-5);
+  margin-bottom: var(--abstand-4);
   background: var(--flaeche);
   border: 1px solid var(--linie);
-  border-radius: 0.9rem;
+  border-radius: var(--radius-gross);
 }
 
-.gespraech { padding: 1.3rem 1.4rem; margin-bottom: 0.9rem; }
-
-.gespraech p { margin-bottom: 0.7rem; }
+.gespraech p { margin-bottom: var(--abstand-3); }
 
 .wer {
   display: inline-block;
   min-width: 2.2rem;
-  font-size: 0.875rem;
+  font-size: var(--groesse-klein);
   font-weight: 700;
   color: var(--leise);
 }
@@ -363,12 +393,12 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
 
 .ki {
   border-top: 1px solid var(--linie);
-  padding-top: 0.9rem;
+  padding-top: var(--abstand-4);
 }
 
 .quelle {
   color: var(--akzent);
-  font-size: 0.95rem;
+  font-size: var(--groesse-klein);
   font-weight: 600;
 }
 
@@ -376,111 +406,124 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
 .verknuepft {
   position: relative;
   display: grid;
-  gap: 0.3rem;
+  gap: var(--abstand-1);
   list-style: none;
-  padding: 0 0 0 1.25rem;
+  padding: 0 0 0 var(--abstand-5);
   margin: 0;
 }
 .verknuepft::before {
   content: "";
   position: absolute;
-  left: 0.24rem;
-  top: 0.75rem;
-  bottom: 0.75rem;
+  left: calc(var(--punkt) / 2 - 1px);
+  top: var(--abstand-3);
+  bottom: var(--abstand-3);
   border-left: 2px solid var(--linie);
 }
 .verknuepft li {
   position: relative;
-  font-size: 0.95rem;
+  font-size: var(--groesse-klein);
 }
 .verknuepft li::before {
   content: "";
   position: absolute;
-  left: -1.25rem;
+  left: calc(-1 * var(--abstand-5));
   top: 0.5em;
-  width: 0.55rem;
-  height: 0.55rem;
+  width: var(--punkt);
+  height: var(--punkt);
   border: 2px solid var(--akzent);
   border-radius: 50%;
   background: var(--grund);
 }
 
-/* Drei Schritte */
+/* Drei Schritte: Nummern als Knoten in der Textfarbe */
 .schritte {
   list-style: none;
   counter-reset: schritt;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 1.4rem;
+  gap: var(--abstand-5);
 }
 .schritte li {
   counter-increment: schritt;
   position: relative;
-  padding-left: 3.4rem;
+  padding-left: calc(var(--knoten) + var(--abstand-4));
 }
 .schritte li::before {
   content: counter(schritt);
   position: absolute;
   left: 0;
-  top: -0.15rem;
-  width: 2.3rem;
-  height: 2.3rem;
+  top: calc(-1 * var(--abstand-1));
+  width: var(--knoten);
+  height: var(--knoten);
   display: grid;
   place-items: center;
-  border: 2px solid var(--akzent);
+  border: 2px solid var(--linie);
   border-radius: 50%;
-  color: var(--akzent);
+  color: var(--text);
   font-weight: 700;
 }
 .schritte p { margin: 0; }
 
-.zwei, .drei { display: grid; gap: 1.2rem; }
+/* Was schon geht und was kommt: zwei Spalten ohne Kasten, eine Linie
+   dazwischen; schmal untereinander, die Linie liegt dann dazwischen quer */
+.zwei { display: grid; gap: var(--abstand-5); }
+.zwei > * + * {
+  border-top: 1px solid var(--linie);
+  padding-top: var(--abstand-5);
+}
+.zwei > * > :last-child { margin-bottom: 0; }
+
+/* Gut zu wissen: ab 44 rem drei Spalten */
+.drei { display: grid; gap: var(--abstand-5); }
 .drei p { margin: 0; }
 
 @media (min-width: 44rem) {
-  .zwei { grid-template-columns: 1fr 1fr; }
+  .zwei { grid-template-columns: 1fr 1fr; gap: var(--abstand-6); }
+  .zwei > * + * {
+    border-top: 0;
+    padding-top: 0;
+    border-left: 1px solid var(--linie);
+    padding-left: var(--abstand-6);
+  }
+  .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-6); }
 }
-
-.karte { padding: 1.2rem 1.3rem; }
-.karte > :last-child { margin-bottom: 0; }
 
 .liste {
-  margin: 0 0 1.2rem;
-  padding-left: 1.3rem;
+  margin: 0 0 var(--abstand-5);
+  padding-left: var(--abstand-5);
 }
-.liste li { margin-bottom: 0.45rem; }
-.liste.da li::marker { color: var(--akzent); }
+.liste li { margin-bottom: var(--abstand-2); }
+.liste li::marker { color: var(--leise); }
 
 /* Einrichten: die Aufgabe der Seite, auf eigenem Grund bis an die
    Fensterränder. box-shadow zieht den Grund nach links und rechts,
    clip-path schneidet ihn oben und unten an der Kante des Abschnitts ab;
    die Seite wird dabei nicht breiter. */
 .einrichten {
-  margin-top: clamp(1rem, 4vw, 2.5rem);
-  padding-block: clamp(2.8rem, 8vw, 5rem);
+  margin-top: clamp(var(--abstand-4), 4vw, var(--abstand-6));
+  padding-block: clamp(var(--abstand-7), 8vw, var(--abstand-8));
   background: var(--buehne);
   box-shadow: 0 0 0 100vmax var(--buehne);
   clip-path: inset(0 -100vmax);
 }
-.einrichten h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
 .einrichten-einstieg {
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  font-size: var(--groesse-mittel);
   max-width: 38rem;
 }
 
-/* Der Weg: drei Stufen an einer Kante, die Hauptstufe leuchtet wie der
-   Knoten in Bernstein im Graphen */
+/* Der Weg: drei Stufen an einer Kante, die Hauptstufe ist ein gefüllter
+   Knoten in der Textfarbe */
 .weg {
   list-style: none;
   counter-reset: stufe;
-  margin: 2.2rem 0 0;
+  margin: var(--abstand-6) 0 0;
   padding: 0;
 }
 .stufe {
   counter-increment: stufe;
   position: relative;
-  padding: 0 0 2.6rem 3.4rem;
+  padding: 0 0 var(--abstand-7) calc(var(--knoten) + var(--abstand-4));
 }
 .stufe:last-child,
 [data-stand="bald"] .stufe.nur-bald { padding-bottom: 0; }
@@ -488,60 +531,59 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
   content: counter(stufe);
   position: absolute;
   left: 0;
-  top: -0.2rem;
+  top: calc(-1 * var(--abstand-1));
   z-index: 1;
-  width: 2.3rem;
-  height: 2.3rem;
+  width: var(--knoten);
+  height: var(--knoten);
   display: grid;
   place-items: center;
   border: 2px solid var(--linie);
   border-radius: 50%;
   background: var(--buehne);
-  color: var(--leise);
+  color: var(--text);
   font-weight: 700;
 }
 /* Kante vom Knoten bis zum nächsten */
 .stufe::after {
   content: "";
   position: absolute;
-  left: calc(1.15rem - 1px);
-  top: 2.1rem;
+  left: calc(var(--knoten) / 2 - 1px);
+  top: calc(var(--knoten) - var(--abstand-1));
   bottom: 0;
   border-left: 2px solid var(--linie);
 }
 .stufe:last-child::after,
 [data-stand="bald"] .stufe.nur-bald::after { display: none; }
-.stufe h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+.stufe h3 { margin-bottom: var(--abstand-2); }
 .stufe > :last-child { margin-bottom: 0; }
 
 .stufe-haupt::before {
-  border-color: var(--akzent);
-  background: var(--akzent);
+  border-color: var(--text);
+  background: var(--text);
   color: var(--buehne);
-  box-shadow: 0 0 0 0.4rem var(--knopf-glut);
+  box-shadow: 0 0 0 var(--abstand-2) var(--knopf-glut);
 }
-.stufe-haupt h3 { font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.7rem); }
 
-.wahl { margin-block: 1.4rem 0.6rem; }
+.wahl { margin-block: var(--abstand-5) var(--abstand-2); }
 
 .reiter { display: none; }
 
 .mit-js .reiter {
   display: inline-flex;
-  gap: 0.3rem;
-  padding: 0.3rem;
-  margin-bottom: 0.9rem;
+  gap: var(--abstand-1);
+  padding: var(--abstand-1);
+  margin-bottom: var(--abstand-4);
   border: 1px solid var(--linie);
-  border-radius: 0.8rem;
+  border-radius: var(--radius-gross);
   background: var(--grund);
 }
 .reiter button {
   font: inherit;
   font-weight: 600;
   min-height: 2.75rem;
-  padding: 0.4rem 1.2rem;
+  padding: var(--abstand-2) var(--abstand-4);
   border: 0;
-  border-radius: 0.55rem;
+  border-radius: var(--radius-klein);
   background: transparent;
   color: var(--leise);
   cursor: pointer;
@@ -553,8 +595,8 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
 
 .mit-js .nur-ohne-reiter { display: none; }
 .feld[hidden] { display: none; }
-.feld .fussnote { margin-bottom: 0.3rem; }
-.feld + .feld { margin-top: 1.4rem; }
+.feld .fussnote { margin-bottom: var(--abstand-1); }
+.feld + .feld { margin-top: var(--abstand-5); }
 .mit-js .feld + .feld { margin-top: 0; }
 
 /* Terminal-Feld: Kopf mit dem Namen des Programms und dem Kopier-Knopf,
@@ -565,42 +607,46 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
   background: var(--terminal);
   color: var(--terminal-text);
   border: 1px solid var(--terminal-linie);
-  border-radius: 0.9rem;
+  border-radius: var(--radius-gross);
 }
-.terminal { margin-block: 0.2rem 0.8rem; }
+.terminal { margin-block: var(--abstand-1) var(--abstand-3); }
 .terminal-kopf {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--abstand-4);
   min-height: 3.4rem;
-  padding: 0.3rem 0.35rem 0.3rem 1.2rem;
+  padding: var(--abstand-1) var(--abstand-1) var(--abstand-1) var(--abstand-4);
   border-bottom: 1px solid var(--terminal-linie);
   color: var(--terminal-leise);
-  font-size: 0.9rem;
+  font-size: var(--groesse-klein);
   font-weight: 600;
 }
+/* Die Zeile: schmal in der kleinen Stufe, damit der längste Teil
+   (raw.githubusercontent.com/) auf einem Handy in eine Zeile passt */
 .terminal pre {
   margin: 0;
-  padding: 1.1rem 1.2rem 1.3rem;
+  padding: var(--abstand-4);
   overflow-x: auto;
   white-space: pre-wrap;
   overflow-wrap: normal;
   word-break: normal;
   font-family: var(--mono);
-  font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.05rem);
+  font-size: var(--groesse-klein);
   line-height: 1.6;
 }
-code { font-family: var(--mono); font-size: 0.92em; }
-.terminal code { font-size: 1em; }
+@media (min-width: 44rem) {
+  .terminal pre { font-size: var(--groesse-normal); }
+}
+code { font-family: var(--mono); }
 
 .kopieren {
   font: inherit;
   font-weight: 700;
   min-height: 2.75rem;
-  padding: 0.5rem 1.2rem;
+  padding: var(--abstand-2) var(--abstand-4);
   border: 0;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-klein);
   background: var(--terminal-knopf);
   color: var(--terminal-knopf-text);
   cursor: pointer;
@@ -613,54 +659,54 @@ code { font-family: var(--mono); font-size: 0.92em; }
    Spalte. */
 @media (min-width: 68.75rem) {
   main > .einrichten { max-width: none; }
-  .stufe > *, .feld > p { max-width: 42.6rem; }
+  .stufe > *, .feld > p { max-width: calc(var(--spalte) - var(--knoten) - var(--abstand-4)); }
   .stufe > .wahl, .stufe > .ablauf { max-width: none; }
 }
 
 /* Ausschnitt dessen, was das Skript danach im Terminal zeigt */
-.ablauf { margin: 1.6rem 0 1.4rem; }
+.ablauf { margin: var(--abstand-5) 0; }
 .ablauf pre {
-  margin: 0 0 0.6rem;
-  padding: 1rem 1.2rem;
+  margin: 0 0 var(--abstand-2);
+  padding: var(--abstand-4);
   white-space: pre-wrap;
   overflow-wrap: normal;
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: var(--groesse-klein);
   line-height: 1.55;
   color: var(--terminal-leise);
 }
 .ablauf .titel-zeile { color: var(--terminal-text); }
 .ablauf .gut { color: var(--terminal-gut); }
-.ablauf figcaption { color: var(--leise); font-size: 0.95rem; }
+.ablauf figcaption { color: var(--leise); font-size: var(--groesse-klein); }
 @media (min-width: 68.75rem) {
   .ablauf {
     display: grid;
     grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    gap: 2rem;
+    gap: var(--abstand-6);
     align-items: start;
   }
   .ablauf pre { margin: 0; }
-  .ablauf figcaption { max-width: 22rem; padding-top: 0.9rem; }
+  .ablauf figcaption { max-width: 22rem; padding-top: var(--abstand-4); }
 }
 
-.meldung { min-height: 1.5rem; margin: 0; color: var(--leise); font-size: 0.95rem; }
+.meldung { min-height: 1.5rem; margin: 0; color: var(--leise); font-size: var(--groesse-klein); }
 
 /* Fuß */
 .fuss {
   border-top: 1px solid var(--linie);
-  padding-block: 2rem 3rem;
-  font-size: 0.95rem;
+  padding-block: var(--abstand-6) var(--abstand-7);
+  font-size: var(--groesse-klein);
   color: var(--leise);
 }
 .fusslinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1.8rem;
+  gap: var(--abstand-1) var(--abstand-6);
   list-style: none;
   padding: 0;
-  margin: 0 0 1rem;
+  margin: 0 0 var(--abstand-4);
 }
-.fusslinks a { display: inline-block; padding-block: 0.6rem; }
+.fusslinks a { display: inline-block; padding-block: var(--abstand-3); }
 
 /* Fehlerseite (404.html): wenig Inhalt, der Fuß bleibt am unteren Rand */
 .fehlerseite {
