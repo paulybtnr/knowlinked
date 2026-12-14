@@ -1,0 +1,55 @@
+# deploy/docker-compose.yml – die Landingpage als statischer Container hinter Traefik.
+#
+# Liegt auf dem Server neben nginx.conf, .env (Vorlage: .env.example) und dem
+# Ordner www/. Verteilt wird alles mit deploy/deploy.sh.
+#
+#   www/releases/<stand>/   ein Ordner pro veröffentlichtem Stand
+#   www/current             Link auf den Stand, den nginx gerade ausliefert
+#
+# Kein ports-Eintrag: Der Container ist nur über Traefik erreichbar.
+# Der Container schreibt nichts: Dateisystem nur lesbar, die Seite ist nur
+# lesend eingehängt.
+
+services:
+
+  knowlinked:
+    image: nginx:1.30-alpine-slim
+    container_name: knowlinked
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./www:/srv/www:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETZ:?TRAEFIK_NETZ fehlt in der .env}"
+      - "traefik.http.services.knowlinked.loadbalancer.server.port=80"
+
+      - "traefik.http.routers.knowlinked.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.knowlinked.rule=Host(`${SITE_HOST:?SITE_HOST fehlt in der .env}`)"
+      - "traefik.http.routers.knowlinked.tls=true"
+      - "traefik.http.routers.knowlinked.tls.certresolver=${TRAEFIK_CERTRESOLVER:?TRAEFIK_CERTRESOLVER fehlt in der .env}"
+      - "traefik.http.routers.knowlinked.service=knowlinked"
+      - "traefik.http.routers.knowlinked.middlewares=${TRAEFIK_MIDDLEWARES_SERVER:?TRAEFIK_MIDDLEWARES_SERVER fehlt in der .env},knowlinked-headers"
+
+      - "traefik.http.middlewares.knowlinked-headers.headers.referrerPolicy=strict-origin-when-cross-origin"
+      - "traefik.http.middlewares.knowlinked-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: ${TRAEFIK_NETZ:?TRAEFIK_NETZ fehlt in der .env}
+    external: true
