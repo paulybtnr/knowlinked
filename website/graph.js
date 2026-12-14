@@ -14,7 +14,10 @@
   in ihrer Nähe ein Stück mit, die Kanten folgen. Die nächsten Punkte am
   Zeiger zeigen ihren Begriff, als Wort oder als [[Link]].
   Ohne Maus: Ein paar Begriffe stehen von selbst, fest, dort, wo der Schleier
-  den Graphen frei lässt (--graph-frei in stil.css).
+  den Graphen frei lässt (--graph-frei und --graph-versatz in stil.css, auf
+  schmalen Bildschirmen das Band --graph-band-oben bis --graph-band-unten).
+  Wo am Seitenanfang ein Element mit data-graph-deckt über dem Graphen liegt
+  (die Beispiel-Antwort), steht kein fester Begriff.
 
   Bei "prefers-reduced-motion: reduce" entsteht ein stehendes Bild mit diesen
   festen Begriffen, ohne Mausreaktion.
@@ -104,6 +107,9 @@
   let fertigSeit = 0;        // Zeitpunkt, zu dem der Aufbau abgeschlossen war
   let pulsUhr = 0;
   let frei = Infinity;       // halbe Breite des verschleierten Bands, Infinity: keine freie Zone
+  let versatz = 0;           // so weit liegt die Mitte des Bands rechts (+) oder links (-) der Fenstermitte
+  let band = null;           // schmal: { y0, y1 }, der Streifen oben ohne Schleier, sonst null
+  let decken = [];           // Flächen mit data-graph-deckt am Seitenanfang, { x0, x1, y0, y1 }
   let fest = [];             // Punkte mit festem Begriff
   let festGeprueft = false;  // nach dem Ausschwingen noch einmal geprüft?
   let maus = null;           // { x, y } am Fenster, null ohne Maus
@@ -135,14 +141,39 @@
   }
 
   // Die Zone ohne Schleier: links und rechts der Textspalte. stil.css nennt
-  // die halbe Breite des verschleierten Bands in --graph-frei.
+  // die halbe Breite des verschleierten Bands in --graph-frei und in
+  // --graph-versatz, wie weit seine Mitte neben der Fenstermitte liegt.
+  // Auf schmalen Bildschirmen gibt es statt der Seiten ein Band oben auf der
+  // Seite (--graph-band-oben, --graph-band-unten), in dem der Graph frei steht.
   function zoneLesen() {
     const stil = getComputedStyle(document.documentElement);
-    const wert = stil.getPropertyValue('--graph-frei').trim();
-    const zahl = parseFloat(wert);
-    if (!(zahl > 0)) { frei = Infinity; return; }
     const rem = parseFloat(stil.fontSize) || 16;
-    frei = /rem$/.test(wert) ? zahl * rem : zahl;
+    const laenge = function (name) {
+      const wert = stil.getPropertyValue(name).trim();
+      const zahl = parseFloat(wert);
+      if (isNaN(zahl)) { return NaN; }
+      return /rem$/.test(wert) ? zahl * rem : zahl;
+    };
+    const halb = laenge('--graph-frei');
+    frei = halb > 0 ? halb : Infinity;
+    versatz = laenge('--graph-versatz') || 0;
+    const oben = laenge('--graph-band-oben');
+    const unten = laenge('--graph-band-unten');
+    band = frei === Infinity && oben >= 0 && unten > oben ? { y0: oben, y1: unten } : null;
+    // gemessen ab dem Seitenanfang, wie die Seite ohne Scrollen dasteht
+    const sx = window.scrollX || 0;
+    const sy = window.scrollY || 0;
+    decken = [];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-graph-deckt]'), function (el) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        decken.push({ x0: r.left + sx, x1: r.right + sx, y0: r.top + sy, y1: r.bottom + sy });
+      }
+    });
+  }
+
+  function mitte() {
+    return breite / 2 + versatz;
   }
 
   function groesseSetzen() {
@@ -204,7 +235,9 @@
     for (let z = 0; z < zeilen; z++) {
       for (let s = 0; s < spalten; s++) {
         const x = (s + 0.5) * zb;
-        zellen.push({ x: x, y: (z + 0.5) * zh, frei: imFreien(x, x), los: Math.random() });
+        const y = (z + 0.5) * zh;
+        const liegtImBand = band !== null && y - zh / 2 < band.y1 && y + zh / 2 > band.y0;
+        zellen.push({ x: x, y: y, frei: imFreien(x, x) || liegtImBand, los: Math.random() });
       }
     }
     zellen.sort(function (a, b) {
@@ -424,7 +457,7 @@
   // dort nicht auf den Bildschirm, auf der anderen Seite.
   function schildOrt(p, x, y) {
     const abstand = p.radius + 6;
-    const links = x < breite / 2
+    const links = x < mitte()
       ? x - abstand - p.textBreite >= 6
       : x + abstand + p.textBreite > breite - 6;
     const x0 = links ? x - abstand - p.textBreite : x + abstand;
@@ -438,8 +471,11 @@
   }
 
   function imFreien(x0, x1) {
-    const mitte = breite / 2;
-    return x1 < mitte - frei || x0 > mitte + frei;
+    return x1 < mitte() - frei || x0 > mitte() + frei;
+  }
+
+  function imBand(y0, y1) {
+    return band !== null && y0 >= band.y0 && y1 <= band.y1;
   }
 
   // Feste Begriffe ohne Maus: gut vernetzte Punkte in der freien Zone,
@@ -449,13 +485,17 @@
   function festeWaehlen(behalten) {
     const vorher = behalten ? fest : [];
     fest = [];
-    if (frei === Infinity) { return; }
+    if (frei === Infinity && band === null) { return; }
     const kandidaten = [];
     for (let i = 0; i < punkte.length; i++) {
       const p = punkte[i];
       const ort = schildOrt(p, p.x, p.y);
       if (ort.y0 < 6 || ort.y1 > hoehe - 6) { continue; }
-      if (!imFreien(Math.min(ort.x0, p.x - p.radius), Math.max(ort.x1, p.x + p.radius))) { continue; }
+      if (band !== null) {
+        if (!imBand(ort.y0 - 4, ort.y1 + 4)) { continue; }
+      } else if (!imFreien(Math.min(ort.x0, p.x - p.radius), Math.max(ort.x1, p.x + p.radius))) { continue; }
+      const flaeche = { x0: Math.min(ort.x0, p.x - p.radius), x1: Math.max(ort.x1, p.x + p.radius), y0: ort.y0, y1: ort.y1 };
+      if (ueberlappt(flaeche, decken, 10, 8)) { continue; }
       const bonus = vorher.indexOf(i) !== -1 ? 1000 : 0;
       kandidaten.push({ i: i, ort: ort, wert: p.grad + Math.random() + bonus });
     }

@@ -46,42 +46,45 @@
 
   <header class="kopf">
     <a class="marke" href="#inhalt" aria-label="knowLinked, zum Seitenanfang"><picture><source srcset="marke-hell.svg" media="(prefers-color-scheme: light)"><img src="marke-dunkel.svg" width="204" height="20" alt="knowLinked"></picture></a>
-    <nav aria-label="Seite">
-      <a href="#so-gehts">So funktioniert es</a>
+    <nav aria-label="Seite" data-graph-deckt>
+      <a class="nur-breit" href="#so-gehts">So funktioniert es</a>
       <a href="#einrichten">Einrichten</a>
     </nav>
   </header>
 
   <main id="inhalt">
-    <section class="buehne" aria-labelledby="titel">
-      <p class="vorzeile">Obsidian und KI fürs Studium</p>
-      <h1 id="titel">Deine Unterlagen antworten dir.</h1>
-      <p class="einstieg">Du legst Skripte, Folien und Altklausuren in einen Ordner. Die KI baut daraus ein verlinktes Wiki auf deinem Laptop. Dann fragst du einfach, und die Antwort kommt aus deinem eigenen Stoff, mit Angabe der Quelle.</p>
+    <!-- Kopfbereich: ab 68.75 rem links Aussage und Knopf, rechts die
+         Beispiel-Antwort im freien Graphen; schmaler untereinander. -->
+    <div class="oben">
+      <section class="buehne" aria-labelledby="titel">
+        <p class="vorzeile">Obsidian und KI fürs Studium</p>
+        <h1 id="titel">Deine Unterlagen antworten dir.</h1>
+        <p class="einstieg">Du legst Skripte, Folien und Altklausuren in einen Ordner. Die KI baut daraus ein verlinktes Wiki auf deinem Laptop. Dann fragst du einfach, und die Antwort kommt aus deinem eigenen Stoff, mit Angabe der Quelle.</p>
 
-      <div class="aktionen">
-        <a class="knopf nur-offen" href="#einrichten">Herunterladen und einrichten</a>
-        <a class="knopf nur-bald" href="#einrichten">Bald verfügbar</a>
-        <a class="textlink" href="#so-gehts">So funktioniert es</a>
-      </div>
-      <p class="hinweis">Kostenlos und quelloffen. Voraussetzung ist ein KI-Abo für rund 20&nbsp;€ im Monat (Claude Pro oder ChatGPT Plus).</p>
-    </section>
-
-    <section class="beispiel" aria-labelledby="beispiel-titel">
-      <h2 id="beispiel-titel" class="klein">So sieht eine Antwort aus</h2>
-      <div class="gespraech">
-        <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
-        <div class="ki">
-          <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
-          <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
-          <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
-            <li>Bindungstypen</li>
-            <li>Fremde-Situations-Test</li>
-            <li>Altklausur, Aufgabe 3</li>
-          </ul>
+        <div class="aktionen">
+          <a class="knopf nur-offen" href="#einrichten">Herunterladen und einrichten</a>
+          <a class="knopf nur-bald" href="#einrichten">Bald verfügbar</a>
         </div>
-      </div>
-      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
-    </section>
+        <p class="hinweis">Kostenlos und quelloffen. Du brauchst ein KI-Abo (Claude oder ChatGPT).</p>
+      </section>
+
+      <section class="beispiel" aria-labelledby="beispiel-titel" data-graph-deckt>
+        <h2 id="beispiel-titel" class="unsichtbar">So sieht eine Antwort aus</h2>
+        <div class="gespraech">
+          <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
+          <div class="ki">
+            <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
+            <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
+            <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
+              <li>Bindungstypen</li>
+              <li>Fremde-Situations-Test</li>
+              <li>Altklausur, Aufgabe 3</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fussnote">Beispiel mit ausgedachtem Inhalt. Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
+      </section>
+    </div>
 
     <section id="so-gehts" aria-labelledby="so-gehts-titel">
       <h2 id="so-gehts-titel">In drei Schritten</h2>
@@ -115,14 +118,15 @@
             <li><strong>Einrichten:</strong> Studiengang, Semester und Fächer anlegen</li>
             <li><strong>Einlesen:</strong> aus einer Quelle werden Wiki-Seiten mit Quellenangabe</li>
             <li><strong>Fragen:</strong> Antworten aus dem eigenen Wiki</li>
+            <li><strong>Lernen:</strong> Abfrage im Chat und Probeklausur im Stil deiner Altklausuren</li>
+            <li><strong>Alte KI-Chats:</strong> Uni-Wissen aus früheren Chats ins Wiki holen</li>
+            <li><strong>Wissenspakete:</strong> Pakete anderer Studierender holen, mit deinem Wiki abgleichen und mit Herkunft einarbeiten</li>
           </ul>
         </div>
         <div class="karte">
           <h3>In Arbeit oder geplant</h3>
           <ul class="liste kommt">
-            <li><strong>Lernen:</strong> Abfrage im Chat und Probeklausur im Stil deiner Altklausuren</li>
             <li><strong>Präsentation:</strong> PowerPoint aus den Inhalten deines Wikis</li>
-            <li><strong>Alte KI-Chats:</strong> Uni-Wissen aus früheren Chats ins Wiki holen</li>
             <li><strong>Stundenplan:</strong> Kurse und Termine aus der Uni-Seite lesen (dafür brauchst du Google Chrome am Laptop)</li>
           </ul>
         </div>
