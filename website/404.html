@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  Fehlerseite. Der Webserver liefert sie mit dem Status 404 unter jeder
+  Adresse aus, die es nicht gibt, auch unter tiefen Pfaden wie /a/b/c.
+  Deshalb beginnen hier alle Pfade mit einem Schrägstrich.
+  Mehr dazu in README.md in diesem Ordner.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>knowLinked: Seite nicht gefunden</title>
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/stil.css">
+  <script src="/graph.js" defer></script>
+</head>
+<body class="fehlerseite">
+  <canvas id="graph" class="graph" aria-hidden="true"></canvas>
+  <div class="schleier" aria-hidden="true"></div>
+
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="marke" href="/" aria-label="knowLinked, zur Startseite">know<span>Linked</span></a>
+  </header>
+
+  <main id="inhalt">
+    <section class="buehne" aria-labelledby="titel">
+      <p class="vorzeile">Fehler 404</p>
+      <h1 id="titel">Diese Seite gibt es nicht.</h1>
+      <p class="einstieg">Vielleicht ist die Adresse falsch geschrieben, oder die Seite ist umgezogen. Auf der Startseite findest du alles zu knowLinked.</p>
+
+      <div class="aktionen">
+        <a class="knopf" href="/">Zur Startseite</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <ul class="fusslinks">
+      <li><a href="https://btwob.solutions/impressum/">Impressum</a></li>
+      <li><a href="https://btwob.solutions/datenschutz/">Datenschutz</a></li>
+    </ul>
+    <p class="fussnote">Diese Seite setzt keine Cookies und lädt nichts von fremden Servern.</p>
+  </footer>
+</body>
+</html>

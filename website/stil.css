@@ -417,6 +417,15 @@ code { font-family: var(--mono); font-size: 0.92em; }
 }
 .fusslinks a { display: inline-block; padding-block: 0.6rem; }
 
+/* Fehlerseite (404.html): wenig Inhalt, der Fuß bleibt am unteren Rand */
+.fehlerseite {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.fehlerseite main { flex: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .knopf { transition: none; }
