@@ -7,7 +7,7 @@ Die Landingpage aus `website/` ist eine statische Seite ohne Build-Schritt, ihre
 | `docker-compose.yml` | Container `knowlinked` (nginx, Dateisystem nur lesbar) mit den Traefik-Labels |
 | `docker-compose.nebenadressen.yml` | Zusatz für Nebenadressen: dauerhafte Umleitung auf die Adresse der Seite |
 | `docker-compose.vorschau.yml` | Zusatz für den Vorschau-Modus: Kennwort (Basic Auth) und `noindex` |
-| `nginx.conf` | liefert `www/current` aus |
+| `nginx.conf` | liefert `www/current` aus, bei fehlenden Adressen die Fehlerseite `404.html` |
 | `.env.example` | Vorlage für die `.env` auf dem Server |
 | `einrichten.sh` | läuft auf dem Server: legt Ordner und `.env` an |
 | `deploy.sh` | läuft auf dem eigenen Rechner: veröffentlicht einen Git-Stand |
@@ -45,6 +45,15 @@ deploy/deploy.sh
 Veröffentlicht `website/` aus `origin/main`. Es zählt der Git-Stand, nicht der Arbeitsordner. Vorher ansehen, was passieren würde: `deploy/deploy.sh --dry-run`.
 
 Auf dem Server liegt jeder Stand in einem eigenen Ordner (`www/releases/<zeit>-<sha>/`), der Link `www/current` zeigt auf den aktuellen. nginx liefert den neuen Stand sofort aus, ohne Neustart. Die fünf neuesten Stände bleiben liegen.
+
+## Fehlerseite
+
+Ruft jemand eine Adresse auf, die es nicht gibt, liefert nginx `404.html` aus dem veröffentlichten Stand aus. Die Antwort trägt den Status 404 und bleibt unter der aufgerufenen Adresse, es gibt keine Umleitung. Dasselbe gilt für versteckte Dateien und für den direkten Aufruf von `/404.html`.
+
+- **Die Seite kommt aus `website/`** und wird mit jedem Stand veröffentlicht. Änderungen an ihrem Text brauchen nur `deploy/deploy.sh`.
+- **Die Regel dazu steht in `nginx.conf`.** Ändert sich diese Datei, braucht es `deploy/deploy.sh --stack`: Der Container wird neu erstellt, die Seite ist dabei einige Sekunden nicht erreichbar.
+- **Ein Stand ohne `404.html`** (der Platzhalter oder ein älterer Stand über `--ref`) zeigt die schlichte Fehlerseite von nginx. Der Status bleibt 404.
+- **Im Vorschau-Modus** fragt Traefik zuerst nach dem Kennwort. Ohne Kennwort antwortet auch eine fehlende Adresse mit 401.
 
 ## Zurück auf einen älteren Stand
 

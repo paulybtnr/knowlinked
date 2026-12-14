@@ -2,10 +2,10 @@ name: Deploy prüfen
 
 on:
   pull_request:
-    paths: ['deploy/**', '.github/workflows/deploy-pruefen.yml']
+    paths: ['deploy/**', 'website/**', '.github/workflows/deploy-pruefen.yml']
   push:
     branches: [main]
-    paths: ['deploy/**', '.github/workflows/deploy-pruefen.yml']
+    paths: ['deploy/**', 'website/**', '.github/workflows/deploy-pruefen.yml']
 
 permissions:
   contents: read
@@ -53,6 +53,19 @@ jobs:
         run: |
           if docker exec knowlinked wget -qO- http://127.0.0.1/.versteckt; then echo "Versteckte Datei wurde ausgeliefert."; exit 1; fi
           if docker exec knowlinked wget -qO- http://127.0.0.1/gibt-es-nicht; then echo "Erwartet war 404."; exit 1; fi
+      # Der Platzhalter bringt keine 404.html mit. nginx darf dann nicht in
+      # eine Schleife laufen (500), sondern zeigt seine eingebaute Fehlerseite.
+      # curl fragt den Container direkt über seine Adresse im Docker-Netz.
+      - name: Ohne Fehlerseite im Stand bleibt es bei der schlichten 404
+        run: |
+          ip="$(docker inspect knowlinked --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')"
+          for pfad in /gibt-es-nicht /a/b/c /.versteckt /404.html; do
+            code="$(curl -s -o "$RUNNER_TEMP/antwort" -w '%{http_code}' "http://$ip$pfad")"
+            if [ "$code" != "404" ]; then echo "$pfad: erwartet war 404, bekommen: $code"; exit 1; fi
+            if ! grep -q '404 Not Found' "$RUNNER_TEMP/antwort"; then
+              echo "$pfad: Das ist nicht die eingebaute Fehlerseite von nginx."; cat "$RUNNER_TEMP/antwort"; exit 1
+            fi
+          done
       - name: Neuer Stand ist ohne Neustart sichtbar
         working-directory: deploy
         run: |
@@ -60,6 +73,29 @@ jobs:
           echo "<h1>neu</h1>" > www/releases/neu/index.html
           ln -sfn releases/neu www/current
           docker exec knowlinked wget -qO- http://127.0.0.1/ | grep -q '<h1>neu</h1>'
+      - name: Mit Fehlerseite im Stand kommt sie mit Status 404
+        working-directory: deploy
+        run: |
+          mkdir -p www/releases/seite
+          cp -r ../website/. www/releases/seite/
+          echo "geheim" > www/releases/seite/.versteckt
+          ln -sfn releases/seite www/current
+          ip="$(docker inspect knowlinked --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')"
+          for pfad in /gibt-es-nicht '/a/b/c?x=1' /ordner/ /.versteckt /.git/config /.well-known/gibt-es-nicht /404.html; do
+            kopf="$(curl -s -D - -o "$RUNNER_TEMP/antwort" "http://$ip$pfad" | tr -d '\r')"
+            code="$(echo "$kopf" | head -n 1 | awk '{print $2}')"
+            if [ "$code" != "404" ]; then echo "$pfad: erwartet war 404, bekommen: $code"; exit 1; fi
+            if ! cmp "$RUNNER_TEMP/antwort" ../website/404.html; then echo "$pfad: Die Antwort ist nicht die Fehlerseite."; exit 1; fi
+            if echo "$kopf" | grep -qi '^location:'; then echo "$pfad: Umleitung statt Fehlerseite."; exit 1; fi
+            echo "$kopf" | grep -qi '^content-type: text/html'
+            echo "$kopf" | grep -qi '^cache-control: no-cache'
+          done
+          # Die Fehlerseite lädt alles mit Pfaden ab der Wurzel. Diese Dateien
+          # und die Startseite kommen weiter mit 200.
+          for pfad in / /stil.css /favicon.svg /graph.js; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "http://$ip$pfad")"
+            if [ "$code" != "200" ]; then echo "$pfad: erwartet war 200, bekommen: $code"; exit 1; fi
+          done
       - name: Öffentlicher Modus hat keine Kennwort-Middleware
         run: |
           kette="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.routers.knowlinked.middlewares"}}')"
@@ -127,6 +163,10 @@ jobs:
           cp -r platzhalter/. www/releases/test/
           ln -sfn releases/test www/current
           docker network create traefik-test
+          # Ein echter Hash für das Probe-Kennwort "geheim", damit die Prüfung
+          # weiter unten hinter das Kennwort kommt. In der .env steht jedes
+          # Dollarzeichen doppelt.
+          hash="$(openssl passwd -apr1 geheim)"
           {
             echo "SITE_HOST=knowlinked.example"
             echo "TRAEFIK_NETZ=traefik-test"
@@ -134,7 +174,7 @@ jobs:
             echo "TRAEFIK_MIDDLEWARES_SERVER=test@file"
             echo 'NEBENADRESSEN_REGEL=Host(`www.knowlinked.example`) || Host(`alt.knowlinked.example`)'
             echo "COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml:docker-compose.vorschau.yml"
-            echo 'BASICAUTH_USERS=test:$$2y$$05$$abcdefghijklmnopqrstuuZ5pQ0x1y2z3A4B5C6D7E8F9G0H1I2J3K'
+            echo "BASICAUTH_USERS=test:${hash//\$/\$\$}"
           } > .env
       - name: Traefik ${{ matrix.traefik }} mit einer Serverkette wie auf einem echten Server
         run: |
@@ -198,6 +238,27 @@ jobs:
         run: |
           code="$(curl -s -k -o /dev/null -w '%{http_code}' --resolve fremd.example:8443:127.0.0.1 https://fremd.example:8443/)"
           test "$code" = "404"
+      - name: Eine fehlende Adresse fragt im Vorschau-Modus erst nach dem Kennwort
+        run: |
+          code="$(curl -s -k -o /dev/null -w '%{http_code}' --resolve knowlinked.example:8443:127.0.0.1 https://knowlinked.example:8443/gibt-es-nicht)"
+          test "$code" = "401"
+      - name: Mit Kennwort kommt die Fehlerseite mit Status 404
+        working-directory: deploy
+        run: |
+          mkdir -p www/releases/seite
+          cp -r ../website/. www/releases/seite/
+          ln -sfn releases/seite www/current
+          for pfad in /gibt-es-nicht '/a/b/c?x=1'; do
+            kopf="$(curl -s -k -u test:geheim -D - -o "$RUNNER_TEMP/antwort" --resolve knowlinked.example:8443:127.0.0.1 "https://knowlinked.example:8443$pfad" | tr -d '\r')"
+            echo "$kopf"
+            code="$(echo "$kopf" | head -n 1 | awk '{print $2}')"
+            if [ "$code" != "404" ]; then echo "$pfad: erwartet war 404, bekommen: $code"; exit 1; fi
+            if ! cmp "$RUNNER_TEMP/antwort" ../website/404.html; then echo "$pfad: Die Antwort ist nicht die Fehlerseite."; exit 1; fi
+            if echo "$kopf" | grep -qi '^location:'; then echo "$pfad: Umleitung statt Fehlerseite."; exit 1; fi
+            echo "$kopf" | grep -qi '^x-robots-tag: noindex'
+          done
+          code="$(curl -s -k -u test:geheim -o /dev/null -w '%{http_code}' --resolve knowlinked.example:8443:127.0.0.1 https://knowlinked.example:8443/)"
+          test "$code" = "200"
       - name: Protokoll bei Fehler
         if: failure()
         run: |
