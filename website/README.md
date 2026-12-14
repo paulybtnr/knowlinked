@@ -7,7 +7,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `index.html` | Text und Aufbau der Seite |
 | `404.html` | Fehlerseite für Adressen, die es nicht gibt |
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
-| `graph.js` | der Wissensgraph im Hintergrund (Canvas) |
+| `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `seite.js` | Wahl zwischen Mac und Windows, Kopier-Knopf |
 | `favicon.svg` | Symbol für den Browser-Tab |
 
@@ -22,6 +22,15 @@ python3 -m http.server 8808
 Dann im Browser `http://localhost:8808` öffnen. Ein Doppelklick auf `index.html` reicht nicht in jedem Browser, weil die Seite Skripte und Stil nur von der eigenen Adresse zulässt.
 
 Die Fehlerseite steht unter `http://localhost:8808/404.html`. Dieser kleine Server zeigt sie nicht von selbst bei einer falschen Adresse; das macht erst der Webserver aus `deploy/`.
+
+## Wissensgraph
+
+Der Hintergrund ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen Arbeit führen könnte. Jeder Punkt ist ein Begriff aus dem Studium. Die Begriffe stehen in Gruppen (Theorien, Methoden, Recht, Sozialwirtschaft, Psychologie und Pädagogik, Gesprächsführung, Gesellschaft, Arbeitsfelder, Studium) am Anfang von `graph.js`. Punkte einer Gruppe liegen beieinander und verbinden sich bevorzugt untereinander. Es sind nur Fachwörter, keine Namen, nichts, das nach einem echten Fall klingt.
+
+- **Erstes Bild:** schon halb verbunden. Der Rest wächst in rund neun Sekunden dazu, danach steht das Bild.
+- **Mit Maus:** Die Maus schiebt Punkte in ihrer Nähe ein Stück mit, die Kanten folgen. Die nächsten Punkte am Zeiger zeigen ihren Begriff, als Wort oder als `[[Link]]`.
+- **Ohne Maus** (Handy, Tablet) und bei „Bewegung reduzieren“: Bis zu fünf Begriffe stehen von selbst, fest und ohne Bewegung.
+- **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Darunter gibt es keine freie Zone und keine festen Begriffe.
 
 ## Fehlerseite
 
@@ -58,7 +67,7 @@ Sie gelten für `index.html` und `404.html`.
 - Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
 - Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es.
-- Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild.
+- Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild ohne Mausreaktion.
 - Farben stehen als Variablen am Anfang von `stil.css`. Kein reines Weiß. Wer Farben ändert, prüft den Kontrast (mindestens 4,5 zu 1 für Text).
 
 ## Prüfung

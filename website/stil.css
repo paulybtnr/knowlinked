@@ -16,6 +16,11 @@
   --graph-punkt: rgba(231, 226, 215, 0.72);
   --graph-kante: rgba(231, 226, 215, 0.26);
   --graph-akzent: rgba(240, 184, 96, 0.95);
+  --graph-schrift: rgba(231, 226, 215, 0.88);
+  /* Halbe Breite des verschleierten Bands über der Textspalte (46 rem).
+     Außerhalb steht der Graph frei; graph.js liest den Wert und setzt die
+     festen Begriffe nur dorthin. */
+  --graph-frei: 26.5rem;
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -36,6 +41,7 @@
     --graph-punkt: rgba(36, 35, 43, 0.6);
     --graph-kante: rgba(36, 35, 43, 0.24);
     --graph-akzent: rgba(160, 90, 12, 0.95);
+    --graph-schrift: rgba(36, 35, 43, 0.84);
   }
 }
 
@@ -62,7 +68,9 @@ body {
 [data-stand="bald"] .nur-offen,
 [data-stand="offen"] .nur-bald { display: none !important; }
 
-/* Hintergrund: Graph und ein Schleier, der den Text lesbar hält */
+/* Hintergrund: Graph und ein Schleier, der den Text lesbar hält. Der
+   Schleier deckt nur die Textspalte, links und rechts davon steht der Graph
+   mit seinen Begriffen frei. */
 .graph {
   position: fixed;
   inset: 0;
@@ -79,15 +87,18 @@ body {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(var(--grund-rgb), 0) calc(50% - 40rem),
-    rgba(var(--grund-rgb), 0.84) calc(50% - 24rem),
+    rgba(var(--grund-rgb), 0) calc(50% - var(--graph-frei)),
+    rgba(var(--grund-rgb), 0.86) calc(50% - var(--graph-frei) + 3rem),
     rgba(var(--grund-rgb), 0.9) 50%,
-    rgba(var(--grund-rgb), 0.84) calc(50% + 24rem),
-    rgba(var(--grund-rgb), 0) calc(50% + 40rem)
+    rgba(var(--grund-rgb), 0.86) calc(50% + var(--graph-frei) - 3rem),
+    rgba(var(--grund-rgb), 0) calc(50% + var(--graph-frei))
   );
 }
 
+/* Schmal füllt der Text die ganze Breite, der Schleier liegt über allem und
+   es gibt keine freie Zone. */
 @media (max-width: 60rem) {
+  :root { --graph-frei: none; }
   .schleier { background: rgba(var(--grund-rgb), 0.8); }
 }
 
