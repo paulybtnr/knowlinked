@@ -6,7 +6,9 @@ Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder
 im PNG- oder ICO-Format und Schriften im WOFF2-Format werden nicht als Text
 gelesen, nur ihr Dateikopf, ihre Maße oder ihre Größe geprüft. url() im CSS
 darf nur auf Dateien in website/ zeigen. Die Zeilen fürs Terminal müssen
-denen in install/README.md gleichen.
+denen in install/README.md gleichen. Schriftgröße, Abstand und Radius kommen
+in stil.css nur aus den Variablen der Skalen (DESIGN.md), und die Zone des
+Graphen passt zu Textspalte und Rahmen.
 
 Die Fehlerseite (404.html) liefert der Webserver unter jeder Adresse aus, die
 es nicht gibt. Deshalb gelten für sie zusätzliche Regeln: noindex, kein
@@ -227,6 +229,40 @@ def pruefe_css(datei, inhalt):
             melde(f"{datei}: url() zeigt auf eine Datei, die es in website/ nicht gibt: {pfad}")
 
 
+# Eigenschaften, deren Werte aus den Skalen in stil.css kommen (DESIGN.md)
+SKALEN_EIGENSCHAFTEN = re.compile(
+    r"^(font-size|border-radius|gap|row-gap|column-gap|scroll-padding(-[a-z]+)*"
+    r"|margin(-[a-z]+)*|padding(-[a-z]+)*)$")
+FESTER_WERT = re.compile(r"(?<![\w-])\d*\.?\d+(rem|em|px)\b")
+
+
+def rem_wert(stil, name):
+    """Alle Werte einer Variablen in rem, etwa --spalte: 46rem."""
+    return [float(w) for w in re.findall(rf"{re.escape(name)}:\s*(-?\d*\.?\d+)rem\s*;", stil)]
+
+
+def pruefe_skalen(stil):
+    """Schriftgröße, Abstand und Radius nur über die Variablen der Skalen."""
+    ohne_kommentare = re.sub(r"/\*.*?\*/", "", stil, flags=re.DOTALL)
+    for eigenschaft, wert in re.findall(r"(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+);", ohne_kommentare):
+        if not SKALEN_EIGENSCHAFTEN.match(eigenschaft):
+            continue
+        rest = re.sub(r"var\(--[a-z0-9-]+\)", "", wert)
+        if FESTER_WERT.search(rest):
+            melde(f"stil.css: {eigenschaft}: {wert.strip()}, bitte eine Variable der Skala nehmen (DESIGN.md)")
+    # graph.js liest --graph-frei und --graph-versatz als Zahl, nicht als calc().
+    # Sie hängen an Textspalte und Rahmen und werden hier nachgerechnet.
+    spalte, rahmen = rem_wert(stil, "--spalte"), rem_wert(stil, "--rahmen")
+    frei, versatz = rem_wert(stil, "--graph-frei"), rem_wert(stil, "--graph-versatz")
+    if len(spalte) != 1 or len(rahmen) != 1:
+        melde("stil.css: --spalte und --rahmen brauchen je genau einen Wert in rem")
+        return
+    if frei != [spalte[0] / 2 + 3.5]:
+        melde(f"stil.css: --graph-frei muss --spalte / 2 + 3.5rem sein, also {spalte[0] / 2 + 3.5}rem")
+    if sorted(versatz) != sorted([0.0, (spalte[0] - rahmen[0]) / 2]):
+        melde(f"stil.css: --graph-versatz muss 0rem und breit (--spalte - --rahmen) / 2 sein, also {(spalte[0] - rahmen[0]) / 2}rem")
+
+
 def pruefe_fehlerseite():
     if not (ORDNER / FEHLERSEITE).is_file():
         melde(f"website/{FEHLERSEITE} fehlt, der Webserver zeigt dann seine eigene Fehlerseite")
@@ -282,6 +318,7 @@ def main():
     stil = (ORDNER / "stil.css").read_text(encoding="utf-8")
     if not re.search(r'\[data-stand="bald"\]\s+\.nur-offen\s*,\s*\[data-stand="offen"\]\s+\.nur-bald\s*\{\s*display:\s*none\s*!important;?\s*\}', stil):
         melde("stil.css: die Regel für den Schalter data-stand fehlt oder ist verändert")
+    pruefe_skalen(stil)
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")

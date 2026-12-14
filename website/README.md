@@ -37,7 +37,7 @@ Der Hintergrund ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen A
 - **Erstes Bild:** schon halb verbunden. Der Rest wächst in rund neun Sekunden dazu, danach steht das Bild.
 - **Mit Maus:** Die Maus schiebt Punkte in ihrer Nähe ein Stück mit, die Kanten folgen. Die nächsten Punkte am Zeiger zeigen ihren Begriff, als Wort oder als `[[Link]]`.
 - **Ohne Maus** (Handy, Tablet) und bei „Bewegung reduzieren“: Bis zu fünf Begriffe stehen von selbst, fest und ohne Bewegung.
-- **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Ab 68.75 rem steht die Textspalte links in einem 66 rem breiten Rahmen, rechts hat der Graph den meisten Platz; wie weit die Mitte der Spalte links der Fenstermitte liegt, steht als `--graph-versatz`. Wer Spaltenbreite oder Rahmen ändert, rechnet beide Werte neu.
+- **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Ab 68.75 rem steht die Textspalte links in einem 66 rem breiten Rahmen, rechts hat der Graph den meisten Platz; wie weit die Mitte der Spalte links der Fenstermitte liegt, steht als `--graph-versatz`. Spalte und Rahmen stehen als `--spalte` und `--rahmen`. `graph.js` rechnet kein `calc()`, deshalb stehen `--graph-frei` und `--graph-versatz` als Zahlen da; wer Spalte oder Rahmen ändert, rechnet beide neu. Die Prüfung im Repo rechnet nach.
 - **Band auf Handy und Tablet:** Unter 60 rem liegt der Schleier über allem, nur zwischen Marke und Überschrift bleibt ein Band frei (`--graph-band-oben` bis `--graph-band-unten`). Dort stehen die festen Begriffe. Der Schleier läuft hier mit der Seite und schiebt sich beim Scrollen über das Band.
 - **Was den Graphen verdeckt:** Elemente mit `data-graph-deckt` (die Navigation und die Beispiel-Antwort) liegen am Seitenanfang über der freien Zone. Dorthin setzt `graph.js` keine festen Begriffe.
 
@@ -93,7 +93,9 @@ Sie gelten für `index.html` und `404.html`.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
 - Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es.
 - Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild ohne Mausreaktion.
-- Farben stehen als Variablen am Anfang von `stil.css`. Kein reines Weiß. Wer Farben ändert, prüft den Kontrast (mindestens 4,5 zu 1 für Text).
+- Farben, Schriftgrößen, Abstände und Radien stehen als Variablen am Anfang von `stil.css`, beschrieben in [DESIGN.md](../DESIGN.md) im Wurzelordner. Andere Werte gibt es daneben nicht, die Prüfung meldet sie.
+- Der Akzent (Bernstein) steht nur für Quelle und Verknüpfung.
+- Kein reines Weiß. Wer Farben ändert, prüft den Kontrast (mindestens 4,5 zu 1 für Text).
 
 ## Prüfung
 
