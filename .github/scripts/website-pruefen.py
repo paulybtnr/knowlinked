@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Prüft die Landingpage in website/.
+"""Prüft die Landingpage und die Fehlerseite in website/.
 
-Die Seite darf nichts von fremden Servern laden, keine Cookies und keinen
+Die Seiten dürfen nichts von fremden Servern laden, keine Cookies und keinen
 Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Die Zeilen
 fürs Terminal müssen denen in install/README.md gleichen.
+
+Die Fehlerseite (404.html) liefert der Webserver unter jeder Adresse aus, die
+es nicht gibt. Deshalb gelten für sie zusätzliche Regeln: noindex, kein
+rel="canonical", alle Pfade ab der Wurzel, ein Link zur Startseite.
 
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
@@ -15,8 +19,10 @@ from urllib.parse import urlparse
 
 ORDNER = Path("website")
 ERLAUBTE_ZIELE = {"github.com", "btwob.solutions"}
-# Adresse der Seite, steht im Kopf als <link rel="canonical">
+# Adresse der Seite, steht im Kopf von index.html als <link rel="canonical">
 HAUPTADRESSE = "https://knowlinked.de/"
+STARTSEITE = "index.html"
+FEHLERSEITE = "404.html"
 # Attribute, über die der Browser von selbst etwas lädt oder abschickt
 LADEN = {
     ("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -35,8 +41,12 @@ def melde(text):
 
 
 class Seite(HTMLParser):
-    def __init__(self):
+    def __init__(self, name):
         super().__init__(convert_charrefs=True)
+        self.name = name
+        self.fehlerseite = name == FEHLERSEITE
+        self.robots = []
+        self.zur_startseite = False
         self.offen = []          # Stapel der offenen Elemente: (Name, Klassen)
         self.stand = None
         self.sprache = None
@@ -50,23 +60,25 @@ class Seite(HTMLParser):
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
         klassen = (a.get("class") or "").split()
-        zeile = self.getpos()[0]
+        zeile = f"{self.name}, Zeile {self.getpos()[0]}"
         if name == "html":
             self.stand = a.get("data-stand")
             self.sprache = a.get("lang")
         if name == "meta" and (a.get("http-equiv") or "").lower() == "content-security-policy":
             self.csp = a.get("content") or ""
+        if name == "meta" and (a.get("name") or "").lower() == "robots":
+            self.robots.append((a.get("content") or "").lower())
         if name == "style":
-            melde(f"Zeile {zeile}: <style> im Dokument, CSS gehört in stil.css")
+            melde(f"{zeile}: <style> im Dokument, CSS gehört in stil.css")
         if "style" in a:
-            melde(f"Zeile {zeile}: style-Attribut an <{name}>, die Content-Security-Policy sperrt es")
+            melde(f"{zeile}: style-Attribut an <{name}>, die Content-Security-Policy sperrt es")
         for attr in a:
             if attr.startswith("on"):
-                melde(f"Zeile {zeile}: Ereignis-Attribut {attr} an <{name}>")
+                melde(f"{zeile}: Ereignis-Attribut {attr} an <{name}>")
         if name == "script":
             self.im_script = True
             if not a.get("src"):
-                melde(f"Zeile {zeile}: <script> ohne src, Skripte gehören in eigene Dateien")
+                melde(f"{zeile}: <script> ohne src, Skripte gehören in eigene Dateien")
         # rel="canonical" nennt nur die Adresse der Seite, der Browser lädt dort nichts.
         kanonisch = name == "link" and (a.get("rel") or "").lower() == "canonical"
         if kanonisch:
@@ -74,26 +86,36 @@ class Seite(HTMLParser):
         for attr, wert in a.items():
             if (name, attr) in LADEN and wert is not None and not kanonisch:
                 if re.match(r"^\s*([a-zA-Z][a-zA-Z0-9+.-]*:|//)", wert):
-                    melde(f"Zeile {zeile}: <{name} {attr}> lädt von außerhalb: {wert}")
-                elif attr in ("src", "href") and not (ORDNER / wert.split("?")[0].split("#")[0]).is_file():
-                    melde(f"Zeile {zeile}: <{name} {attr}> zeigt auf eine Datei, die fehlt: {wert}")
+                    melde(f"{zeile}: <{name} {attr}> lädt von außerhalb: {wert}")
+                elif self.fehlerseite and not wert.startswith("/"):
+                    melde(f"{zeile}: <{name} {attr}> braucht auf der Fehlerseite einen Pfad ab der Wurzel (/{wert}), "
+                          "sonst lädt die Datei unter tiefen Adressen nicht")
+                elif attr in ("src", "href") and not (ORDNER / wert.split("?")[0].split("#")[0].lstrip("/" if self.fehlerseite else "")).is_file():
+                    melde(f"{zeile}: <{name} {attr}> zeigt auf eine Datei, die fehlt: {wert}")
         if name == "a":
             ziel = a.get("href") or ""
-            if not ziel.startswith("#"):
+            if ziel == "/":
+                self.zur_startseite = True
+            # "/" ist die Startseite. Nur die Fehlerseite verlinkt so, denn sie
+            # erscheint unter beliebigen Adressen.
+            intern = ziel.startswith("#") or (self.fehlerseite and ziel == "/")
+            if not intern:
                 teile = urlparse(ziel)
                 if teile.scheme != "https":
-                    melde(f"Zeile {zeile}: Link ohne https: {ziel}")
+                    melde(f"{zeile}: Link ohne https: {ziel}")
                 elif teile.hostname not in ERLAUBTE_ZIELE:
-                    melde(f"Zeile {zeile}: Link auf eine Adresse, die nicht auf der Liste steht: {ziel}")
+                    melde(f"{zeile}: Link auf eine Adresse, die nicht auf der Liste steht: {ziel}")
+                elif teile.hostname == "github.com" and self.fehlerseite:
+                    melde(f"{zeile}: Link auf GitHub auf der Fehlerseite, sie hat keinen Schalter data-stand: {ziel}")
                 elif teile.hostname == "github.com":
                     umgebung = [k for _, ks in self.offen for k in ks] + klassen
                     if "nur-offen" not in umgebung:
-                        melde(f"Zeile {zeile}: Link auf GitHub außerhalb von .nur-offen: {ziel}")
+                        melde(f"{zeile}: Link auf GitHub außerhalb von .nur-offen: {ziel}")
         if a.get("id") in ("zeile-mac", "zeile-windows"):
             self.zeilen_ids.add(a["id"])
             umgebung = [k for _, ks in self.offen for k in ks] + klassen
             if "nur-offen" not in umgebung:
-                melde(f"Zeile {zeile}: #{a['id']} steht außerhalb von .nur-offen")
+                melde(f"{zeile}: #{a['id']} steht außerhalb von .nur-offen")
         if name not in OHNE_ENDE:
             self.offen.append((name, klassen))
 
@@ -104,42 +126,70 @@ class Seite(HTMLParser):
             if self.offen[i][0] == name:
                 del self.offen[i:]
                 return
-        melde(f"Zeile {self.getpos()[0]}: </{name}> ohne öffnendes Element")
+        melde(f"{self.name}, Zeile {self.getpos()[0]}: </{name}> ohne öffnendes Element")
 
     def handle_data(self, daten):
         if self.im_script and daten.strip():
-            melde(f"Zeile {self.getpos()[0]}: Skript im Dokument")
+            melde(f"{self.name}, Zeile {self.getpos()[0]}: Skript im Dokument")
         self.text.append(daten)
         if not any("nur-offen" in ks for _, ks in self.offen):
             self.text_aussen.append(daten)
 
 
-def main():
-    index = ORDNER / "index.html"
-    if not index.is_file():
-        print("website/index.html fehlt")
-        return 1
-    html = index.read_text(encoding="utf-8")
-    seite = Seite()
-    seite.feed(html)
+def lies_seite(name):
+    """Liest eine HTML-Datei aus website/ und prüft, was für jede Seite gilt."""
+    seite = Seite(name)
+    seite.feed((ORDNER / name).read_text(encoding="utf-8"))
     seite.close()
     if seite.offen:
-        melde("Nicht geschlossene Elemente: " + ", ".join(n for n, _ in seite.offen))
-
+        melde(f"{name}: nicht geschlossene Elemente: " + ", ".join(n for n, _ in seite.offen))
     if seite.sprache != "de":
-        melde('<html> braucht lang="de"')
-    if seite.stand not in ("bald", "offen"):
-        melde('<html> braucht data-stand="bald" oder data-stand="offen"')
-    if seite.kanonisch != [HAUPTADRESSE]:
-        melde(f'Im Kopf fehlt genau ein <link rel="canonical" href="{HAUPTADRESSE}">')
+        melde(f'{name}: <html> braucht lang="de"')
     if seite.csp is None:
-        melde("Content-Security-Policy fehlt im Kopf")
+        melde(f"{name}: Content-Security-Policy fehlt im Kopf")
     else:
         for teil in ("default-src 'none'", "script-src 'self'", "style-src 'self'"):
             if teil not in seite.csp:
-                melde(f"Content-Security-Policy ohne {teil}")
+                melde(f"{name}: Content-Security-Policy ohne {teil}")
         if "unsafe" in seite.csp or "http" in seite.csp or "*" in seite.csp:
-            melde("Content-Security-Policy ist aufgeweicht")
+            melde(f"{name}: Content-Security-Policy ist aufgeweicht")
+    return seite
+
+
+def pruefe_fehlerseite():
+    if not (ORDNER / FEHLERSEITE).is_file():
+        melde(f"website/{FEHLERSEITE} fehlt, der Webserver zeigt dann seine eigene Fehlerseite")
+        return
+    seite = lies_seite(FEHLERSEITE)
+    # Die Seite erscheint unter beliebigen Adressen. Sie gehört in keinen
+    # Suchindex und darf sich nicht als die Startseite ausgeben.
+    if not any("noindex" in wert for wert in seite.robots):
+        melde(f'{FEHLERSEITE}: <meta name="robots" content="noindex"> fehlt im Kopf')
+    if seite.kanonisch:
+        melde(f'{FEHLERSEITE}: <link rel="canonical"> gehört nicht auf die Fehlerseite')
+    if not seite.zur_startseite:
+        melde(f'{FEHLERSEITE}: ein Link zur Startseite fehlt (<a href="/">)')
+    if seite.stand is not None:
+        melde(f"{FEHLERSEITE}: data-stand gehört nur an die Startseite")
+    if seite.zeilen_ids or "raw.githubusercontent.com" in "".join(seite.text):
+        melde(f"{FEHLERSEITE}: Zeilen fürs Terminal gehören nur auf die Startseite")
+
+
+def main():
+    if not (ORDNER / STARTSEITE).is_file():
+        print(f"website/{STARTSEITE} fehlt")
+        return 1
+    seite = lies_seite(STARTSEITE)
+
+    if seite.stand not in ("bald", "offen"):
+        melde('index.html: <html> braucht data-stand="bald" oder data-stand="offen"')
+    if seite.kanonisch != [HAUPTADRESSE]:
+        melde(f'index.html: im Kopf fehlt genau ein <link rel="canonical" href="{HAUPTADRESSE}">')
+
+    pruefe_fehlerseite()
+    for datei in sorted(ORDNER.rglob("*.html")):
+        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE):
+            melde(f"{datei}: diese HTML-Datei kennt die Prüfung nicht, bitte website-pruefen.py erweitern")
 
     # Die Zeilen fürs Terminal stehen genau so in der Anleitung
     text = "".join(seite.text)

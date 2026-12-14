@@ -1,10 +1,11 @@
 # Website
 
-Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, dazu eine Fehlerseite für Adressen, die es nicht gibt. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Text und Aufbau der Seite |
+| `404.html` | Fehlerseite für Adressen, die es nicht gibt |
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas) |
 | `seite.js` | Wahl zwischen Mac und Windows, Kopier-Knopf |
@@ -19,6 +20,18 @@ python3 -m http.server 8808
 ```
 
 Dann im Browser `http://localhost:8808` öffnen. Ein Doppelklick auf `index.html` reicht nicht in jedem Browser, weil die Seite Skripte und Stil nur von der eigenen Adresse zulässt.
+
+Die Fehlerseite steht unter `http://localhost:8808/404.html`. Dieser kleine Server zeigt sie nicht von selbst bei einer falschen Adresse; das macht erst der Webserver aus `deploy/`.
+
+## Fehlerseite
+
+`404.html` erscheint, wenn jemand eine Adresse aufruft, die es nicht gibt. Der Webserver liefert sie mit dem Status 404 unter genau dieser Adresse aus, ohne Umleitung. Daraus folgen drei Regeln:
+
+- **Alle Pfade beginnen mit einem Schrägstrich** (`/stil.css`, `/favicon.svg`, `/graph.js`, Link `/`). Unter einer Adresse wie `/a/b/c` würde `stil.css` sonst in `/a/b/` gesucht.
+- **`noindex` und kein `rel="canonical"`.** Die Seite gehört in keinen Suchindex und gibt sich nicht als die Startseite aus.
+- **Kein Schalter `data-stand`,** deshalb auch kein Link auf GitHub.
+
+Die Seite nutzt `stil.css` und den Graphen der Landingpage mit. Die Prüfung im Repo kennt diese Regeln.
 
 ## Stand umschalten
 
@@ -35,11 +48,14 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.
 - **Adresse der Seite:** Sie steht im Kopf von `index.html` als `<link rel="canonical">`. Ändert sich die Adresse, ändern sich diese Zeile, `HAUPTADRESSE` in `.github/scripts/website-pruefen.py` und die Vorgaben in `deploy/`.
-- **Impressum und Datenschutz:** Die Links im Fuß zeigen auf die Seiten von btwob.solutions. Die Seite läuft inzwischen unter eigener Adresse; vor dem öffentlichen Start prüfen, ob die Texte dort `knowlinked.de` nennen.
+- **Neue Dateien:** Lädt `404.html` eine weitere Datei, liegt sie in diesem Ordner und wird mit Pfad ab der Wurzel eingebunden. Eine weitere HTML-Seite braucht eigene Regeln in `.github/scripts/website-pruefen.py`.
+- **Impressum und Datenschutz:** Die Links im Fuß beider Seiten zeigen auf die Seiten von btwob.solutions. Die Seite läuft inzwischen unter eigener Adresse; vor dem öffentlichen Start prüfen, ob die Texte dort `knowlinked.de` nennen.
 
 ## Regeln für diese Seite
 
-- Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler. Die Content-Security-Policy im Kopf von `index.html` erzwingt das im Browser.
+Sie gelten für `index.html` und `404.html`.
+
+- Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
 - Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es.
 - Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild.
