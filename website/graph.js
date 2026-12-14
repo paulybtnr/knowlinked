@@ -105,11 +105,13 @@
   let pulsUhr = 0;
   let frei = Infinity;       // halbe Breite des verschleierten Bands, Infinity: keine freie Zone
   let fest = [];             // Punkte mit festem Begriff
+  let festGeprueft = false;  // nach dem Ausschwingen noch einmal geprüft?
   let maus = null;           // { x, y } am Fenster, null ohne Maus
   let mausDx = 0;
   let mausDy = 0;
   let farben = {
-    punkt: '#999', kante: '#555', akzent: '#f0b860', schrift: '#ccc', grund: '#15161c'
+    punkt: '#999', kante: '#555', akzent: '#f0b860', schrift: '#ccc', link: '#f0b860',
+    grund: '#15161c'
   };
   let schriftart = '500 12.5px sans-serif';
 
@@ -123,6 +125,8 @@
       kante: lies('--graph-kante', farben.kante),
       akzent: lies('--graph-akzent', farben.akzent),
       schrift: lies('--graph-schrift', farben.schrift),
+      // Links in der Akzentfarbe für Text, sie ist auf Lesbarkeit geprüft
+      link: lies('--akzent', farben.link),
       grund: lies('--grund', farben.grund)
     };
     schriftart = '500 12.5px ' + lies('--schrift', 'sans-serif');
@@ -440,7 +444,10 @@
 
   // Feste Begriffe ohne Maus: gut vernetzte Punkte in der freien Zone,
   // möglichst aus verschiedenen Gruppen, ohne Überlappung.
-  function festeWaehlen() {
+  // behalten: die bisherigen festen Begriffe bleiben, solange sie noch
+  // passen (nach dem Ausschwingen kann einer aus der Zone gerutscht sein)
+  function festeWaehlen(behalten) {
+    const vorher = behalten ? fest : [];
     fest = [];
     if (frei === Infinity) { return; }
     const kandidaten = [];
@@ -449,7 +456,8 @@
       const ort = schildOrt(p, p.x, p.y);
       if (ort.y0 < 6 || ort.y1 > hoehe - 6) { continue; }
       if (!imFreien(Math.min(ort.x0, p.x - p.radius), Math.max(ort.x1, p.x + p.radius))) { continue; }
-      kandidaten.push({ i: i, ort: ort, wert: p.grad + Math.random() });
+      const bonus = vorher.indexOf(i) !== -1 ? 1000 : 0;
+      kandidaten.push({ i: i, ort: ort, wert: p.grad + Math.random() + bonus });
     }
     kandidaten.sort(function (a, b) { return b.wert - a.wert; });
     const gruppen = {};
@@ -582,7 +590,7 @@
       ctx.globalAlpha = p.schild * p.alter;
       ctx.strokeStyle = farben.grund;
       ctx.strokeText(p.text, ort.x0, py[i]);
-      ctx.fillStyle = p.link ? farben.akzent : farben.schrift;
+      ctx.fillStyle = p.link ? farben.link : farben.schrift;
       ctx.fillText(p.text, ort.x0, py[i]);
     }
     ctx.globalAlpha = 1;
@@ -610,7 +618,7 @@
     } else {
       if (!fertigSeit) {
         fertigSeit = zeit;
-        festeWaehlen();
+        festeWaehlen(false);
       }
       if (zeit >= naechsterPuls) {
         puls();
@@ -628,10 +636,18 @@
     altern(schrittweite);
     zeichnen(zeit, atmen);
 
+    if (atmen === 0 && waerme === 0 && !festGeprueft) {
+      festGeprueft = true;
+      festeWaehlen(true);
+      schilderZielen();
+    }
+
     if (atmen === 0 && waerme === 0 && !inBewegung()) {
-      // Ruhe: Schleife beenden, den nächsten Puls über eine Uhr anstoßen
-      anhalten();
+      // Ruhe: Schleife beenden, den nächsten Puls über eine Uhr anstoßen;
+      // eine schon gestellte Uhr bleibt stehen
+      if (bildId) { cancelAnimationFrame(bildId); bildId = 0; }
       naechsterPuls = Infinity;
+      if (pulsUhr) { return; }
       pulsUhr = setTimeout(function () {
         pulsUhr = 0;
         if (document.hidden || ruhig.matches) { return; }
@@ -671,6 +687,7 @@
     punkte = [];
     kanten = [];
     fest = [];
+    festGeprueft = false;
     waerme = 0;
     fertigSeit = 0;
     mausDx = 0;
@@ -688,7 +705,7 @@
       waerme = 0;
       altern(100000);
       for (let i = 0; i < 60; i++) { altern(16); }
-      festeWaehlen();
+      festeWaehlen(false);
       schilderZielen();
       for (let i = 0; i < punkte.length; i++) { punkte[i].schild = punkte[i].schildZiel; }
       zeichnen(0, 0);
@@ -717,18 +734,46 @@
 
   // Die Maus: am Fenster gelesen, weil das Canvas keine Ereignisse annimmt.
   // Finger und Stift zählen nicht, dort bleiben die festen Begriffe.
+  // Steht das Bild, läuft die Schleife nur an, wenn die Maus Punkten nahe
+  // kommt oder gerade Begriffe zu sehen sind.
+  function nahe(x, y) {
+    const r = Math.max(MAUS_RADIUS, SCHILD_RADIUS) + VERSATZ_MAX;
+    for (let i = 0; i < punkte.length; i++) {
+      const p = punkte[i];
+      const dx = p.x + p.ox - x;
+      const dy = p.y + p.oy - y;
+      if (dx * dx + dy * dy < r * r) { return true; }
+    }
+    return false;
+  }
+
+  function beschriftet() {
+    for (let i = 0; i < punkte.length; i++) {
+      if (punkte[i].schild > 0) { return true; }
+    }
+    return false;
+  }
+
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' || ruhig.matches) { return; }
-    if (maus) {
-      mausDx += e.clientX - maus.x;
-      mausDy += e.clientY - maus.y;
+    const alt = maus;
+    if (alt) {
+      mausDx += e.clientX - alt.x;
+      mausDy += e.clientY - alt.y;
     }
     maus = { x: e.clientX, y: e.clientY };
-    weiter();
+    if (bildId) { return; }
+    if (nahe(maus.x, maus.y) || (alt && nahe(alt.x, alt.y)) || beschriftet()) {
+      weiter();
+    } else {
+      mausDx = 0;
+      mausDy = 0;
+    }
   }, { passive: true });
 
-  document.documentElement.addEventListener('mouseleave', function () {
-    if (!maus) { return; }
+  // Maus verlässt das Fenster: relatedTarget ist dann leer
+  document.addEventListener('mouseout', function (e) {
+    if (e.relatedTarget || !maus) { return; }
     maus = null;
     mausDx = 0;
     mausDy = 0;
@@ -759,7 +804,7 @@
         p.y *= fy; p.hy *= fy;
       }
       if (fertigSeit || ruhig.matches) {
-        festeWaehlen();
+        festeWaehlen(false);
         schilderZielen();
         if (ruhig.matches) {
           for (let i = 0; i < punkte.length; i++) { punkte[i].schild = punkte[i].schildZiel; }
