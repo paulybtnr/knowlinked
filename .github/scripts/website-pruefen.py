@@ -2,7 +2,9 @@
 """Prüft die Landingpage und die Fehlerseite in website/.
 
 Die Seiten dürfen nichts von fremden Servern laden, keine Cookies und keinen
-Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Die Zeilen
+Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder
+im PNG- oder ICO-Format werden nicht als Text gelesen, nur ihr Dateikopf
+und ihre Maße geprüft. Die Zeilen
 fürs Terminal müssen denen in install/README.md gleichen.
 
 Die Fehlerseite (404.html) liefert der Webserver unter jeder Adresse aus, die
@@ -30,6 +32,10 @@ LADEN = {
     ("video", "poster"), ("audio", "src"), ("object", "data"), ("embed", "src"),
     ("form", "action"), ("track", "src"), ("use", "href"),
 }
+# Bilder, die keine Textdateien sind: Endung und die ersten Bytes der Datei
+BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00"}
+# Feste Maße einzelner Bilder (Breite, Höhe)
+MASSE = {"apple-touch-icon.png": (180, 180), "link-vorschau.png": (1200, 630)}
 OHNE_ENDE = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
              "meta", "source", "track", "wbr"}
 
@@ -52,6 +58,7 @@ class Seite(HTMLParser):
         self.sprache = None
         self.csp = None
         self.kanonisch = []
+        self.vorschaubild = []
         self.text = []
         self.im_script = False
         self.zeilen_ids = set()
@@ -66,6 +73,8 @@ class Seite(HTMLParser):
             self.sprache = a.get("lang")
         if name == "meta" and (a.get("http-equiv") or "").lower() == "content-security-policy":
             self.csp = a.get("content") or ""
+        if name == "meta" and (a.get("property") or "").lower() == "og:image":
+            self.vorschaubild.append(a.get("content") or "")
         if name == "meta" and (a.get("name") or "").lower() == "robots":
             self.robots.append((a.get("content") or "").lower())
         if name == "style":
@@ -92,6 +101,18 @@ class Seite(HTMLParser):
                           "sonst lädt die Datei unter tiefen Adressen nicht")
                 elif attr in ("src", "href") and not (ORDNER / wert.split("?")[0].split("#")[0].lstrip("/" if self.fehlerseite else "")).is_file():
                     melde(f"{zeile}: <{name} {attr}> zeigt auf eine Datei, die fehlt: {wert}")
+                elif attr == "srcset":
+                    # Jeder Eintrag einzeln: Adresse, Pfad ab der Wurzel, Datei vorhanden
+                    for teil in wert.split(","):
+                        pfad = teil.strip().split(" ")[0]
+                        if not pfad:
+                            continue
+                        if re.match(r"^\s*([a-zA-Z][a-zA-Z0-9+.-]*:|//)", pfad):
+                            melde(f"{zeile}: <{name} srcset> lädt von außerhalb: {pfad}")
+                        elif self.fehlerseite and not pfad.startswith("/"):
+                            melde(f"{zeile}: <{name} srcset> braucht auf der Fehlerseite einen Pfad ab der Wurzel (/{pfad})")
+                        elif not (ORDNER / pfad.lstrip("/" if self.fehlerseite else "")).is_file():
+                            melde(f"{zeile}: <{name} srcset> zeigt auf eine Datei, die fehlt: {pfad}")
         if name == "a":
             ziel = a.get("href") or ""
             if ziel == "/":
@@ -185,6 +206,12 @@ def main():
         melde('index.html: <html> braucht data-stand="bald" oder data-stand="offen"')
     if seite.kanonisch != [HAUPTADRESSE]:
         melde(f'index.html: im Kopf fehlt genau ein <link rel="canonical" href="{HAUPTADRESSE}">')
+    # Messenger laden das Vorschaubild nur über die volle Adresse
+    if len(seite.vorschaubild) != 1:
+        melde('index.html: im Kopf fehlt genau ein <meta property="og:image">')
+    for bild in seite.vorschaubild:
+        if not bild.startswith(HAUPTADRESSE) or not (ORDNER / bild[len(HAUPTADRESSE):]).is_file():
+            melde(f"index.html: og:image braucht die volle Adresse einer Datei in website/: {bild}")
 
     pruefe_fehlerseite()
     for datei in sorted(ORDNER.rglob("*.html")):
@@ -211,6 +238,16 @@ def main():
 
     for datei in sorted(ORDNER.rglob("*")):
         if not datei.is_file():
+            continue
+        if datei.suffix in BINAER:
+            # Bilder nicht als Text lesen, nur Kopf und Maße prüfen
+            kopf = datei.read_bytes()[:24]
+            if not kopf.startswith(BINAER[datei.suffix]):
+                melde(f"{datei}: Inhalt passt nicht zur Endung {datei.suffix}")
+            elif datei.name in MASSE and datei.suffix == ".png":
+                masse = (int.from_bytes(kopf[16:20], "big"), int.from_bytes(kopf[20:24], "big"))
+                if masse != MASSE[datei.name]:
+                    melde(f"{datei}: {masse[0]} x {masse[1]} px, erwartet {MASSE[datei.name][0]} x {MASSE[datei.name][1]} px")
             continue
         if datei.suffix not in (".html", ".css", ".js", ".svg", ".md", ".txt", ".json", ".webmanifest"):
             melde(f"{datei}: Dateiart nicht vorgesehen")
