@@ -77,7 +77,7 @@ Ablage:
 
 ## Abläufe
 
-Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie über das Plugin als `/uni:name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen` und `frage` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
+Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie über das Plugin als `/uni:name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen`, `frage`, `lernen` und `klausur` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
 
 ### Einrichten (`start`)
 
@@ -105,14 +105,14 @@ Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle ins
 
 ### Lernen (`lernen`)
 
-1. Stelle Fragen aus dem Stoff eines Fachs oder Themas, eine nach der anderen. Mische Wissens-, Verständnis- und Anwendungsfragen.
+1. Stelle Fragen aus dem Stoff eines Fachs oder Themas, eine nach der anderen. Gefragt wird nur, was im Wiki steht. Mische Wissens-, Verständnis- und Anwendungsfragen.
 2. Gib nach jeder Antwort sofort Rückmeldung: richtig, teilweise oder falsch, mit der richtigen Antwort und dem Link zur Wiki-Seite.
-3. Führe pro Fach die Notiz `Wiki/Lernen/Lernstand <Fach>.md` (Vorlage `Lernstand`): Thema, Datum, wie oft gefragt, wie oft richtig. Themen mit niedriger Quote fragst du bevorzugt.
-4. Sei ehrlich. Eine halb richtige Antwort ist nicht richtig.
+3. Führe pro Fach die Notiz `Wiki/Lernen/Lernstand <Fach>.md` (Vorlage `Lernstand`): Thema, Datum, wie oft gefragt, wie oft richtig. Die Trefferquote ist „richtig“ geteilt durch „gefragt“; Themen mit niedriger Quote fragst du bevorzugt.
+4. Sei ehrlich. Eine halb richtige Antwort ist nicht richtig und zählt im Lernstand nicht als richtig.
 
 ### Karteikarten
 
-Karteikarten stehen in `Wiki/Lernen/Karteikarten <Fach>.md` im Format des Obsidian-Plugins Spaced Repetition, damit sie auch ohne KI wiederholbar sind:
+Karteikarten entstehen im Ablauf `lernen`, auf Wunsch. Sie stehen in `Wiki/Lernen/Karteikarten <Fach>.md` im Format des Obsidian-Plugins Spaced Repetition, damit sie auch ohne KI wiederholbar sind:
 
 ```markdown
 Was misst die Reliabilität?::Wie zuverlässig ein Verfahren bei Wiederholung dasselbe Ergebnis liefert. (Quelle: [[Methoden 1 Skript.pdf]], S. 34)
@@ -120,9 +120,14 @@ Was misst die Reliabilität?::Wie zuverlässig ein Verfahren bei Wiederholung da
 
 Eine Karte pro Zeile, Frage und Antwort durch `::` getrennt, der Beleg steht am Ende der Antwort. Die Notiz trägt im Kopf den Tag `flashcards` (Vorlage `Karteikarten`), daran erkennt das Plugin sie in der Standardeinstellung.
 
+Das Plugin schreibt seinen Wiederholungsstand als eigene Zeile unter die Karte (`<!--SR:…-->`). Diese Zeilen änderst und löschst du nicht, und bestehende Karten formulierst du nicht ohne Ja um. In Karten kommt `::` nur einmal als Trenner vor; `==Hervorhebung==` verwendest du in dieser Notiz nicht, weil das Plugin daraus Lückentext-Karten macht.
+
 ### Probeklausur (`klausur`)
 
-Aufbau, Fragetypen, Punkte und Zeit richten sich nach den Altklausuren in `Quellen/`. Gibt es keine, fragst du nach der Prüfungsform. Die Klausur und ihre Auswertung liegen in `03-Klausuren/`. Schwache Themen trägst du im Lernstand nach.
+1. Aufbau, Fragetypen, Punkte und Zeit richten sich nach den Altklausuren in `Quellen/`. Gibt es keine, fragst du nach der Prüfungsform.
+2. Die Aufgaben sind neu formuliert und lassen sich aus dem Wiki mit Beleg lösen. Prüft die Altklausur ein Thema, das im Wiki fehlt, nennst du die Lücke, statt eine Aufgabe dazu zu erfinden.
+3. Jede Probeklausur ist eine Notiz in `03-Klausuren/<Fach>/` (Vorlage `Probeklausur`), zunächst ohne Lösungen. Die Auswertung kommt ans Ende derselben Notiz: Punkte je Aufgabe, erwartete Antwort mit Beleg, Themen zum Wiederholen. Eine Note nennst du nur, wenn ein Notenschlüssel vorliegt.
+4. Die Ergebnisse trägst du je Thema im Lernstand nach.
 
 ### Eingang sortieren
 
@@ -146,7 +151,7 @@ Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Reparie
 ## Index und Log
 
 - **`Wiki/index.md`** ist das Inhaltsverzeichnis: alle Wiki-Seiten nach Fach gruppiert, je eine Zeile mit Link und einem halben Satz. Du hältst es bei jeder neuen oder umbenannten Seite aktuell. Du liest es zuerst, wenn du etwas suchst.
-- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check), welche Seiten betroffen sind.
+- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check, Lernstand oder Karteikarten angelegt, Probeklausur ausgewertet), welche Seiten betroffen sind.
 
 ## Datenschutz
 
