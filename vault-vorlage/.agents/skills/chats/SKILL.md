@@ -36,9 +36,9 @@ Außerdem:
 
 Ein Export enthält alle Chats, auch private (Gesundheit, Beziehungen, Bewerbungen, Geld, Familie). Die Person entscheidet, was ins Wiki kommt, du nicht.
 
-- **Zum Sichten liest du so wenig wie möglich:** Kopf, Titel und den Anfang des Chats, bis klar ist, ob er mit dem Studium zu tun hat, meist die erste Nachricht der Person und den Anfang der ersten Antwort. Vollständig liest du nur Chats, die die Person ausgewählt hat.
+- **Zum Sichten liest du so wenig wie möglich:** Kopf, Titel und den Anfang des Chats, bis klar ist, ob er mit dem Studium zu tun hat, meist die erste Nachricht der Person und den Anfang der ersten Antwort. Je Chat sind das höchstens die ersten rund 25 Zeilen, nie die ganze Datei; mehr liest du nur, wenn der Bezug danach noch unklar ist. Vollständig liest du nur Chats, die die Person ausgewählt hat.
 - Chats ohne Uni-Bezug nennst du nur als Zahl. Titel zeigst du nur, wenn die Person danach fragt. Du fasst sie nicht zusammen und zitierst nicht daraus.
-- Steht in einem ausgewählten Chat neben dem Studium auch Privates, übernimmst du nur das Fachliche.
+- Steht in einem ausgewählten Chat neben dem Studium auch Privates, übernimmst du nur das Fachliche. Verrät schon der Titel des Chats Privates („Lernplan und Wohnungssuche“), nimmst du für die Zusammenfassung, den Index, das Log und `Chats.md` einen neutralen Titel („Lernplan Statistik 1“); hinter dem Strich im Link auf die Chat-Notiz steht dann ebenfalls der neutrale Titel.
 - Persönliche Daten anderer Menschen (Mitstudierende, Klientinnen und Klienten, Kinder, Lehrende in privatem Zusammenhang) übernimmst du nicht; brauchst du sie für das Verständnis, schlägst du ein Kürzel vor („Person A, 9 Jahre“).
 - Zugangsdaten, Passwörter, Token, Matrikelnummern und Adressen übernimmst du nie. Findest du welche in einem Chat, sagst du das, damit die Person die Chat-Notiz selbst bereinigen kann.
 - In `Chats.md`, im Index und im Log stehen nur übernommene Chats, nie Titel ausgelassener Chats.
@@ -158,7 +158,7 @@ Für jeden ausgewählten Chat:
 
 **Zum Schluss:**
 
-1. Neue Seiten untereinander und mit der Fach-Notiz verlinken, in `Wiki/index.md` unter dem Fach eintragen (mit dem Zusatz „aus Chat“).
+1. Neue Seiten untereinander verlinken und von ihnen auf die Fach-Notiz (die Fach-Notiz selbst änderst du nicht), in `Wiki/index.md` unter dem Fach eintragen (mit dem Zusatz „aus Chat“).
 2. Oben in `Wiki/log.md`: Datum, „Chats übernommen“, Zahl der Chats, neue und ergänzte Seiten. Titel nur von übernommenen Chats. Die Platzhalter-Zeile „Noch leer.“ entfällt beim ersten Eintrag, hier wie im Index.
 3. In `Chats.md` die Zeilen unter „Übernommen“ und „Gesichtet bis“ eintragen.
 4. Rückmeldung: was neu ist, was ergänzt wurde, welche Widersprüche offen sind, was du ausgelassen hast und warum (Privates, Auffälliges, schon aus eigener Quelle belegt). Sag dazu, dass die Person nicht übernommene Chat-Notizen in `Import/Chats/` und die ZIP-Datei selbst löschen kann; übernommene Chats sollen bleiben, weil die Chat-Vermerke auf sie zeigen. Du löschst nichts. Biete an, den neuen Stoff mit `lernen` abzufragen.
