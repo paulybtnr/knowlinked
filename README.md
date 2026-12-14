@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="website/marke-dunkel.svg">
+  <img src="website/marke-hell.svg" alt="knowLinked" width="306">
+</picture>
+
 # knowLinked
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
@@ -48,6 +53,21 @@ Sechs Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki),
 - **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`.
 
 Die Skills liegen dafür zweimal im Repo (`plugin/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass beide Ordner gleich sind.
+
+## Zeichen und Wortmarke
+
+Das Zeichen ist ein k aus drei Kanten und vier Knoten, der Knoten am Gelenk in Bernstein. Die Wortmarke verbindet „know“ und „Linked“ mit einer Kante, der verknüpfte Knoten ist ebenfalls bernsteinfarben. Alle Dateien liegen in `website/`:
+
+| Datei | Inhalt |
+|---|---|
+| `zeichen.svg` | Zeichen auf dunkler Fläche, Vorlage für die Rastergrößen |
+| `favicon.svg` | eigene Fassung für 16 px: Stamm, Winkel und Gelenkpunkt |
+| `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
+| `wortmarke-hell.svg`, `wortmarke-dunkel.svg` | Wortmarke für hellen und dunklen Grund |
+| `marke-hell.svg`, `marke-dunkel.svg` | Zeichen und Wortmarke zusammen, so steht es im Kopf der Seite |
+| `link-vorschau.png` | Vorschaubild für geteilte Links, 1200 × 630 px |
+
+Die Wortmarke ist aus der Schrift [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) (SIL Open Font License 1.1) in Pfade umgewandelt und braucht die Schrift selbst nicht. Farben: Bernstein `#f0b860` auf dunklem Grund `#15161c`, auf hellem Grund `#a05a0c` und `#ece5d8`.
 
 ## Herkunft
 
