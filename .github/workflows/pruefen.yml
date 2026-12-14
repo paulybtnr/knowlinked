@@ -69,6 +69,22 @@ jobs:
             grep -q 'uni@knowlinked' "$f" || { echo "$f: uni@knowlinked fehlt"; exit 1; }
             grep -q 'paulybtnr/knowlinked' "$f" || { echo "$f: Marketplace-Quelle fehlt"; exit 1; }
           done
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nichts von fremden Servern, Zeilen wie in der Anleitung
+        run: python3 .github/scripts/website-pruefen.py
+      - name: JavaScript hat gültige Syntax
+        run: |
+          for f in website/*.js; do node --check "$f"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: HTML ist gültig
+        run: |
+          pip install --quiet html5validator==0.4.2
+          html5validator --root website --match "*.html"
   installer-mac:
     runs-on: macos-latest
     steps:
