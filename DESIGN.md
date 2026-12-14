@@ -115,6 +115,10 @@ Weitere Breiten (Beispiel-Antwort 25 rem, Lesebreite des Einstiegs 38 rem, Spalt
 - **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder.
 - Trefferflächen mindestens 44 px hoch.
 
+## Rechtsseiten
+
+Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Lesetext: Kopf mit Marke, eine Textspalte, Fuß. Kein Graph, kein Skript, keine Karte. Klasse `rechtsseite` am `body`, der Text steht in `.rechtstext`. `h1` nimmt dort `--groesse-titel`, die Abschnitte (`h2`) `--groesse-mittel`, damit lange Texte ruhig bleiben. Der Link der gerade offenen Seite im Fuß steht in Leise (`aria-current="page"`).
+
 ## Der Graph
 
 - Jeder Punkt ist ein Begriff aus dem Studium, keine Namen, nichts, das nach einem echten Fall klingt. Die Liste steht am Anfang von `graph.js`.

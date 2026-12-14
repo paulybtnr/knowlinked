@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft die Landingpage und die Fehlerseite in website/.
+"""Prüft die Landingpage, die Fehlerseite und die Rechtsseiten in website/.
 
 Die Seiten dürfen nichts von fremden Servern laden, keine Cookies und keinen
 Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder
@@ -14,6 +14,10 @@ Die Fehlerseite (404.html) liefert der Webserver unter jeder Adresse aus, die
 es nicht gibt. Deshalb gelten für sie zusätzliche Regeln: noindex, kein
 rel="canonical", alle Pfade ab der Wurzel, ein Link zur Startseite.
 
+Impressum und Datenschutz (impressum.html, datenschutz.html) sind eigene
+Seiten mit denselben Regeln. Jede Seite verlinkt beide im Fuß, Links auf
+Seiten in website/ müssen auf eine Datei zeigen, die es gibt.
+
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
 import re
@@ -23,11 +27,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ORDNER = Path("website")
-ERLAUBTE_ZIELE = {"github.com", "btwob.solutions"}
+# Adressen, auf die Links zeigen dürfen. docs.github.com und das Landesamt
+# nennt die Datenschutzerklärung.
+ERLAUBTE_ZIELE = {"github.com", "docs.github.com", "www.lda.bayern.de"}
 # Adresse der Seite, steht im Kopf von index.html als <link rel="canonical">
 HAUPTADRESSE = "https://knowlinked.de/"
 STARTSEITE = "index.html"
 FEHLERSEITE = "404.html"
+RECHTSSEITEN = ("impressum.html", "datenschutz.html")
 # Attribute, über die der Browser von selbst etwas lädt oder abschickt
 LADEN = {
     ("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -69,6 +76,8 @@ class Seite(HTMLParser):
         self.im_script = False
         self.zeilen_ids = set()
         self.text_aussen = []    # Text außerhalb von .nur-offen
+        self.seitenlinks = set() # Links auf Seiten in website/, ohne / am Anfang
+        self.fusslinks = set()   # davon die im <footer>, außerhalb von .nur-offen
 
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
@@ -123,11 +132,24 @@ class Seite(HTMLParser):
             ziel = a.get("href") or ""
             if ziel == "/":
                 self.zur_startseite = True
-            # "/" ist die Startseite. Nur die Fehlerseite verlinkt so, denn sie
-            # erscheint unter beliebigen Adressen.
-            intern = ziel.startswith("#") or (self.fehlerseite and ziel == "/")
-            if not intern:
-                teile = urlparse(ziel)
+            teile = urlparse(ziel)
+            if ziel.startswith("#"):
+                pass
+            elif not teile.scheme and not teile.netloc:
+                # Link auf eine Seite in website/. "/" ist die Startseite. Die
+                # Fehlerseite erscheint unter beliebigen Adressen und braucht
+                # deshalb Pfade ab der Wurzel.
+                pfad = teile.path
+                datei = (ORDNER / pfad.lstrip("/")).resolve()
+                if self.fehlerseite and not pfad.startswith("/"):
+                    melde(f"{zeile}: Link auf der Fehlerseite braucht einen Pfad ab der Wurzel (/{pfad})")
+                elif pfad != "/" and not (datei.is_relative_to(ORDNER.resolve()) and datei.is_file()):
+                    melde(f"{zeile}: Link auf eine Seite, die es in website/ nicht gibt: {ziel}")
+                self.seitenlinks.add(pfad.lstrip("/") or STARTSEITE)
+                umgebung = [k for _, ks in self.offen for k in ks] + klassen
+                if any(n == "footer" for n, _ in self.offen) and "nur-offen" not in umgebung:
+                    self.fusslinks.add(pfad.lstrip("/") or STARTSEITE)
+            else:
                 if teile.scheme != "https":
                     melde(f"{zeile}: Link ohne https: {ziel}")
                 elif teile.hostname not in ERLAUBTE_ZIELE:
@@ -280,6 +302,33 @@ def pruefe_fehlerseite():
         melde(f"{FEHLERSEITE}: data-stand gehört nur an die Startseite")
     if seite.zeilen_ids or "raw.githubusercontent.com" in "".join(seite.text):
         melde(f"{FEHLERSEITE}: Zeilen fürs Terminal gehören nur auf die Startseite")
+    return seite
+
+
+def pruefe_rechtsseiten():
+    """Impressum und Datenschutz: eigene Seiten, kein Schalter, Weg zurück."""
+    seiten = []
+    for name in RECHTSSEITEN:
+        if not (ORDNER / name).is_file():
+            melde(f"website/{name} fehlt")
+            continue
+        seite = lies_seite(name)
+        seiten.append(seite)
+        if seite.stand is not None:
+            melde(f"{name}: data-stand gehört nur an die Startseite")
+        if seite.zeilen_ids or "raw.githubusercontent.com" in "".join(seite.text):
+            melde(f"{name}: Zeilen fürs Terminal gehören nur auf die Startseite")
+        if STARTSEITE not in seite.seitenlinks:
+            melde(f'{name}: ein Link zur Startseite fehlt (<a href="/">)')
+    return seiten
+
+
+def pruefe_fusslinks(seiten):
+    """Jede Seite verlinkt Impressum und Datenschutz sichtbar im Fuß."""
+    for seite in seiten:
+        for ziel in RECHTSSEITEN:
+            if ziel not in seite.fusslinks:
+                melde(f"{seite.name}: Link auf {ziel} fehlt im Fuß (<footer>, nicht in .nur-offen)")
 
 
 def main():
@@ -299,9 +348,10 @@ def main():
         if not bild.startswith(HAUPTADRESSE) or not (ORDNER / bild[len(HAUPTADRESSE):]).is_file():
             melde(f"index.html: og:image braucht die volle Adresse einer Datei in website/: {bild}")
 
-    pruefe_fehlerseite()
+    fehlerseite = pruefe_fehlerseite()
+    pruefe_fusslinks([seite] + ([fehlerseite] if fehlerseite else []) + pruefe_rechtsseiten())
     for datei in sorted(ORDNER.rglob("*.html")):
-        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE):
+        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE, *RECHTSSEITEN):
             melde(f"{datei}: diese HTML-Datei kennt die Prüfung nicht, bitte website-pruefen.py erweitern")
 
     # Die Zeilen fürs Terminal stehen genau so in der Anleitung
