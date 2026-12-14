@@ -24,9 +24,9 @@ Kopfzeile des Portals: Angemeldet als: Studierende Muster, Matrikelnr. 1234567 (
 | Wann | Was | Für wen |
 |---|---|---|
 | 02.11.2026, 23:59 | Ende der Online-Anmeldung zu den Prüfungen im Portal | alle Studiengänge |
-| 18.11.2026, 23:59 | Rücktritt von der Prüfungsanmeldung | nur Fakultät Technik |
 | 30.11.2026, 23:59 | Rücktritt von der Prüfungsanmeldung | Fakultät Sozialwissenschaften |
 | 11.01.–25.01.2027 | Rückmeldung zum Sommersemester 2027 | alle Studiengänge |
+| 20.01.2027, 23:59 | Rücktritt von der Prüfungsanmeldung | nur Fakultät Technik |
 | 22.01.2027 | Letzter Vorlesungstag | alle Studiengänge |
 | 08.02.2027, 10:00 | Klausur Empirische Sozialforschung 2, 120 Minuten, Raum A 101 | Soziale Arbeit, 3. Semester |
 | 26.02.2027, 12:00 | Abgabe Hausarbeit Hilfen zur Erziehung | Soziale Arbeit, 3. Semester |

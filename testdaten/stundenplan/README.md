@@ -17,6 +17,9 @@ Alles hier ist **erfunden**: die Hochschule Musterstadt, die Module, die Lehrend
 
 ## Ausprobieren
 
+Die Termine liegen im Wintersemester 2026/27. Der Befehl trägt vergangene Fristen nicht ein; wer nach Januar 2027 testet, sieht deshalb weniger Fristen und muss die Erwartung unten entsprechend lesen.
+
+
 1. Die Vault-Vorlage in einen leeren Ordner kopieren, `Mein Studium.md` mit „Soziale Arbeit, Hochschule Musterstadt, Semester 3“ anlegen lassen (`start`).
 2. Die PDF- und die PNG-Datei nach `Quellen/Semester 3/` im Vault kopieren.
 3. `/uni:stundenplan` (Codex: `$stundenplan`) aufrufen und den Ersatzweg mit diesen beiden Dateien wählen.

@@ -106,7 +106,7 @@ Würden mehr als etwa zehn Dateien neu entstehen oder geändert und hast du die 
 **Belege.** Jede Angabe bekommt ihre Herkunft, einmal pro Abschnitt oder Tabelle, bei abweichender Herkunft an der Zeile:
 
 - Datei in `Quellen/`: `(Quelle: [[Modulhandbuch Soziale Arbeit.pdf]], S. 23)` oder `(Quelle: [[Stundenplan WiSe 2026-27.png]])`
-- Uni-Seite: `(Uni-Seite: „Termine im Wintersemester 2026/27“, th-nuernberg.de/studium-karriere/…/wintersemester/, abgerufen 2026-12-14)`
+- Uni-Seite: `(Uni-Seite: „Termine im Wintersemester 2026/27“, hochschule-musterstadt.example/studium/termine/, abgerufen 2026-12-14)`
 
 **Fach-Notiz je Kurs** in `01-Semester/<Semester>/<Fach>/<Fach>.md`:
 
