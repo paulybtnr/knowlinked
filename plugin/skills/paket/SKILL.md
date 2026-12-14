@@ -167,10 +167,10 @@ Du schreibst nur in `Wiki/` (Themen, Begriffe, Index, Log) und in die Zeile des 
 
 - Der Link nennt die Seite des Pakets **mit Pfad ab dem Vault-Ordner**, weil Seiten eines Pakets so heißen können wie eigene. Hinter dem Strich steht der Titel des Pakets.
 - `Stand` ist der Stand des Pakets beim Einarbeiten (Feld `stand`).
-- „dort belegt mit“ gibt den Beleg wieder, den das Paket an dieser Aussage nennt, als **reinen Text ohne Link**: Die Datei liegt nicht im eigenen Vault. Nennt das Paket keinen Beleg, steht dort „im Paket ohne Beleg“. Du erfindest keinen.
+- „dort belegt mit“ gibt den Beleg wieder, den das Paket an dieser Aussage nennt, als **reinen Text ohne Link**: Die Datei liegt nicht im eigenen Vault. Nennt das Paket an der Aussage keinen Beleg, endet der Vermerk stattdessen mit `; im Paket ohne Beleg)`. Du erfindest keinen.
 - Ein Herkunftsvermerk ist kein eigener Beleg. Wer die Aussage prüfen will, liest in der eigenen Quelle nach oder fragt die Autorin oder den Autor.
 
-**Fehlt bei dir:** neue Seite in `Wiki/Themen/` oder `Wiki/Begriffe/` aus der Vorlage `Vorlagen/Thema.md` oder `Vorlagen/Begriff.md` (Platzhalter `{{title}}` und `{{date}}` ersetzen; fehlt die Vorlage, nimmst du den Kopf aus der Regeldatei). Name ohne Umlaute und Sonderzeichen, im Vault eindeutig. Du schreibst den Inhalt in eigenen Worten neu, kurz und im Aufbau der Vorlage, statt die Datei des Pakets zu kopieren. Im Kopf: `status: entwurf`, `quellen` bleibt leer, dazu das Feld `pakete` mit dem Link zur Beschreibungsdatei:
+**Fehlt bei dir:** neue Seite in `Wiki/Themen/` oder `Wiki/Begriffe/` aus der Vorlage `Vorlagen/Thema.md` oder `Vorlagen/Begriff.md` (Platzhalter `{{title}}` und `{{date}}` ersetzen; fehlt die Vorlage, nimmst du den Kopf aus der Regeldatei). Name ohne Umlaute und Sonderzeichen, unter den eigenen Notizen eindeutig; dass eine Seite im Ordner des Pakets genauso heißt, ist in Ordnung, weil Herkunftsvermerke den Pfad nennen. Links auf eigene Seiten schreibst du wie gewohnt ohne Pfad. Du schreibst den Inhalt in eigenen Worten neu, kurz und im Aufbau der Vorlage, statt die Datei des Pakets zu kopieren. Im Kopf: `status: entwurf`, `quellen` bleibt leer, dazu das Feld `pakete` mit dem Link zur Beschreibungsdatei:
 
 ```yaml
 pakete:
@@ -190,7 +190,7 @@ Würden mehr als etwa zehn Seiten neu entstehen oder geändert, nennst du vorher
 **Zum Schluss:**
 
 1. Neue Seiten untereinander und mit den eigenen Seiten verlinken, in `Wiki/index.md` unter dem Fach eintragen (mit dem Zusatz „aus Paket“).
-2. Oben in `Wiki/log.md`: Datum, „Paket eingearbeitet“, Titel und Stand des Pakets, neue und ergänzte Seiten.
+2. Oben in `Wiki/log.md`: Datum, „Paket eingearbeitet“, Titel und Stand des Pakets, neue und ergänzte Seiten. Die Platzhalter-Zeile „Noch leer.“ entfällt beim ersten Eintrag, hier wie im Index.
 3. In `Pakete.md` die Spalte „Eingearbeitet“ setzen: Datum und Stand.
 4. Rückmeldung: was neu ist, was ergänzt wurde, welche Widersprüche offen sind, was du wegen „Auffälliges“ ausgelassen hast. Biete an, den neuen Stoff mit dem Befehl `lernen` abzufragen.
 
