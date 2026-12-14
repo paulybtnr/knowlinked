@@ -2,3 +2,6 @@
 Thumbs.db
 vault-vorlage/.obsidian/workspace.json
 vault-vorlage/.obsidian/workspace-mobile.json
+
+# Ziel des Deploys (Server, Ordner), nur lokal
+deploy/ziel.env
