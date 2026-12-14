@@ -149,6 +149,12 @@ body {
   .kopf, main { width: 66rem; }
   main > section { max-width: 46rem; }
   .fuss { width: 46rem; margin-left: calc(50% - 33rem); }
+  /* die Navigation steht über dem freien Graphen und bekommt eigenen Grund */
+  .kopf nav {
+    padding-inline: 0.75rem;
+    border-radius: 0.6rem;
+    background: rgba(var(--grund-rgb), 0.88);
+  }
 }
 
 .sprung {
@@ -177,9 +183,14 @@ body {
   .kopf { padding-block: 1rem; }
 }
 /* Handy: Marke und ein Link in einer Zeile */
-@media (max-width: 30rem) {
+@media (max-width: 31rem) {
   .kopf { flex-wrap: nowrap; align-items: center; }
   .nur-breit { display: none; }
+  .marke { min-width: 0; }
+  .marke img { display: block; max-width: 100%; height: auto; }
+}
+@media (max-width: 22rem) {
+  .kopf { gap: 0.75rem; }
 }
 
 .marke {

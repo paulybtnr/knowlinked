@@ -236,8 +236,8 @@
       for (let s = 0; s < spalten; s++) {
         const x = (s + 0.5) * zb;
         const y = (z + 0.5) * zh;
-        const imBand = band !== null && y - zh / 2 < band.y1 && y + zh / 2 > band.y0;
-        zellen.push({ x: x, y: y, frei: imFreien(x, x) || imBand, los: Math.random() });
+        const liegtImBand = band !== null && y - zh / 2 < band.y1 && y + zh / 2 > band.y0;
+        zellen.push({ x: x, y: y, frei: imFreien(x, x) || liegtImBand, los: Math.random() });
       }
     }
     zellen.sort(function (a, b) {
