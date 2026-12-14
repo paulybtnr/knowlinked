@@ -12,9 +12,9 @@
 #                  "git fetch"). Zurück auf einen alten Stand: --ref=<sha>.
 #   --platzhalter  veröffentlicht deploy/platzhalter/ statt website/ (solange es
 #                  die Landingpage noch nicht gibt).
-#   --stack        kopiert zusätzlich docker-compose.yml, docker-compose.vorschau.yml
-#                  und nginx.conf und erstellt den Container neu. Für die erste
-#                  Einrichtung und nach Änderungen an diesen Dateien.
+#   --stack        kopiert zusätzlich die drei Compose-Dateien und nginx.conf und
+#                  erstellt den Container neu. Für die erste Einrichtung, nach
+#                  Änderungen an diesen Dateien und nach Änderungen an der .env.
 #   --einrichten   kopiert nur deploy/einrichten.sh als ~/knowlinked-einrichten.sh
 #                  auf den Server und beendet sich. Das Skript legt dort Ordner
 #                  und .env an; wer den Server betreibt, startet es selbst.
@@ -138,9 +138,14 @@ remote "test -d '$BASE' && test -w '$BASE' || { echo 'Der Ordner fehlt oder ist 
 # 3. Stack-Dateien (optional)
 if [[ "$STACK" -eq 1 ]]; then
 	remote "test -f '$BASE/.env' || { echo 'Die .env fehlt (deploy/einrichten.sh).' >&2; exit 1; }"
-	say "Stack-Dateien kopieren (docker-compose.yml, docker-compose.vorschau.yml, nginx.conf)"
+	say "Stack-Dateien kopieren (docker-compose.yml, docker-compose.nebenadressen.yml, docker-compose.vorschau.yml, nginx.conf)"
+	# Ältere Stände (--ref) kennen docker-compose.nebenadressen.yml noch nicht.
+	STACK_DATEIEN=(docker-compose.yml docker-compose.vorschau.yml nginx.conf)
+	if [[ -f "$TMP/deploy/docker-compose.nebenadressen.yml" ]]; then
+		STACK_DATEIEN+=(docker-compose.nebenadressen.yml)
+	fi
 	if [[ "$DRY" -eq 0 ]]; then
-		COPYFILE_DISABLE=1 tar --no-xattrs -C "$TMP/deploy" -cf - docker-compose.yml docker-compose.vorschau.yml nginx.conf \
+		COPYFILE_DISABLE=1 tar --no-xattrs -C "$TMP/deploy" -cf - "${STACK_DATEIEN[@]}" \
 			| ssh "$HOST" "tar -xf - -C '$BASE'"
 	fi
 fi

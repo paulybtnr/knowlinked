@@ -1,6 +1,6 @@
 # Website
 
-Die Landingpage von knowLinked: eine einzelne, statische Seite auf Deutsch. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
@@ -34,7 +34,8 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 - **Neue Befehle:** Im Abschnitt „Was schon geht und was kommt“ wandert der Listenpunkt von „In Arbeit oder geplant“ nach „Schon da“.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.
-- **Impressum und Datenschutz:** Die Links im Fuß zeigen auf die Seiten von btwob.solutions. Zieht die Seite auf eine eigene Adresse um, brauchen sie einen neuen Ort.
+- **Adresse der Seite:** Sie steht im Kopf von `index.html` als `<link rel="canonical">`. Ändert sich die Adresse, ändern sich diese Zeile, `HAUPTADRESSE` in `.github/scripts/website-pruefen.py` und die Vorgaben in `deploy/`.
+- **Impressum und Datenschutz:** Die Links im Fuß zeigen auf die Seiten von btwob.solutions. Die Seite läuft inzwischen unter eigener Adresse; vor dem öffentlichen Start prüfen, ob die Texte dort `knowlinked.de` nennen.
 
 ## Regeln für diese Seite
 
@@ -54,4 +55,4 @@ Aus dem Wurzelordner des Projekts. Dieselbe Prüfung läuft im Repo bei jedem Pu
 
 ## Veröffentlichen
 
-Der Inhalt dieses Ordners ist die fertige Seite. Er kann so, wie er ist, auf einen Webserver. `README.md` gehört nicht dazu.
+Der Inhalt dieses Ordners ist die fertige Seite. Er kann so, wie er ist, auf einen Webserver. `README.md` gehört nicht dazu. Wie die Seite unter `knowlinked.de` veröffentlicht wird, steht in [deploy/README.md](../deploy/README.md).

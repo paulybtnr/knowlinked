@@ -5,7 +5,12 @@
 #
 #   COMPOSE_FILE=docker-compose.yml:docker-compose.vorschau.yml
 #
-# Zum Start die Zeile entfernen und "docker compose up -d" ausführen.
+# Gibt es Nebenadressen, steht docker-compose.nebenadressen.yml dazwischen.
+# Zum Start diese Datei aus der Zeile nehmen (bleibt nur docker-compose.yml
+# übrig: die ganze Zeile entfernen) und "docker compose up -d" ausführen.
+#
+# Der Schutz gilt für die Adresse der Seite. Nebenadressen leiten vorher auf
+# sie um und fragen selbst kein Kennwort ab.
 #
 # Zeichen-Falle: Docker Compose ersetzt "$". Der bcrypt-Hash in BASICAUTH_USERS
 # braucht in der .env verdoppelte Dollarzeichen ($$). deploy/einrichten.sh

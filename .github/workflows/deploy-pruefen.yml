@@ -64,16 +64,42 @@ jobs:
         run: |
           kette="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.routers.knowlinked.middlewares"}}')"
           test "$kette" = "test@file,knowlinked-headers"
+      - name: Ohne Nebenadressen gibt es keinen zweiten Router
+        run: |
+          if docker inspect knowlinked --format '{{json .Config.Labels}}' | grep -q 'knowlinked-neben'; then
+            echo "Der Router für Nebenadressen ist da, obwohl keine angegeben sind."; exit 1
+          fi
+      - name: Nebenadressen bekommen einen Router mit Umleitung
+        working-directory: deploy
+        run: |
+          {
+            echo 'NEBENADRESSEN_REGEL=Host(`www.knowlinked.example`) || Host(`alt.knowlinked.example`)'
+            echo "COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml"
+          } >> .env
+          docker compose up -d --wait
+          label() { docker inspect knowlinked --format "{{index .Config.Labels \"$1\"}}"; }
+          test "$(label traefik.http.routers.knowlinked-neben.rule)" = 'Host(`www.knowlinked.example`) || Host(`alt.knowlinked.example`)'
+          test "$(label traefik.http.routers.knowlinked-neben.middlewares)" = "test@file,knowlinked-zur-hauptadresse"
+          test "$(label traefik.http.routers.knowlinked-neben.tls.certresolver)" = "test"
+          test "$(label traefik.http.middlewares.knowlinked-zur-hauptadresse.redirectregex.replacement)" = 'https://knowlinked.example/${1}'
+          test "$(label traefik.http.middlewares.knowlinked-zur-hauptadresse.redirectregex.permanent)" = "true"
+          # Der Router der Seite bleibt, wie er war.
+          test "$(label traefik.http.routers.knowlinked.rule)" = 'Host(`knowlinked.example`)'
+          test "$(label traefik.http.routers.knowlinked.middlewares)" = "test@file,knowlinked-headers"
+          sed -i '/^COMPOSE_FILE=/d' .env
       - name: Vorschau-Modus setzt Kennwort und noindex
         working-directory: deploy
         run: |
           {
-            echo "COMPOSE_FILE=docker-compose.yml:docker-compose.vorschau.yml"
+            echo "COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml:docker-compose.vorschau.yml"
             echo 'BASICAUTH_USERS=test:$$2y$$05$$abcdefghijklmnopqrstuuZ5pQ0x1y2z3A4B5C6D7E8F9G0H1I2J3K'
           } >> .env
           docker compose up -d --wait
           kette="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.routers.knowlinked.middlewares"}}')"
           test "$kette" = "test@file,knowlinked-headers,knowlinked-noindex,knowlinked-auth"
+          # Die Umleitung der Nebenadressen liegt vor dem Kennwort.
+          neben="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.routers.knowlinked-neben.middlewares"}}')"
+          test "$neben" = "test@file,knowlinked-zur-hauptadresse"
           nutzer="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.middlewares.knowlinked-auth.basicauth.users"}}')"
           case "$nutzer" in
             'test:$2y$05$'*) ;;
@@ -82,3 +108,98 @@ jobs:
       - name: Protokoll bei Fehler
         if: failure()
         run: docker logs knowlinked || true
+
+  # Die Umleitung der Nebenadressen hinter einem echten Traefik, in der
+  # Schreibweise von Version 2 und 3. Das Zertifikat ist hier das eingebaute
+  # von Traefik (curl -k); echte Zertifikate prüft deploy/pruefen.sh von außen.
+  umleitung:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        traefik: ['v2.11', 'v3.7']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Platzhalter, Netz und .env mit Nebenadressen im Vorschau-Modus
+        working-directory: deploy
+        run: |
+          mkdir -p www/releases/test
+          cp -r platzhalter/. www/releases/test/
+          ln -sfn releases/test www/current
+          docker network create traefik-test
+          {
+            echo "SITE_HOST=knowlinked.example"
+            echo "TRAEFIK_NETZ=traefik-test"
+            echo "TRAEFIK_CERTRESOLVER=test"
+            echo "TRAEFIK_MIDDLEWARES_SERVER=test@file"
+            echo 'NEBENADRESSEN_REGEL=Host(`www.knowlinked.example`) || Host(`alt.knowlinked.example`)'
+            echo "COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml:docker-compose.vorschau.yml"
+            echo 'BASICAUTH_USERS=test:$$2y$$05$$abcdefghijklmnopqrstuuZ5pQ0x1y2z3A4B5C6D7E8F9G0H1I2J3K'
+          } > .env
+      - name: Traefik ${{ matrix.traefik }} mit einer Serverkette wie auf einem echten Server
+        run: |
+          mkdir -p "$RUNNER_TEMP/traefik"
+          cat > "$RUNNER_TEMP/traefik/kette.yml" <<'YAML'
+          http:
+            middlewares:
+              test:
+                headers:
+                  stsSeconds: 31536000
+                  stsIncludeSubdomains: true
+          YAML
+          docker run -d --name traefik --network traefik-test -p 127.0.0.1:8443:443 \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            -v "$RUNNER_TEMP/traefik/kette.yml:/kette.yml:ro" \
+            "traefik:${{ matrix.traefik }}" \
+            --providers.docker=true --providers.docker.exposedbydefault=false \
+            --providers.file.filename=/kette.yml \
+            --entrypoints.websecure.address=:443
+      - name: Container startet und wird gesund
+        working-directory: deploy
+        run: docker compose up -d --wait
+      - name: Traefik kennt beide Router
+        run: |
+          for i in $(seq 1 30); do
+            code="$(curl -s -k -o /dev/null -w '%{http_code}' --resolve knowlinked.example:8443:127.0.0.1 https://knowlinked.example:8443/ || true)"
+            if [ "$code" = "401" ]; then exit 0; fi
+            sleep 1
+          done
+          echo "Die Seite antwortet nicht mit 401, sondern mit: $code"; exit 1
+      - name: Die Seite fragt im Vorschau-Modus nach dem Kennwort
+        run: |
+          kopf="$(curl -s -k -I --resolve knowlinked.example:8443:127.0.0.1 https://knowlinked.example:8443/ | tr -d '\r')"
+          echo "$kopf"
+          echo "$kopf" | grep -qi '^www-authenticate: Basic'
+          echo "$kopf" | grep -qi '^x-robots-tag: noindex'
+      - name: Nebenadressen leiten dauerhaft um, Pfad bleibt, kein Kennwort
+        run: |
+          for name in www.knowlinked.example alt.knowlinked.example; do
+            kopf="$(curl -s -k -I --resolve "$name:8443:127.0.0.1" "https://$name:8443/ordner/seite?probe=1" | tr -d '\r')"
+            echo "$kopf"
+            code="$(echo "$kopf" | head -n 1 | awk '{print $2}')"
+            case "$code" in
+              301|308) ;;
+              *) echo "$name: erwartet war 301 oder 308, bekommen: $code"; exit 1 ;;
+            esac
+            ort="$(echo "$kopf" | awk 'tolower($1) == "location:" {print $2}')"
+            test "$ort" = "https://knowlinked.example/ordner/seite?probe=1"
+            if echo "$kopf" | grep -qi '^www-authenticate:'; then echo "$name fragt nach einem Kennwort."; exit 1; fi
+            # Die Kette des Servers gilt auch für die Umleitung.
+            echo "$kopf" | grep -qi '^strict-transport-security:'
+          done
+      - name: Auch andere Methoden werden dauerhaft umgeleitet
+        run: |
+          code="$(curl -s -k -o /dev/null -w '%{http_code}' -X POST --resolve www.knowlinked.example:8443:127.0.0.1 https://www.knowlinked.example:8443/)"
+          case "$code" in
+            301|308) ;;
+            *) echo "POST: erwartet war 301 oder 308, bekommen: $code"; exit 1 ;;
+          esac
+      - name: Fremde Adressen leitet der Router nicht um
+        run: |
+          code="$(curl -s -k -o /dev/null -w '%{http_code}' --resolve fremd.example:8443:127.0.0.1 https://fremd.example:8443/)"
+          test "$code" = "404"
+      - name: Protokoll bei Fehler
+        if: failure()
+        run: |
+          docker logs traefik || true
+          docker logs knowlinked || true

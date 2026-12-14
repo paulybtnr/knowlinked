@@ -9,10 +9,12 @@
 #   2. .env anlegen (chmod 600) mit den Angaben zum Traefik des Servers
 #
 # Die Angaben lassen sich als Umgebungsvariablen mitgeben (SITE_HOST,
-# TRAEFIK_NETZ, TRAEFIK_CERTRESOLVER, TRAEFIK_MIDDLEWARES_SERVER), sonst fragt
-# das Skript danach. Im Vorschau-Modus tippst du Benutzer und Kennwort selbst
-# ein; das Kennwort wird nirgends angezeigt oder gespeichert, in der .env landet
-# nur der bcrypt-Hash. Eine vorhandene .env überschreibt das Skript nie.
+# TRAEFIK_NETZ, TRAEFIK_CERTRESOLVER, TRAEFIK_MIDDLEWARES_SERVER, NEBENADRESSEN),
+# sonst fragt das Skript danach. NEBENADRESSEN sind Adressen, die dauerhaft auf
+# die Seite umleiten, durch Komma getrennt; leer heißt: keine. Im Vorschau-Modus
+# tippst du Benutzer und Kennwort selbst ein; das Kennwort wird nirgends
+# angezeigt oder gespeichert, in der .env landet nur der bcrypt-Hash. Eine
+# vorhandene .env überschreibt das Skript nie.
 set -euo pipefail
 
 BASE="${1:-}"
@@ -63,10 +65,32 @@ frage() {
 	printf -v "$name" '%s' "$wert"
 }
 
-frage SITE_HOST "Adresse der Seite" "knowlinked.btwob.solutions"
+frage SITE_HOST "Adresse der Seite" "knowlinked.de"
 frage TRAEFIK_NETZ "Docker-Netz von Traefik"
 frage TRAEFIK_CERTRESOLVER "Zertifikats-Resolver von Traefik"
 frage TRAEFIK_MIDDLEWARES_SERVER "Middleware-Kette des Servers"
+
+# Nebenadressen: nur fragen, wenn die Variable nicht mitgegeben wurde (auch leer zählt).
+if [[ -z "${NEBENADRESSEN+gesetzt}" ]]; then
+	read -r -p "   Nebenadressen, die auf die Seite umleiten (durch Komma getrennt, leer = keine): " NEBENADRESSEN
+fi
+# Ohne Leerzeichen und klein geschrieben, damit der Vergleich mit der Adresse der Seite greift.
+NEBENADRESSEN="$(printf '%s' "${NEBENADRESSEN// /}" | tr '[:upper:]' '[:lower:]')"
+if [[ -n "$NEBENADRESSEN" && ! "$NEBENADRESSEN" =~ ^[A-Za-z0-9.-]+(,[A-Za-z0-9.-]+)*$ ]]; then
+	echo "   NEBENADRESSEN enthält unerwartete Zeichen." >&2
+	exit 2
+fi
+NEBEN_REGEL=""
+if [[ -n "$NEBENADRESSEN" ]]; then
+	IFS=',' read -r -a NEBEN_LISTE <<< "$NEBENADRESSEN"
+	for NAME in "${NEBEN_LISTE[@]}"; do
+		if [[ "$NAME" == "$(printf '%s' "$SITE_HOST" | tr '[:upper:]' '[:lower:]')" ]]; then
+			echo "   $NAME ist die Adresse der Seite und kann keine Nebenadresse sein." >&2
+			exit 2
+		fi
+		NEBEN_REGEL+="${NEBEN_REGEL:+ || }Host(\`$NAME\`)"
+	done
+fi
 
 VORSCHAU="${VORSCHAU:-}"
 while [[ "$VORSCHAU" != "j" && "$VORSCHAU" != "n" ]]; do
@@ -97,23 +121,42 @@ if [[ "$VORSCHAU" == "j" ]]; then
 	unset PW1 PW2
 	# Docker Compose ersetzt "$", deshalb jedes Dollarzeichen verdoppeln.
 	HASH_ESC="${HASH//\$/\$\$}"
-	VORSCHAU_ZEILEN="COMPOSE_FILE=docker-compose.yml:docker-compose.vorschau.yml
-BASICAUTH_USERS=$HASH_ESC"
+	VORSCHAU_ZEILEN="BASICAUTH_USERS=$HASH_ESC"
 	unset HASH HASH_ESC
 fi
 
+# Welche Compose-Dateien gelten: Grunddatei, dann Nebenadressen, dann Vorschau.
+DATEIEN="docker-compose.yml"
+NEBEN_ZEILE=""
+if [[ -n "$NEBEN_REGEL" ]]; then
+	DATEIEN+=":docker-compose.nebenadressen.yml"
+	NEBEN_ZEILE="NEBENADRESSEN_REGEL=$NEBEN_REGEL"
+fi
+if [[ "$VORSCHAU" == "j" ]]; then
+	DATEIEN+=":docker-compose.vorschau.yml"
+fi
+DATEIEN_ZEILE=""
+if [[ "$DATEIEN" != "docker-compose.yml" ]]; then
+	DATEIEN_ZEILE="COMPOSE_FILE=$DATEIEN"
+fi
+
 umask 077
-cat > "$BASE/.env" <<ENV
-# .env für knowLinked, angelegt $(date +%F) mit deploy/einrichten.sh
-SITE_HOST=$SITE_HOST
-TRAEFIK_NETZ=$TRAEFIK_NETZ
-TRAEFIK_CERTRESOLVER=$TRAEFIK_CERTRESOLVER
-TRAEFIK_MIDDLEWARES_SERVER=$TRAEFIK_MIDDLEWARES_SERVER
-$VORSCHAU_ZEILEN
-ENV
+{
+	echo "# .env für knowLinked, angelegt $(date +%F) mit deploy/einrichten.sh"
+	echo "SITE_HOST=$SITE_HOST"
+	echo "TRAEFIK_NETZ=$TRAEFIK_NETZ"
+	echo "TRAEFIK_CERTRESOLVER=$TRAEFIK_CERTRESOLVER"
+	echo "TRAEFIK_MIDDLEWARES_SERVER=$TRAEFIK_MIDDLEWARES_SERVER"
+	for ZEILE in "$NEBEN_ZEILE" "$DATEIEN_ZEILE" "$VORSCHAU_ZEILEN"; do
+		if [[ -n "$ZEILE" ]]; then printf '%s\n' "$ZEILE"; fi
+	done
+} > "$BASE/.env"
 chmod 600 "$BASE/.env"
 unset VORSCHAU_ZEILEN
 echo "   angelegt (chmod 600)"
+if [[ -n "$NEBEN_REGEL" ]]; then
+	echo "   Nebenadressen leiten um: $NEBENADRESSEN (ihr DNS-Eintrag muss stehen, bevor der Container startet)"
+fi
 if [[ "$VORSCHAU" == "j" ]]; then
 	echo "» Fertig. Vorschau-Modus ist an, Benutzer: $AUTH_USER. Kennwort bitte im Passwort-Manager ablegen."
 else
