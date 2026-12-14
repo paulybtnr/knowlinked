@@ -717,6 +717,23 @@ code { font-family: var(--mono); }
 }
 .fehlerseite main { flex: 1; }
 
+/* Rechtsseiten (impressum.html, datenschutz.html): Fließtext ohne Graph,
+   Überschriften der Abschnitte eine Stufe kleiner als auf der Startseite */
+.rechtsseite main { padding-block: var(--abstand-4) var(--abstand-7); }
+.rechtstext { max-width: var(--spalte); }
+.rechtstext h1 { font-size: var(--groesse-titel); margin-bottom: var(--abstand-5); }
+.rechtstext h2 {
+  font-size: var(--groesse-mittel);
+  letter-spacing: normal;
+  margin: var(--abstand-6) 0 var(--abstand-2);
+}
+.rechtstext address { font-style: normal; margin-bottom: var(--abstand-4); }
+.rechtstext ul { margin: 0 0 var(--abstand-4); padding-left: var(--abstand-5); }
+.rechtstext li { margin-bottom: var(--abstand-1); }
+.rechtstext li::marker { color: var(--leise); }
+.rechtstext .stand { margin-top: var(--abstand-6); color: var(--leise); font-size: var(--groesse-klein); }
+.fusslinks a[aria-current="page"] { color: var(--leise); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .knopf { transition: none; }

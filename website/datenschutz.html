@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  Datenschutzerklärung für knowlinked.de. Sie beschreibt, was die Seite und
+  der Server wirklich tun. Lädt die Seite etwas Neues, bekommt sie ein
+  Formular oder ein Analyse-Werkzeug, oder ändert sich die Frist für die
+  Server-Logs, wird dieser Text im selben Pull Request nachgezogen. Mehr dazu
+  in README.md in diesem Ordner.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Datenschutz: knowLinked</title>
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#15161c">
+  <link rel="preload" href="schrift/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="rechtsseite">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="marke" href="/" aria-label="knowLinked, zur Startseite"><picture><source srcset="marke-hell.svg" media="(prefers-color-scheme: light)"><img src="marke-dunkel.svg" width="204" height="20" alt="knowLinked"></picture></a>
+  </header>
+
+  <main id="inhalt">
+    <article class="rechtstext">
+      <h1>Datenschutz</h1>
+      <p class="einstieg">Diese Seite setzt keine Cookies, speichert nichts in deinem Browser, lädt nichts von fremden Servern und hat weder ein Formular noch ein Analyse-Werkzeug. Verarbeitet wird nur, was bei jedem Aufruf einer Website technisch anfällt: deine IP-Adresse und die Adresse, die du aufrufst. Beides wird nach sieben Tagen gelöscht.</p>
+
+      <h2>Verantwortlich</h2>
+      <address>
+        Paul Büttner, BtwoB Solutions<br>
+        Habsburgerstraße 7<br>
+        90475 Nürnberg<br>
+        Telefon: +49 151 41652227<br>
+        E-Mail: info@btwob.solutions
+      </address>
+      <p>Fragen zum Datenschutz gehen an diese Adresse.</p>
+
+      <h2>Hosting</h2>
+      <p>knowlinked.de läuft auf einem eigenen Server von BtwoB Solutions. Den Server stellt die netcup GmbH bereit, Emmy-Noether-Straße 10, 76131 Karlsruhe. Die Seite besteht nur aus festen Dateien, es gibt keine Datenbank und kein Benutzerkonto.</p>
+
+      <h2>Server-Logs</h2>
+      <p>Bei jedem Aufruf schreibt der Server eine Zeile in sein Zugriffsprotokoll:</p>
+      <ul>
+        <li>deine IP-Adresse und den Port deines Geräts,</li>
+        <li>Datum und Uhrzeit,</li>
+        <li>die aufgerufene Adresse samt Pfad und Parametern,</li>
+        <li>Anfrageart und Protokoll, zum Beispiel GET über HTTP/2,</li>
+        <li>den Statuscode der Antwort, die übertragene Datenmenge und wie lange die Antwort gedauert hat.</li>
+      </ul>
+      <p>Browser, Betriebssystem und die Seite, von der du kommst, werden nicht gespeichert. Läuft bei einer Anfrage etwas schief, kann die IP-Adresse auch im Fehlerprotokoll des Servers stehen; dafür gilt dieselbe Frist.</p>
+      <p><strong>Zweck:</strong> die Seite ausliefern, Fehler finden und Angriffe erkennen und abwehren. <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist ein sicherer und stabiler Betrieb der Seite. <strong>Speicherdauer:</strong> sieben Tage, danach werden die Einträge automatisch gelöscht. Nur wenn ein Eintrag zur Aufklärung eines konkreten Angriffs gebraucht wird, bleibt er bis zum Abschluss der Aufklärung erhalten.</p>
+      <p>Wer hinter einer IP-Adresse steckt, wissen wir nicht und versuchen es auch nicht herauszufinden.</p>
+
+      <h2>Schutz vor Angriffen</h2>
+      <p>Auf dem Server läuft die quelloffene Software CrowdSec. Sie liest das Zugriffsprotokoll und erkennt typische Angriffsmuster, etwa viele fehlgeschlagene Anmeldungen oder das massenhafte Abfragen von Adressen, die es nicht gibt. Eine IP-Adresse, die so auffällt, wird für vier Stunden gesperrt.</p>
+      <p>Fällt eine IP-Adresse so auf, meldet der Server die Adresse, das erkannte Muster und den Zeitpunkt an die CrowdSec SAS in Frankreich. Dafür bekommt er eine Liste von Adressen, die anderswo als Angreifer aufgefallen sind, und sperrt sie vorab. Gemeldet werden nur Adressen, die ein Angriffsmuster ausgelöst haben, nicht jeder Aufruf. <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO, das berechtigte Interesse ist der Schutz des Servers und der Seiten darauf.</p>
+
+      <h2>Cookies und Speicher im Browser</h2>
+      <p>Diese Seite setzt keine Cookies und legt nichts im Speicher deines Browsers ab. Die Skripte der Startseite zeichnen den Hintergrund, wechseln zwischen den Anleitungen für Mac und Windows und kopieren auf deinen Klick eine Zeile in die Zwischenablage. Sie schicken nichts ab. Deshalb gibt es hier auch keinen Hinweis, dem du zustimmen müsstest.</p>
+
+      <h2>Vorschaubild beim Teilen</h2>
+      <p>Teilst du einen Link auf knowlinked.de in einem Messenger oder einem sozialen Netzwerk, ruft dessen Server das Vorschaubild und den Titel der Seite ab. Dieser Abruf landet wie jeder andere im Zugriffsprotokoll, mit der IP-Adresse des abrufenden Servers.</p>
+
+      <h2>Links, Einrichtung und knowLinked auf deinem Rechner</h2>
+      <p>Links auf andere Seiten, etwa zum Quelltext auf GitHub, öffnen diese Seiten erst, wenn du sie anklickst. Dann gelten deren Regeln. GitHub gehört zur GitHub, Inc. in den USA, dabei können Daten in die USA übertragen werden. Mehr dazu in der <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+      <p>Die Befehle zum Einrichten laden das Einrichtungsskript von GitHub, und zwar erst, wenn du sie selbst im Terminal ausführst. Fehlt Obsidian oder Claude auf deinem Rechner, öffnet das Skript deren Download-Seite. knowlinked.de ist an diesen Schritten nicht beteiligt.</p>
+      <p>knowLinked selbst läuft auf deinem Rechner. Deine Notizen, Skripte und Fragen bleiben dort und bei dem KI-Anbieter, den du selbst wählst. BtwoB Solutions bekommt davon nichts.</p>
+
+      <h2>Verschlüsselung</h2>
+      <p>Die Seite wird nur verschlüsselt über HTTPS ausgeliefert; wer sie über HTTP aufruft, wird sofort dorthin umgeleitet. Was zwischen deinem Browser und dem Server läuft, können Dritte unterwegs nicht mitlesen.</p>
+
+      <h2>Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft über die Daten, die über dich gespeichert sind (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine Nachricht an die Adresse oben genügt.</p>
+      <p><strong>Widerspruch:</strong> Weil die Server-Logs auf einem berechtigten Interesse beruhen, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</p>
+      <p>Bei Server-Logs gilt eine Besonderheit: Allein mit einer IP-Adresse können wir dich meist nicht zuordnen. Willst du Auskunft, hilft es, wenn du Zeitraum und IP-Adresse nennst (Art. 11 DSGVO).</p>
+
+      <h2>Beschwerde</h2>
+      <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig für BtwoB Solutions ist das <a href="https://www.lda.bayern.de">Bayerische Landesamt für Datenschutzaufsicht</a>, Promenade 18, 91522 Ansbach.</p>
+
+      <p class="stand">Stand: Dezember 2026</p>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <ul class="fusslinks">
+      <li><a href="/">Startseite</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html" aria-current="page">Datenschutz</a></li>
+    </ul>
+    <p class="fussnote">Diese Seite setzt keine Cookies und lädt nichts von fremden Servern.</p>
+  </footer>
+</body>
+</html>

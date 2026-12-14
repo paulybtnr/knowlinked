@@ -1,11 +1,13 @@
 # Website
 
-Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, dazu eine Fehlerseite für Adressen, die es nicht gibt. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, dazu eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Text und Aufbau der Seite |
 | `404.html` | Fehlerseite für Adressen, die es nicht gibt |
+| `impressum.html` | Impressum, siehe „Impressum und Datenschutz“ |
+| `datenschutz.html` | Datenschutzerklärung, siehe „Impressum und Datenschutz“ |
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `seite.js` | Wahl zwischen Mac und Windows, Kopier-Knopf |
@@ -67,6 +69,18 @@ pyftsubset fg700.ttf --flavor=woff2 --layout-features='*' --output-file=familjen
 
 Die Seite nutzt `stil.css` und den Graphen der Landingpage mit. Die Prüfung im Repo kennt diese Regeln.
 
+## Impressum und Datenschutz
+
+`impressum.html` und `datenschutz.html` sind eigene Seiten im selben Rahmen wie die Startseite, ohne Graph und ohne Skript. Anbieter ist BtwoB Solutions, die Angaben gleichen dem Impressum von btwob.solutions. Alle Seiten verlinken beide im Fuß; die Fehlerseite mit Pfad ab der Wurzel.
+
+Die Datenschutzerklärung beschreibt, was die Seite und der Server wirklich tun. Sie muss nachgezogen werden, wenn
+
+- die Seite etwas von einer anderen Adresse lädt, ein Formular, ein Analyse-Werkzeug oder Speicher im Browser bekommt,
+- sich am Server etwas ändert, das Daten betrifft: welche Felder das Zugriffsprotokoll schreibt, wie lange es aufbewahrt wird (heute sieben Tage), der Angriffsschutz oder der Anbieter des Servers,
+- sich Anschrift oder Kontakt ändern (dann auch im Impressum).
+
+Die Texte sind keine Rechtsberatung; der Anbieter prüft sie bei jeder Änderung selbst.
+
 ## Stand umschalten
 
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
@@ -83,11 +97,11 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 - **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.
 - **Adresse der Seite:** Sie steht im Kopf von `index.html` als `<link rel="canonical">`. Ändert sich die Adresse, ändern sich diese Zeile, `HAUPTADRESSE` in `.github/scripts/website-pruefen.py` und die Vorgaben in `deploy/`.
 - **Neue Dateien:** Lädt `404.html` eine weitere Datei, liegt sie in diesem Ordner und wird mit Pfad ab der Wurzel eingebunden. Eine weitere HTML-Seite braucht eigene Regeln in `.github/scripts/website-pruefen.py`.
-- **Impressum und Datenschutz:** Die Links im Fuß beider Seiten zeigen auf die Seiten von btwob.solutions. Die Seite läuft inzwischen unter eigener Adresse; vor dem öffentlichen Start prüfen, ob die Texte dort `knowlinked.de` nennen.
+- **Impressum und Datenschutz:** siehe den gleichnamigen Abschnitt. Jede Änderung, die etwas Neues lädt, speichert oder abschickt, zieht `datenschutz.html` im selben Pull Request nach.
 
 ## Regeln für diese Seite
 
-Sie gelten für `index.html` und `404.html`.
+Sie gelten für alle Seiten in diesem Ordner.
 
 - Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler. Die eine Schrift liegt in `schrift/`. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
