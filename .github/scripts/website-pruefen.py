@@ -2,8 +2,9 @@
 """Prüft die Landingpage und die Fehlerseite in website/.
 
 Die Seiten dürfen nichts von fremden Servern laden, keine Cookies und keinen
-Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder im
-PNG- oder ICO-Format werden nicht als Text gelesen, nur ihr Dateikopf geprüft. Die Zeilen
+Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder
+im PNG- oder ICO-Format werden nicht als Text gelesen, nur ihr Dateikopf
+und ihre Maße geprüft. Die Zeilen
 fürs Terminal müssen denen in install/README.md gleichen.
 
 Die Fehlerseite (404.html) liefert der Webserver unter jeder Adresse aus, die
@@ -101,9 +102,16 @@ class Seite(HTMLParser):
                 elif attr in ("src", "href") and not (ORDNER / wert.split("?")[0].split("#")[0].lstrip("/" if self.fehlerseite else "")).is_file():
                     melde(f"{zeile}: <{name} {attr}> zeigt auf eine Datei, die fehlt: {wert}")
                 elif attr == "srcset":
+                    # Jeder Eintrag einzeln: Adresse, Pfad ab der Wurzel, Datei vorhanden
                     for teil in wert.split(","):
                         pfad = teil.strip().split(" ")[0]
-                        if pfad and not (ORDNER / pfad.lstrip("/" if self.fehlerseite else "")).is_file():
+                        if not pfad:
+                            continue
+                        if re.match(r"^\s*([a-zA-Z][a-zA-Z0-9+.-]*:|//)", pfad):
+                            melde(f"{zeile}: <{name} srcset> lädt von außerhalb: {pfad}")
+                        elif self.fehlerseite and not pfad.startswith("/"):
+                            melde(f"{zeile}: <{name} srcset> braucht auf der Fehlerseite einen Pfad ab der Wurzel (/{pfad})")
+                        elif not (ORDNER / pfad.lstrip("/" if self.fehlerseite else "")).is_file():
                             melde(f"{zeile}: <{name} srcset> zeigt auf eine Datei, die fehlt: {pfad}")
         if name == "a":
             ziel = a.get("href") or ""
@@ -199,6 +207,8 @@ def main():
     if seite.kanonisch != [HAUPTADRESSE]:
         melde(f'index.html: im Kopf fehlt genau ein <link rel="canonical" href="{HAUPTADRESSE}">')
     # Messenger laden das Vorschaubild nur über die volle Adresse
+    if len(seite.vorschaubild) != 1:
+        melde('index.html: im Kopf fehlt genau ein <meta property="og:image">')
     for bild in seite.vorschaubild:
         if not bild.startswith(HAUPTADRESSE) or not (ORDNER / bild[len(HAUPTADRESSE):]).is_file():
             melde(f"index.html: og:image braucht die volle Adresse einer Datei in website/: {bild}")
