@@ -1,0 +1,273 @@
+[
+  {
+    "title": "t-Test oder Mann-Whitney-U",
+    "create_time": 1768914120.0,
+    "update_time": 1768914300.0,
+    "mapping": {
+      "b2209a04-8043-5ce0-bb06-efe1ed225cba": {
+        "id": "b2209a04-8043-5ce0-bb06-efe1ed225cba",
+        "message": null,
+        "parent": null,
+        "children": [
+          "0dd8650c-7ee9-5a53-a99d-0797375b474b"
+        ]
+      },
+      "0dd8650c-7ee9-5a53-a99d-0797375b474b": {
+        "id": "0dd8650c-7ee9-5a53-a99d-0797375b474b",
+        "message": {
+          "id": "0dd8650c-7ee9-5a53-a99d-0797375b474b",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1768914120.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Ich sitze an Statistik 1. Wann nehme ich den t-Test und wann den Mann-Whitney-U-Test? Im Skript Statistik 1 steht auf S. 41 nur eine Tabelle."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {},
+          "recipient": "all"
+        },
+        "parent": "b2209a04-8043-5ce0-bb06-efe1ed225cba",
+        "children": [
+          "5e5d5042-0af5-5787-bb54-41f4926536e8"
+        ]
+      },
+      "5e5d5042-0af5-5787-bb54-41f4926536e8": {
+        "id": "5e5d5042-0af5-5787-bb54-41f4926536e8",
+        "message": {
+          "id": "5e5d5042-0af5-5787-bb54-41f4926536e8",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1768914180.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Beide vergleichen zwei unabhängige Gruppen.\n\n- **t-Test für unabhängige Stichproben:** Die abhängige Variable ist mindestens intervallskaliert und in beiden Gruppen ungefähr normalverteilt. Verglichen werden die Mittelwerte.\n- **Mann-Whitney-U-Test:** Er braucht nur Rangdaten, also mindestens Ordinalskala, und keine Normalverteilung. Verglichen werden die Ränge.\n\nFaustregel: Sind die Daten ordinal oder deutlich schief und die Gruppen klein, nimm den U-Test."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all"
+        },
+        "parent": "0dd8650c-7ee9-5a53-a99d-0797375b474b",
+        "children": [
+          "ced47d44-5afa-57a8-b20f-80ae96370667"
+        ]
+      },
+      "ced47d44-5afa-57a8-b20f-80ae96370667": {
+        "id": "ced47d44-5afa-57a8-b20f-80ae96370667",
+        "message": {
+          "id": "ced47d44-5afa-57a8-b20f-80ae96370667",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1768914300.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Danke, und laut Skript S. 41 gilt der U-Test als parameterfreies Verfahren."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {},
+          "recipient": "all"
+        },
+        "parent": "5e5d5042-0af5-5787-bb54-41f4926536e8",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "ced47d44-5afa-57a8-b20f-80ae96370667",
+    "plugin_ids": null,
+    "conversation_id": "7e5f61f8-9e56-510d-a916-978c516275d8",
+    "conversation_template_id": null,
+    "gizmo_id": null,
+    "is_archived": false,
+    "safe_urls": [],
+    "default_model_slug": "gpt-4o",
+    "id": "7e5f61f8-9e56-510d-a916-978c516275d8"
+  },
+  {
+    "title": "Geschenkidee fuer meine Schwester",
+    "create_time": 1770061200.0,
+    "update_time": 1770061260.0,
+    "mapping": {
+      "4e807cf1-71e9-5f44-b4ee-fb593fb5a2fc": {
+        "id": "4e807cf1-71e9-5f44-b4ee-fb593fb5a2fc",
+        "message": null,
+        "parent": null,
+        "children": [
+          "fdac29ef-3a5c-51aa-9a3e-dcbfcd6fafb1"
+        ]
+      },
+      "fdac29ef-3a5c-51aa-9a3e-dcbfcd6fafb1": {
+        "id": "fdac29ef-3a5c-51aa-9a3e-dcbfcd6fafb1",
+        "message": {
+          "id": "fdac29ef-3a5c-51aa-9a3e-dcbfcd6fafb1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1770061200.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Meine Schwester wird 30 und mag Kletterhallen und Brettspiele. Hast du Ideen bis 40 Euro?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {},
+          "recipient": "all"
+        },
+        "parent": "4e807cf1-71e9-5f44-b4ee-fb593fb5a2fc",
+        "children": [
+          "6be5b10e-b67b-5af9-a17e-28c79e135589"
+        ]
+      },
+      "6be5b10e-b67b-5af9-a17e-28c79e135589": {
+        "id": "6be5b10e-b67b-5af9-a17e-28c79e135589",
+        "message": {
+          "id": "6be5b10e-b67b-5af9-a17e-28c79e135589",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1770061260.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Ein paar Ideen: eine Zehnerkarte für die Kletterhalle, ein kooperatives Brettspiel oder ein Kreidebeutel mit ihrem Namen."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all"
+        },
+        "parent": "fdac29ef-3a5c-51aa-9a3e-dcbfcd6fafb1",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6be5b10e-b67b-5af9-a17e-28c79e135589",
+    "plugin_ids": null,
+    "conversation_id": "df2752f2-f65f-5ddb-9bd5-cfb362e62f90",
+    "conversation_template_id": null,
+    "gizmo_id": null,
+    "is_archived": false,
+    "safe_urls": [],
+    "default_model_slug": "gpt-4o",
+    "id": "df2752f2-f65f-5ddb-9bd5-cfb362e62f90"
+  },
+  {
+    "title": "Hilfeplan nach SGB VIII",
+    "create_time": 1770718500.0,
+    "update_time": 1770718560.0,
+    "mapping": {
+      "79f8d1f2-1c7e-5eb6-9e80-56a99e958a5f": {
+        "id": "79f8d1f2-1c7e-5eb6-9e80-56a99e958a5f",
+        "message": null,
+        "parent": null,
+        "children": [
+          "a8a7cdc0-bb5d-5942-9de6-3182b41c405c"
+        ]
+      },
+      "a8a7cdc0-bb5d-5942-9de6-3182b41c405c": {
+        "id": "a8a7cdc0-bb5d-5942-9de6-3182b41c405c",
+        "message": {
+          "id": "a8a7cdc0-bb5d-5942-9de6-3182b41c405c",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1770718500.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Für Recht der Sozialen Arbeit: Was regelt der Hilfeplan im SGB VIII? Im Praktikum hatten wir einen Fall mit Mia Musterkind (8 Jahre), da ging es genau darum."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {},
+          "recipient": "all"
+        },
+        "parent": "79f8d1f2-1c7e-5eb6-9e80-56a99e958a5f",
+        "children": [
+          "c3bba336-effc-529c-b729-225f289d6fde"
+        ]
+      },
+      "c3bba336-effc-529c-b729-225f289d6fde": {
+        "id": "c3bba336-effc-529c-b729-225f289d6fde",
+        "message": {
+          "id": "c3bba336-effc-529c-b729-225f289d6fde",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1770718560.0,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Der Hilfeplan ist in § 36 SGB VIII geregelt. Wenn eine Hilfe zur Erziehung voraussichtlich für längere Zeit zu leisten ist, stellen die Fachkräfte zusammen mit den Personensorgeberechtigten und dem Kind oder Jugendlichen einen Hilfeplan auf. Er hält den Bedarf, die Art der Hilfe und die notwendigen Leistungen fest und wird regelmäßig überprüft. Kinder und Jugendliche sind dabei zu beteiligen."
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {
+            "model_slug": "gpt-4o"
+          },
+          "recipient": "all"
+        },
+        "parent": "a8a7cdc0-bb5d-5942-9de6-3182b41c405c",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "c3bba336-effc-529c-b729-225f289d6fde",
+    "plugin_ids": null,
+    "conversation_id": "ff5c6153-5c04-505f-b577-ab23ed388e70",
+    "conversation_template_id": null,
+    "gizmo_id": null,
+    "is_archived": false,
+    "safe_urls": [],
+    "default_model_slug": "gpt-4o",
+    "id": "ff5c6153-5c04-505f-b577-ab23ed388e70"
+  }
+]
