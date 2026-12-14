@@ -71,7 +71,7 @@ Die Seite nutzt `stil.css` und den Graphen der Landingpage mit. Die Prüfung im 
 
 ## Impressum und Datenschutz
 
-`impressum.html` und `datenschutz.html` sind eigene Seiten im selben Rahmen wie die Startseite, ohne Graph und ohne Skript. Anbieter ist BtwoB Solutions, die Angaben gleichen dem Impressum von btwob.solutions. Alle Seiten verlinken beide im Fuß; die Fehlerseite mit Pfad ab der Wurzel.
+`impressum.html` und `datenschutz.html` sind eigene Seiten im selben Rahmen wie die Startseite, ohne Graph und ohne Skript. Anbieter ist BtwoB Solutions, die Angaben gleichen dem Impressum von btwob.solutions. Name, Anschrift, Telefon und E-Mail stehen hier bewusst im Repo: Es sind die Pflichtangaben, die ein Impressum ohnehin öffentlich zeigt. Sie sind die einzigen persönlichen Daten, die in diesem Repo stehen dürfen, und werden nicht „bereinigt“. Alle Seiten verlinken beide im Fuß; die Fehlerseite mit Pfad ab der Wurzel.
 
 Die Datenschutzerklärung beschreibt, was die Seite und der Server wirklich tun. Sie muss nachgezogen werden, wenn
 

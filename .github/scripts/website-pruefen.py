@@ -77,6 +77,7 @@ class Seite(HTMLParser):
         self.zeilen_ids = set()
         self.text_aussen = []    # Text außerhalb von .nur-offen
         self.seitenlinks = set() # Links auf Seiten in website/, ohne / am Anfang
+        self.fusslinks = set()   # davon die im <footer>, außerhalb von .nur-offen
 
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
@@ -139,11 +140,15 @@ class Seite(HTMLParser):
                 # Fehlerseite erscheint unter beliebigen Adressen und braucht
                 # deshalb Pfade ab der Wurzel.
                 pfad = teile.path
+                datei = (ORDNER / pfad.lstrip("/")).resolve()
                 if self.fehlerseite and not pfad.startswith("/"):
                     melde(f"{zeile}: Link auf der Fehlerseite braucht einen Pfad ab der Wurzel (/{pfad})")
-                elif pfad != "/" and not (ORDNER / pfad.lstrip("/")).is_file():
-                    melde(f"{zeile}: Link auf eine Seite, die es nicht gibt: {ziel}")
+                elif pfad != "/" and not (datei.is_relative_to(ORDNER.resolve()) and datei.is_file()):
+                    melde(f"{zeile}: Link auf eine Seite, die es in website/ nicht gibt: {ziel}")
                 self.seitenlinks.add(pfad.lstrip("/") or STARTSEITE)
+                umgebung = [k for _, ks in self.offen for k in ks] + klassen
+                if any(n == "footer" for n, _ in self.offen) and "nur-offen" not in umgebung:
+                    self.fusslinks.add(pfad.lstrip("/") or STARTSEITE)
             else:
                 if teile.scheme != "https":
                     melde(f"{zeile}: Link ohne https: {ziel}")
@@ -319,11 +324,11 @@ def pruefe_rechtsseiten():
 
 
 def pruefe_fusslinks(seiten):
-    """Jede Seite verlinkt Impressum und Datenschutz."""
+    """Jede Seite verlinkt Impressum und Datenschutz sichtbar im Fuß."""
     for seite in seiten:
         for ziel in RECHTSSEITEN:
-            if ziel not in seite.seitenlinks:
-                melde(f"{seite.name}: Link auf {ziel} fehlt")
+            if ziel not in seite.fusslinks:
+                melde(f"{seite.name}: Link auf {ziel} fehlt im Fuß (<footer>, nicht in .nur-offen)")
 
 
 def main():
