@@ -173,9 +173,16 @@ def lies_seite(name):
     if seite.csp is None:
         melde(f"{name}: Content-Security-Policy fehlt im Kopf")
     else:
-        for teil in ("default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'"):
-            if teil not in seite.csp:
-                melde(f"{name}: Content-Security-Policy ohne {teil}")
+        # Jede Direktive einzeln: diese hier genau so und ohne weitere Quellen
+        direktiven = {}
+        for teil in seite.csp.split(";"):
+            woerter = teil.split()
+            if woerter:
+                direktiven[woerter[0].lower()] = woerter[1:]
+        for direktive, quelle in (("default-src", "'none'"), ("script-src", "'self'"), ("style-src", "'self'"),
+                                  ("img-src", "'self'"), ("font-src", "'self'")):
+            if direktiven.get(direktive) != [quelle]:
+                melde(f"{name}: Content-Security-Policy braucht genau {direktive} {quelle}")
         if "unsafe" in seite.csp or "http" in seite.csp or "*" in seite.csp:
             melde(f"{name}: Content-Security-Policy ist aufgeweicht")
     return seite
@@ -191,6 +198,12 @@ def pruefe_css(datei, inhalt):
     # Mit einem Escape ließe sich url( tarnen, etwa als \75 rl(
     if "\\" in inhalt:
         melde(f"{datei}: Backslash im CSS, Escapes sind nicht vorgesehen")
+    # Auch ohne url() lädt CSS Dateien, etwa über image-set("…") oder src("…")
+    if re.search(r"image-set\(|\bsrc\(", inhalt, re.IGNORECASE):
+        melde(f"{datei}: image-set() oder src(), Dateien nur über url()")
+    # Protokoll-relative Adressen (//host, //1.2.3.4) außerhalb von Kommentaren
+    if "//" in re.sub(r"/\*.*?\*/", "", inhalt, flags=re.DOTALL):
+        melde(f"{datei}: // im CSS außerhalb eines Kommentars")
     treffer = URL_IM_CSS.findall(inhalt)
     # Jedes url( muss in der erwarteten Form stehen, sonst prüft hier nichts mit
     if len(treffer) != len(re.findall(r"url\(", inhalt, re.IGNORECASE)):
