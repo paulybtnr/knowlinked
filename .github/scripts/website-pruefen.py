@@ -15,6 +15,8 @@ from urllib.parse import urlparse
 
 ORDNER = Path("website")
 ERLAUBTE_ZIELE = {"github.com", "btwob.solutions"}
+# Adresse der Seite, steht im Kopf als <link rel="canonical">
+HAUPTADRESSE = "https://knowlinked.de/"
 # Attribute, über die der Browser von selbst etwas lädt oder abschickt
 LADEN = {
     ("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -39,6 +41,7 @@ class Seite(HTMLParser):
         self.stand = None
         self.sprache = None
         self.csp = None
+        self.kanonisch = []
         self.text = []
         self.im_script = False
         self.zeilen_ids = set()
@@ -64,8 +67,12 @@ class Seite(HTMLParser):
             self.im_script = True
             if not a.get("src"):
                 melde(f"Zeile {zeile}: <script> ohne src, Skripte gehören in eigene Dateien")
+        # rel="canonical" nennt nur die Adresse der Seite, der Browser lädt dort nichts.
+        kanonisch = name == "link" and (a.get("rel") or "").lower() == "canonical"
+        if kanonisch:
+            self.kanonisch.append(a.get("href"))
         for attr, wert in a.items():
-            if (name, attr) in LADEN and wert is not None:
+            if (name, attr) in LADEN and wert is not None and not kanonisch:
                 if re.match(r"^\s*([a-zA-Z][a-zA-Z0-9+.-]*:|//)", wert):
                     melde(f"Zeile {zeile}: <{name} {attr}> lädt von außerhalb: {wert}")
                 elif attr in ("src", "href") and not (ORDNER / wert.split("?")[0].split("#")[0]).is_file():
@@ -123,6 +130,8 @@ def main():
         melde('<html> braucht lang="de"')
     if seite.stand not in ("bald", "offen"):
         melde('<html> braucht data-stand="bald" oder data-stand="offen"')
+    if seite.kanonisch != [HAUPTADRESSE]:
+        melde(f'Im Kopf fehlt genau ein <link rel="canonical" href="{HAUPTADRESSE}">')
     if seite.csp is None:
         melde("Content-Security-Policy fehlt im Kopf")
     else:

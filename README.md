@@ -2,7 +2,7 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), das Plugin (`plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`, noch nicht veröffentlicht). Weitere Befehle folgen.
+> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), das Plugin (`plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
 
 ## Inhalt (Vorlage, Einrichtung und fünf Befehle fertig, Rest geplant)
 
@@ -12,7 +12,8 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 | `plugin/` | Befehle als Skills: einrichten, einlesen, fragen, lernen, Probeklausur, Präsentation, Chats importieren, Stundenplan |
 | `install/` | Einrichtung für Windows und Mac: als Skript oder als geführter Prompt |
 | `fachpakete/` | Zusätzliche Vorlagen und Befehle pro Studiengang |
-| `website/` | Landingpage: eine statische Seite ohne Build-Schritt, siehe [website/README.md](website/README.md) |
+| `website/` | Landingpage unter `knowlinked.de`: eine statische Seite ohne Build-Schritt, siehe [website/README.md](website/README.md) |
+| `deploy/` | Veröffentlichen der Landingpage als Container, siehe [deploy/README.md](deploy/README.md) |
 
 ## Grundsätze
 
