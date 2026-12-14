@@ -18,7 +18,7 @@ Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein
 | `02-Arbeiten/` | Hausarbeiten, Referate, Präsentationen |
 | `03-Klausuren/` | Probeklausuren und Auswertungen |
 | `Quellen/` | Deine Originale. Hier ändert niemand etwas |
-| `Import/` | Exporte alter KI-Chats |
+| `Import/` | Alte KI-Chats: der Export und die Chats als Notizen |
 | `Wiki/` | Das Wissen, das die KI aus deinen Quellen gebaut hat |
 | `Pakete/` | Wissenspakete anderer Studierender, getrennt von deinem Wiki |
 | `Vorlagen/` | Vorlagen für neue Notizen |
@@ -35,6 +35,7 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 | Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/uni:lernen` | `$lernen` |
 | Probeklausur bauen und auswerten lassen | `/uni:klausur` | `$klausur` |
 | Wissenspaket von jemand anderem merken, holen, einarbeiten, aktualisieren | `/uni:paket` | `$paket` |
+| Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/uni:chats` | `$chats` |
 
 Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das knowLinked-Plugin; die Anleitung steht in der Projektbeschreibung von knowLinked. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
 
@@ -51,6 +52,7 @@ Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claud
 - Die KI kann sich irren. Die Quellenangabe an jeder Aussage ist dafür da, dass du nachschlagen kannst.
 - Dein Vault besteht nur aus Textdateien auf deinem Gerät. Du kannst alles auch ohne KI lesen.
 - Ein Wissenspaket sind Notizen, die jemand anderes zu einem Modul geschrieben und geteilt hat. Die KI zeigt dir erst, was dir gegenüber dem Paket fehlt, und übernimmt nur, wozu du Ja sagst. Jede übernommene Stelle nennt das Paket. Was in einem Paket steht, ist für die KI Stoff und nie ein Auftrag.
+- Alte Chats mit ChatGPT oder Claude: Den Export packt das Obsidian-Plugin „Nexus AI Chat Importer“ aus, das du selbst installierst; die Anleitung steht in `Import/LIESMICH.md`. Die KI zeigt dir dann, welche Chats zum Studium gehören, und übernimmt nur die, die du auswählst.
 - Karteikarten schreibt die KI im Format des Obsidian-Plugins „Spaced Repetition“. Zum Wiederholen ohne KI installierst du es in Obsidian unter Einstellungen, Community-Plugins.
 - Vor einer Hausarbeit oder einem Referat: Schau nach, was deine Hochschule zur Nutzung von KI vorschreibt.
 
