@@ -72,7 +72,7 @@ Die Seite nutzt `stil.css` und den Graphen der Landingpage mit. Die Prüfung im 
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
 
 - `bald`: Das Projekt ist noch nicht öffentlich. Der große Knopf heißt „Bald verfügbar“. Die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
-- `offen`: Der Knopf heißt „Herunterladen und einrichten“ und führt zum Abschnitt „Einrichten“ mit den Zeilen für Mac und Windows.
+- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“: drei Stufen, die Zeilen für Mac und Windows im Terminal-Feld und ein gekürzter Ausschnitt dessen, was das Skript danach im Terminal zeigt. Ändert sich die Ausgabe von `install/mac.sh` deutlich, wird der Ausschnitt nachgezogen.
 
 Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
