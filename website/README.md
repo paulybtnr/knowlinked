@@ -37,7 +37,9 @@ Der Hintergrund ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen A
 - **Erstes Bild:** schon halb verbunden. Der Rest wächst in rund neun Sekunden dazu, danach steht das Bild.
 - **Mit Maus:** Die Maus schiebt Punkte in ihrer Nähe ein Stück mit, die Kanten folgen. Die nächsten Punkte am Zeiger zeigen ihren Begriff, als Wort oder als `[[Link]]`.
 - **Ohne Maus** (Handy, Tablet) und bei „Bewegung reduzieren“: Bis zu fünf Begriffe stehen von selbst, fest und ohne Bewegung.
-- **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Darunter gibt es keine freie Zone und keine festen Begriffe.
+- **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Ab 68.75 rem steht die Textspalte links in einem 66 rem breiten Rahmen, rechts hat der Graph den meisten Platz; wie weit die Mitte der Spalte links der Fenstermitte liegt, steht als `--graph-versatz`. Wer Spaltenbreite oder Rahmen ändert, rechnet beide Werte neu.
+- **Band auf Handy und Tablet:** Unter 60 rem liegt der Schleier über allem, nur zwischen Marke und Überschrift bleibt ein Band frei (`--graph-band-oben` bis `--graph-band-unten`). Dort stehen die festen Begriffe. Der Schleier läuft hier mit der Seite und schiebt sich beim Scrollen über das Band.
+- **Was den Graphen verdeckt:** Elemente mit `data-graph-deckt` (die Navigation und die Beispiel-Antwort) liegen am Seitenanfang über der freien Zone. Dorthin setzt `graph.js` keine festen Begriffe.
 
 ## Schrift
 

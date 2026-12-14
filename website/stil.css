@@ -22,16 +22,19 @@
   --akzent: #f0b860;
   --knopf: #f0b860;
   --knopf-text: #1c1505;
+  --knopf-glut: rgba(240, 184, 96, 0.32);
   --code: #111217;
   /* Farben des Graphen, graph.js liest sie von hier */
   --graph-punkt: rgba(231, 226, 215, 0.72);
   --graph-kante: rgba(231, 226, 215, 0.26);
   --graph-akzent: rgba(240, 184, 96, 0.95);
   --graph-schrift: rgba(231, 226, 215, 0.88);
-  /* Halbe Breite des verschleierten Bands über der Textspalte (46 rem).
-     Außerhalb steht der Graph frei; graph.js liest den Wert und setzt die
-     festen Begriffe nur dorthin. */
+  /* Halbe Breite des verschleierten Bands über der Textspalte (46 rem) und
+     wie weit die Mitte des Bands neben der Fenstermitte liegt. Außerhalb
+     steht der Graph frei; graph.js liest beide Werte und setzt die festen
+     Begriffe nur dorthin. */
   --graph-frei: 26.5rem;
+  --graph-versatz: 0rem;
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --titel: "Familjen Grotesk", var(--schrift);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -49,6 +52,7 @@
     --akzent: #7a4208;
     --knopf: #2a2832;
     --knopf-text: #f3ede2;
+    --knopf-glut: rgba(122, 66, 8, 0.24);
     --code: #e2dacb;
     --graph-punkt: rgba(36, 35, 43, 0.6);
     --graph-kante: rgba(36, 35, 43, 0.24);
@@ -82,7 +86,8 @@ body {
 
 /* Hintergrund: Graph und ein Schleier, der den Text lesbar hält. Der
    Schleier deckt nur die Textspalte, links und rechts davon steht der Graph
-   mit seinen Begriffen frei. */
+   mit seinen Begriffen frei. Ab 68.75 rem steht die Spalte links, der Graph
+   hat rechts den meisten Platz. */
 .graph {
   position: fixed;
   inset: 0;
@@ -99,24 +104,51 @@ body {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(var(--grund-rgb), 0) calc(50% - var(--graph-frei)),
-    rgba(var(--grund-rgb), 0.86) calc(50% - var(--graph-frei) + 3rem),
-    rgba(var(--grund-rgb), 0.9) 50%,
-    rgba(var(--grund-rgb), 0.86) calc(50% + var(--graph-frei) - 3rem),
-    rgba(var(--grund-rgb), 0) calc(50% + var(--graph-frei))
+    rgba(var(--grund-rgb), 0) calc(50% + var(--graph-versatz) - var(--graph-frei)),
+    rgba(var(--grund-rgb), 0.86) calc(50% + var(--graph-versatz) - var(--graph-frei) + 3rem),
+    rgba(var(--grund-rgb), 0.9) calc(50% + var(--graph-versatz)),
+    rgba(var(--grund-rgb), 0.86) calc(50% + var(--graph-versatz) + var(--graph-frei) - 3rem),
+    rgba(var(--grund-rgb), 0) calc(50% + var(--graph-versatz) + var(--graph-frei))
   );
 }
 
-/* Schmal füllt der Text die ganze Breite, der Schleier liegt über allem und
-   es gibt keine freie Zone. */
+/* Schmal füllt der Text die ganze Breite. Der Graph steht dann in einem Band
+   zwischen Marke und Überschrift frei (--graph-band-oben bis -unten, graph.js
+   setzt dort die festen Begriffe). Der Schleier läuft hier mit der Seite:
+   beim Scrollen schiebt er sich über das Band, der Text bleibt lesbar. */
 @media (max-width: 60rem) {
-  :root { --graph-frei: none; }
-  .schleier { background: rgba(var(--grund-rgb), 0.8); }
+  :root {
+    --graph-frei: none;
+    --graph-band-oben: 5rem;
+    --graph-band-unten: 11.5rem;
+  }
+  body { position: relative; }
+  .schleier {
+    position: absolute;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--grund-rgb), 0.8) 4rem,
+      rgba(var(--grund-rgb), 0) var(--graph-band-oben),
+      rgba(var(--grund-rgb), 0) var(--graph-band-unten),
+      rgba(var(--grund-rgb), 0.8) calc(var(--graph-band-unten) + 1rem)
+    );
+  }
 }
 
 .kopf, main, .fuss {
   width: min(100% - 2.5rem, 46rem);
   margin-inline: auto;
+}
+
+/* Breit: Kopf und Inhalt 66 rem, die Textspalte (46 rem) steht links darin,
+   rechts bleibt Platz für Graph und Beispiel-Antwort. Die Mitte der Spalte
+   liegt damit 10 rem links der Fenstermitte (--graph-versatz). Wer die
+   Breiten ändert, rechnet --graph-versatz und --graph-frei neu. */
+@media (min-width: 68.75rem) {
+  :root { --graph-versatz: -10rem; }
+  .kopf, main { width: 66rem; }
+  main > section { max-width: 46rem; }
+  .fuss { width: 46rem; margin-left: calc(50% - 33rem); }
 }
 
 .sprung {
@@ -140,6 +172,14 @@ body {
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   padding-block: 1.4rem;
+}
+@media (max-width: 60rem) {
+  .kopf { padding-block: 1rem; }
+}
+/* Handy: Marke und ein Link in einer Zeile */
+@media (max-width: 30rem) {
+  .kopf { flex-wrap: nowrap; align-items: center; }
+  .nur-breit { display: none; }
 }
 
 .marke {
@@ -191,12 +231,14 @@ h2 {
 
 h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
 
-h2.klein {
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--leise);
-  margin-bottom: 0.8rem;
+/* nur für Screenreader */
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 p { margin: 0 0 1rem; }
@@ -206,6 +248,31 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
 .buehne {
   padding-top: clamp(2.5rem, 10vh, 6.5rem);
   padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+/* schmal: Platz für das Band des Graphen über der Überschrift */
+@media (max-width: 60rem) {
+  .buehne { padding-top: calc(var(--graph-band-unten) - 3rem); }
+}
+
+/* Kopfbereich breit: links Aussage und Knopf, rechts die Beispiel-Antwort,
+   die über den freien Graphen ragt */
+@media (min-width: 68.75rem) {
+  .oben {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    gap: 3rem;
+    align-items: start;
+    padding-block: clamp(1.5rem, 7vh, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .oben > section { padding-block: 0; }
+  .oben h1 { font-size: clamp(3.2rem, 1rem + 3.4vw, 4.2rem); }
+  .oben .beispiel { margin-top: 2.2rem; }
+  /* die Fußnote steht über dem freien Graphen und bekommt eigenen Grund */
+  .oben .beispiel .fussnote {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.6rem;
+    background: rgba(var(--grund-rgb), 0.88);
+  }
 }
 
 .vorzeile {
@@ -237,15 +304,10 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
   font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 0.6rem 1.8rem rgba(0, 0, 0, 0.22);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.2s ease;
 }
-.knopf:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0.9rem 2.2rem rgba(0, 0, 0, 0.28);
-}
-
-.textlink { color: var(--text); padding-block: 0.6rem; }
+/* Beim Überfahren leuchtet der Knopf auf wie ein Knoten im Graphen */
+.knopf:hover { box-shadow: 0 0 0 0.4rem var(--knopf-glut); }
 
 .hinweis, .fussnote {
   color: var(--leise);
@@ -268,10 +330,8 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
 .wer {
   display: inline-block;
   min-width: 2.2rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--leise);
 }
 
@@ -288,20 +348,37 @@ section { padding-block: clamp(2.2rem, 6vw, 4rem); }
   font-weight: 600;
 }
 
+/* Verknüpfte Seiten als kleine Knoten an einer Kante, wie im Graphen */
 .verknuepft {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
   list-style: none;
-  padding: 0;
+  padding: 0 0 0 1.25rem;
   margin: 0;
 }
+.verknuepft::before {
+  content: "";
+  position: absolute;
+  left: 0.24rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  border-left: 2px solid var(--linie);
+}
 .verknuepft li {
-  border: 1px solid var(--linie);
-  border-radius: 99rem;
-  padding: 0.15rem 0.75rem;
-  font-size: 0.9rem;
-  color: var(--leise);
+  position: relative;
+  font-size: 0.95rem;
+}
+.verknuepft li::before {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 0.5em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--akzent);
+  border-radius: 50%;
+  background: var(--grund);
 }
 
 /* Drei Schritte */
@@ -455,5 +532,4 @@ code { font-family: var(--mono); font-size: 0.92em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .knopf { transition: none; }
-  .knopf:hover { transform: none; }
 }
