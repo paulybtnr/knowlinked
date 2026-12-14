@@ -231,7 +231,7 @@ def pruefe_css(datei, inhalt):
 
 # Eigenschaften, deren Werte aus den Skalen in stil.css kommen (DESIGN.md)
 SKALEN_EIGENSCHAFTEN = re.compile(
-    r"^(font-size|border-radius|gap|row-gap|column-gap|scroll-padding(-[a-z]+)*"
+    r"^(font|font-size|border(-[a-z]+)*-radius|gap|row-gap|column-gap|scroll-padding(-[a-z]+)*"
     r"|margin(-[a-z]+)*|padding(-[a-z]+)*)$")
 FESTER_WERT = re.compile(r"(?<![\w-])\d*\.?\d+(rem|em|px)\b")
 
@@ -244,7 +244,7 @@ def rem_wert(stil, name):
 def pruefe_skalen(stil):
     """Schriftgröße, Abstand und Radius nur über die Variablen der Skalen."""
     ohne_kommentare = re.sub(r"/\*.*?\*/", "", stil, flags=re.DOTALL)
-    for eigenschaft, wert in re.findall(r"(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+);", ohne_kommentare):
+    for eigenschaft, wert in re.findall(r"(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+)(?=[;}])", ohne_kommentare):
         if not SKALEN_EIGENSCHAFTEN.match(eigenschaft):
             continue
         rest = re.sub(r"var\(--[a-z0-9-]+\)", "", wert)

@@ -383,7 +383,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 
 .wer {
   display: inline-block;
-  min-width: var(--abstand-6);
+  min-width: 2.2rem;
   font-size: var(--groesse-klein);
   font-weight: 700;
   color: var(--leise);
