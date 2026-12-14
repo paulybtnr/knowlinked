@@ -173,14 +173,22 @@ def lies_seite(name):
     if seite.csp is None:
         melde(f"{name}: Content-Security-Policy fehlt im Kopf")
     else:
-        # Jede Direktive einzeln: diese hier genau so und ohne weitere Quellen
+        # Jede Direktive einzeln: genau diese, jede einmal, mit genau einer Quelle.
+        # Doppelte zählen nicht, denn der Browser wertet nur die erste.
+        soll = {"default-src": "'none'", "script-src": "'self'", "style-src": "'self'",
+                "img-src": "'self'", "font-src": "'self'", "base-uri": "'none'", "form-action": "'none'"}
         direktiven = {}
         for teil in seite.csp.split(";"):
             woerter = teil.split()
-            if woerter:
-                direktiven[woerter[0].lower()] = woerter[1:]
-        for direktive, quelle in (("default-src", "'none'"), ("script-src", "'self'"), ("style-src", "'self'"),
-                                  ("img-src", "'self'"), ("font-src", "'self'")):
+            if not woerter:
+                continue
+            direktive = woerter[0].lower()
+            if direktive in direktiven:
+                melde(f"{name}: Content-Security-Policy nennt {direktive} doppelt")
+            elif direktive not in soll:
+                melde(f"{name}: Content-Security-Policy mit {direktive}, die Prüfung kennt nur {', '.join(soll)}")
+            direktiven.setdefault(direktive, woerter[1:])
+        for direktive, quelle in soll.items():
             if direktiven.get(direktive) != [quelle]:
                 melde(f"{name}: Content-Security-Policy braucht genau {direktive} {quelle}")
         if "unsafe" in seite.csp or "http" in seite.csp or "*" in seite.csp:
