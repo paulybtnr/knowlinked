@@ -143,7 +143,7 @@ plugin_einrichten() {
   fi
   sag "  claude plugin install ${PLUGIN}"
   if claude plugin install "$PLUGIN"; then
-    ok "Plugin ${PLUGIN} ist installiert. Die Befehle heißen /uni:start, /uni:einlesen, /uni:frage, /uni:lernen, /uni:klausur, /uni:paket und /uni:chats."
+    ok "Plugin ${PLUGIN} ist installiert. Die Befehle heißen /uni:start, /uni:einlesen, /uni:frage, /uni:lernen, /uni:klausur, /uni:paket, /uni:chats und /uni:stundenplan."
   else
     warn "Das Plugin ${PLUGIN} ließ sich nicht installieren."
     plugin_hinweis

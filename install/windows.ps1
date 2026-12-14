@@ -126,7 +126,7 @@ function Start-KnowLinkedEinrichtung {
         Sag "  claude plugin install $plugin"
         & claude plugin install $plugin | Out-Host
         if ($LASTEXITCODE -eq 0) {
-            Gut "Plugin $plugin ist installiert. Die Befehle hei${ss}en /uni:start, /uni:einlesen, /uni:frage, /uni:lernen, /uni:klausur, /uni:paket und /uni:chats."
+            Gut "Plugin $plugin ist installiert. Die Befehle hei${ss}en /uni:start, /uni:einlesen, /uni:frage, /uni:lernen, /uni:klausur, /uni:paket, /uni:chats und /uni:stundenplan."
         }
         else {
             Warne "Das Plugin $plugin lie${ss} sich nicht installieren."

@@ -7,9 +7,9 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), das Plugin (`plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete, alte Chats) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
+> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), das Plugin (`plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete, alte Chats, Stundenplan) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
 
-## Inhalt (Vorlage, Einrichtung und sieben Befehle fertig, Rest geplant)
+## Inhalt (Vorlage, Einrichtung und acht Befehle fertig, Rest geplant)
 
 | Ordner | Inhalt |
 |---|---|
@@ -18,7 +18,7 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 | `install/` | Einrichtung für Windows und Mac: als Skript oder als geführter Prompt |
 | `fachpakete/` | Zusätzliche Vorlagen und Befehle pro Studiengang |
 | `wissenspakete/` | Format für geteilte Notizen zu einem Modul, mit Beispielpaket, siehe [wissenspakete/README.md](wissenspakete/README.md) |
-| `testdaten/` | Erfundene Mini-Exporte von ChatGPT und Claude zum Ausprobieren des Befehls `chats`, siehe [testdaten/chats/README.md](testdaten/chats/README.md) |
+| `testdaten/` | Erfundene Unterlagen zum Ausprobieren: Mini-Exporte von ChatGPT und Claude für `chats` ([testdaten/chats/README.md](testdaten/chats/README.md)), Modulhandbuch und Stundenplan für `stundenplan` ([testdaten/stundenplan/README.md](testdaten/stundenplan/README.md)) |
 | `website/` | Landingpage unter `knowlinked.de`: eine statische Seite ohne Build-Schritt, siehe [website/README.md](website/README.md) |
 | `deploy/` | Veröffentlichen der Landingpage als Container, siehe [deploy/README.md](deploy/README.md) |
 
@@ -48,10 +48,10 @@ Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App,
 
 ## Befehle
 
-Sieben Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren) und `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
+Acht Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus) und `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
-- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats`. Anleitung in [plugin/README.md](plugin/README.md).
-- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`.
+- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats`, `/uni:stundenplan`. Anleitung in [plugin/README.md](plugin/README.md).
+- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`.
 
 Die Skills liegen dafür zweimal im Repo (`plugin/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass beide Ordner gleich sind.
 
