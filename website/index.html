@@ -62,7 +62,7 @@
         <p class="einstieg">Du legst Skripte, Folien und Altklausuren in einen Ordner. Die KI baut daraus ein verlinktes Wiki auf deinem Laptop. Dann fragst du einfach, und die Antwort kommt aus deinem eigenen Stoff, mit Angabe der Quelle.</p>
 
         <div class="aktionen">
-          <a class="knopf nur-offen" href="#einrichten">Herunterladen und einrichten</a>
+          <a class="knopf nur-offen" href="#einrichten">Jetzt einrichten</a>
           <a class="knopf nur-bald" href="#einrichten">Bald verfügbar</a>
         </div>
         <p class="hinweis">Kostenlos und quelloffen. Du brauchst ein KI-Abo (Claude oder ChatGPT).</p>
@@ -151,61 +151,98 @@
       </div>
     </section>
 
+    <!-- Einrichten: die eine Aufgabe der Seite, auf eigenem Grund über die
+         ganze Breite. Der Weg steht als drei Stufen an einer Kante, wie die
+         Knoten im Graphen. Im Stand "bald" ersetzt der Hinweis die Stufen 2
+         und 3. Die Zeilen fürs Terminal brechen nur an den Schrägstrichen
+         (<wbr>), Kopieren nimmt die Zeile ohne Umbrüche. -->
     <section id="einrichten" class="einrichten" aria-labelledby="einrichten-titel">
       <h2 id="einrichten-titel">Einrichten</h2>
+      <p class="einrichten-einstieg">Einmal einrichten, dann liegt dein Studien-Ordner auf deinem Laptop. Das dauert rund eine Viertelstunde, das meiste davon sind die Downloads.</p>
 
-      <h3>Was du brauchst</h3>
-      <ul class="liste">
-        <li>einen Laptop mit Windows oder macOS</li>
-        <li>ein KI-Abo für rund 20&nbsp;€ im Monat: Claude Pro oder ChatGPT Plus</li>
-        <li>Obsidian (kostenlos). Fehlt es, hilft dir die Einrichtung beim Installieren.</li>
-      </ul>
+      <ol class="weg">
+        <li class="stufe">
+          <h3>Was du brauchst</h3>
+          <ul class="liste">
+            <li>einen Laptop mit Windows oder macOS</li>
+            <li>ein KI-Abo für rund 20&nbsp;€ im Monat: Claude Pro oder ChatGPT Plus</li>
+            <li>Obsidian (kostenlos). Fehlt es, hilft dir die Einrichtung beim Installieren.</li>
+          </ul>
+        </li>
 
-      <div class="nur-bald karte">
-        <h3>Noch nicht veröffentlicht</h3>
-        <p>knowLinked ist fast fertig. Zum Start steht hier eine Zeile, die du ins Terminal deines Laptops kopierst. Sie richtet deinen Studien-Ordner ein und hilft dir, Obsidian, die Claude-App und die Befehle zu installieren.</p>
-      </div>
+        <li class="stufe nur-bald">
+          <h3>Noch nicht veröffentlicht</h3>
+          <p>knowLinked ist fast fertig. Zum Start steht hier eine Zeile, die du ins Terminal deines Laptops kopierst. Sie richtet deinen Studien-Ordner ein und hilft dir, Obsidian, die Claude-App und die Befehle zu installieren.</p>
+        </li>
 
-      <div class="nur-offen">
-        <h3>Eine Zeile kopieren</h3>
-        <p>Ein Programm zum Doppelklicken gibt es nicht. Du kopierst eine Zeile in das Terminal deines Laptops. Sie richtet deinen Studien-Ordner ein und hilft dir, Obsidian, die Claude-App und die Befehle zu installieren.</p>
+        <li class="stufe stufe-haupt nur-offen">
+          <h3>Eine Zeile kopieren und einfügen</h3>
+          <p>Ein Programm zum Doppelklicken gibt es nicht. Du kopierst eine Zeile in das Terminal deines Laptops. Sie richtet deinen Studien-Ordner ein und hilft dir, Obsidian, die Claude-App und die Befehle zu installieren.</p>
 
-        <div class="wahl" id="wahl">
-          <div class="reiter" role="tablist" aria-label="Betriebssystem">
-            <button type="button" role="tab" id="reiter-mac" aria-controls="feld-mac" aria-selected="true">Mac</button>
-            <button type="button" role="tab" id="reiter-windows" aria-controls="feld-windows" aria-selected="false">Windows</button>
-          </div>
-
-          <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac">
-            <p><span class="nur-ohne-reiter"><strong>Mac:</strong> </span>Programm „Terminal“ öffnen, Zeile einfügen, Enter.</p>
-            <div class="zeile">
-              <pre><code id="zeile-mac">curl -fsSL https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/mac.sh | bash</code></pre>
-              <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
+          <div class="wahl" id="wahl">
+            <div class="reiter" role="tablist" aria-label="Betriebssystem">
+              <button type="button" role="tab" id="reiter-mac" aria-controls="feld-mac" aria-selected="true">Mac</button>
+              <button type="button" role="tab" id="reiter-windows" aria-controls="feld-windows" aria-selected="false">Windows</button>
             </div>
-            <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>.</p>
-          </div>
 
-          <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
-            <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>„PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter.</p>
-            <div class="zeile">
-              <pre><code id="zeile-windows">irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.ps1 | iex</code></pre>
-              <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
+            <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac">
+              <p><span class="nur-ohne-reiter"><strong>Mac:</strong> </span>Programm „Terminal“ öffnen, Zeile einfügen, Enter.</p>
+              <div class="terminal">
+                <div class="terminal-kopf">
+                  <span class="terminal-name">Terminal</span>
+                  <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
+                </div>
+                <pre><code id="zeile-mac">curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>mac.sh | bash</code></pre>
+              </div>
+              <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>.</p>
             </div>
-            <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+
+            <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
+              <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>„PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter.</p>
+              <div class="terminal">
+                <div class="terminal-kopf">
+                  <span class="terminal-name">PowerShell</span>
+                  <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
+                </div>
+                <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
+              </div>
+              <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+            </div>
+            <p class="meldung" id="meldung" role="status"></p>
           </div>
-          <p class="meldung" id="meldung" role="status"></p>
-        </div>
 
-        <p>Das Skript überschreibt und löscht nichts und fragt kein Passwort ab. Was es genau tut, und wie du dich lieber Schritt für Schritt von der KI führen lässt, steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
+          <figure class="ablauf">
+            <pre><span class="leise">knowLinked einrichten</span>
 
-        <h3>Danach</h3>
-        <ol class="liste">
-          <li>In Obsidian „Ordner als Vault öffnen“ wählen und die Notiz „Start hier“ lesen.</li>
-          <li>Claude öffnen, anmelden und im Code-Tab deinen Studien-Ordner wählen.</li>
-          <li><code>/uni:start</code> eingeben oder schreiben: „richte meinen Vault ein“.</li>
-        </ol>
-        <p class="fussnote">Mit ChatGPT arbeitest du in Codex, das du selbst installierst. Die Befehle bringt dein Studien-Ordner schon mit, der erste heißt dort <code>$start</code>.</p>
-      </div>
+<span class="titel-zeile">== 1. Wohin soll dein Studien-Vault? ==</span>
+  Ordner (Enter für ~/Studium):
+  <span class="gut">✓</span> Ziel: ~/Studium
+
+<span class="titel-zeile">== 2. Vorlage holen und kopieren ==</span>
+  <span class="gut">✓</span> Studien-Vault angelegt: ~/Studium
+
+<span class="titel-zeile">== 3. Obsidian und Claude ==</span>
+  <span class="gut">✓</span> Obsidian ist installiert.
+
+<span class="titel-zeile">== 4. Plugin uni@knowlinked ==</span>
+<span class="titel-zeile">== 5. Vault in Obsidian öffnen ==</span>
+<span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
+            <figcaption>So läuft es danach im Terminal ab, gekürzt und auf dem Mac. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, öffnet es die Download-Seite und wartet, bis du die App installiert hast. Unter Windows sind es dieselben fünf Schritte.</figcaption>
+          </figure>
+
+          <p>Das Skript überschreibt und löscht nichts und fragt kein Passwort ab. Was es genau tut, und wie du dich lieber Schritt für Schritt von der KI führen lässt, steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
+        </li>
+
+        <li class="stufe nur-offen">
+          <h3>Danach</h3>
+          <ol class="liste">
+            <li>In Obsidian „Ordner als Vault öffnen“ wählen und die Notiz „Start hier“ lesen.</li>
+            <li>Claude öffnen, anmelden und im Code-Tab deinen Studien-Ordner wählen.</li>
+            <li><code>/uni:start</code> eingeben oder schreiben: „richte meinen Vault ein“.</li>
+          </ol>
+          <p class="fussnote">Mit ChatGPT arbeitest du in Codex, das du selbst installierst. Die Befehle bringt dein Studien-Ordner schon mit, der erste heißt dort <code>$start</code>.</p>
+        </li>
+      </ol>
     </section>
   </main>
 
