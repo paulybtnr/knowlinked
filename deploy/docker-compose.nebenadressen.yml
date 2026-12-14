@@ -1,0 +1,38 @@
+# deploy/docker-compose.nebenadressen.yml – Nebenadressen leiten auf die Hauptadresse um.
+#
+# Für Adressen, die ebenfalls auf den Server zeigen, aber nicht die Adresse der
+# Seite sind (etwa "www." davor oder eine frühere Adresse). Jede Nebenadresse
+# bekommt ein gültiges Zertifikat und antwortet mit einer dauerhaften Umleitung
+# auf https://<SITE_HOST>/<derselbe pfad>.
+#
+# Eingeschaltet wird die Datei über zwei Zeilen in der .env auf dem Server:
+#
+#   NEBENADRESSEN_REGEL=Host(`www.example.org`) || Host(`alt.example.org`)
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.nebenadressen.yml
+#
+# Im Vorschau-Modus steht docker-compose.vorschau.yml zusätzlich am Ende von
+# COMPOSE_FILE. Ohne diese Datei in COMPOSE_FILE gibt es keinen zweiten Router.
+#
+# Erst der DNS-Eintrag jeder Nebenadresse, dann diese Datei: Der Router bestellt
+# ein Zertifikat für alle Adressen der Regel zusammen. Zeigt eine davon nicht
+# auf den Server, schlägt die Bestellung für alle fehl.
+#
+# Die Umleitung liegt vor dem Kennwort des Vorschau-Modus: Der Router hier
+# bekommt die Kette des Servers und die Umleitung, aber kein Basic Auth. Er
+# verrät nur die Hauptadresse, die Seite selbst bleibt geschützt.
+
+services:
+
+  knowlinked:
+    labels:
+      - "traefik.http.routers.knowlinked-neben.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.knowlinked-neben.rule=${NEBENADRESSEN_REGEL:?NEBENADRESSEN_REGEL fehlt in der .env}"
+      - "traefik.http.routers.knowlinked-neben.tls=true"
+      - "traefik.http.routers.knowlinked-neben.tls.certresolver=${TRAEFIK_CERTRESOLVER:?TRAEFIK_CERTRESOLVER fehlt in der .env}"
+      - "traefik.http.routers.knowlinked-neben.service=knowlinked"
+      - "traefik.http.routers.knowlinked-neben.middlewares=${TRAEFIK_MIDDLEWARES_SERVER:?TRAEFIK_MIDDLEWARES_SERVER fehlt in der .env},knowlinked-zur-hauptadresse"
+
+      # "$$" steht für ein Dollarzeichen: Docker Compose ersetzt "$" sonst selbst.
+      - "traefik.http.middlewares.knowlinked-zur-hauptadresse.redirectregex.regex=^https?://[^/]+/(.*)"
+      - "traefik.http.middlewares.knowlinked-zur-hauptadresse.redirectregex.replacement=https://${SITE_HOST:?SITE_HOST fehlt in der .env}/$${1}"
+      - "traefik.http.middlewares.knowlinked-zur-hauptadresse.redirectregex.permanent=true"
