@@ -83,6 +83,7 @@ jobs:
           ip="$(docker inspect knowlinked --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')"
           for pfad in /gibt-es-nicht '/a/b/c?x=1' /ordner/ /.versteckt /.git/config /.well-known/gibt-es-nicht /404.html; do
             kopf="$(curl -s -D - -o "$RUNNER_TEMP/antwort" "http://$ip$pfad" | tr -d '\r')"
+            echo "$kopf"
             code="$(echo "$kopf" | head -n 1 | awk '{print $2}')"
             if [ "$code" != "404" ]; then echo "$pfad: erwartet war 404, bekommen: $code"; exit 1; fi
             if ! cmp "$RUNNER_TEMP/antwort" ../website/404.html; then echo "$pfad: Die Antwort ist nicht die Fehlerseite."; exit 1; fi

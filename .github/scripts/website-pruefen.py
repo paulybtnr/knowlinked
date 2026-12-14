@@ -40,11 +40,6 @@ def melde(text):
     fehler.append(text)
 
 
-def ziel_im_ordner(wert):
-    """Datei in website/, auf die ein Pfad aus dem Dokument zeigt."""
-    return ORDNER / wert.split("?")[0].split("#")[0].lstrip("/")
-
-
 class Seite(HTMLParser):
     def __init__(self, name):
         super().__init__(convert_charrefs=True)
@@ -95,7 +90,7 @@ class Seite(HTMLParser):
                 elif self.fehlerseite and not wert.startswith("/"):
                     melde(f"{zeile}: <{name} {attr}> braucht auf der Fehlerseite einen Pfad ab der Wurzel (/{wert}), "
                           "sonst lädt die Datei unter tiefen Adressen nicht")
-                elif attr in ("src", "href") and not ziel_im_ordner(wert).is_file():
+                elif attr in ("src", "href") and not (ORDNER / wert.split("?")[0].split("#")[0].lstrip("/" if self.fehlerseite else "")).is_file():
                     melde(f"{zeile}: <{name} {attr}> zeigt auf eine Datei, die fehlt: {wert}")
         if name == "a":
             ziel = a.get("href") or ""
