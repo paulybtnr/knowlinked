@@ -9,7 +9,14 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `seite.js` | Wahl zwischen Mac und Windows, Kopier-Knopf |
-| `favicon.svg` | Symbol für den Browser-Tab |
+| `schrift/familjen-grotesk-700.woff2` | Schrift der Überschriften, siehe „Schrift“ |
+| `schrift/OFL.txt` | Lizenz der Schrift (SIL Open Font License 1.1) |
+| `favicon.svg` | Symbol für den Browser-Tab, eigene Fassung für 16 px |
+| `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
+| `zeichen.svg` | Zeichen auf dunkler Fläche, Vorlage für die Rastergrößen |
+| `marke-hell.svg`, `marke-dunkel.svg` | Zeichen und Wortmarke zusammen, so steht es im Kopf der Seite |
+| `wortmarke-hell.svg`, `wortmarke-dunkel.svg` | Wortmarke allein, für hellen und dunklen Grund |
+| `link-vorschau.png` | Vorschaubild für geteilte Links, 1200 × 630 px |
 
 ## Ansehen
 
@@ -32,11 +39,27 @@ Der Hintergrund ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen A
 - **Ohne Maus** (Handy, Tablet) und bei „Bewegung reduzieren“: Bis zu fünf Begriffe stehen von selbst, fest und ohne Bewegung.
 - **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Darunter gibt es keine freie Zone und keine festen Begriffe.
 
+## Schrift
+
+Die Überschriften (`h1` bis `h3`) stehen in [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), der Fließtext in der Systemschrift des Geräts. Die Wortmarke im Kopf ist ein Bild aus derselben Schrift und braucht die Datei nicht.
+
+- **Eine Datei, ein Schnitt:** fett (700), nur Latin-Zeichen samt Umlauten, ß, Anführungszeichen und Gedankenstrich, rund 12 KB als WOFF2. Alle Überschriften sind fett, mehr braucht die Seite nicht.
+- **Kein Umspringen:** `font-display: optional` in `stil.css`. Kommt die Datei nicht im ersten Moment, bleibt die Seite bei der Systemschrift und wechselt beim Lesen nicht. Beide Seiten laden die Datei deshalb gleich im Kopf vor (`<link rel="preload">`).
+- **Nur von der eigenen Adresse:** `font-src 'self'` in der Content-Security-Policy, `url()` in `stil.css` nur mit Pfad im eigenen Ordner.
+- **Lizenz:** SIL Open Font License 1.1, Text in `schrift/OFL.txt`. Sie erlaubt, die Schrift mitzuliefern und zu verkleinern, solange die Lizenz dabeiliegt.
+
+So ist die Datei entstanden (mit [fontTools](https://github.com/fonttools/fonttools) und `brotli`), aus `FamiljenGrotesk[wght].ttf` in `google/fonts`, Ordner `ofl/familjengrotesk`:
+
+```bash
+fonttools varLib.instancer "FamiljenGrotesk[wght].ttf" wght=700 --update-name-table -o fg700.ttf
+pyftsubset fg700.ttf --flavor=woff2 --layout-features='*' --output-file=familjen-grotesk-700.woff2 --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+```
+
 ## Fehlerseite
 
 `404.html` erscheint, wenn jemand eine Adresse aufruft, die es nicht gibt. Der Webserver liefert sie mit dem Status 404 unter genau dieser Adresse aus, ohne Umleitung. Daraus folgen drei Regeln:
 
-- **Alle Pfade beginnen mit einem Schrägstrich** (`/stil.css`, `/favicon.svg`, `/graph.js`, Link `/`). Unter einer Adresse wie `/a/b/c` würde `stil.css` sonst in `/a/b/` gesucht.
+- **Alle Pfade beginnen mit einem Schrägstrich** (`/stil.css`, `/favicon.svg`, `/graph.js`, `/schrift/…`, Link `/`). Unter einer Adresse wie `/a/b/c` würde `stil.css` sonst in `/a/b/` gesucht.
 - **`noindex` und kein `rel="canonical"`.** Die Seite gehört in keinen Suchindex und gibt sich nicht als die Startseite aus.
 - **Kein Schalter `data-stand`,** deshalb auch kein Link auf GitHub.
 
@@ -64,7 +87,7 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
 Sie gelten für `index.html` und `404.html`.
 
-- Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
+- Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler. Die eine Schrift liegt in `schrift/`. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
 - Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es.
 - Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild ohne Mausreaktion.
