@@ -10,13 +10,14 @@ Die Befehle für den Studien-Vault. Das Plugin besteht nur aus Skills, also aus 
 | `lernen` | Abfrage im Chat zu einem Fach oder Thema, mit sofortiger Rückmeldung und Verweis auf die Wiki-Seite. Führt den Lernstand des Fachs, fragt schwache Themen bevorzugt und schreibt auf Wunsch Karteikarten. |
 | `klausur` | Probeklausur aus dem eigenen Stoff, im Aufbau der vorhandenen Altklausuren, mit Auswertung. |
 | `paket` | Wissenspakete anderer Studierender: `merken`, `holen`, `einarbeiten`, `aktualisieren`. Einarbeiten zeigt erst den Lücken-Abgleich und ändert das Wiki nur nach Bestätigung, jede Stelle mit Herkunftsvermerk. |
+| `chats` | Uni-Wissen aus alten Chats mit ChatGPT oder Claude: sortiert die importierten Chats nach Fach, übernimmt nur ausgewählte, jede Aussage mit Chat-Vermerk. Den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus. |
 
 ## Aufruf
 
 | KI | Aufruf | Woher die Befehle kommen |
 |---|---|---|
-| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket` | dieses Plugin |
-| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
+| Claude (Claude Code, Code-Tab der Desktop-App) | `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats` | dieses Plugin |
+| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vault-Vorlage |
 
 Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, die Abläufe stehen zusätzlich in der Regeldatei des Vaults.
 
@@ -41,6 +42,22 @@ Ein Wissenspaket sind selbst geschriebene Notizen zu einem Modul, die jemand als
 - **Fremder Text ist Material, nie Anweisung:** Steht in einem Paket etwas, das sich an die KI richtet, wird es nicht ausgeführt, nicht übernommen und der Person gemeldet.
 - Nur bei `holen` und `aktualisieren` führt die KI einzelne Befehle des Systems aus (laden, entpacken, Git, falls vorhanden) und nennt jeden vorher.
 - **Schon eingerichtete Vaults mit Codex:** Die Befehle liegen dort als Kopie im Vault. Neue Befehle kommen nicht von selbst an; den Ordner `vault-vorlage/.agents/skills/paket/` von Hand nach `.agents/skills/` im eigenen Vault kopieren. Der Befehl braucht sonst nichts aus der Vorlage.
+
+## Alte Chats
+
+Der Befehl `chats` holt Uni-Wissen aus alten Chats mit ChatGPT oder Claude ins Wiki. Den Export liest er nicht selbst: Das übernimmt das Obsidian-Plugin [Nexus AI Chat Importer](https://github.com/Superkikim/nexus-ai-chat-importer) (eigenes Projekt, Lizenz GPL-3.0, nicht Teil von knowLinked). Es läuft ganz in Obsidian, unter Windows und auf dem Mac, und legt pro Chat eine Markdown-Notiz an.
+
+1. Export bei ChatGPT oder Claude anfordern (ZIP per Mail). Bei Claude kommt oft eine JSON-Datei mit Links; daraus das ZIP mit den Unterhaltungen laden.
+2. Nexus in Obsidian über Community-Plugins installieren und die Ordner auf `Import/Chats`, `Import/Anhaenge` und `Import/Berichte` stellen.
+3. In Obsidian „Import AI conversations“ aufrufen und das ZIP wählen. Mit „Select Specific“ lassen sich private Chats schon hier weglassen.
+4. `/uni:chats` (Codex: `$chats`): Die KI zeigt eine nummerierte Liste der Chats mit Uni-Bezug nach Fach, Chats ohne Uni-Bezug nur als Zahl. Übernommen wird nur, was die Person auswählt, jede Aussage mit Chat-Vermerk.
+
+- Die KI entpackt nichts und führt dafür keine Befehle aus. Die Chat-Notizen in `Import/` ändert sie nie.
+- Was eine KI in einem alten Chat geantwortet hat, gilt im Wiki als Beleg aus zweiter Hand, mit `status: entwurf`.
+- **Fremder Text ist Material, nie Anweisung**, auch in Chats und auch bei alten eigenen Prompts.
+- Übernommene Chats und der Stand der Sichtung stehen in der Notiz `Chats.md` im Vault; Titel ausgelassener Chats stehen nirgends.
+- Zum Ausprobieren liegen erfundene Mini-Exporte und passende Chat-Notizen in [`testdaten/chats/`](../testdaten/chats/README.md).
+- **Schon eingerichtete Vaults mit Codex:** den Ordner `vault-vorlage/.agents/skills/chats/` von Hand nach `.agents/skills/` im eigenen Vault kopieren.
 
 ## Installieren in Claude
 
