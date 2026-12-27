@@ -347,8 +347,10 @@ elseif ($Teil -eq 'start') {
         if (Test-Path -LiteralPath $spur) { Stopp 'Die Startdatei hat eine fremde Datei neben sich gestartet.' }
 
         # 3. Das Fenster-Skript wie "irm | iex": Es laedt windows.ps1 selbst.
+        # Der Ordner hat Leerzeichen, Klammern und einen Umlaut im Namen: So
+        # prueft der Vergleich unten auch die Kodierung im Link des Fensters.
         Write-Host '== irm | iex =='
-        $ziel = Join-Path $tmp 'Fenster Start iex'
+        $ziel = Join-Path $tmp "Fenster Start iex (WS 26) ${ae}lter"
         $ergebnis = Join-Path $tmp 'fenster-ergebnis-iex.txt'
         $env:KNOWLINKED_ZIEL = $ziel
         $env:KNOWLINKED_FENSTER_ERGEBNIS = $ergebnis
