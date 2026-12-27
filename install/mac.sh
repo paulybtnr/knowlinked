@@ -18,17 +18,14 @@ REPO="paulybtnr/knowlinked"
 # KNOWLINKED_ARCHIV_URL ist für Tests und für Kopien des Projekts (Forks) da:
 # ein tar.gz, das einen Ordner „vault-vorlage“ enthält.
 ARCHIV_URL="${KNOWLINKED_ARCHIV_URL:-https://github.com/${REPO}/archive/refs/heads/main.tar.gz}"
-PLUGIN="uni@knowlinked"
 SEITE_OBSIDIAN="https://obsidian.md/download"
 SEITE_CLAUDE="https://claude.com/download"
 
 ZIEL="${KNOWLINKED_ZIEL:-}"
 QUELLE="${KNOWLINKED_QUELLE:-}"
 OHNE_APPS=""
-OHNE_PLUGIN=""
 JA=""
 if [ "${KNOWLINKED_OHNE_APPS:-}" = "1" ]; then OHNE_APPS=1; fi
-if [ "${KNOWLINKED_OHNE_PLUGIN:-}" = "1" ]; then OHNE_PLUGIN=1; fi
 if [ "${KNOWLINKED_JA:-}" = "1" ]; then JA=1; fi
 
 TMP=""
@@ -49,13 +46,14 @@ knowLinked einrichten (Mac)
   --ziel <Ordner>   Wohin der Studien-Vault kommt (Vorgabe: ~/Studium)
   --quelle <Ordner> Kopie des Projekts statt Download von GitHub
   --ohne-apps       Obsidian und Claude nicht installieren und nicht öffnen
-  --ohne-plugin     Das Plugin uni@knowlinked nicht installieren
   --ja              Keine Rückfragen, Vorgaben übernehmen
   --hilfe           Diese Hilfe
 
 Dieselben Schalter gibt es als Umgebungsvariablen: KNOWLINKED_ZIEL,
-KNOWLINKED_QUELLE, KNOWLINKED_OHNE_APPS=1, KNOWLINKED_OHNE_PLUGIN=1,
-KNOWLINKED_JA=1.
+KNOWLINKED_QUELLE, KNOWLINKED_OHNE_APPS=1, KNOWLINKED_JA=1.
+
+Die Befehle (/start, /einlesen ...) liegen im Vault, es ist kein Plugin nötig.
+Der alte Schalter --ohne-plugin wird noch angenommen und tut nichts.
 EOF
 }
 
@@ -117,39 +115,6 @@ app_einrichten() { # $1 = Name, $2 = Homebrew-Cask, $3 = Download-Seite
   fi
 }
 
-plugin_hinweis() {
-  merke "Plugin in Claude installieren. Im Code-Tab der Claude-App oder in Claude Code, gestartet im Vault-Ordner, nacheinander eingeben:
-      /plugin marketplace add ${REPO}
-      /plugin install ${PLUGIN}
-    Ohne Plugin geht alles genauso, mit ganzen Sätzen statt Befehlen."
-}
-
-plugin_einrichten() {
-  local liste=""
-  if ! command -v claude >/dev/null 2>&1; then
-    sag "  Der Befehl „claude“ (Claude Code) ist auf diesem Mac nicht vorhanden."
-    sag "  Das Plugin installierst du mit zwei Zeilen in Claude, sie stehen unten."
-    plugin_hinweis
-    return 0
-  fi
-  liste="$(claude plugin marketplace list 2>/dev/null || true)"
-  if ! printf '%s\n' "$liste" | grep -Eq '(^|[^[:alnum:]_/.-])knowlinked($|[^[:alnum:]_/.-])'; then
-    sag "  claude plugin marketplace add ${REPO}"
-    if ! claude plugin marketplace add "$REPO"; then
-      warn "Der Marketplace „knowlinked“ ließ sich nicht hinzufügen."
-      plugin_hinweis
-      return 0
-    fi
-  fi
-  sag "  claude plugin install ${PLUGIN}"
-  if claude plugin install "$PLUGIN"; then
-    ok "Plugin ${PLUGIN} ist installiert. Die Befehle heißen /uni:start, /uni:einlesen, /uni:frage, /uni:lernen, /uni:klausur, /uni:paket, /uni:chats und /uni:stundenplan."
-  else
-    warn "Das Plugin ${PLUGIN} ließ sich nicht installieren."
-    plugin_hinweis
-  fi
-}
-
 vorlage_finden() { # setzt VORLAGE
   local skript="" skript_ordner=""
   if [ -n "$QUELLE" ]; then
@@ -196,7 +161,7 @@ main() {
       --ziel) ZIEL="${2:?--ziel braucht einen Ordner}"; shift 2 ;;
       --quelle) QUELLE="${2:?--quelle braucht einen Ordner}"; shift 2 ;;
       --ohne-apps) OHNE_APPS=1; shift ;;
-      --ohne-plugin) OHNE_PLUGIN=1; shift ;;
+      --ohne-plugin) shift ;; # ohne Wirkung, für alte Aufrufe
       --ja) JA=1; shift ;;
       --hilfe|-h|--help) hilfe; return 0 ;;
       *) warn "Unbekannte Option: $1"; hilfe; return 2 ;;
@@ -243,6 +208,11 @@ main() {
   mkdir -p "$ZIEL"
   cp -R "${VORLAGE}/." "${ZIEL}/"
   ok "Studien-Vault angelegt: ${ZIEL}"
+  if [ -f "${ZIEL}/.claude/skills/start/SKILL.md" ]; then
+    ok "Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan."
+  else
+    warn "Im Vault fehlen die Befehle (.claude/skills). Mit ganzen Sätzen geht alles genauso."
+  fi
 
   schritt "3. Obsidian und Claude"
   if [ -n "$OHNE_APPS" ]; then
@@ -252,14 +222,7 @@ main() {
     app_einrichten "Claude" "claude" "$SEITE_CLAUDE"
   fi
 
-  schritt "4. Plugin ${PLUGIN}"
-  if [ -n "$OHNE_PLUGIN" ]; then
-    sag "  Übersprungen (--ohne-plugin)."
-  else
-    plugin_einrichten
-  fi
-
-  schritt "5. Vault in Obsidian öffnen"
+  schritt "4. Vault in Obsidian öffnen"
   if [ -z "$OHNE_APPS" ] && app_da "Obsidian"; then
     open "obsidian://choose-vault" 2>/dev/null || open -a "Obsidian" 2>/dev/null || true
     sag "  Obsidian zeigt die Vault-Verwaltung."
@@ -271,8 +234,8 @@ main() {
   schritt "Fertig. So geht es weiter"
   sag "  1. In Obsidian die Notiz „Start hier“ lesen."
   sag "  2. Claude öffnen, anmelden, im Code-Tab den Ordner ${ZIEL} wählen."
-  sag "  3. Dort /uni:start eingeben oder schreiben: „richte meinen Vault ein“."
-  sag "     Mit ChatGPT/Codex heißt der Befehl \$start, dafür ist nichts zu installieren."
+  sag "  3. Dort /start eingeben oder schreiben: „richte meinen Vault ein“."
+  sag "     Mit ChatGPT/Codex heißt der Befehl \$start. Die Befehle bringt der Vault mit."
   sag "  4. Ob Claude deine Gespräche zum Training nutzen darf, stellst du in Claude"
   sag "     unter Einstellungen, Datenschutz ein („Hilf mit, Claude zu verbessern“)."
   if [ -n "$OFFEN" ]; then
