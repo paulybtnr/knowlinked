@@ -18,6 +18,8 @@ REPO="paulybtnr/knowlinked"
 # KNOWLINKED_ARCHIV_URL ist für Tests und für Kopien des Projekts (Forks) da:
 # ein tar.gz, das einen Ordner „vault-vorlage“ enthält.
 ARCHIV_URL="${KNOWLINKED_ARCHIV_URL:-https://github.com/${REPO}/archive/refs/heads/main.tar.gz}"
+# Die Adresse aus der Zeile fürs Terminal, für Hinweise auf einen neuen Start.
+SKRIPT_URL="https://raw.githubusercontent.com/${REPO}/main/install/mac.sh"
 PLUGIN="uni@knowlinked"
 SEITE_OBSIDIAN="https://obsidian.md/download"
 SEITE_CLAUDE="https://claude.com/download"
@@ -76,6 +78,23 @@ frage() { # $1 = Text, $2 = Vorgabe; Antwort auf stdout
     IFS= read -r antwort </dev/tty || antwort=""
   fi
   printf '%s' "${antwort:-${2:-}}"
+}
+
+# Bei "curl ... | bash" liegt das Skript nicht als Datei auf dem Mac,
+# BASH_SOURCE ist dann leer oder keine Datei. Ein Hinweis auf
+# "bash install/mac.sh" führt dort ins Leere, darum nennt er die Zeile fürs
+# Terminal. Ein Pfad mit Leerzeichen oder Sonderzeichen steht in
+# Anführungszeichen, damit die genannte Zeile so ausführbar ist.
+neustart_hinweis() { # $1 = Ordner für den neuen Versuch
+  local skript="${BASH_SOURCE[0]:-}"
+  if [ -n "$skript" ] && [ -f "$skript" ]; then
+    case "$skript" in
+      *[!A-Za-z0-9_./-]*) skript="\"${skript}\"" ;;
+    esac
+    warn "  bash ${skript} --ziel \"$1\""
+  else
+    warn "  curl -fsSL ${SKRIPT_URL} | KNOWLINKED_ZIEL=\"$1\" bash"
+  fi
 }
 
 app_da() { # $1 = Name der App
@@ -233,7 +252,7 @@ main() {
   if [ -e "$ZIEL" ] && { [ ! -d "$ZIEL" ] || [ -n "$(ls -A "$ZIEL" 2>/dev/null)" ]; }; then
     warn "„${ZIEL}“ gibt es schon und ist nicht leer. Ich überschreibe nichts."
     warn "Starte noch einmal und nenne einen anderen Ordner, zum Beispiel:"
-    warn "  bash install/mac.sh --ziel \"${ZIEL} 2\""
+    neustart_hinweis "${ZIEL} 2"
     return 1
   fi
   ok "Ziel: ${ZIEL}"
