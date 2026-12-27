@@ -1,0 +1,27 @@
+name: Release-Anhang
+
+# Hängt die Datei zum Doppelklicken an jede veröffentlichte Version. Darauf
+# zeigt die Adresse in install/README.md:
+# https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  anhang:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Doppelklick-Datei an die Version hängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          f=install/knowLinked-einrichten.cmd
+          test "$(grep -c '' "$f")" -eq "$(grep -c $'\r$' "$f")" || { echo "$f: Jede Zeile muss mit CRLF enden."; exit 1; }
+          gh release upload "$TAG" "$f" --clobber

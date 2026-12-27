@@ -1,0 +1,321 @@
+# Prueft das Einrichtungs-Fenster (install/windows-fenster.ps1) und die
+# Startdatei (install/knowLinked-einrichten.cmd) ohne Bedienung. Laeuft im Job
+# installer-windows unter Windows PowerShell 5.1. Nur ASCII.
+#
+# -Teil lauf:   stiller Lauf, zweiter Lauf, belegter Ordner, Abbruch
+# -Teil apps:   Knoten fuer Obsidian und Claude und die Regel fuer obsidian.json,
+#               mit Attrappen fuer winget und Obsidian
+# -Teil start:  Start ueber die .cmd (aus der Kopie und mit Download) und
+#               ueber "irm | iex"
+# -Teil bilder: jeden Zustand hell und dunkel als PNG speichern
+
+param([Parameter(Mandatory = $true)][string]$Teil)
+
+$ErrorActionPreference = 'Stop'
+$tmp = $env:RUNNER_TEMP
+if (-not $tmp) { $tmp = [IO.Path]::GetTempPath().TrimEnd('\') }
+$repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$fenster = Join-Path $repo 'install\windows-fenster.ps1'
+$vorlage = Join-Path $repo 'vault-vorlage'
+$ae = [string][char]0xE4
+
+function Stopp([string]$Text) {
+    Write-Host "FEHLER: $Text"
+    exit 1
+}
+
+function Erwarte($Werte, [string]$Name, [string]$Soll) {
+    if ([string]$Werte[$Name] -ne $Soll) { Stopp "$Name ist '$($Werte[$Name])', erwartet war '$Soll'." }
+}
+
+function Lies-Ergebnis([string]$Datei) {
+    if (-not (Test-Path -LiteralPath $Datei)) { Stopp "Das Fenster hat kein Ergebnis geschrieben: $Datei" }
+    $werte = @{}
+    foreach ($zeile in [IO.File]::ReadAllLines($Datei, [Text.Encoding]::UTF8)) {
+        Write-Host "    $zeile"
+        $stelle = $zeile.IndexOf('=')
+        if ($stelle -gt 0) { $werte[$zeile.Substring(0, $stelle)] = $zeile.Substring($stelle + 1) }
+    }
+    return $werte
+}
+
+# Startet das Fenster aus der Kopie und wartet, bis es sich geschlossen hat.
+function Starte-Fenster([string]$Name, [string]$Ziel, [string]$Probe = 'lauf') {
+    Write-Host "== $Name =="
+    $ergebnis = Join-Path $tmp "fenster-ergebnis-$Name.txt"
+    if (Test-Path -LiteralPath $ergebnis) { Remove-Item -LiteralPath $ergebnis }
+    $ausgabe = Join-Path $tmp "fenster-ausgabe-$Name.txt"
+    $werte = "-NoProfile -ExecutionPolicy Bypass -File `"$fenster`" -Ziel `"$Ziel`" -Probe $Probe -Ergebnis `"$ergebnis`""
+    $lauf = Start-Process powershell.exe -ArgumentList $werte -PassThru -RedirectStandardOutput $ausgabe -RedirectStandardError "$ausgabe.fehler"
+    $fertig = $lauf.WaitForExit(240000)
+    if (-not $fertig) { & taskkill.exe /PID $lauf.Id /T /F | Out-Null }
+    foreach ($datei in $ausgabe, "$ausgabe.fehler") {
+        if (Test-Path -LiteralPath $datei) { Get-Content -LiteralPath $datei | ForEach-Object { Write-Host "    | $_" } }
+    }
+    if (-not $fertig) { Stopp 'Das Fenster hat sich nach vier Minuten nicht geschlossen.' }
+    return (Lies-Ergebnis $ergebnis)
+}
+
+function Warte-Auf([string]$Datei, [int]$Sekunden) {
+    for ($i = 0; $i -lt ($Sekunden * 2); $i++) {
+        if (Test-Path -LiteralPath $Datei) { Start-Sleep -Milliseconds 500; return }
+        Start-Sleep -Milliseconds 500
+    }
+    Stopp "Nach $Sekunden Sekunden fehlt: $Datei"
+}
+
+# Liste aller Dateien eines Ordners mit Pruefsumme. Zeilenenden zaehlen nicht,
+# weil ein geladenes Archiv andere haben kann als die Kopie.
+function Liste([string]$Ordner) {
+    $wurzel = (Resolve-Path -LiteralPath $Ordner).Path.TrimEnd('\')
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $latin = [Text.Encoding]::GetEncoding(28591)
+    $zeilen = foreach ($datei in (Get-ChildItem -LiteralPath $wurzel -Recurse -Force -File)) {
+        $text = $latin.GetString([IO.File]::ReadAllBytes($datei.FullName)).Replace("`r", '')
+        $summe = [BitConverter]::ToString($sha.ComputeHash($latin.GetBytes($text)))
+        $datei.FullName.Substring($wurzel.Length + 1) + ' ' + $summe
+    }
+    return @($zeilen | Sort-Object)
+}
+
+function Erwarte-Gleich([string]$Ordner, [string]$Mit) {
+    $unterschied = Compare-Object (Liste $Mit) (Liste $Ordner)
+    if ($unterschied) {
+        $unterschied | ForEach-Object { Write-Host "    $($_.SideIndicator) $($_.InputObject)" }
+        Stopp "'$Ordner' gleicht nicht '$Mit'."
+    }
+    Write-Host "    gleicht der Vorlage: $Ordner"
+}
+
+# Startet die Doppelklick-Datei in einem eigenen Konsolenfenster, wie der
+# Explorer es tut. Sie muss sich sofort beenden, das Fenster laeuft dann allein.
+function Starte-Cmd([string]$Datei) {
+    $uhr = [Diagnostics.Stopwatch]::StartNew()
+    $lauf = Start-Process cmd.exe -ArgumentList "/c `"$Datei`"" -PassThru
+    if (-not $lauf.WaitForExit(10000)) { Stopp 'Die Startdatei beendet sich nicht sofort.' }
+    Write-Host "    Die Startdatei war nach $($uhr.ElapsedMilliseconds) ms fertig."
+}
+
+function Starte-Server([string]$Ordner, [int]$Port) {
+    $server = Start-Process python -ArgumentList '-m', 'http.server', "$Port", '--bind', '127.0.0.1', '--directory', "`"$Ordner`"" -PassThru -WindowStyle Hidden
+    Start-Sleep -Seconds 3
+    return $server
+}
+
+if ($Teil -eq 'lauf') {
+    $env:KNOWLINKED_OHNE_APPS = '1'
+
+    # Der Ordnername hat ein Leerzeichen und einen Umlaut, wie es bei echten
+    # Benutzerordnern vorkommt.
+    $ziel = Join-Path $tmp "Fenster L${ae}uft"
+    $w = Starte-Fenster 'lauf' $ziel
+    Erwarte $w 'zustand' 'abschluss'
+    Erwarte $w 'schon-da' '0'
+    Erwarte $w 'knoten1' 'fertig'
+    Erwarte $w 'oeffnen' 'uebersprungen'
+    Erwarte $w 'json-angelegt' '0'
+    Erwarte $w 'ziel' $ziel
+    Erwarte-Gleich $ziel $vorlage
+
+    # Zweiter Lauf auf denselben Ordner: nichts wird ueberschrieben.
+    Set-Content -LiteralPath (Join-Path $ziel 'eigene.md') -Value 'meins'
+    Add-Content -LiteralPath (Join-Path $ziel 'Start hier.md') -Value 'meine Zeile'
+    $vorher = Liste $ziel
+    $w = Starte-Fenster 'zweiter-lauf' $ziel
+    Erwarte $w 'zustand' 'abschluss'
+    Erwarte $w 'schon-da' '1'
+    Erwarte $w 'knoten1' 'fertig'
+    if (Compare-Object $vorher (Liste $ziel)) { Stopp 'Der zweite Lauf hat den Ordner veraendert.' }
+
+    # Belegter Ordner: das Fenster bleibt beim Ordner und schlaegt einen neuen vor.
+    $belegt = Join-Path $tmp 'Fenster belegt'
+    [void](New-Item -ItemType Directory -Path $belegt -Force)
+    Set-Content -LiteralPath (Join-Path $belegt 'notiz.txt') -Value 'meins'
+    $vorher = Liste $belegt
+    $w = Starte-Fenster 'belegt' $belegt
+    Erwarte $w 'zustand' 'belegt'
+    Erwarte $w 'vorschlag' "$belegt-knowLinked"
+    Erwarte $w 'knoten1' 'offen'
+    if (Compare-Object $vorher (Liste $belegt)) { Stopp 'Der belegte Ordner wurde veraendert.' }
+    if (Test-Path -LiteralPath "$belegt-knowLinked") { Stopp 'Der vorgeschlagene Ordner wurde schon angelegt.' }
+
+    # Abbruch: Der Lauf haelt vor dem naechsten Schritt an und loescht nichts.
+    $halt = Join-Path $tmp 'Fenster Abbruch'
+    $w = Starte-Fenster 'abbruch' $halt 'abbruch'
+    Erwarte $w 'zustand' 'angehalten'
+    Erwarte $w 'knoten1' 'offen'
+    if ((Test-Path -LiteralPath $halt) -and (Get-ChildItem -LiteralPath $halt -Force)) { Stopp 'Nach dem Abbruch liegt etwas im Ordner.' }
+}
+elseif ($Teil -eq 'apps') {
+    # Attrappen: winget antwortet mit den Codes aus zwei Variablen, "Obsidian"
+    # schreibt nur auf, womit es gestartet wurde. So laeuft nichts Echtes.
+    $attrappen = Join-Path $tmp 'fenster-attrappen'
+    [void](New-Item -ItemType Directory -Path $attrappen -Force)
+    $protokoll = Join-Path $attrappen 'obsidian-start.txt'
+    $winget = '@echo off', 'if "%1"=="list" exit /b %KNOWLINKED_TEST_WINGET_LIST%', 'if "%1"=="install" exit /b %KNOWLINKED_TEST_WINGET_INSTALL%', 'exit /b 0'
+    [IO.File]::WriteAllLines((Join-Path $attrappen 'winget.cmd'), [string[]]$winget, [Text.Encoding]::ASCII)
+    $obsidian = Join-Path $attrappen 'obsidian-attrappe.cmd'
+    [IO.File]::WriteAllLines($obsidian, [string[]]@('@echo off', "echo gestartet %* >> `"$protokoll`""), [Text.Encoding]::ASCII)
+    $env:PATH = "$attrappen;$env:PATH"
+    $env:KNOWLINKED_OHNE_APPS = ''
+    $json = Join-Path $tmp 'fenster-obsidian\obsidian.json'
+    $env:KNOWLINKED_OBSIDIAN_JSON = $json
+    $env:KNOWLINKED_OBSIDIAN_EXE = $obsidian
+    if (Test-Path -LiteralPath 'Registry::HKEY_CLASSES_ROOT\obsidian') { Stopp 'Auf dem Pruefrechner ist obsidian:// schon eingetragen.' }
+
+    # A: Beide Apps fehlen und lassen sich installieren. obsidian.json gibt es
+    # noch nicht, also legt das Fenster sie mit genau einem Eintrag an.
+    $env:KNOWLINKED_TEST_WINGET_LIST = '1'
+    $env:KNOWLINKED_TEST_WINGET_INSTALL = '0'
+    $zielA = Join-Path $tmp 'Fenster Apps A'
+    $w = Starte-Fenster 'apps-a' $zielA
+    Erwarte $w 'zustand' 'abschluss'
+    foreach ($nr in 1..4) { Erwarte $w "knoten$nr" 'fertig' }
+    Erwarte $w 'oeffnen' 'geoeffnet'
+    Erwarte $w 'json-angelegt' '1'
+    $inhalt = [IO.File]::ReadAllText($json)
+    Write-Host "    obsidian.json: $inhalt"
+    $bytes = [IO.File]::ReadAllBytes($json)
+    if ($bytes[0] -ne 123) { Stopp 'obsidian.json beginnt nicht mit einer Klammer (BOM?).' }
+    $eintraege = @((ConvertFrom-Json $inhalt).vaults.PSObject.Properties)
+    if ($eintraege.Count -ne 1) { Stopp 'obsidian.json hat nicht genau einen Eintrag.' }
+    if ($eintraege[0].Name -notmatch '^[0-9a-f]{16}$') { Stopp 'Die Kennung ist nicht 16 Hex-Zeichen lang.' }
+    if ($eintraege[0].Value.path -ne $zielA) { Stopp 'Der Pfad in obsidian.json passt nicht.' }
+    if ($eintraege[0].Value.open -ne $true) { Stopp 'open ist nicht true.' }
+    if ([long]$eintraege[0].Value.ts -lt 1700000000000) { Stopp 'ts ist keine Zeit in Millisekunden.' }
+    Warte-Auf $protokoll 20
+    Remove-Item -LiteralPath $protokoll
+
+    # B: Beide Apps sind schon da, obsidian.json gibt es schon. Das Fenster
+    # fasst die Datei nicht an und sagt, dass ein Klick fehlt.
+    $env:KNOWLINKED_TEST_WINGET_LIST = '0'
+    $summe = (Get-FileHash -LiteralPath $json).Hash
+    $zielB = Join-Path $tmp 'Fenster Apps B'
+    $w = Starte-Fenster 'apps-b' $zielB
+    Erwarte $w 'zustand' 'abschluss'
+    Erwarte $w 'knoten2' 'fertig'
+    Erwarte $w 'knoten3' 'fertig'
+    Erwarte $w 'knoten4' 'hinweis'
+    Erwarte $w 'oeffnen' 'klick'
+    Erwarte $w 'json-angelegt' '0'
+    if ((Get-FileHash -LiteralPath $json).Hash -ne $summe) { Stopp 'Das Fenster hat eine vorhandene obsidian.json veraendert.' }
+    Warte-Auf $protokoll 20
+    Remove-Item -LiteralPath $protokoll
+
+    # C: Der Ordner A steht schon in obsidian.json, und Windows kennt
+    # obsidian://. Dann oeffnet das Fenster ihn ueber den Link.
+    $schluessel = 'HKCU:\Software\Classes\obsidian'
+    [void](New-Item -Path "$schluessel\shell\open\command" -Force)
+    Set-ItemProperty -LiteralPath $schluessel -Name '(default)' -Value 'URL:obsidian'
+    Set-ItemProperty -LiteralPath $schluessel -Name 'URL Protocol' -Value ''
+    Set-ItemProperty -LiteralPath "$schluessel\shell\open\command" -Name '(default)' -Value "`"$obsidian`" `"%1`""
+    try {
+        $w = Starte-Fenster 'apps-c' $zielA
+        Erwarte $w 'zustand' 'abschluss'
+        Erwarte $w 'schon-da' '1'
+        Erwarte $w 'knoten4' 'fertig'
+        Erwarte $w 'oeffnen' 'geoeffnet'
+        if ((Get-FileHash -LiteralPath $json).Hash -ne $summe) { Stopp 'Das Fenster hat eine vorhandene obsidian.json veraendert.' }
+        Warte-Auf $protokoll 20
+        $start = Get-Content -LiteralPath $protokoll -Raw
+        Write-Host "    Start von Obsidian: $start"
+        if ($start -notmatch 'obsidian://open\?path=') { Stopp 'Obsidian wurde nicht ueber den Link gestartet.' }
+    }
+    finally {
+        Remove-Item -LiteralPath $schluessel -Recurse -Force
+    }
+}
+elseif ($Teil -eq 'start') {
+    $env:KNOWLINKED_OHNE_APPS = '1'
+    $env:KNOWLINKED_FENSTER_PROBE = 'lauf'
+
+    # 1. Doppelklick-Datei aus der Kopie: Das Fenster-Skript liegt daneben.
+    Write-Host '== cmd aus der Kopie =='
+    $ziel = Join-Path $tmp 'Fenster Start Kopie'
+    $ergebnis = Join-Path $tmp 'fenster-ergebnis-cmd-kopie.txt'
+    $env:KNOWLINKED_ZIEL = $ziel
+    $env:KNOWLINKED_FENSTER_ERGEBNIS = $ergebnis
+    Starte-Cmd (Join-Path $repo 'install\knowLinked-einrichten.cmd')
+    Warte-Auf $ergebnis 240
+    $w = Lies-Ergebnis $ergebnis
+    Erwarte $w 'zustand' 'abschluss'
+    Erwarte $w 'fensterzustand' 'Normal'
+    Erwarte-Gleich $ziel $vorlage
+
+    # 2. Doppelklick-Datei allein in einem Ordner: Sie laedt beide Skripte, und
+    # windows.ps1 laedt die Vorlage. Alles kommt von einem Server auf dem Pruefrechner.
+    $netz = Join-Path $tmp 'fenster-netz'
+    [void](New-Item -ItemType Directory -Path $netz -Force)
+    Copy-Item (Join-Path $repo 'install\windows-fenster.ps1'), (Join-Path $repo 'install\windows.ps1') $netz
+    & git -C $repo archive --format=zip --prefix=knowlinked-main/ -o (Join-Path $netz 'main.zip') HEAD
+    if ($LASTEXITCODE -ne 0) { Stopp 'git archive hat nicht geklappt.' }
+    $allein = Join-Path $tmp 'fenster-allein'
+    [void](New-Item -ItemType Directory -Path $allein -Force)
+    Copy-Item (Join-Path $repo 'install\knowLinked-einrichten.cmd') $allein
+    $server = Starte-Server $netz 8766
+    try {
+        Write-Host '== cmd mit Download =='
+        $env:KNOWLINKED_BASIS_URL = 'http://127.0.0.1:8766'
+        $env:KNOWLINKED_ARCHIV_URL = 'http://127.0.0.1:8766/main.zip'
+        $ziel = Join-Path $tmp 'Fenster Start Download'
+        $ergebnis = Join-Path $tmp 'fenster-ergebnis-cmd-download.txt'
+        $env:KNOWLINKED_ZIEL = $ziel
+        $env:KNOWLINKED_FENSTER_ERGEBNIS = $ergebnis
+        Starte-Cmd (Join-Path $allein 'knowLinked-einrichten.cmd')
+        Warte-Auf $ergebnis 240
+        $w = Lies-Ergebnis $ergebnis
+        Erwarte $w 'zustand' 'abschluss'
+        Erwarte $w 'fensterzustand' 'Normal'
+        Erwarte-Gleich $ziel $vorlage
+
+        # 3. Das Fenster-Skript wie "irm | iex": Es laedt windows.ps1 selbst.
+        Write-Host '== irm | iex =='
+        $ziel = Join-Path $tmp 'Fenster Start iex'
+        $ergebnis = Join-Path $tmp 'fenster-ergebnis-iex.txt'
+        $env:KNOWLINKED_ZIEL = $ziel
+        $env:KNOWLINKED_FENSTER_ERGEBNIS = $ergebnis
+        $zeile = "`$ErrorActionPreference = 'Stop'; Invoke-RestMethod 'http://127.0.0.1:8766/windows-fenster.ps1' | Invoke-Expression"
+        $lauf = Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"$zeile`"" -PassThru
+        if (-not $lauf.WaitForExit(240000)) {
+            & taskkill.exe /PID $lauf.Id /T /F | Out-Null
+            Stopp 'Das Fenster hat sich nach vier Minuten nicht geschlossen.'
+        }
+        $w = Lies-Ergebnis $ergebnis
+        Erwarte $w 'zustand' 'abschluss'
+        Erwarte-Gleich $ziel $vorlage
+    }
+    finally {
+        Stop-Process -Id $server.Id -Force
+    }
+    # Der Ordner fuer die geladenen Skripte ist wieder weg.
+    Start-Sleep -Seconds 5
+    $reste = @(Get-ChildItem -LiteralPath ([IO.Path]::GetTempPath()) -Directory -Filter 'knowlinked-start-*')
+    if ($reste.Count -gt 0) { Stopp "Die Startdatei hat ihren Ordner nicht weggeraeumt: $($reste[0].FullName)" }
+}
+elseif ($Teil -eq 'bilder') {
+    $bilder = Join-Path $tmp 'fenster-bilder'
+    $lauf = Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$fenster`" -Bilder `"$bilder`"" -PassThru -RedirectStandardOutput (Join-Path $tmp 'fenster-bilder.txt')
+    if (-not $lauf.WaitForExit(240000)) {
+        & taskkill.exe /PID $lauf.Id /T /F | Out-Null
+        Stopp 'Die Bilder waren nach vier Minuten nicht fertig.'
+    }
+    Get-Content -LiteralPath (Join-Path $tmp 'fenster-bilder.txt') | ForEach-Object { Write-Host "    $_" }
+    Add-Type -AssemblyName System.Drawing
+    foreach ($thema in 'dunkel', 'hell') {
+        $nr = 0
+        foreach ($name in 'start', 'laeuft', 'abschluss', 'belegt', 'abbruch', 'schon-eingerichtet', 'abschluss-offen', 'fehler') {
+            $nr++
+            $datei = Join-Path $bilder "$nr-$name-$thema.png"
+            if (-not (Test-Path -LiteralPath $datei)) { Stopp "Das Bild fehlt: $datei" }
+            $bild = [Drawing.Image]::FromFile($datei)
+            $mass = "$($bild.Width)x$($bild.Height)"
+            $bild.Dispose()
+            Write-Host "    $nr-$name-$thema.png $mass"
+            if ($mass -ne '1680x1080') { Stopp "Das Bild $datei ist $mass gross, erwartet war 1680x1080 (840 mal 540 Punkte)." }
+        }
+    }
+}
+else {
+    Stopp "Unbekannter Teil: $Teil"
+}
+Write-Host 'In Ordnung.'

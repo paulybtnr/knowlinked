@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Von Hand für einen Zweig, bevor es einen Pull Request gibt.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -134,18 +136,47 @@ jobs:
         run: bash -n install/mac.sh
       - name: mac.sh besteht shellcheck
         run: shellcheck install/mac.sh
-      - name: windows.ps1 hat gültige Syntax
+      - name: Die PowerShell-Skripte haben gültige Syntax
         shell: pwsh
         run: |
-          $fehler = $null
-          $datei = (Resolve-Path install/windows.ps1).Path
-          [void][System.Management.Automation.Language.Parser]::ParseFile($datei, [ref]$null, [ref]$fehler)
-          if ($fehler.Count -gt 0) { $fehler | ForEach-Object { Write-Host $_ }; exit 1 }
-      - name: windows.ps1 enthält nur ASCII
+          foreach ($name in 'install/windows.ps1', 'install/windows-fenster.ps1', '.github/scripts/fenster-pruefen.ps1') {
+            $fehler = $null
+            $datei = (Resolve-Path $name).Path
+            [void][System.Management.Automation.Language.Parser]::ParseFile($datei, [ref]$null, [ref]$fehler)
+            if ($fehler.Count -gt 0) { Write-Host $name; $fehler | ForEach-Object { Write-Host $_ }; exit 1 }
+          }
+      - name: Die Windows-Dateien enthalten nur ASCII
         run: |
-          if LC_ALL=C grep -n '[^[:print:][:space:]]' install/windows.ps1; then
+          if LC_ALL=C grep -n '[^[:print:][:space:]]' install/windows.ps1 install/windows-fenster.ps1 install/knowLinked-einrichten.cmd .github/scripts/fenster-pruefen.ps1; then
             echo "Nur ASCII erlaubt, Umlaute über die Variablen im Skript."; exit 1
           fi
+      - name: Die Doppelklick-Datei hat Windows-Zeilenenden und keine Sprungmarken
+        run: |
+          f=install/knowLinked-einrichten.cmd
+          test "$(grep -c '' "$f")" -eq "$(grep -c $'\r$' "$f")" || { echo "$f: Jede Zeile muss mit CRLF enden."; exit 1; }
+          if grep -nEi '^[[:space:]]*:|goto|call[[:space:]]+:' "$f"; then echo "$f: keine Sprungmarken."; exit 1; fi
+          grep -q '^start "" /min powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden ' "$f" || { echo "$f: Die Zeile mit start fehlt."; exit 1; }
+          zeile="$(grep '^start ' "$f" | sed 's/^[^"]*""[^"]*"//; s/"[[:space:]]*$//')"
+          case "$zeile" in *'"'*|*'%'*) echo "$f: In der PowerShell-Zeile stehen Anführungszeichen oder Prozentzeichen."; exit 1;; esac
+      - name: Das Zeichen im Fenster gleicht der Marke der Website
+        run: |
+          python3 - <<'PRUEFUNG'
+          import re, sys
+          skript = open('install/windows-fenster.ps1', encoding='ascii').read()
+          for datei in ('website/marke-dunkel.svg', 'website/marke-hell.svg'):
+              svg = open(datei, encoding='utf-8').read()
+              pfade = re.findall(r'<path d="([^"]+)"', svg)
+              if len(pfade) != 3:
+                  sys.exit(f'{datei}: erwartet waren drei Pfade.')
+              for pfad in pfade:
+                  if f"'{pfad}'" not in skript:
+                      sys.exit(f'{datei}: Ein Pfad steht nicht wortgleich in install/windows-fenster.ps1.')
+              for cx, cy, r in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', svg):
+                  links, oben, breit = float(cx) - float(r), float(cy) - float(r), 2 * float(r)
+                  kreis = f'Canvas.Left="{links:g}" Canvas.Top="{oben:g}" Width="{breit:g}" Height="{breit:g}"'
+                  if kreis not in skript:
+                      sys.exit(f'{datei}: Der Kreis um {cx} {cy} fehlt im Fenster ({kreis}).')
+          PRUEFUNG
       - name: Standardweg kommt ohne Plugin aus
         run: |
           # Die Befehle liegen im Vault und heißen /start, /einlesen ... Das Plugin
@@ -283,3 +314,31 @@ jobs:
           diff -r vault-vorlage "$tmp/Studium-51"
           diff -r vault-vorlage "$tmp/Studium-7"
           diff -r --strip-trailing-cr vault-vorlage "$tmp/Studium-iex"
+      # Das Fenster (FEAT-012). Jeder Schritt startet es ohne Bedienung: Es läuft
+      # durch, schreibt seinen Stand in eine Datei und schließt sich.
+      - name: "Fenster: stiller Lauf, zweiter Lauf, belegter Ordner, Abbruch"
+        shell: powershell
+        timeout-minutes: 20
+        run: .github\scripts\fenster-pruefen.ps1 -Teil lauf
+      - name: "Fenster: Obsidian und Claude, Regel für obsidian.json (mit Attrappen)"
+        shell: powershell
+        timeout-minutes: 20
+        run: .github\scripts\fenster-pruefen.ps1 -Teil apps
+      - name: "Fenster: Start per Doppelklick-Datei (aus der Kopie und mit Download) und wie irm | iex"
+        shell: powershell
+        timeout-minutes: 20
+        run: .github\scripts\fenster-pruefen.ps1 -Teil start
+      - name: "Fenster: jeden Zustand hell und dunkel als Bild"
+        shell: powershell
+        timeout-minutes: 10
+        run: .github\scripts\fenster-pruefen.ps1 -Teil bilder
+      - name: Bilder und Protokolle des Fensters aufheben
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fenster-bilder
+          path: |
+            ${{ runner.temp }}/fenster-bilder
+            ${{ runner.temp }}/fenster-ergebnis-*.txt
+            ${{ runner.temp }}/fenster-ausgabe-*
+          if-no-files-found: warn
