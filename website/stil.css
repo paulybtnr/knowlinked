@@ -665,6 +665,7 @@ code { font-family: var(--mono); }
 
 /* Ausschnitt dessen, was das Skript danach im Terminal zeigt */
 .ablauf { margin: var(--abstand-5) 0; }
+.ablauf[hidden] { display: none; }
 .ablauf pre {
   margin: 0 0 var(--abstand-2);
   padding: var(--abstand-4);

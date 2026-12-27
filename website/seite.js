@@ -1,6 +1,7 @@
 /*
   Bedienung der knowLinked-Seite: Wahl zwischen Mac und Windows und der
-  Kopier-Knopf. Ohne JavaScript stehen beide Zeilen untereinander.
+  Kopier-Knopf. Ohne JavaScript stehen beide Zeilen und beide Ausschnitte
+  aus dem Terminal untereinander.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
 */
 (function () {
@@ -19,7 +20,11 @@
       const an = knopf === aktiv;
       knopf.setAttribute('aria-selected', an ? 'true' : 'false');
       knopf.tabIndex = an ? 0 : -1;
-      document.getElementById(knopf.getAttribute('aria-controls')).hidden = !an;
+      // Ein Reiter steuert sein Feld und seinen Ausschnitt aus dem Terminal.
+      knopf.getAttribute('aria-controls').split(/\s+/).forEach(function (id) {
+        const teil = document.getElementById(id);
+        if (teil) { teil.hidden = !an; }
+      });
     });
     if (meldung) { meldung.textContent = ''; }
     if (fokus) { aktiv.focus(); }
