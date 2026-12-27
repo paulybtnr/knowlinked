@@ -21,7 +21,14 @@ param(
     # Ohne Wirkung, fuer alte Aufrufe: Die Befehle liegen im Vault, ein Plugin
     # traegt das Skript nicht mehr ein.
     [switch]$OhnePlugin,
-    [switch]$Ja
+    [switch]$Ja,
+    # Die folgenden drei Schalter nutzt das Fenster (windows-fenster.ps1):
+    # -NurApps: Der Ordner ist schon eingerichtet, es fehlen nur noch die Apps.
+    # -OhneOeffnen: Obsidian nicht starten, das Oeffnen uebernimmt das Fenster.
+    # -HaltDatei: Liegt diese Datei da, endet der Ablauf vor dem naechsten Schritt.
+    [switch]$NurApps,
+    [switch]$OhneOeffnen,
+    [string]$HaltDatei = $env:KNOWLINKED_HALT_DATEI
 )
 
 function Start-KnowLinkedEinrichtung {
@@ -30,6 +37,9 @@ function Start-KnowLinkedEinrichtung {
         [string]$Quelle,
         [bool]$OhneApps,
         [bool]$Ja,
+        [bool]$NurApps,
+        [bool]$OhneOeffnen,
+        [string]$HaltDatei,
         [string]$SkriptOrdner
     )
 
@@ -72,11 +82,24 @@ function Start-KnowLinkedEinrichtung {
         return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
     }
 
+    function Test-Halt {
+        if ((-not [string]::IsNullOrWhiteSpace($HaltDatei)) -and (Test-Path -LiteralPath $HaltDatei)) {
+            Warne "Angehalten vor dem n${ae}chsten Schritt. Es wurde nichts gel${oe}scht."
+            return $true
+        }
+        return $false
+    }
+
     function Test-Paket([string]$Id) {
         & winget list --id $Id -e --accept-source-agreements | Out-Null
         return ($LASTEXITCODE -eq 0)
     }
 
+    # Das Fenster (windows-fenster.ps1) liest die Ausgabe dieses Skripts mit. Es
+    # erkennt "== N.", "  + <App> ist schon installiert.", "  + <App> ist
+    # installiert.", "Download-Seite von <App>:", "(-OhneApps)" und
+    # "  ! Angehalten". Wer diese Zeilen aendert, passt das Fenster mit an; die
+    # Pruefung im Repo laesst beide zusammen laufen.
     function Install-App([string]$Name, [string]$Id, [string]$Seite) {
         if (Test-Befehl 'winget') {
             if (Test-Paket $Id) {
@@ -112,73 +135,87 @@ function Start-KnowLinkedEinrichtung {
             $Ziel = Frage "  Ordner (Enter f${ue}r $vorgabe)" $vorgabe
         }
         $Ziel = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Ziel)
-        if (Test-Path -LiteralPath $Ziel) {
-            $istOrdner = Test-Path -LiteralPath $Ziel -PathType Container
-            $inhalt = @()
-            if ($istOrdner) { $inhalt = @(Get-ChildItem -LiteralPath $Ziel -Force) }
-            if ((-not $istOrdner) -or ($inhalt.Count -gt 0)) {
-                Warne "'$Ziel' gibt es schon und ist nicht leer. Ich ${ue}berschreibe nichts."
-                Warne 'Starte noch einmal und nenne einen anderen Ordner.'
+        if ($NurApps) {
+            $schonDa = (Test-Path -LiteralPath (Join-Path $Ziel 'CLAUDE.md')) -and
+                (Test-Path -LiteralPath (Join-Path $Ziel 'Start hier.md'))
+            if (-not $schonDa) {
+                Warne "In '$Ziel' liegt kein eingerichteter Studien-Vault (CLAUDE.md und 'Start hier.md' fehlen)."
                 return $false
             }
+            Gut "Studien-Vault ist schon da: $Ziel"
         }
-        Gut "Ziel: $Ziel"
+        else {
+            if (Test-Path -LiteralPath $Ziel) {
+                $istOrdner = Test-Path -LiteralPath $Ziel -PathType Container
+                $inhalt = @()
+                if ($istOrdner) { $inhalt = @(Get-ChildItem -LiteralPath $Ziel -Force) }
+                if ((-not $istOrdner) -or ($inhalt.Count -gt 0)) {
+                    Warne "'$Ziel' gibt es schon und ist nicht leer. Ich ${ue}berschreibe nichts."
+                    Warne 'Starte noch einmal und nenne einen anderen Ordner.'
+                    return $false
+                }
+            }
+            Gut "Ziel: $Ziel"
+            if (Test-Halt) { return $false }
 
-        Schritt '2. Vorlage holen und kopieren'
-        $vorlage = $null
-        if (-not [string]::IsNullOrWhiteSpace($Quelle)) {
-            $vorlage = Join-Path $Quelle 'vault-vorlage'
-            if (-not (Test-Path -LiteralPath (Join-Path $vorlage 'CLAUDE.md'))) {
-                Warne "In '$Quelle' liegt keine Vorlage (vault-vorlage\CLAUDE.md fehlt)."
-                return $false
+            Schritt '2. Vorlage holen und kopieren'
+            $vorlage = $null
+            if (-not [string]::IsNullOrWhiteSpace($Quelle)) {
+                $vorlage = Join-Path $Quelle 'vault-vorlage'
+                if (-not (Test-Path -LiteralPath (Join-Path $vorlage 'CLAUDE.md'))) {
+                    Warne "In '$Quelle' liegt keine Vorlage (vault-vorlage\CLAUDE.md fehlt)."
+                    return $false
+                }
+                Gut "Vorlage aus der Kopie: $Quelle"
             }
-            Gut "Vorlage aus der Kopie: $Quelle"
-        }
-        elseif ((-not [string]::IsNullOrWhiteSpace($SkriptOrdner)) -and
-            (Test-Path -LiteralPath (Join-Path $SkriptOrdner '..\vault-vorlage\CLAUDE.md'))) {
-            $vorlage = (Resolve-Path -LiteralPath (Join-Path $SkriptOrdner '..\vault-vorlage')).Path
-            Gut 'Vorlage aus der Kopie neben dem Skript.'
-        }
-        else {
-            Sag '  Vorlage wird von GitHub geladen ...'
-            $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('knowlinked-' + [Guid]::NewGuid().ToString('N'))
-            [void](New-Item -ItemType Directory -Path $tmp)
-            $zip = Join-Path $tmp 'knowlinked.zip'
-            try {
-                [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-                Invoke-WebRequest -Uri $archivUrl -OutFile $zip -UseBasicParsing
+            elseif ((-not [string]::IsNullOrWhiteSpace($SkriptOrdner)) -and
+                (Test-Path -LiteralPath (Join-Path $SkriptOrdner '..\vault-vorlage\CLAUDE.md'))) {
+                $vorlage = (Resolve-Path -LiteralPath (Join-Path $SkriptOrdner '..\vault-vorlage')).Path
+                Gut 'Vorlage aus der Kopie neben dem Skript.'
             }
-            catch {
-                Warne "Der Download von $archivUrl hat nicht geklappt."
-                Warne "Pr${ue}fe die Internetverbindung. Solange das Projekt noch nicht ${oe}ffentlich ist,"
-                Warne 'geht nur der Start aus einer Kopie des Projekts.'
-                return $false
+            else {
+                Sag '  Vorlage wird von GitHub geladen ...'
+                $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('knowlinked-' + [Guid]::NewGuid().ToString('N'))
+                [void](New-Item -ItemType Directory -Path $tmp)
+                $zip = Join-Path $tmp 'knowlinked.zip'
+                try {
+                    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+                    Invoke-WebRequest -Uri $archivUrl -OutFile $zip -UseBasicParsing
+                }
+                catch {
+                    Warne "Der Download von $archivUrl hat nicht geklappt."
+                    Warne "Pr${ue}fe die Internetverbindung. Solange das Projekt noch nicht ${oe}ffentlich ist,"
+                    Warne 'geht nur der Start aus einer Kopie des Projekts.'
+                    return $false
+                }
+                Expand-Archive -LiteralPath $zip -DestinationPath $tmp
+                # Der oberste Ordner im Archiv heisst nach Projekt und Zweig, darum suchen.
+                $vorlage = Get-ChildItem -LiteralPath $tmp -Directory |
+                    ForEach-Object { Join-Path $_.FullName 'vault-vorlage' } |
+                    Where-Object { Test-Path -LiteralPath (Join-Path $_ 'CLAUDE.md') } |
+                    Select-Object -First 1
+                if (-not $vorlage) {
+                    Warne 'Im geladenen Archiv fehlt die Vorlage.'
+                    return $false
+                }
+                Gut 'Vorlage geladen.'
             }
-            Expand-Archive -LiteralPath $zip -DestinationPath $tmp
-            # Der oberste Ordner im Archiv heisst nach Projekt und Zweig, darum suchen.
-            $vorlage = Get-ChildItem -LiteralPath $tmp -Directory |
-                ForEach-Object { Join-Path $_.FullName 'vault-vorlage' } |
-                Where-Object { Test-Path -LiteralPath (Join-Path $_ 'CLAUDE.md') } |
-                Select-Object -First 1
-            if (-not $vorlage) {
-                Warne 'Im geladenen Archiv fehlt die Vorlage.'
-                return $false
+            if (-not (Test-Path -LiteralPath $Ziel)) {
+                [void](New-Item -ItemType Directory -Path $Ziel -Force)
             }
-            Gut 'Vorlage geladen.'
+            Get-ChildItem -LiteralPath $vorlage -Force | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination $Ziel -Recurse -Force
+            }
+            Gut "Studien-Vault angelegt: $Ziel"
+            if (Test-Path -LiteralPath (Join-Path $Ziel '.claude\skills\start\SKILL.md')) {
+                Gut 'Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
+            }
+            else {
+                Warne "Im Vault fehlen die Befehle (.claude\skills). Mit ganzen S${ae}tzen geht alles genauso."
+            }
         }
-        if (-not (Test-Path -LiteralPath $Ziel)) {
-            [void](New-Item -ItemType Directory -Path $Ziel -Force)
-        }
-        Get-ChildItem -LiteralPath $vorlage -Force | ForEach-Object {
-            Copy-Item -LiteralPath $_.FullName -Destination $Ziel -Recurse -Force
-        }
-        Gut "Studien-Vault angelegt: $Ziel"
-        if (Test-Path -LiteralPath (Join-Path $Ziel '.claude\skills\start\SKILL.md')) {
-            Gut 'Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
-        }
-        else {
-            Warne "Im Vault fehlen die Befehle (.claude\skills). Mit ganzen S${ae}tzen geht alles genauso."
-        }
+
+        if (Test-Halt) { return $false }
 
         Schritt '3. Obsidian und Claude'
         if ($OhneApps) {
@@ -186,11 +223,14 @@ function Start-KnowLinkedEinrichtung {
         }
         else {
             Install-App 'Obsidian' 'Obsidian.Obsidian' $seiteObsidian
+            if (Test-Halt) { return $false }
             Install-App 'Claude' 'Anthropic.Claude' $seiteClaude
         }
 
+        if (Test-Halt) { return $false }
+
         Schritt "4. Vault in Obsidian ${oe}ffnen"
-        if (-not $OhneApps) {
+        if (-not ($OhneApps -or $OhneOeffnen)) {
             try {
                 Start-Process 'obsidian://choose-vault'
                 Sag '  Obsidian zeigt die Vault-Verwaltung.'
@@ -229,6 +269,9 @@ $knowLinkedErgebnis = Start-KnowLinkedEinrichtung `
     -Quelle $Quelle `
     -OhneApps ([bool]$OhneApps -or ($env:KNOWLINKED_OHNE_APPS -eq '1')) `
     -Ja ([bool]$Ja -or ($env:KNOWLINKED_JA -eq '1')) `
+    -NurApps ([bool]$NurApps -or ($env:KNOWLINKED_NUR_APPS -eq '1')) `
+    -OhneOeffnen ([bool]$OhneOeffnen -or ($env:KNOWLINKED_OHNE_OEFFNEN -eq '1')) `
+    -HaltDatei $HaltDatei `
     -SkriptOrdner $PSScriptRoot
 
 # Fehlercode nur beim Start aus einer Datei. Bei "irm | iex" bleibt das Fenster offen.
