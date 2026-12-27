@@ -8,7 +8,7 @@ Hier landen deine alten KI-Chats mit ChatGPT oder Claude. Die KI holt daraus, wa
 2. **Plugin installieren, einmal:** In Obsidian unter Einstellungen, Community-Plugins, Durchsuchen das Plugin „Nexus AI Chat Importer“ suchen, installieren und aktivieren. Es ist ein eigenes, kostenloses Plugin und nicht Teil von knowLinked.
 3. **Ordner einstellen, einmal:** In den Einstellungen von Nexus unter „Folder Structure“ die Ordner `Import/Chats`, `Import/Anhaenge` und `Import/Berichte` wählen.
 4. **Importieren:** Befehlspalette (Strg+P, Mac: Cmd+P), „Import AI conversations“, ZIP-Datei wählen. Mit „Select Specific“ kannst du private Chats gleich weglassen. ChatGPT und Claude nacheinander.
-5. **Sichten lassen:** Sag der KI „übernimm meine alten Chats“ oder nutze den Befehl `chats` (Claude: `/uni:chats`, Codex: `$chats`). Sie zeigt dir eine Liste der Chats mit Uni-Bezug nach Fach. Du sagst, welche Nummern ins Wiki sollen.
+5. **Sichten lassen:** Sag der KI „übernimm meine alten Chats“ oder nutze den Befehl `chats` (Claude: `/chats`, Codex: `$chats`). Sie zeigt dir eine Liste der Chats mit Uni-Bezug nach Fach. Du sagst, welche Nummern ins Wiki sollen.
 
 ## Gut zu wissen
 
