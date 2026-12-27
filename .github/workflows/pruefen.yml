@@ -175,6 +175,31 @@ jobs:
             echo "Das Skript hätte abbrechen müssen."; exit 1
           fi
           test "$(cat "$RUNNER_TEMP/Studium/eigene.md")" = "meins"
+      # macOS bringt bash 3.2 mit, damit starten die meisten. Der Hinweis nennt
+      # den Weg, über den das Skript gestartet wurde: aus der Kopie mit --ziel,
+      # über die Pipe mit KNOWLINKED_ZIEL vor bash.
+      - name: Hinweis bei belegtem Ordner passt zum Startweg (bash 3.2)
+        run: |
+          /bin/bash --version | head -n 1 | grep -q 'version 3\.2'
+          if /bin/bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ohne-plugin --ja > "$RUNNER_TEMP/kopie.txt" 2>&1; then
+            echo "Das Skript hätte abbrechen müssen."; exit 1
+          fi
+          cat "$RUNNER_TEMP/kopie.txt"
+          grep -qF "bash install/mac.sh --ziel \"$RUNNER_TEMP/Studium 2\"" "$RUNNER_TEMP/kopie.txt"
+          if grep -qF 'KNOWLINKED_ZIEL=' "$RUNNER_TEMP/kopie.txt"; then
+            echo "Aus der Kopie gehört der Hinweis mit --ziel dazu, nicht die Zeile mit curl."; exit 1
+          fi
+          export KNOWLINKED_ZIEL="$RUNNER_TEMP/Studium"
+          export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_OHNE_PLUGIN=1 KNOWLINKED_JA=1
+          if /bin/bash < install/mac.sh > "$RUNNER_TEMP/pipe.txt" 2>&1; then
+            echo "Das Skript hätte abbrechen müssen."; exit 1
+          fi
+          cat "$RUNNER_TEMP/pipe.txt"
+          grep -qF "curl -fsSL https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/mac.sh | KNOWLINKED_ZIEL=\"$RUNNER_TEMP/Studium 2\" bash" "$RUNNER_TEMP/pipe.txt"
+          if grep -qF 'mac.sh --ziel' "$RUNNER_TEMP/pipe.txt"; then
+            echo "Über die Pipe gibt es install/mac.sh nicht auf dem Rechner."; exit 1
+          fi
+          test "$(cat "$RUNNER_TEMP/Studium/eigene.md")" = "meins"
       - name: Probelauf über die Pipe mit Download
         run: |
           git archive --format=tar.gz --prefix=knowlinked-main/ -o "$RUNNER_TEMP/main.tar.gz" HEAD
