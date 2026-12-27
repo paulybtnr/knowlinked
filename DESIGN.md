@@ -56,7 +56,7 @@ Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reit
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
 - **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge:** halbfett (600).
-- **Hervorhebung im Fließtext** (`strong`) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700), die Vorgabe des Browsers.
+- **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
 - **Terminal und Code:** `--mono`, Monospace des Systems.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
 - **Link-Vorschau** (`link-vorschau.png`): Überschrift und Zeile stehen in Familjen Grotesk 700 wie die Wortmarke, damit im Bild keine Systemschrift des Rechners steckt, der es erzeugt hat.
