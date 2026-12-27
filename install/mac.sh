@@ -22,6 +22,9 @@ ARCHIV_URL="${KNOWLINKED_ARCHIV_URL:-https://github.com/${REPO}/archive/refs/hea
 SKRIPT_URL="https://raw.githubusercontent.com/${REPO}/main/install/mac.sh"
 SEITE_OBSIDIAN="https://obsidian.md/download"
 SEITE_CLAUDE="https://claude.com/download"
+# Der Satz, mit dem die Einrichtung in Claude beginnt. Er steht auch in
+# windows.ps1 und in windows-fenster.ps1.
+SATZ="richte meinen Vault ein"
 
 ZIEL="${KNOWLINKED_ZIEL:-}"
 QUELLE="${KNOWLINKED_QUELLE:-}"
@@ -93,6 +96,55 @@ neustart_hinweis() { # $1 = Ordner für den neuen Versuch
   else
     warn "  curl -fsSL ${SKRIPT_URL} | KNOWLINKED_ZIEL=\"$1\" bash"
   fi
+}
+
+# Text für eine Adresse: Byte für Byte, alles außer Buchstaben, Ziffern und
+# . _ ~ - wird zu %XX. So bleiben Leerzeichen, Umlaute und Klammern im Pfad heil.
+url_kodieren() { # $1 = Text; Ergebnis auf stdout
+  local LC_ALL=C text="$1" i zeichen wert aus=""
+  for ((i = 0; i < ${#text}; i++)); do
+    zeichen="${text:i:1}"
+    case "$zeichen" in
+      [A-Za-z0-9._~-]) aus="${aus}${zeichen}" ;;
+      *)
+        # Die bash 3.2 von macOS liefert für Bytes über 127 eine negative
+        # Zahl, darum "& 255".
+        wert="$(printf '%d' "'${zeichen}")"
+        aus="${aus}$(printf '%%%02X' "$((wert & 255))")"
+        ;;
+    esac
+  done
+  printf '%s' "$aus"
+}
+
+# Der Link, der Claude im Code-Tab mit diesem Ordner öffnet und den Satz ins
+# Eingabefeld legt. Claude fragt vorher, ob es dem Ordner vertrauen darf, und
+# sendet nichts von selbst.
+claude_link() { # $1 = Vault-Ordner; Ergebnis auf stdout
+  printf 'claude://code/new?folder=%s&q=%s' "$(url_kodieren "$1")" "$(url_kodieren "$SATZ")"
+}
+
+# Trägt den Link oben in „Start hier.md“ des frisch angelegten Ordners ein,
+# gleich nach der Überschrift. Die Vorlage im Projekt bleibt ohne Pfad. Die
+# Prüfung im Repo (startlink-pruefen.py) kennt den Wortlaut; windows.ps1
+# schreibt denselben.
+start_link_eintragen() { # $1 = Vault-Ordner
+  local datei="$1/Start hier.md" neu=""
+  [ -f "$datei" ] || return 0
+  case "$(head -n 1 "$datei")" in
+    "# "*) ;;
+    *) return 0 ;;
+  esac
+  if grep -q 'claude://' "$datei"; then return 0; fi
+  neu="$(mktemp "${TMPDIR:-/tmp}/knowlinked-start.XXXXXX")" || return 0
+  {
+    head -n 1 "$datei"
+    printf '\n## Jetzt loslegen\n\n**[Claude in diesem Ordner öffnen](%s)**\n\n' "$(claude_link "$1")"
+    printf 'Obsidian fragt, ob es den Link öffnen darf: Klick auf „Link öffnen“. Claude fragt dann, ob es diesem Ordner vertrauen darf. Bestätige das und drück Enter, der Satz „%s“ steht schon im Feld.\n\n' "$SATZ"
+    printf 'Bist du in Claude noch nicht angemeldet, melde dich an und klick den Link danach noch einmal. Hast du den Ordner verschoben, gilt der Link nicht mehr: Dann wählst du den Ordner in Claude im Reiter „Code“ selbst und schreibst den Satz.\n'
+    tail -n +2 "$datei"
+  } > "$neu" && cat "$neu" > "$datei"
+  rm -f "$neu"
 }
 
 app_da() { # $1 = Name der App
@@ -212,8 +264,10 @@ main() {
     \~) ZIEL="$HOME" ;;
     \~/*) ZIEL="${HOME}/${ZIEL#\~/}" ;;
     /*) ;;
-    *) ZIEL="${PWD}/${ZIEL}" ;;
+    *) ZIEL="${PWD}/${ZIEL#./}" ;;
   esac
+  # Ein Schrägstrich am Ende käme sonst in den Link zu Claude.
+  while [ "${#ZIEL}" -gt 1 ] && [ "${ZIEL%/}" != "$ZIEL" ]; do ZIEL="${ZIEL%/}"; done
   if [ -e "$ZIEL" ] && { [ ! -d "$ZIEL" ] || [ -n "$(ls -A "$ZIEL" 2>/dev/null)" ]; }; then
     warn "„${ZIEL}“ gibt es schon und ist nicht leer. Ich überschreibe nichts."
     warn "Starte noch einmal und nenne einen anderen Ordner, zum Beispiel:"
@@ -226,6 +280,9 @@ main() {
   vorlage_finden || return 1
   mkdir -p "$ZIEL"
   cp -R "${VORLAGE}/." "${ZIEL}/"
+  # Der Link zu Claude kommt in die eigene, eben kopierte Notiz. Klappt das
+  # nicht, bleibt die Notiz wie in der Vorlage, und es geht weiter.
+  start_link_eintragen "$ZIEL" || true
   ok "Studien-Vault angelegt: ${ZIEL}"
   if [ -f "${ZIEL}/.claude/skills/start/SKILL.md" ]; then
     ok "Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan."
@@ -252,10 +309,18 @@ main() {
 
   schritt "Fertig. So geht es weiter"
   sag "  1. In Obsidian die Notiz „Start hier“ lesen."
-  sag "  2. Claude öffnen, anmelden, im Code-Tab den Ordner ${ZIEL} wählen."
-  sag "  3. Dort /start eingeben oder schreiben: „richte meinen Vault ein“."
+  sag "  2. Claude öffnen und anmelden."
+  sag "  3. Diesen Link öffnen. Er zeigt Claude im Code-Tab mit deinem Ordner, der Satz"
+  sag "     „${SATZ}“ steht schon im Feld:"
+  sag "       $(claude_link "$ZIEL")"
+  if grep -q 'claude://' "${ZIEL}/Start hier.md" 2>/dev/null; then
+    sag "     Er steht auch oben in der Notiz „Start hier“, dort klickst du ihn nur an."
+  fi
+  sag "     Claude fragt, ob es dem Ordner vertrauen darf. Bestätige das und drück Enter."
+  sag "  4. Ohne den Link: im Code-Tab den Ordner ${ZIEL} wählen und /start eingeben"
+  sag "     oder schreiben: „${SATZ}“."
   sag "     Mit ChatGPT/Codex heißt der Befehl \$start. Die Befehle bringt der Vault mit."
-  sag "  4. Ob Claude deine Gespräche zum Training nutzen darf, stellst du in Claude"
+  sag "  5. Ob Claude deine Gespräche zum Training nutzen darf, stellst du in Claude"
   sag "     unter Einstellungen, Datenschutz ein („Hilf mit, Claude zu verbessern“)."
   if [ -n "$OFFEN" ]; then
     printf '\nNoch offen:\n%s' "$OFFEN"

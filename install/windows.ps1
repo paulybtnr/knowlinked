@@ -54,6 +54,8 @@ function Start-KnowLinkedEinrichtung {
     # darum eigene Namen fuer die grossen Umlaute.
     $grossUe = [string][char]0xDC
     $grossOe = [string][char]0xD6
+    $an = [string][char]0x201E
+    $ab = [string][char]0x201C
 
     $repo = 'paulybtnr/knowlinked'
     $archivUrl = "https://github.com/$repo/archive/refs/heads/main.zip"
@@ -62,6 +64,9 @@ function Start-KnowLinkedEinrichtung {
     if ($env:KNOWLINKED_ARCHIV_URL) { $archivUrl = $env:KNOWLINKED_ARCHIV_URL }
     $seiteObsidian = 'https://obsidian.md/download'
     $seiteClaude = 'https://claude.com/download'
+    # Der Satz, mit dem die Einrichtung in Claude beginnt. Er steht auch in
+    # windows-fenster.ps1 und in mac.sh.
+    $satz = 'richte meinen Vault ein'
 
     $offen = New-Object System.Collections.Generic.List[string]
     $tmp = $null
@@ -93,6 +98,58 @@ function Start-KnowLinkedEinrichtung {
     function Test-Paket([string]$Id) {
         & winget list --id $Id -e --accept-source-agreements | Out-Null
         return ($LASTEXITCODE -eq 0)
+    }
+
+    # Text fuer eine Adresse: UTF-8, Byte fuer Byte, alles ausser Buchstaben,
+    # Ziffern und . _ ~ - wird zu %XX. So bleiben Leerzeichen, Umlaute und
+    # Klammern im Pfad heil, in Windows PowerShell 5.1 wie in PowerShell 7.
+    function ConvertTo-Adresstext([string]$Text) {
+        $aus = New-Object System.Text.StringBuilder
+        foreach ($byte in [Text.Encoding]::UTF8.GetBytes($Text)) {
+            $zeichen = [string][char]$byte
+            if (($byte -lt 128) -and ($zeichen -cmatch '^[A-Za-z0-9._~-]$')) { [void]$aus.Append($zeichen) }
+            else { [void]$aus.Append('%' + $byte.ToString('X2')) }
+        }
+        return $aus.ToString()
+    }
+
+    # Der Link, der Claude im Code-Tab mit diesem Ordner oeffnet und den Satz
+    # ins Eingabefeld legt. Claude fragt vorher, ob es dem Ordner vertrauen
+    # darf, und sendet nichts von selbst. windows-fenster.ps1 bildet denselben
+    # Link fuer den Knopf "Claude oeffnen"; die Pruefung im Repo vergleicht beide.
+    function Get-ClaudeLink([string]$Ordner) {
+        return 'claude://code/new?folder=' + (ConvertTo-Adresstext $Ordner) + '&q=' + (ConvertTo-Adresstext $satz)
+    }
+
+    # Traegt den Link oben in "Start hier.md" des frisch angelegten Ordners
+    # ein, gleich nach der Ueberschrift. Die Vorlage im Projekt bleibt ohne
+    # Pfad. Die Datei bleibt UTF-8 ohne BOM und behaelt ihre Zeilenenden. Die
+    # Pruefung im Repo (startlink-pruefen.py) kennt den Wortlaut; mac.sh
+    # schreibt denselben.
+    function Add-StartLink([string]$Ordner) {
+        $datei = Join-Path $Ordner 'Start hier.md'
+        if (-not (Test-Path -LiteralPath $datei -PathType Leaf)) { return $false }
+        $utf8 = New-Object System.Text.UTF8Encoding $false
+        $text = [IO.File]::ReadAllText($datei, $utf8)
+        # [char]10 statt "`n": Die Suche nach einem Text vergleicht in PowerShell 7
+        # nach Sprachregeln und findet das Zeilenende hinter einem "`r" nicht sicher.
+        $ende = $text.IndexOf([char]10)
+        if ((-not $text.StartsWith('# ')) -or ($ende -lt 0) -or $text.Contains('claude://')) { return $false }
+        $umbruch = "`n"
+        if ($text.Contains("`r`n")) { $umbruch = "`r`n" }
+        $zeilen = @(
+            '',
+            '## Jetzt loslegen',
+            '',
+            "**[Claude in diesem Ordner ${oe}ffnen]($(Get-ClaudeLink $Ordner))**",
+            '',
+            "Obsidian fragt, ob es den Link ${oe}ffnen darf: Klick auf ${an}Link ${oe}ffnen${ab}. Claude fragt dann, ob es diesem Ordner vertrauen darf. Best${ae}tige das und dr${ue}ck Enter, der Satz ${an}$satz${ab} steht schon im Feld.",
+            '',
+            "Bist du in Claude noch nicht angemeldet, melde dich an und klick den Link danach noch einmal. Hast du den Ordner verschoben, gilt der Link nicht mehr: Dann w${ae}hlst du den Ordner in Claude im Reiter ${an}Code${ab} selbst und schreibst den Satz."
+        )
+        $neu = $text.Substring(0, $ende + 1) + ($zeilen -join $umbruch) + $umbruch + $text.Substring($ende + 1)
+        [IO.File]::WriteAllText($datei, $neu, $utf8)
+        return $true
     }
 
     # Das Fenster (windows-fenster.ps1) liest die Ausgabe dieses Skripts mit. Es
@@ -206,6 +263,9 @@ function Start-KnowLinkedEinrichtung {
             Get-ChildItem -LiteralPath $vorlage -Force | ForEach-Object {
                 Copy-Item -LiteralPath $_.FullName -Destination $Ziel -Recurse -Force
             }
+            # Der Link zu Claude kommt in die eigene, eben kopierte Notiz. Klappt
+            # das nicht, bleibt die Notiz wie in der Vorlage, und es geht weiter.
+            try { [void](Add-StartLink $Ziel) } catch { }
             Gut "Studien-Vault angelegt: $Ziel"
             if (Test-Path -LiteralPath (Join-Path $Ziel '.claude\skills\start\SKILL.md')) {
                 Gut 'Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
@@ -245,10 +305,25 @@ function Start-KnowLinkedEinrichtung {
 
         Schritt 'Fertig. So geht es weiter'
         Sag "  1. In Obsidian die Notiz 'Start hier' lesen."
-        Sag "  2. Claude ${oe}ffnen, anmelden, im Code-Tab den Ordner $Ziel w${ae}hlen."
-        Sag "  3. Dort /start eingeben oder schreiben: 'richte meinen Vault ein'."
+        Sag "  2. Claude ${oe}ffnen und anmelden."
+        Sag "  3. Diesen Link ${oe}ffnen. Er zeigt Claude im Code-Tab mit deinem Ordner, der Satz"
+        Sag "     '$satz' steht schon im Feld:"
+        Sag "       $(Get-ClaudeLink $Ziel)"
+        $linkInNotiz = $false
+        try {
+            $startDatei = Join-Path $Ziel 'Start hier.md'
+            $linkInNotiz = (Test-Path -LiteralPath $startDatei -PathType Leaf) -and
+                [IO.File]::ReadAllText($startDatei).Contains('claude://')
+        }
+        catch { $linkInNotiz = $false }
+        if ($linkInNotiz) {
+            Sag "     Er steht auch oben in der Notiz 'Start hier', dort klickst du ihn nur an."
+        }
+        Sag "     Claude fragt, ob es dem Ordner vertrauen darf. Best${ae}tige das und dr${ue}ck Enter."
+        Sag "  4. Ohne den Link: im Code-Tab den Ordner $Ziel w${ae}hlen und /start eingeben"
+        Sag "     oder schreiben: '$satz'."
         Sag "     Mit ChatGPT/Codex hei${ss}t der Befehl `$start. Die Befehle bringt der Vault mit."
-        Sag "  4. Ob Claude deine Gespr${ae}che zum Training nutzen darf, stellst du in Claude"
+        Sag "  5. Ob Claude deine Gespr${ae}che zum Training nutzen darf, stellst du in Claude"
         Sag "     unter Einstellungen, Datenschutz ein ('Hilf mit, Claude zu verbessern')."
         if ($offen.Count -gt 0) {
             Write-Host ''
