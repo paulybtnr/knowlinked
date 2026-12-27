@@ -13,14 +13,14 @@ Am Ende hast du:
 Für Windows gibt es eine Datei, die du nur doppelt anklickst. Sie öffnet ein Fenster, das dich durch die Einrichtung führt. PowerShell musst du dafür nicht öffnen.
 
 1. Lade die Datei [knowLinked-einrichten.cmd](https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd).
-2. Dein Browser warnt vielleicht vor der Datei. In Edge wählst du „Beibehalten“.
-3. Klick die Datei doppelt an. Windows zeigt den Hinweis „Datei öffnen – Sicherheitswarnung“ und fragt, ob du sie wirklich öffnen willst. Bestätige das.
+2. Dein Browser fragt vielleicht nach, ob du die Datei öffnen willst. In Firefox klickst du auf „OK“.
+3. Klick die Datei doppelt an. Windows zeigt den Hinweis „Datei öffnen – Sicherheitswarnung“. Klicke auf „Ausführen“. Kommt die Frage ein zweites Mal, klicke noch einmal.
 4. Für einen Moment blitzt ein schwarzes Fenster auf. Das ist normal. Danach erscheint das Fenster „knowLinked einrichten“.
 5. Im Fenster steht, wohin dein Studien-Ordner kommt. Passt das, klickst du auf „Jetzt einrichten“. Am Ende zeigt das Fenster die drei nächsten Schritte, jeden mit einem Knopf.
 
 > Die Adresse oben gilt ab der ersten veröffentlichten Version. Bis dahin lädst du eine Kopie des Projekts (auf GitHub „Code“, dann „Download ZIP“), entpackst sie und klickst darin `install\knowLinked-einrichten.cmd` doppelt an.
 
-> Wie die Hinweise von Edge und Windows genau lauten und welche Knöpfe sie haben, wird nach dem Test an einem Windows-Laptop nachgezogen.
+> Getestet ist das bisher mit Firefox an einem Windows-Laptop. Was andere Browser für diese Datei zeigen, wird nachgezogen. Zeigt Windows eine Meldung ohne Knopf zum Fortfahren, geht die Einrichtung auf diesem Gerät noch nicht. Das liegt an einer Schutzfunktion neuer Geräte.
 
 ### Was das Fenster tut
 

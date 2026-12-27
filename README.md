@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="website/marke-dunkel.svg">
-  <img src="website/marke-hell.svg" alt="knowLinked" width="306">
+  <source media="(prefers-color-scheme: dark)" srcset="website/wortmarke-dunkel.svg">
+  <img src="website/wortmarke-hell.svg" alt="knowLinked" width="272">
 </picture>
 
 # knowLinked
@@ -59,18 +59,19 @@ Der zweite Weg für Claude ist das Plugin aus `plugin/`. Damit gibt es die Befeh
 
 ## Zeichen und Wortmarke
 
-Das Zeichen ist ein k aus drei Kanten und vier Knoten, der Knoten am Gelenk in Bernstein. Die Wortmarke verbindet „know“ und „Linked“ mit einer Kante, der verknüpfte Knoten ist ebenfalls bernsteinfarben. Alle Dateien liegen in `website/`:
+Das Zeichen heißt „Verknüpfung“: zwei Knoten an einer Kante, der kleine in Textfarbe, der große in Bernstein. Die Wortmarke verbindet „know“ und „Linked“ mit derselben Kante und denselben zwei Knoten. Im Kopf der Seite und im Einrichtungs-Fenster steht die Wortmarke allein; das Zeichen steht dort, wo kein Platz für das Wort ist: im Browser-Tab, als App-Symbol, in der Titelleiste des Fensters und in der Link-Vorschau. Alle Dateien liegen in `website/`:
 
 | Datei | Inhalt |
 |---|---|
-| `zeichen.svg` | Zeichen auf dunkler Fläche, Vorlage für die Rastergrößen |
-| `favicon.svg` | eigene Fassung für 16 px: Stamm, Winkel und Gelenkpunkt |
+| `favicon.svg` | Zeichen auf dunkler Kachel mit runden Ecken, für den Browser-Tab |
+| `zeichen.svg` | dasselbe Zeichen ohne runde Ecken, Vorlage für das App-Symbol |
 | `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
 | `wortmarke-hell.svg`, `wortmarke-dunkel.svg` | Wortmarke für hellen und dunklen Grund |
-| `marke-hell.svg`, `marke-dunkel.svg` | Zeichen und Wortmarke zusammen, so steht es im Kopf der Seite |
 | `link-vorschau.png` | Vorschaubild für geteilte Links, 1200 × 630 px |
 
-Die Wortmarke ist aus der Schrift [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) (SIL Open Font License 1.1) in Pfade umgewandelt und braucht die Schrift selbst nicht. Die Überschriften der Landingpage nutzen dieselbe Schrift als Datei, siehe [website/README.md](website/README.md). Farben: Bernstein `#f0b860` auf dunklem Grund `#15161c`, auf hellem Grund `#a05a0c` und `#ece5d8`.
+Das Zeichen liegt im Raster 32 mal 32: Kante von 10/21.5 nach 21.5/11 (3.2 breit, runde Enden), kleiner Knoten bei 9.6/21.8 mit Radius 4.4, großer Knoten bei 21.8/10.6 mit Radius 6, Kachel mit Eckenradius 7. Farben: Grund `#15161c`, Text `#e7e2d7`, Bernstein `#f0b860`; auf hellem Grund `#ece5d8`, `#24232b` und `#a05a0c`. Mehr dazu in [DESIGN.md](DESIGN.md).
+
+Die Wortmarke ist aus der Schrift [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) (SIL Open Font License 1.1) in Pfade umgewandelt und braucht die Schrift selbst nicht. Die Landingpage steht ganz in der Systemschrift des Geräts und liefert keine Schriftdatei aus.
 
 ## Herkunft
 
@@ -78,4 +79,4 @@ Der Aufbau des Wikis folgt Ideen aus [claude-obsidian](https://github.com/Agrici
 
 ## Lizenz
 
-[MIT](LICENSE). Ausgenommen ist die Schrift in `website/schrift/`: Familjen Grotesk, Copyright 2021 The Familjen Grotesk Project Authors, unter der SIL Open Font License 1.1 ([website/schrift/OFL.txt](website/schrift/OFL.txt)).
+[MIT](LICENSE).

@@ -1,7 +1,7 @@
 /*
-  Bedienung der knowLinked-Seite: Wahl zwischen Mac und Windows und der
-  Kopier-Knopf. Ohne JavaScript stehen beide Zeilen und beide Ausschnitte
-  aus dem Terminal untereinander.
+  Bedienung der knowLinked-Seite: Wahl zwischen Windows und Mac, der Hinweis
+  nach dem Klick auf den Knopf für Windows und der Kopier-Knopf. Ohne
+  JavaScript stehen beide Wege untereinander, Windows zuerst.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
 */
 (function () {
@@ -12,6 +12,13 @@
 
   document.documentElement.classList.add('mit-js');
 
+  // Nach dem Klick auf den Knopf für Windows steht da, was als Nächstes kommt.
+  const laden = document.querySelector('#laden-windows .knopf');
+  const geladen = document.getElementById('geladen');
+  if (laden && geladen) {
+    laden.addEventListener('click', function () { geladen.hidden = false; });
+  }
+
   const reiter = Array.prototype.slice.call(wahl.querySelectorAll('[role="tab"]'));
   const meldung = document.getElementById('meldung');
 
@@ -20,7 +27,7 @@
       const an = knopf === aktiv;
       knopf.setAttribute('aria-selected', an ? 'true' : 'false');
       knopf.tabIndex = an ? 0 : -1;
-      // Ein Reiter steuert sein Feld und seinen Ausschnitt aus dem Terminal.
+      // Ein Reiter steuert sein Feld.
       knopf.getAttribute('aria-controls').split(/\s+/).forEach(function (id) {
         const teil = document.getElementById(id);
         if (teil) { teil.hidden = !an; }
@@ -45,11 +52,12 @@
     });
   });
 
-  // Vorauswahl nach dem Gerät; alles, was nicht Windows ist, bekommt den Mac.
+  // Vorauswahl nach dem Gerät: Ein Mac bekommt den Mac, alles andere (auch
+  // ein Handy) den ersten Reiter, Windows.
   const geraet = (navigator.userAgentData && navigator.userAgentData.platform) ||
     navigator.platform || navigator.userAgent || '';
-  const windows = /win/i.test(geraet);
-  zeigen(document.getElementById(windows ? 'reiter-windows' : 'reiter-mac'), false);
+  const mac = /mac/i.test(geraet);
+  zeigen(document.getElementById(mac ? 'reiter-mac' : 'reiter-windows'), false);
 
   function melden(text) {
     if (!meldung) { return; }

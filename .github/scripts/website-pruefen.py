@@ -7,7 +7,8 @@ im PNG- oder ICO-Format und Schriften im WOFF2-Format werden nicht als Text
 gelesen, nur ihr Dateikopf, ihre Maße oder ihre Größe geprüft. url() im CSS
 darf nur auf Dateien in website/ zeigen. Die Zeilen fürs Terminal müssen
 denen in install/README.md gleichen, ebenso die Adresse der Datei zum
-Doppelklicken hinter dem Knopf im Reiter Windows. Schriftgröße, Abstand und Radius kommen
+Doppelklicken hinter dem Knopf im Reiter Windows. Der Knopf und sein Hinweis
+(#geladen) stehen zusammen im Block #laden-windows. Schriftgröße, Abstand und Radius kommen
 in stil.css nur aus den Variablen der Skalen (DESIGN.md), und die Zone des
 Graphen passt zu Textspalte und Rahmen.
 
@@ -81,6 +82,9 @@ class Seite(HTMLParser):
         self.fusslinks = set()   # davon die im <footer>, außerhalb von .nur-offen
         self.feld_windows = None # Tiefe des Stapels, solange #feld-windows offen ist
         self.knopf_windows = []  # Ziele der Knöpfe (a.knopf) in #feld-windows
+        self.laden_windows = None # Tiefe des Stapels, solange #laden-windows offen ist
+        self.knopf_im_block = [] # davon die im Block #laden-windows
+        self.geladen_im_block = False # der Hinweis #geladen steht im selben Block
 
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
@@ -133,10 +137,16 @@ class Seite(HTMLParser):
                             melde(f"{zeile}: <{name} srcset> zeigt auf eine Datei, die fehlt: {pfad}")
         if a.get("id") == "feld-windows":
             self.feld_windows = len(self.offen)
+        if a.get("id") == "laden-windows" and self.feld_windows is not None:
+            self.laden_windows = len(self.offen)
+        if a.get("id") == "geladen" and self.laden_windows is not None:
+            self.geladen_im_block = True
         if name == "a":
             ziel = a.get("href") or ""
             if self.feld_windows is not None and "knopf" in klassen:
                 self.knopf_windows.append(ziel)
+                if self.laden_windows is not None:
+                    self.knopf_im_block.append(ziel)
             if ziel == "/":
                 self.zur_startseite = True
             teile = urlparse(ziel)
@@ -183,6 +193,8 @@ class Seite(HTMLParser):
                 del self.offen[i:]
                 if self.feld_windows is not None and len(self.offen) <= self.feld_windows:
                     self.feld_windows = None
+                if self.laden_windows is not None and len(self.offen) <= self.laden_windows:
+                    self.laden_windows = None
                 return
         melde(f"{self.name}, Zeile {self.getpos()[0]}: </{name}> ohne öffnendes Element")
 
@@ -389,6 +401,10 @@ def main():
         melde(f"install/README.md: genau eine Adresse der Datei knowLinked-einrichten.cmd erwartet, gefunden: {len(adressen)}")
     elif seite.knopf_windows != sorted(adressen):
         melde(f"index.html: in #feld-windows gehört genau ein Knopf (a.knopf) mit der Adresse aus install/README.md: {sorted(adressen)[0]}")
+    # Knopf, Ziel und Hinweis lassen sich nur als Ganzes tauschen, wenn sie
+    # zusammen in einem Block stehen
+    if seite.knopf_im_block != seite.knopf_windows or not seite.geladen_im_block:
+        melde("index.html: der Knopf für Windows und sein Hinweis (#geladen) gehören zusammen in den Block #laden-windows innerhalb von #feld-windows")
 
     for datei in sorted(ORDNER.rglob("*")):
         if not datei.is_file():

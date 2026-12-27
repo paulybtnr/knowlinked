@@ -31,9 +31,8 @@
   <meta property="og:image" content="https://knowlinked.de/link-vorschau.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Zeichen und Schriftzug knowLinked, darunter: Deine Unterlagen antworten dir. Obsidian und KI fürs Studium.">
+  <meta property="og:image:alt" content="Schriftzug knowLinked, darunter: Deine Unterlagen antworten dir. Obsidian und KI fürs Studium. Daneben zwei verbundene Knoten, das Zeichen von knowLinked.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="schrift/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stil.css">
   <script src="graph.js" defer></script>
   <script src="seite.js" defer></script>
@@ -45,45 +44,23 @@
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="kopf">
-    <a class="marke" href="#inhalt" aria-label="knowLinked, zum Seitenanfang"><picture><source srcset="marke-hell.svg" media="(prefers-color-scheme: light)"><img src="marke-dunkel.svg" width="204" height="20" alt="knowLinked"></picture></a>
-    <nav aria-label="Seite" data-graph-deckt>
-      <a class="nur-breit" href="#so-gehts">So funktioniert es</a>
-      <a href="#einrichten">Einrichten</a>
-    </nav>
+    <a class="marke" href="#inhalt" aria-label="knowLinked, zum Seitenanfang"><picture><source srcset="wortmarke-hell.svg" media="(prefers-color-scheme: light)"><img src="wortmarke-dunkel.svg" width="181" height="20" alt="knowLinked"></picture></a>
   </header>
 
   <main id="inhalt">
-    <!-- Kopfbereich: ab 68.75 rem links Aussage und Knopf, rechts die
-         Beispiel-Antwort im freien Graphen; schmaler untereinander. -->
+    <!-- Erster Blick: eine Aussage, ein Satz, ein Knopf. Er füllt das Fenster;
+         alles Weitere kommt erst beim Scrollen. Rechts bleibt der Graph frei. -->
     <div class="oben">
       <section class="buehne" aria-labelledby="titel">
-        <p class="vorzeile">Obsidian und KI fürs Studium</p>
         <h1 id="titel">Deine Unterlagen antworten dir.</h1>
-        <p class="einstieg">Du legst Skripte, Folien und Altklausuren in einen Ordner. Die KI baut daraus ein verlinktes Wiki auf deinem Laptop. Dann fragst du einfach, und die Antwort kommt aus deinem eigenen Stoff, mit Angabe der Quelle.</p>
+        <p class="einstieg">Aus deinen Skripten und Folien wird ein Wiki, das du fragen kannst.</p>
 
         <div class="aktionen">
           <a class="knopf nur-offen" href="#einrichten">Jetzt einrichten</a>
           <a class="knopf nur-bald" href="#einrichten">Bald verfügbar</a>
         </div>
-        <p class="hinweis">Kostenlos und quelloffen. Du brauchst ein KI-Abo (Claude oder ChatGPT).</p>
       </section>
 
-      <section class="beispiel" aria-labelledby="beispiel-titel" data-graph-deckt>
-        <h2 id="beispiel-titel" class="unsichtbar">So sieht eine Antwort aus</h2>
-        <div class="gespraech">
-          <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
-          <div class="ki">
-            <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
-            <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
-            <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
-              <li>Bindungstypen</li>
-              <li>Fremde-Situations-Test</li>
-              <li>Altklausur, Aufgabe 3</li>
-            </ul>
-          </div>
-        </div>
-        <p class="fussnote">Beispiel mit ausgedachtem Inhalt. Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
-      </section>
     </div>
 
     <section id="so-gehts" aria-labelledby="so-gehts-titel">
@@ -91,17 +68,34 @@
       <ol class="schritte">
         <li>
           <h3>Ablegen</h3>
-          <p>Skripte, Folien, PDFs und Fotos vom Tafelbild kommen in einen Ordner. Dort bleiben sie unverändert.</p>
+          <p>Skripte, Folien und Altklausuren kommen in einen Ordner.</p>
         </li>
         <li>
           <h3>Einlesen lassen</h3>
-          <p>Die KI schreibt eine Zusammenfassung und legt Seiten zu Themen und Begriffen an. Die Seiten sind miteinander verlinkt, wie die Punkte im Hintergrund dieser Seite.</p>
+          <p>Die KI macht daraus ein Wiki mit verlinkten Seiten.</p>
         </li>
         <li>
           <h3>Fragen</h3>
-          <p>Du fragst in ganzen Sätzen. Die Antwort kommt aus deinem Wiki, mit Link zur Seite und Angabe der Quelle.</p>
+          <p>Die Antwort kommt aus deinem Stoff, mit Quelle.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="beispiel" aria-labelledby="beispiel-titel">
+      <h2 id="beispiel-titel">So sieht eine Antwort aus</h2>
+      <div class="gespraech">
+        <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
+        <div class="ki">
+          <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
+          <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
+          <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
+            <li>Bindungstypen</li>
+            <li>Fremde-Situations-Test</li>
+            <li>Altklausur, Aufgabe 3</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
     </section>
 
     <section aria-labelledby="stand-titel">
@@ -152,92 +146,82 @@
     </section>
 
     <!-- Einrichten: die eine Aufgabe der Seite, auf eigenem Grund über die
-         ganze Breite. Der Weg steht als drei Stufen an einer Kante, wie die
-         Knoten im Graphen. Im Stand "bald" ersetzt der Hinweis die Stufen 2
-         und 3. Der Reiter Windows bietet zuerst die Datei zum Doppelklicken
-         an (Adresse wie in install/README.md), die Zeile für PowerShell
-         bleibt als zweiter Weg. Die Zeilen fürs Terminal brechen nur an
-         den Schrägstrichen (<wbr>), Kopieren nimmt die Zeile ohne
-         Umbrüche. Jeder Reiter hat seinen Ausschnitt aus dem Terminal:
-         mac.sh schreibt einen Haken, windows.ps1 ein Plus und den Pfad in
-         Windows-Schreibweise. -->
+         ganze Breite. Oben steht sofort die Aktion: wer oben auf „Jetzt
+         einrichten“ klickt, sieht den Knopf ohne Scrollen. Die Wahl des
+         Geräts ist ein leiser Umschalter, kein Knopf. Ziel und Hinweis des
+         Knopfs für Windows stehen zusammen in einem Block (#laden-windows)
+         und lassen sich als Ganzes tauschen, falls später eine andere Datei
+         die .cmd ablöst. -->
     <section id="einrichten" class="einrichten" aria-labelledby="einrichten-titel">
       <h2 id="einrichten-titel">Einrichten</h2>
-      <p class="einrichten-einstieg">Einmal einrichten, dann liegt dein Studien-Ordner auf deinem Laptop. Das dauert rund eine Viertelstunde, das meiste davon sind die Downloads.</p>
+      <p class="einrichten-einstieg">Einmal einrichten, dann liegt dein Studien-Ordner auf deinem Laptop. Das dauert rund eine Viertelstunde.</p>
+      <p class="hinweis">Du brauchst einen Laptop mit Windows oder macOS und ein KI-Abo für rund 20&nbsp;€ im Monat: Claude Pro oder ChatGPT Plus. Obsidian ist kostenlos, die Einrichtung hilft dir beim Installieren.</p>
 
-      <ol class="weg">
-        <li class="stufe">
-          <h3>Was du brauchst</h3>
-          <ul class="liste">
-            <li>einen Laptop mit Windows oder macOS</li>
-            <li>ein KI-Abo für rund 20&nbsp;€ im Monat: Claude Pro oder ChatGPT Plus</li>
-            <li>Obsidian (kostenlos). Fehlt es, hilft dir die Einrichtung beim Installieren.</li>
-          </ul>
-        </li>
+      <div class="nur-bald">
+        <h3>Noch nicht veröffentlicht</h3>
+        <p>knowLinked ist fast fertig. Zum Start steht hier der Knopf, mit dem du die Einrichtung lädst.</p>
+      </div>
 
-        <li class="stufe nur-bald">
-          <h3>Noch nicht veröffentlicht</h3>
-          <p>knowLinked ist fast fertig. Zum Start steht hier eine Zeile, die du ins Terminal deines Laptops kopierst. Sie richtet deinen Studien-Ordner samt Befehlen ein und hilft dir, Obsidian und die Claude-App zu installieren.</p>
-        </li>
+      <div class="wahl nur-offen" id="wahl">
+        <div class="reiter" role="tablist" aria-label="Dein Gerät">
+          <button type="button" role="tab" id="reiter-windows" aria-controls="feld-windows" aria-selected="true">Windows</button>
+          <button type="button" role="tab" id="reiter-mac" aria-controls="feld-mac" aria-selected="false">Mac</button>
+        </div>
 
-        <li class="stufe stufe-haupt nur-offen">
-          <h3>Einrichtung starten</h3>
-          <p>Auf dem Mac kopierst du eine Zeile in das Terminal. Unter Windows lädst du eine Datei und klickst sie doppelt an. Beides richtet deinen Studien-Ordner samt Befehlen ein und hilft dir, Obsidian und die Claude-App zu installieren.</p>
+        <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
+          <div id="laden-windows">
+            <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>Lade die Datei und klicke sie doppelt an. Ein Fenster führt dich dann durch die Einrichtung.</p>
+            <p><a class="knopf" href="https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd">Für Windows laden</a></p>
 
-          <div class="wahl" id="wahl">
-            <div class="reiter" role="tablist" aria-label="Betriebssystem">
-              <button type="button" role="tab" id="reiter-mac" aria-controls="feld-mac ablauf-mac" aria-selected="true">Mac</button>
-              <button type="button" role="tab" id="reiter-windows" aria-controls="feld-windows ablauf-windows" aria-selected="false">Windows</button>
+            <p class="geladen" id="geladen" role="status" hidden>Die Datei ist geladen. Einmal reicht. Öffne sie jetzt in deinen Downloads.</p>
+
+            <div class="nachfragen">
+              <p class="nachfragen-titel">Danach fragt dein Laptop nach. Das ist normal.</p>
+              <ol class="dialoge">
+                <li>
+                  <div class="dialog" aria-hidden="true">
+                    <span class="dialog-titel">Downloads</span>
+                    <span class="dialog-datei klick">knowLinked-einrichten.cmd</span>
+                    <span class="dialog-zeile"></span>
+                  </div>
+                  <p><strong>Datei öffnen.</strong> Sie liegt in deinen Downloads. Klicke sie dort doppelt an.</p>
+                </li>
+                <li>
+                  <div class="dialog" aria-hidden="true">
+                    <span class="dialog-titel">Open Executable File?</span>
+                    <span class="dialog-zeile"></span>
+                    <span class="dialog-knoepfe"><span class="dialog-knopf klick">OK</span><span class="dialog-knopf">Cancel</span></span>
+                  </div>
+                  <p><strong>Der Browser fragt.</strong> In Firefox klickst du auf „OK“.</p>
+                </li>
+                <li>
+                  <div class="dialog" aria-hidden="true">
+                    <span class="dialog-titel">Datei öffnen – Sicherheitswarnung</span>
+                    <span class="dialog-text">Der Herausgeber konnte nicht verifiziert werden.</span>
+                    <span class="dialog-knoepfe"><span class="dialog-knopf klick">Ausführen</span><span class="dialog-knopf">Abbrechen</span></span>
+                  </div>
+                  <p><strong>Windows fragt.</strong> Klicke auf „Ausführen“. Kommt die Frage ein zweites Mal, klicke noch einmal. Dann öffnet sich das Fenster „knowLinked einrichten“.</p>
+                </li>
+              </ol>
+              <p class="fussnote">Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
             </div>
-
-            <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac">
-              <p><span class="nur-ohne-reiter"><strong>Mac:</strong> </span>Programm „Terminal“ öffnen, Zeile einfügen, Enter.</p>
-              <div class="terminal">
-                <div class="terminal-kopf">
-                  <span class="terminal-name">Terminal</span>
-                  <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
-                </div>
-                <pre><code id="zeile-mac">curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>mac.sh | bash</code></pre>
-              </div>
-              <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>.</p>
-            </div>
-
-            <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
-              <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>Datei laden, doppelt anklicken und den Hinweis von Windows bestätigen. Dann führt dich ein Fenster durch die Einrichtung.</p>
-              <p><a class="knopf" href="https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd">Für Windows laden</a></p>
-              <p class="fussnote">Dein Browser warnt vielleicht vor der Datei. In Edge wählst du „Beibehalten“.</p>
-              <p class="zweiter-weg">Sperrt Windows die Datei, nimmst du stattdessen eine Zeile: „PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter.</p>
-              <div class="terminal">
-                <div class="terminal-kopf">
-                  <span class="terminal-name">PowerShell</span>
-                  <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
-                </div>
-                <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
-              </div>
-              <p class="fussnote">Du kannst beides vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
-            </div>
-            <p class="meldung" id="meldung" role="status"></p>
           </div>
 
-          <figure class="ablauf" id="ablauf-mac">
-            <pre><span class="leise">knowLinked einrichten</span>
-
-<span class="titel-zeile">== 1. Wohin soll dein Studien-Vault? ==</span>
-  Ordner (Enter für ~/Studium):
-  <span class="gut">✓</span> Ziel: ~/Studium
-
-<span class="titel-zeile">== 2. Vorlage holen und kopieren ==</span>
-  <span class="gut">✓</span> Studien-Vault angelegt: ~/Studium
-
-<span class="titel-zeile">== 3. Obsidian und Claude ==</span>
-  <span class="gut">✓</span> Obsidian ist installiert.
-
-<span class="titel-zeile">== 4. Vault in Obsidian öffnen ==</span>
-<span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
-            <figcaption>So läuft es danach im Terminal ab, gekürzt und auf dem Mac. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, öffnet es die Download-Seite und wartet, bis du die App installiert hast. Unter Windows sind es dieselben vier Schritte.</figcaption>
-          </figure>
-
-          <figure class="ablauf" id="ablauf-windows">
+          <details class="mehr">
+            <summary>Windows lässt die Datei nicht zu?</summary>
+            <p>Zeigt Windows eine Meldung ohne Knopf zum Fortfahren, geht die Einrichtung auf diesem Gerät noch nicht. Das liegt an einer Schutzfunktion neuer Geräte. Wir arbeiten an einer signierten Fassung.</p>
+            <p>Kommst du aus einem anderen Grund nicht weiter, kannst du es mit einer Zeile versuchen: „PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter drücken.</p>
+            <div class="terminal">
+              <div class="terminal-kopf">
+                <span class="terminal-name">PowerShell</span>
+                <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
+              </div>
+              <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
+            </div>
+          </details>
+          <details class="mehr">
+            <summary>Was die Zeile in PowerShell zeigt</summary>
+            <figure class="ablauf" id="ablauf-windows">
             <pre><span class="leise">knowLinked einrichten</span>
 
 <span class="titel-zeile">== 1. Wohin soll dein Studien-Vault? ==</span>
@@ -254,20 +238,61 @@
 <span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
             <figcaption>So läuft es in PowerShell ab, wenn du die Zeile nimmst, gekürzt. Das Fenster macht dasselbe und zeigt es in vier eigenen Schritten. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, installiert es die App mit winget. Geht das nicht, öffnet es die Download-Seite und wartet, bis du Enter drückst. Auf dem Mac sind es dieselben vier Schritte.</figcaption>
           </figure>
+          </details>
+        </div>
 
-          <p>Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Was sie genau tut, und wie du dich lieber Schritt für Schritt von der KI führen lässt, steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
-        </li>
+        <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac">
+          <p><span class="nur-ohne-reiter"><strong>Mac:</strong> </span>Programm „Terminal“ öffnen, Zeile einfügen, Enter drücken.</p>
+          <div class="terminal">
+            <div class="terminal-kopf">
+              <span class="terminal-name">Terminal</span>
+              <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
+            </div>
+            <pre><code id="zeile-mac">curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>mac.sh | bash</code></pre>
+          </div>
+          <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab.</p>
+          <details class="mehr">
+            <summary>Was dann im Terminal passiert</summary>
+            <figure class="ablauf" id="ablauf-mac">
+            <pre><span class="leise">knowLinked einrichten</span>
 
-        <li class="stufe nur-offen">
-          <h3>Danach</h3>
-          <ol class="liste">
-            <li>In Obsidian „Ordner als Vault öffnen“ wählen und die Notiz „Start hier“ lesen.</li>
-            <li>Claude öffnen, anmelden und im Code-Tab deinen Studien-Ordner wählen.</li>
-            <li><code>/start</code> eingeben oder schreiben: „richte meinen Vault ein“.</li>
-          </ol>
-          <p class="fussnote">Mit ChatGPT arbeitest du in Codex, das du selbst installierst. Die Befehle bringt dein Studien-Ordner schon mit, der erste heißt dort <code>$start</code>.</p>
-        </li>
-      </ol>
+<span class="titel-zeile">== 1. Wohin soll dein Studien-Vault? ==</span>
+  Ordner (Enter für ~/Studium):
+  <span class="gut">✓</span> Ziel: ~/Studium
+
+<span class="titel-zeile">== 2. Vorlage holen und kopieren ==</span>
+  <span class="gut">✓</span> Studien-Vault angelegt: ~/Studium
+
+<span class="titel-zeile">== 3. Obsidian und Claude ==</span>
+  <span class="gut">✓</span> Obsidian ist installiert.
+
+<span class="titel-zeile">== 4. Vault in Obsidian öffnen ==</span>
+<span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
+            <figcaption>So läuft es danach im Terminal ab, gekürzt und auf dem Mac. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, öffnet es die Download-Seite und wartet, bis du die App installiert hast. Unter Windows sind es dieselben vier Schritte.</figcaption>
+          </figure>
+          </details>
+        </div>
+        <p class="meldung" id="meldung" role="status"></p>
+      </div>
+
+      <div class="danach nur-offen">
+        <h3>Danach</h3>
+        <ol class="schritte">
+          <li>
+            <h4>Obsidian öffnen</h4>
+            <p>„Ordner als Vault öffnen“ wählen und die Notiz „Start hier“ lesen.</p>
+          </li>
+          <li>
+            <h4>Claude öffnen</h4>
+            <p>Anmelden und im Code-Tab deinen Studien-Ordner wählen.</p>
+          </li>
+          <li>
+            <h4>Loslegen</h4>
+            <p><code>/start</code> eingeben oder schreiben: „richte meinen Vault ein“.</p>
+          </li>
+        </ol>
+        <p class="fussnote">Mit ChatGPT arbeitest du in Codex, das du selbst installierst. Die Befehle bringt dein Studien-Ordner schon mit, der erste heißt dort <code>$start</code>. Mehr steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
+      </div>
     </section>
   </main>
 

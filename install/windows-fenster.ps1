@@ -151,11 +151,10 @@ function Start-KnowLinkedFenster {
         hell   = @{ Grund = '#ece5d8'; Flaeche = '#f3ede2'; Buehne = '#e3dbcc'; Linie = '#b9ae9a'; Text = '#24232b'; Leise = '#4f4b55'; Akzent = '#7a4208'; Glut = '#2e24232b'; MarkeAkzent = '#a05a0c' }
     }
 
-    # Zeichen und Wortmarke: die Pfaddaten aus website/marke-dunkel.svg. Die
+    # Die Wortmarke: die Pfaddaten aus website/wortmarke-dunkel.svg. Die
     # Pruefung im Repo vergleicht sie mit der Datei.
-    $markeZeichen = 'M130.7 96.8L130.7 757.1M130.7 503.2L503.2 198.4M130.7 503.2L520.1 740.2'
     $markeSchrift = 'M74 835V35H236V465H284L452 235H624V241L419 515L648 829V835H459L284 585H236V835ZM734 835V235H884V325H908Q926 280 963.5 250.0Q1001 220 1074 220Q1174 220 1224.0 283.0Q1274 346 1274 454V835H1112V481Q1112 419 1090.0 385.5Q1068 352 1018 352Q960 352 928.0 397.5Q896 443 896 511V835ZM1670 850Q1521 850 1447.5 764.5Q1374 679 1374 535Q1374 391 1447.5 305.5Q1521 220 1670 220Q1819 220 1892.5 305.5Q1966 391 1966 535Q1966 679 1892.5 764.5Q1819 850 1670 850ZM1670 742Q1736.4 742.0 1767.2 690.0Q1798 638 1798.0 534.5Q1798 431 1767.2 379.5Q1736.4 328.0 1670 328Q1603.6 328.0 1572.8 379.5Q1542 431 1542.0 534.5Q1542 638 1572.8 690.0Q1603.6 742.0 1670 742ZM2129 835 2038 236V235H2188L2259 715H2283L2366 235H2624L2707 715H2731L2802 235H2942V236L2851 835H2587L2502 352H2478L2393 835ZM4392.0 835V55H4560.0V703H4886.0V835ZM4990.0 835V235H5152.0V835ZM5071.0 166Q5028.0 166 5006.0 143.5Q4984.0 121 4984.0 85Q4984.0 49 5006.0 26.5Q5028.0 4 5071.0 4Q5114.0 4 5136.0 26.5Q5158.0 49 5158.0 85Q5158.0 121 5136.0 143.5Q5114.0 166 5071.0 166ZM5300.0 835V235H5450.0V325H5474.0Q5492.0 280 5529.5 250.0Q5567.0 220 5640.0 220Q5740.0 220 5790.0 283.0Q5840.0 346 5840.0 454V835H5678.0V481Q5678.0 419 5656.0 385.5Q5634.0 352 5584.0 352Q5526.0 352 5494.0 397.5Q5462.0 443 5462.0 511V835ZM5980.0 835V35H6142.0V465H6190.0L6358.0 235H6530.0V241L6325.0 515L6554.0 829V835H6365.0L6190.0 585H6142.0V835ZM6861.0 850Q6719.0 850 6644.5 765.0Q6570.0 680 6570.0 534Q6570.0 436 6603.5 366.0Q6637.0 296 6701.5 258.0Q6766.0 220 6859.0 220Q6993.0 220 7064.5 301.0Q7136.0 382 7136.0 539V573H6728.0Q6733.0 649 6767.5 692.5Q6802.0 736 6861.0 736Q6908.0 736 6936.5 708.0Q6965.0 680 6974.0 643H7128.0Q7119.0 698 7088.0 745.0Q7057.0 792 7001.0 821.0Q6945.0 850 6861.0 850ZM6728.0 471H6978.0Q6974.0 403 6944.0 365.5Q6914.0 328 6858.0 328Q6803.0 328 6769.5 363.5Q6736.0 399 6728.0 471ZM7440.0 847Q7358.0 847 7305.0 806.5Q7252.0 766 7226.0 695.0Q7200.0 624 7200.0 534Q7200.0 441 7226.5 371.0Q7253.0 301 7306.5 262.0Q7360.0 223 7440.0 223Q7499.0 223 7536.5 244.0Q7574.0 265 7596.0 301H7620.0V35H7782.0V835H7632.0V757H7608.0Q7587.0 795 7547.0 821.0Q7507.0 847 7440.0 847ZM7486.0 733Q7547.0 733 7583.5 679.5Q7620.0 626 7620.0 535Q7620.0 443 7583.5 390.0Q7547.0 337 7486.0 337Q7431.0 337 7399.5 386.5Q7368.0 436 7368.0 535Q7368.0 634 7399.5 683.5Q7431.0 733 7486.0 733Z'
-    $markeKante = 'M4145.9 580L4951.9 394'
+    $markeKante = 'M3173 580L3979 394'
 
     $xamlKnopf = @'
 <ControlTemplate TargetType="Button">
@@ -172,17 +171,17 @@ function Start-KnowLinkedFenster {
   </ControlTemplate.Triggers>
 </ControlTemplate>
 '@
-    $xamlHof = '<Border x:Name="Hof" Margin="-8" CornerRadius="22.4" Background="{DynamicResource Glut}" Opacity="0"/>'
+    $xamlHof = '<Border x:Name="Hof" Margin="-8" CornerRadius="32" Background="{DynamicResource Glut}" Opacity="0"/>'
     $xamlHofAn = '<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hof" Property="Opacity" Value="1"/></Trigger>'
-    $knopfHaupt = $xamlKnopf.Replace('__HOF__', $xamlHof).Replace('__HOFAN__', $xamlHofAn).Replace('__RADIUS__', '14.4')
-    $knopfZweit = $xamlKnopf.Replace('__HOF__', '').Replace('__HOFAN__', '').Replace('__RADIUS__', '14.4')
-    $knopfKlein = $xamlKnopf.Replace('__HOF__', '').Replace('__HOFAN__', '').Replace('__RADIUS__', '8')
+    $knopfHaupt = $xamlKnopf.Replace('__HOF__', $xamlHof).Replace('__HOFAN__', $xamlHofAn).Replace('__RADIUS__', '24')
+    $knopfZweit = $xamlKnopf.Replace('__HOF__', '').Replace('__HOFAN__', '').Replace('__RADIUS__', '24')
+    $knopfKlein = $xamlKnopf.Replace('__HOF__', '').Replace('__HOFAN__', '').Replace('__RADIUS__', '22')
 
     $xamlHofKnoten = '<Ellipse x:Name="K__N__Hof" Grid.Row="__R__" Margin="-6" Fill="{DynamicResource Glut}" Visibility="Collapsed"/>'
     $xamlKante = '<Rectangle Grid.Row="__R__" Width="2" Margin="17,0,0,0" HorizontalAlignment="Left" Fill="{DynamicResource Linie}"/>'
     $xamlKnoten = @'
 <Ellipse x:Name="K__N__Kreis" Grid.Row="__R__" Stroke="{DynamicResource Linie}" StrokeThickness="2" Fill="Transparent"/>
-<TextBlock x:Name="K__N__Zahl" Grid.Row="__R__" Text="__N__" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+<TextBlock x:Name="K__N__Zahl" Grid.Row="__R__" Text="__N__" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 <Viewbox x:Name="K__N__Haken" Grid.Row="__R__" Width="20" Height="20" Visibility="Collapsed">
   <Canvas Width="24" Height="24">
     <Path Data="M6,12.5 L10,16.5 L18,7.5" Stroke="{DynamicResource Buehne}" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
@@ -199,7 +198,7 @@ function Start-KnowLinkedFenster {
     <ColumnDefinition Width="36"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="Auto"/>
   </Grid.ColumnDefinitions>
   <Ellipse Width="36" Height="36" Stroke="{DynamicResource Linie}" StrokeThickness="2" VerticalAlignment="Center"/>
-  <TextBlock Text="__N__" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+  <TextBlock Text="__N__" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
   <StackPanel Grid.Column="2" VerticalAlignment="Center">
     <TextBlock x:Name="P__N__Titel" FontSize="17" FontWeight="SemiBold" LineHeight="22.1" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"/>
     <TextBlock x:Name="P__N__Text" Style="{StaticResource KleinLeise}" Margin="0,2,0,0"/>
@@ -228,7 +227,7 @@ function Start-KnowLinkedFenster {
 
     <Style x:Key="Titel" TargetType="TextBlock">
       <Setter Property="FontSize" Value="28"/>
-      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="LineHeight" Value="33.6"/>
       <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
       <Setter Property="TextWrapping" Value="Wrap"/>
@@ -272,17 +271,17 @@ function Start-KnowLinkedFenster {
       <Setter Property="Padding" Value="16,0"/>
     </Style>
     <Style x:Key="KnopfZweitHoch" TargetType="Button" BasedOn="{StaticResource KnopfZweit}">
-      <Setter Property="MinHeight" Value="56"/>
+      <Setter Property="MinHeight" Value="48"/>
     </Style>
     <Style x:Key="KnopfKlein" TargetType="Button" BasedOn="{StaticResource KnopfZweit}">
       <Setter Property="Padding" Value="16,0"/>
       <Setter Property="Template"><Setter.Value>__KNOPF_KLEIN__</Setter.Value></Setter>
     </Style>
     <Style x:Key="KnopfHaupt" TargetType="Button">
-      <Setter Property="FontSize" Value="20"/>
-      <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="MinHeight" Value="56"/>
-      <Setter Property="Padding" Value="34,0"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="MinHeight" Value="48"/>
+      <Setter Property="Padding" Value="24,0"/>
       <Setter Property="Foreground" Value="{DynamicResource Grund}"/>
       <Setter Property="Background" Value="{DynamicResource Text}"/>
       <Setter Property="BorderThickness" Value="0"/>
@@ -305,18 +304,13 @@ function Start-KnowLinkedFenster {
     <Border Grid.Column="0" Background="{DynamicResource Buehne}" BorderBrush="{DynamicResource Linie}" BorderThickness="0,0,1,0" Padding="24,32,24,24">
       <DockPanel>
         <Viewbox x:Name="Marke" DockPanel.Dock="Top" Height="19" HorizontalAlignment="Left" Stretch="Uniform">
-          <Canvas Width="8685" Height="852">
-            <Path Data="__MARKE_ZEICHEN__" Stroke="{DynamicResource Text}" StrokeThickness="88" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-            <Ellipse Canvas.Left="35.9" Canvas.Top="2" Width="189.6" Height="189.6" Fill="{DynamicResource Text}"/>
-            <Ellipse Canvas.Left="408.4" Canvas.Top="103.6" Width="189.6" Height="189.6" Fill="{DynamicResource Text}"/>
-            <Ellipse Canvas.Left="425.3" Canvas.Top="645.4" Width="189.6" Height="189.6" Fill="{DynamicResource Text}"/>
-            <Ellipse Canvas.Left="2" Canvas.Top="374.5" Width="257.4" Height="257.4" Fill="{DynamicResource MarkeAkzent}"/>
+          <Canvas Width="7712" Height="852">
             <Path Data="F1 __MARKE_SCHRIFT__" Fill="{DynamicResource Text}">
-              <Path.RenderTransform><TranslateTransform X="900.9" Y="0"/></Path.RenderTransform>
+              <Path.RenderTransform><TranslateTransform X="-72" Y="0"/></Path.RenderTransform>
             </Path>
             <Path Data="__MARKE_KANTE__" Stroke="{DynamicResource Leise}" StrokeThickness="93" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-            <Ellipse Canvas.Left="4003.3" Canvas.Top="437.4" Width="285.2" Height="285.2" Fill="{DynamicResource Text}"/>
-            <Ellipse Canvas.Left="4778.3" Canvas.Top="220.4" Width="347.2" Height="347.2" Fill="{DynamicResource MarkeAkzent}"/>
+            <Ellipse Canvas.Left="3030.4" Canvas.Top="437.4" Width="285.2" Height="285.2" Fill="{DynamicResource Text}"/>
+            <Ellipse Canvas.Left="3805.4" Canvas.Top="220.4" Width="347.2" Height="347.2" Fill="{DynamicResource MarkeAkzent}"/>
           </Canvas>
         </Viewbox>
         <TextBlock DockPanel.Dock="Bottom" FontSize="15"><Hyperlink x:Name="LinkWas" Foreground="{DynamicResource Akzent}"/></TextBlock>
@@ -348,7 +342,7 @@ function Start-KnowLinkedFenster {
           <TextBlock x:Name="TxtStartTitel" Style="{StaticResource Titel}"/>
           <TextBlock x:Name="TxtEinstieg" Style="{StaticResource Fliess}" Margin="0,12,0,0"/>
           <TextBlock x:Name="TxtEtikett" Style="{StaticResource Etikett}" Margin="0,24,0,0"/>
-          <Border x:Name="Feld" Margin="0,8,0,0" MinHeight="52" CornerRadius="8" BorderThickness="1" Padding="16,4,4,4" BorderBrush="{DynamicResource Linie}" Background="{DynamicResource Flaeche}">
+          <Border x:Name="Feld" Margin="0,8,0,0" MinHeight="52" CornerRadius="14" BorderThickness="1" Padding="16,4,4,4" BorderBrush="{DynamicResource Linie}" Background="{DynamicResource Flaeche}">
             <DockPanel>
               <Button x:Name="BtnAendern" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource KnopfKlein}"/>
               <TextBlock x:Name="TxtPfad" FontFamily="Consolas" FontSize="15" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
@@ -360,9 +354,9 @@ function Start-KnowLinkedFenster {
               <ColumnDefinition Width="36"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Ellipse Width="36" Height="36" VerticalAlignment="Top" Stroke="{DynamicResource Text}" StrokeThickness="2"/>
-            <TextBlock Text="!" Height="36" Padding="0,6,0,0" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+            <TextBlock Text="!" Height="36" Padding="0,6,0,0" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Top"/>
             <StackPanel Grid.Column="2">
-              <TextBlock x:Name="TxtBelegtTitel" Style="{StaticResource Fliess}" FontWeight="Bold"/>
+              <TextBlock x:Name="TxtBelegtTitel" Style="{StaticResource Fliess}" FontWeight="SemiBold"/>
               <TextBlock x:Name="TxtBelegtText" Style="{StaticResource KleinLeise}" Margin="0,4,0,0"/>
             </StackPanel>
           </Grid>
@@ -477,14 +471,14 @@ function Start-KnowLinkedFenster {
         }
         # Fokusring wie auf der Website: 3 Punkte in Textfarbe, 3 Punkte Abstand.
         $fokus = @{}
-        foreach ($rundung in '4', '14', '20.4') {
+        foreach ($rundung in '4', '28', '30') {
             $fokus[$rundung] = [Windows.Markup.XamlReader]::Parse('<Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="Control"><Setter Property="Template"><Setter.Value><ControlTemplate><Border Margin="-6" CornerRadius="' + $rundung + '" BorderThickness="3" BorderBrush="' + $werte.Text + '"/></ControlTemplate></Setter.Value></Setter></Style>')
         }
         foreach ($schild in @($ui.Keys)) {
             $teil = $ui[$schild]
             if ($teil -is [Windows.Documents.Hyperlink]) { $teil.FocusVisualStyle = $fokus['4'] }
-            elseif ($schild -eq 'BtnAendern') { $teil.FocusVisualStyle = $fokus['14'] }
-            elseif ($teil -is [Windows.Controls.Button]) { $teil.FocusVisualStyle = $fokus['20.4'] }
+            elseif ($schild -eq 'BtnAendern') { $teil.FocusVisualStyle = $fokus['28'] }
+            elseif ($teil -is [Windows.Controls.Button]) { $teil.FocusVisualStyle = $fokus['30'] }
         }
         Set-Titelleiste ($Name -eq 'dunkel')
     }
@@ -493,17 +487,18 @@ function Start-KnowLinkedFenster {
     function New-Icon {
         $bild = New-Object Windows.Media.DrawingVisual
         $stift = $bild.RenderOpen()
-        $stift.PushTransform((New-Object Windows.Media.ScaleTransform 4, 4))
+        $stift.PushTransform((New-Object Windows.Media.ScaleTransform 2, 2))
         $grund = New-Object Windows.Media.SolidColorBrush ([Windows.Media.ColorConverter]::ConvertFromString('#15161c'))
         $hell = New-Object Windows.Media.SolidColorBrush ([Windows.Media.ColorConverter]::ConvertFromString('#e7e2d7'))
         $bernstein = New-Object Windows.Media.SolidColorBrush ([Windows.Media.ColorConverter]::ConvertFromString('#f0b860'))
-        $stift.DrawRoundedRectangle($grund, $null, (New-Object Windows.Rect 0, 0, 16, 16), 3.5, 3.5)
-        $linie = New-Object Windows.Media.Pen $hell, 2
+        $stift.DrawRoundedRectangle($grund, $null, (New-Object Windows.Rect 0, 0, 32, 32), 7, 7)
+        $linie = New-Object Windows.Media.Pen $hell, 3.2
         $linie.StartLineCap = 'Round'
         $linie.EndLineCap = 'Round'
         $linie.LineJoin = 'Round'
-        $stift.DrawGeometry($null, $linie, [Windows.Media.Geometry]::Parse('M4.8,2.6 L4.8,13.4 M12,3.4 L5.6,8.8 L12.4,13.4'))
-        $stift.DrawEllipse($bernstein, $null, (New-Object Windows.Point 5.6, 8.8), 2.5, 2.5)
+        $stift.DrawGeometry($null, $linie, [Windows.Media.Geometry]::Parse('M10 21.5L21.5 11'))
+        $stift.DrawEllipse($hell, $null, (New-Object Windows.Point 9.6, 21.8), 4.4, 4.4)
+        $stift.DrawEllipse($bernstein, $null, (New-Object Windows.Point 21.8, 10.6), 6, 6)
         $stift.Pop()
         $stift.Close()
         $raster = New-Object Windows.Media.Imaging.RenderTargetBitmap 64, 64, 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
@@ -1263,7 +1258,7 @@ function Start-KnowLinkedFenster {
             $xamlPunkt.Replace('__N__', '3').Replace('__STIL__', 'KnopfZweitMittel')
         $xaml = $xamlFenster.Replace('__KNOPF_ZWEIT__', $knopfZweit).Replace('__KNOPF_KLEIN__', $knopfKlein).Replace('__KNOPF_HAUPT__', $knopfHaupt)
         $xaml = $xaml.Replace('__SCHRITTE__', $schritte).Replace('__PUNKTE__', $punkte)
-        $xaml = $xaml.Replace('__MARKE_ZEICHEN__', $markeZeichen).Replace('__MARKE_SCHRIFT__', $markeSchrift).Replace('__MARKE_KANTE__', $markeKante)
+        $xaml = $xaml.Replace('__MARKE_SCHRIFT__', $markeSchrift).Replace('__MARKE_KANTE__', $markeKante)
 
         $win = [Windows.Markup.XamlReader]::Parse($xaml)
         foreach ($treffer in [regex]::Matches($xaml, 'x:Name="([^"]+)"')) {
