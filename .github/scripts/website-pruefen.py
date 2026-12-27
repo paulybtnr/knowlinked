@@ -78,6 +78,8 @@ class Seite(HTMLParser):
         self.text_aussen = []    # Text außerhalb von .nur-offen
         self.seitenlinks = set() # Links auf Seiten in website/, ohne / am Anfang
         self.fusslinks = set()   # davon die im <footer>, außerhalb von .nur-offen
+        self.feld_windows = None # Tiefe des Stapels, solange #feld-windows offen ist
+        self.knopf_windows = []  # Ziele der Knöpfe (a.knopf) in #feld-windows
 
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
@@ -128,8 +130,12 @@ class Seite(HTMLParser):
                             melde(f"{zeile}: <{name} srcset> braucht auf der Fehlerseite einen Pfad ab der Wurzel (/{pfad})")
                         elif not (ORDNER / pfad.lstrip("/" if self.fehlerseite else "")).is_file():
                             melde(f"{zeile}: <{name} srcset> zeigt auf eine Datei, die fehlt: {pfad}")
+        if a.get("id") == "feld-windows":
+            self.feld_windows = len(self.offen)
         if name == "a":
             ziel = a.get("href") or ""
+            if self.feld_windows is not None and "knopf" in klassen:
+                self.knopf_windows.append(ziel)
             if ziel == "/":
                 self.zur_startseite = True
             teile = urlparse(ziel)
@@ -174,6 +180,8 @@ class Seite(HTMLParser):
         for i in range(len(self.offen) - 1, -1, -1):
             if self.offen[i][0] == name:
                 del self.offen[i:]
+                if self.feld_windows is not None and len(self.offen) <= self.feld_windows:
+                    self.feld_windows = None
                 return
         melde(f"{self.name}, Zeile {self.getpos()[0]}: </{name}> ohne öffnendes Element")
 
@@ -372,6 +380,14 @@ def main():
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")
+
+    # Der Knopf im Reiter Windows lädt die Datei zum Doppelklicken, und zwar
+    # von der Adresse, die in der Anleitung steht
+    adressen = set(re.findall(r"https://github\.com/[^\s)]+/releases/latest/download/knowLinked-einrichten\.cmd", anleitung))
+    if len(adressen) != 1:
+        melde(f"install/README.md: genau eine Adresse der Datei knowLinked-einrichten.cmd erwartet, gefunden: {len(adressen)}")
+    elif seite.knopf_windows != sorted(adressen):
+        melde(f"index.html: in #feld-windows gehört genau ein Knopf (a.knopf) mit der Adresse aus install/README.md: {sorted(adressen)[0]}")
 
     for datei in sorted(ORDNER.rglob("*")):
         if not datei.is_file():

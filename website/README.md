@@ -86,7 +86,7 @@ Die Texte sind keine Rechtsberatung; der Anbieter prüft sie bei jeder Änderung
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
 
 - `bald`: Das Projekt ist noch nicht öffentlich. Der große Knopf heißt „Bald verfügbar“. Die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
-- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“: drei Stufen, die Zeilen für Mac und Windows im Terminal-Feld und je Reiter ein gekürzter Ausschnitt dessen, was das Skript danach im Terminal zeigt. Der Ausschnitt für den Mac folgt `install/mac.sh`, der für Windows `install/windows.ps1` (Plus statt Haken, Pfad im Benutzerordner). Ändert sich die Ausgabe eines der beiden Skripte deutlich, wird sein Ausschnitt nachgezogen.
+- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“: drei Stufen, im Reiter Windows der Knopf, der die Datei zum Doppelklicken lädt, die Zeilen für Mac und Windows im Terminal-Feld und je Reiter ein gekürzter Ausschnitt dessen, was das Skript danach im Terminal zeigt. Der Ausschnitt für den Mac folgt `install/mac.sh`, der für Windows `install/windows.ps1` (Plus statt Haken, Pfad im Benutzerordner). Ändert sich die Ausgabe eines der beiden Skripte deutlich, wird sein Ausschnitt nachgezogen.
 
 Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
@@ -94,6 +94,7 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
 - **Neue Befehle:** Im Abschnitt „Was schon geht und was kommt“ wandert der Listenpunkt von „In Arbeit oder geplant“ nach „Schon da“.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
+- **Datei für Windows:** Der Knopf im Reiter Windows zeigt auf die Adresse der Datei am neuesten Release. Sie muss wörtlich der in `install/README.md` gleichen, auch das vergleicht die Prüfung. Die Adresse gibt es erst, wenn eine Version veröffentlicht ist und `release-anhang.yml` die Datei angehängt hat.
 - **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.
 - **Adresse der Seite:** Sie steht im Kopf von `index.html` als `<link rel="canonical">`. Ändert sich die Adresse, ändern sich diese Zeile, `HAUPTADRESSE` in `.github/scripts/website-pruefen.py` und die Vorgaben in `deploy/`.
 - **Neue Dateien:** Lädt `404.html` eine weitere Datei, liegt sie in diesem Ordner und wird mit Pfad ab der Wurzel eingebunden. Eine weitere HTML-Seite braucht eigene Regeln in `.github/scripts/website-pruefen.py`.

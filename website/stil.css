@@ -596,6 +596,8 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 .mit-js .nur-ohne-reiter { display: none; }
 .feld[hidden] { display: none; }
 .feld .fussnote { margin-bottom: var(--abstand-1); }
+/* Reiter Windows: unter dem Knopf mit seiner Fußnote beginnt der zweite Weg */
+.feld .zweiter-weg { margin-top: var(--abstand-5); }
 .feld + .feld { margin-top: var(--abstand-5); }
 .mit-js .feld + .feld { margin-top: 0; }
 
