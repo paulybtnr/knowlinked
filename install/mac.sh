@@ -264,8 +264,10 @@ main() {
     \~) ZIEL="$HOME" ;;
     \~/*) ZIEL="${HOME}/${ZIEL#\~/}" ;;
     /*) ;;
-    *) ZIEL="${PWD}/${ZIEL}" ;;
+    *) ZIEL="${PWD}/${ZIEL#./}" ;;
   esac
+  # Ein Schrägstrich am Ende käme sonst in den Link zu Claude.
+  while [ "${#ZIEL}" -gt 1 ] && [ "${ZIEL%/}" != "$ZIEL" ]; do ZIEL="${ZIEL%/}"; done
   if [ -e "$ZIEL" ] && { [ ! -d "$ZIEL" ] || [ -n "$(ls -A "$ZIEL" 2>/dev/null)" ]; }; then
     warn "„${ZIEL}“ gibt es schon und ist nicht leer. Ich überschreibe nichts."
     warn "Starte noch einmal und nenne einen anderen Ordner, zum Beispiel:"

@@ -24,7 +24,7 @@ Für Windows gibt es eine Datei, die du nur doppelt anklickst. Sie öffnet ein F
 
 ### Was das Fenster tut
 
-Das Fenster zeigt nur an und fragt nach dem Ordner. Die Arbeit macht dasselbe Skript wie in Weg 1 (`windows.ps1`), das Fenster startet es im Hintergrund. Es gilt also alles, was unten unter „Was das Skript tut“ und „Was das Skript nicht tut“ steht. Drei Dinge sind anders:
+Das Fenster zeigt nur an und fragt nach dem Ordner. Die Arbeit macht dasselbe Skript wie in Weg 1 (`windows.ps1`), das Fenster startet es im Hintergrund. Es gilt also alles, was unten unter „Was das Skript tut“ und „Was das Skript nicht tut“ steht. Vier Dinge sind anders:
 
 - **Belegter Ordner:** Liegen im gewählten Ordner schon Dateien, schlägt das Fenster einen neuen Ordner daneben vor. Deine Dateien bleiben, wie sie sind.
 - **Abbrechen:** Der laufende Schritt läuft noch zu Ende, dann hält das Fenster an. Es löscht nichts. Mit „Weitermachen“ oder einem neuen Start geht es an derselben Stelle weiter. Ein Ordner, der schon eingerichtet ist, wird dabei erkannt und nicht noch einmal angelegt. Hängt ein Schritt und es geht gar nicht weiter, beendet ein zweiter Klick auf das X oben rechts den Lauf sofort.
@@ -107,13 +107,13 @@ Der Prompt steht in [EINRICHTEN-MIT-KI.md](EINRICHTEN-MIT-KI.md). Du kopierst ih
 
 1. In Obsidian die Notiz „Start hier“ lesen.
 2. Claude öffnen und anmelden.
-3. Oben in „Start hier“ auf „Claude in diesem Ordner öffnen“ klicken. Obsidian fragt, ob es den Link öffnen darf. Danach öffnet sich Claude im Reiter „Code“ mit deinem Ordner und fragt, ob es ihm vertrauen darf. Bestätige das und drück Enter, der Satz „richte meinen Vault ein“ steht schon im Feld. Unter Windows macht der Knopf „Claude öffnen“ im Fenster dasselbe, und das Skript zeigt den Link am Ende auch im Terminal.
+3. Nach der Einrichtung per Skript oder Fenster: oben in „Start hier“ auf „Claude in diesem Ordner öffnen“ klicken. Obsidian fragt, ob es den Link öffnen darf. Danach öffnet sich Claude im Reiter „Code“ mit deinem Ordner und fragt, ob es ihm vertrauen darf. Bestätige das und drück Enter, der Satz „richte meinen Vault ein“ steht schon im Feld. Unter Windows macht der Knopf „Claude öffnen“ im Fenster dasselbe, und das Skript zeigt den Link am Ende auch im Terminal.
 4. Ohne den Link geht es wie bisher: im Code-Tab den Vault-Ordner wählen und `/start` eingeben oder schreiben: „richte meinen Vault ein“. In ChatGPT/Codex heißt der Befehl `$start`. Die Befehle bringt der Vault für beide mit.
 5. In den Einstellungen deines KI-Anbieters festlegen, ob deine Gespräche zum Training genutzt werden dürfen.
 
 Der Link enthält den Pfad deines Ordners und gilt deshalb nur auf diesem Rechner. Verschiebst du den Ordner, nimmst du den Weg aus Punkt 4.
 
-> Der Link ist am Mac und unter Windows noch nicht an einem echten Gerät geprüft. Das wird nach dem Test nachgezogen; bis dahin bleibt der Weg aus Punkt 4 überall daneben stehen.
+> Am Mac öffnet der Link Claude wie beschrieben (geprüft am 27.12.2026 mit der Claude-App). Der Klick aus Obsidian und der Weg unter Windows sind noch nicht an einem echten Gerät geprüft. Das wird nach dem Test nachgezogen; bis dahin bleibt der Weg aus Punkt 4 überall daneben stehen.
 
 ## Die Befehle als Plugin (zweiter Weg)
 
@@ -132,5 +132,5 @@ Wer die Befehle auch außerhalb des Vault-Ordners haben will, kann sie zusätzli
 - `knowLinked-einrichten.cmd` braucht Windows-Zeilenenden (CRLF, in `.gitattributes` festgelegt), nur ASCII und keine Sprungmarken. Beim Veröffentlichen einer Version hängt `.github/workflows/release-anhang.yml` die Datei an, darauf zeigt die Adresse oben.
 - `mac.sh` muss mit der bash 3.2 laufen, die macOS mitbringt.
 - Der Link zu Claude (`claude://code/new?folder=<Ordner>&q=<Satz>`) entsteht an drei Stellen gleich: in `mac.sh`, in `windows.ps1` und in `windows-fenster.ps1`. Pfad und Satz werden Byte für Byte als UTF-8 kodiert; unkodiert bleiben nur Buchstaben, Ziffern und `-._~`. Den Abschnitt „Jetzt loslegen“ tragen `mac.sh` und `windows.ps1` nach dem Kopieren in „Start hier“ ein; `vault-vorlage/Start hier.md` bleibt ohne Link und ohne Pfad. Wer den Wortlaut ändert, ändert ihn in beiden Skripten und in `.github/scripts/startlink-pruefen.py`. Diese Prüfung vergleicht Wortlaut und Kodierung, auch für Pfade mit Leerzeichen, Umlauten und Sonderzeichen.
-- Den Knopf „Claude öffnen“ prüft `fenster-pruefen.ps1` mit `KNOWLINKED_FENSTER_PROBE=claude`: Eine Attrappe meldet sich für `claude://` an und schreibt auf, welchen Link Windows ihr übergibt. Ob die echte Claude-App den Link annimmt, zeigt nur der Test am Gerät.
+- Den Knopf „Claude öffnen“ prüft `fenster-pruefen.ps1` mit dem Probe-Modus `claude` (`-Probe claude` oder `KNOWLINKED_FENSTER_PROBE=claude`): Eine Attrappe meldet sich für `claude://` an und schreibt auf, welchen Link Windows ihr übergibt. Ob die echte Claude-App den Link annimmt, zeigt nur der Test am Gerät.
 - Die Prüfung im Repo lässt beide Skripte auf einem Mac- und einem Windows-Rechner von GitHub laufen (ohne Apps) und vergleicht das Ergebnis mit `vault-vorlage/`. Das Fenster läuft dort ohne Bedienung durch (`.github/scripts/fenster-pruefen.ps1`), auch über die Datei zum Doppelklicken. Jeder Zustand wird hell und dunkel als Bild gespeichert und hängt am Prüflauf (`fenster-bilder`).

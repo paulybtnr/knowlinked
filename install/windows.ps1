@@ -131,7 +131,9 @@ function Start-KnowLinkedEinrichtung {
         if (-not (Test-Path -LiteralPath $datei -PathType Leaf)) { return $false }
         $utf8 = New-Object System.Text.UTF8Encoding $false
         $text = [IO.File]::ReadAllText($datei, $utf8)
-        $ende = $text.IndexOf("`n")
+        # [char]10 statt "`n": Die Suche nach einem Text vergleicht in PowerShell 7
+        # nach Sprachregeln und findet das Zeilenende hinter einem "`r" nicht sicher.
+        $ende = $text.IndexOf([char]10)
         if ((-not $text.StartsWith('# ')) -or ($ende -lt 0) -or $text.Contains('claude://')) { return $false }
         $umbruch = "`n"
         if ($text.Contains("`r`n")) { $umbruch = "`r`n" }
@@ -307,9 +309,14 @@ function Start-KnowLinkedEinrichtung {
         Sag "  3. Diesen Link ${oe}ffnen. Er zeigt Claude im Code-Tab mit deinem Ordner, der Satz"
         Sag "     '$satz' steht schon im Feld:"
         Sag "       $(Get-ClaudeLink $Ziel)"
-        $startDatei = Join-Path $Ziel 'Start hier.md'
-        if ((Test-Path -LiteralPath $startDatei -PathType Leaf) -and
-            [IO.File]::ReadAllText($startDatei).Contains('claude://')) {
+        $linkInNotiz = $false
+        try {
+            $startDatei = Join-Path $Ziel 'Start hier.md'
+            $linkInNotiz = (Test-Path -LiteralPath $startDatei -PathType Leaf) -and
+                [IO.File]::ReadAllText($startDatei).Contains('claude://')
+        }
+        catch { $linkInNotiz = $false }
+        if ($linkInNotiz) {
             Sag "     Er steht auch oben in der Notiz 'Start hier', dort klickst du ihn nur an."
         }
         Sag "     Claude fragt, ob es dem Ordner vertrauen darf. Best${ae}tige das und dr${ue}ck Enter."

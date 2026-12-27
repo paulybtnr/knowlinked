@@ -65,7 +65,14 @@ def lies(datei: Path) -> list[str]:
         text = roh.decode("utf-8")
     except UnicodeDecodeError as fehler:
         stopp(f"{datei}: kein gültiges UTF-8 ({fehler}).")
-    # Zeilenenden zählen nicht: Ein geladenes Archiv kann andere haben als die Kopie.
+    # Welche Zeilenenden die Datei hat, zählt nicht: Ein geladenes Archiv kann
+    # andere haben als die Kopie. Gemischt dürfen sie aber nicht sein, sonst
+    # hätte der Installer beim Einfügen die Enden der Datei nicht behalten.
+    mit_cr = text.count("\r\n")
+    if mit_cr and mit_cr != text.count("\n"):
+        stopp(f"{datei}: gemischte Zeilenenden ({mit_cr} mit CR, {text.count(chr(10)) - mit_cr} ohne).")
+    if "\r" in text.replace("\r\n", ""):
+        stopp(f"{datei}: einzelnes CR ohne LF.")
     return text.replace("\r\n", "\n").split("\n")
 
 
