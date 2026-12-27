@@ -45,7 +45,7 @@ services:
       - "traefik.http.routers.knowlinked.middlewares=${TRAEFIK_MIDDLEWARES_SERVER:?TRAEFIK_MIDDLEWARES_SERVER fehlt in der .env},knowlinked-headers"
 
       - "traefik.http.middlewares.knowlinked-headers.headers.referrerPolicy=strict-origin-when-cross-origin"
-      - "traefik.http.middlewares.knowlinked-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+      - "traefik.http.middlewares.knowlinked-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     networks:
       - proxy
 
