@@ -10,7 +10,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `datenschutz.html` | Datenschutzerklärung, siehe „Impressum und Datenschutz“ |
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
-| `seite.js` | Wahl zwischen Mac und Windows, Kopier-Knopf |
+| `seite.js` | Wahl zwischen Mac und Windows (Zeile und Ausschnitt aus dem Terminal), Kopier-Knopf |
 | `schrift/familjen-grotesk-700.woff2` | Schrift der Überschriften, siehe „Schrift“ |
 | `schrift/OFL.txt` | Lizenz der Schrift (SIL Open Font License 1.1) |
 | `favicon.svg` | Symbol für den Browser-Tab, eigene Fassung für 16 px |
@@ -86,7 +86,7 @@ Die Texte sind keine Rechtsberatung; der Anbieter prüft sie bei jeder Änderung
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
 
 - `bald`: Das Projekt ist noch nicht öffentlich. Der große Knopf heißt „Bald verfügbar“. Die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
-- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“: drei Stufen, die Zeilen für Mac und Windows im Terminal-Feld und ein gekürzter Ausschnitt dessen, was das Skript danach im Terminal zeigt. Ändert sich die Ausgabe von `install/mac.sh` deutlich, wird der Ausschnitt nachgezogen.
+- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“: drei Stufen, die Zeilen für Mac und Windows im Terminal-Feld und je Reiter ein gekürzter Ausschnitt dessen, was das Skript danach im Terminal zeigt. Der Ausschnitt für den Mac folgt `install/mac.sh`, der für Windows `install/windows.ps1` (Plus statt Haken, Pfad im Benutzerordner). Ändert sich die Ausgabe eines der beiden Skripte deutlich, wird sein Ausschnitt nachgezogen.
 
 Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
