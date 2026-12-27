@@ -282,18 +282,17 @@ function Start-KnowLinkedFenster {
       <Setter Property="FontSize" Value="20"/>
       <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="MinHeight" Value="56"/>
-      <Setter Property="Padding" Value="32,0"/>
+      <Setter Property="Padding" Value="34,0"/>
       <Setter Property="Foreground" Value="{DynamicResource Grund}"/>
       <Setter Property="Background" Value="{DynamicResource Text}"/>
-      <Setter Property="BorderBrush" Value="{DynamicResource Text}"/>
-      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="Template"><Setter.Value>__KNOPF_HAUPT__</Setter.Value></Setter>
     </Style>
     <Style x:Key="KnopfHauptMittel" TargetType="Button" BasedOn="{StaticResource KnopfHaupt}">
       <Setter Property="FontSize" Value="15"/>
       <Setter Property="MinHeight" Value="44"/>
       <Setter Property="MinWidth" Value="158"/>
-      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="Padding" Value="18,0"/>
     </Style>
   </Window.Resources>
 
