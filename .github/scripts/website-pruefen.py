@@ -22,8 +22,10 @@ Seiten in website/ müssen auf eine Datei zeigen, die es gibt.
 
 Die Vorführung „Probier es aus“ (vorfuehrung.js) zeigt nur, was die Vorlage
 wirklich tut: Befehle, Ordner und Namen von Seiten werden mit vault-vorlage/
-abgeglichen, die Zahlen im Chat mit dem Ordner, und im Netz darf keine Linie
-den Namen eines Knotens kreuzen (pruefe_vorfuehrung).
+abgeglichen, die Zahl der Seiten je Befehl mit dem Ordner, und im Netz darf
+keine Linie den Namen eines Knotens kreuzen (pruefe_vorfuehrung). Was die
+Antworten im Chat sagen, liest ein Mensch gegen die Befehle; das prüft hier
+nichts.
 
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
@@ -440,9 +442,11 @@ def strecken_kreuzen(a, b, c, d):
 
 
 def pruefe_netz(daten, lage):
-    """Rechnet das Netz einer Lage nach, mit denselben Regeln wie vorfuehrung.js:
-    kein Name unter einer Linie, unter einem anderen Namen oder einem Punkt,
-    keine Linie durch einen fremden Punkt, keine Kreuzung, alles im Bild."""
+    """Rechnet das Netz einer Lage nach: kein Name unter einer Linie, unter
+    einem anderen Namen oder einem Punkt, keine Linie durch einen fremden
+    Punkt, keine Kreuzung, alles im Bild. Die Maße (Radius der Punkte, Abstand
+    und Zeilenhöhe der Namen) stehen hier ein zweites Mal; wer sie in
+    netzBauen in vorfuehrung.js ändert, ändert sie auch hier."""
     netz, knoten = daten["netz"], daten["knoten"]
     breite, hoehe = netz[lage]["breite"], netz[lage]["hoehe"]
     schrift, zeile = netz["schrift"], netz["zeile"]
@@ -610,7 +614,7 @@ def pruefe_vorfuehrung(stil):
         if not 0 < z["ab"] <= len(aufrufe) or aufrufe[z["ab"] - 1][0] not in ("einlesen", "lernen"):
             melde(f"index.html: die Seite „{name}“ entsteht mit Befehl {z['ab']}, der keine Seiten schreibt")
 
-    # Die Zahl im Chat ist die Zahl der Seiten im Ordner
+    # Die Zahl der Seiten je Befehl (Feldkopf) ist die Zahl der Seiten im Ordner
     for nummer, s in enumerate(schritte, 1):
         soll = sum(1 for _, z in seiten.values() if z["ab"] <= nummer)
         if s["seiten"] != soll:

@@ -321,9 +321,9 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 .mit-vf .vf-ohne { display: none; }
 .gespraech.vf-ohne { max-width: 30rem; margin-top: var(--abstand-5); }
 
-/* Schmal stehen zwei Felder untereinander, zusammen so hoch wie ein
-   Handy-Bildschirm: oben Netz oder Ordner (der Umschalter steht darüber),
-   unten der Chat mit dem Knopf. Wer den Knopf sieht, hat so auch das Netz
+/* Schmal stehen zwei Felder untereinander, zusammen rund 680 px hoch (bei
+   375 px Breite), damit sie auf ein übliches Handy passen: oben Netz oder
+   Ordner (der Umschalter steht darüber), unten der Chat mit dem Knopf. Wer den Knopf sieht, hat so auch das Netz
    im Blick und sieht, was der Klick bewirkt. Im Dokument steht der Chat
    zuerst, wie ab 44 rem auch im Bild. Beide Felder sind fest hoch, damit
    der Knopf an seiner Stelle bleibt. Die Felder zeigen viel auf wenig

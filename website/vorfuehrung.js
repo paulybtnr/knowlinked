@@ -65,7 +65,7 @@
         "antwort": [
           {"text": "Frage 1 von 5: Welche vier Bindungstypen unterscheidet deine Vorlesung?"},
           {"sprung": "Du antwortest, vier Fragen später:"},
-          {"text": "3 von 5 richtig. Noch schwach: Inneres Arbeitsmodell (0 von 1). Deinen Lernstand habe ich geschrieben."}
+          {"text": "4 von 5 richtig. Noch schwach: Inneres Arbeitsmodell (0 von 1). Deinen Lernstand habe ich geschrieben."}
         ],
         "seiten": 10,
         "vorteil": "Abgefragt wird, was in deinen Unterlagen steht. Was noch nicht sitzt, kommt öfter dran."
