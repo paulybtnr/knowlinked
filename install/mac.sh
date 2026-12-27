@@ -81,13 +81,15 @@ frage() { # $1 = Text, $2 = Vorgabe; Antwort auf stdout
 }
 
 # Bei "curl ... | bash" liegt das Skript nicht als Datei auf dem Mac,
-# BASH_SOURCE ist dann leer. Ein Hinweis auf "bash install/mac.sh" führt
-# dort ins Leere, darum nennt er die Zeile fürs Terminal.
+# BASH_SOURCE ist dann leer oder keine Datei. Ein Hinweis auf
+# "bash install/mac.sh" führt dort ins Leere, darum nennt er die Zeile fürs
+# Terminal. Ein Pfad mit Leerzeichen oder Sonderzeichen steht in
+# Anführungszeichen, damit die genannte Zeile so ausführbar ist.
 neustart_hinweis() { # $1 = Ordner für den neuen Versuch
   local skript="${BASH_SOURCE[0]:-}"
   if [ -n "$skript" ] && [ -f "$skript" ]; then
     case "$skript" in
-      *[[:space:]]*) skript="\"${skript}\"" ;;
+      *[!A-Za-z0-9_./-]*) skript="\"${skript}\"" ;;
     esac
     warn "  bash ${skript} --ziel \"$1\""
   else
