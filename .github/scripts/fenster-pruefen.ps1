@@ -219,7 +219,8 @@ elseif ($Teil -eq 'apps') {
         Warte-Auf $protokoll 20
         $start = Get-Content -LiteralPath $protokoll -Raw
         Write-Host "    Start von Obsidian: $start"
-        if ($start -notmatch 'obsidian://open\?path=') { Stopp 'Obsidian wurde nicht ueber den Link gestartet.' }
+        # Windows setzt beim Weiterreichen einen Schraegstrich hinter "open".
+        if ($start -notmatch 'obsidian://open/?\?path=') { Stopp 'Obsidian wurde nicht ueber den Link gestartet.' }
     }
     finally {
         Remove-Item -LiteralPath $schluessel -Recurse -Force

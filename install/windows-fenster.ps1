@@ -696,8 +696,12 @@ function Start-KnowLinkedFenster {
 
     function Show-Meldung([string]$Art, [string]$Titel, [string]$Text, [string]$Mehr, [string]$Knopf) {
         $st.Zustand = $Art
+        # Der Schritt, der gerade lief: nach einem Fehler mit "!", nach dem
+        # Anhalten wieder offen.
         foreach ($nr in 1..4) {
-            if ($st.Knoten[$nr].Art -eq 'laeuft') { Set-Knoten $nr 'offen' '' }
+            if ($st.Knoten[$nr].Art -eq 'laeuft') {
+                if ($Art -eq 'fehler') { Set-Knoten $nr 'hinweis' '' } else { Set-Knoten $nr 'offen' '' }
+            }
         }
         $ui.TxtMeldungTitel.Text = $Titel
         $ui.TxtMeldungText.Text = $Text

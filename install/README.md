@@ -36,6 +36,8 @@ Die Datei zum Doppelklicken lädt das Fenster-Skript und `windows.ps1` von GitHu
 
 Auf manchen Rechnern ist „Smart App Control“ eingeschaltet (Windows-Sicherheit, „App- und Browsersteuerung“). Dann kann Windows eine geladene Datei dieser Art sperren, ohne dass du das übergehen kannst. In dem Fall bleibt die eine Zeile in PowerShell aus Weg 1. Sie führt zum selben Ergebnis, nur ohne Fenster.
 
+Willst du das Fenster trotzdem, startet es auch aus PowerShell, ohne die Datei: „PowerShell“ über das Startmenü öffnen und `irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows-fenster.ps1 | iex` eingeben.
+
 ## Weg 1: Skript
 
 **Mac:** Programm „Terminal“ öffnen, Zeile einfügen, Enter.
