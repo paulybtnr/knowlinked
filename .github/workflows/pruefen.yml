@@ -28,11 +28,19 @@ jobs:
         run: |
           python3 -m json.tool plugin/.claude-plugin/plugin.json > /dev/null
           python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
-      - name: Skills für Claude und Codex sind gleich
-        run: diff -r plugin/skills vault-vorlage/.agents/skills
+      - name: Die drei Kopien der Skills sind gleich (Plugin, Vault für Claude, Vault für Codex)
+        run: |
+          diff -r plugin/skills vault-vorlage/.claude/skills
+          diff -r plugin/skills vault-vorlage/.agents/skills
+      - name: Der Vault bringt die acht Befehle für Claude mit
+        run: |
+          for n in start einlesen frage lernen klausur paket chats stundenplan; do
+            test -s "vault-vorlage/.claude/skills/$n/SKILL.md" || { echo "$n fehlt in vault-vorlage/.claude/skills"; exit 1; }
+          done
+          test "$(find vault-vorlage/.claude/skills -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 8
       - name: Plugin besteht nur aus Markdown und Manifest
         run: |
-          fremd="$(find plugin vault-vorlage/.agents -type f ! -name '*.md' ! -path 'plugin/.claude-plugin/plugin.json')"
+          fremd="$(find plugin vault-vorlage/.agents vault-vorlage/.claude -type f ! -name '*.md' ! -path 'plugin/.claude-plugin/plugin.json')"
           if [ -n "$fremd" ]; then echo "Nicht erlaubt:"; echo "$fremd"; exit 1; fi
       - name: Jeder Skill hat name und description
         run: |
@@ -138,11 +146,19 @@ jobs:
           if LC_ALL=C grep -n '[^[:print:][:space:]]' install/windows.ps1; then
             echo "Nur ASCII erlaubt, Umlaute über die Variablen im Skript."; exit 1
           fi
-      - name: Installer nennt Plugin und Marketplace richtig
+      - name: Standardweg kommt ohne Plugin aus
         run: |
+          # Die Befehle liegen im Vault und heißen /start, /einlesen ... Das Plugin
+          # (uni@knowlinked, Aufruf /uni:start) steht nur in plugin/README.md und README.md.
+          if grep -rnE '/uni:|uni@knowlinked' install vault-vorlage website wissenspakete testdaten plugin/skills; then
+            echo "Im Standardweg steht noch ein Verweis auf das Plugin."; exit 1
+          fi
+          if grep -nE 'claude plugin|command -v claude|Test-Befehl .claude' install/mac.sh install/windows.ps1; then
+            echo "Die Installer tragen kein Plugin ein und fragen nicht nach dem Befehl claude."; exit 1
+          fi
           for f in install/mac.sh install/windows.ps1 install/EINRICHTEN-MIT-KI.md install/README.md; do
-            grep -q 'uni@knowlinked' "$f" || { echo "$f: uni@knowlinked fehlt"; exit 1; }
-            grep -q 'paulybtnr/knowlinked' "$f" || { echo "$f: Marketplace-Quelle fehlt"; exit 1; }
+            grep -q 'paulybtnr/knowlinked' "$f" || { echo "$f: Adresse des Projekts fehlt"; exit 1; }
+            grep -q '/start' "$f" || { echo "$f: nennt /start nicht"; exit 1; }
           done
   website:
     runs-on: ubuntu-latest
@@ -166,12 +182,20 @@ jobs:
       - uses: actions/checkout@v4
       - name: Probelauf aus der Kopie
         run: |
-          bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ohne-plugin --ja
+          set -o pipefail
+          bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ja | tee "$RUNNER_TEMP/ausgabe.txt"
           diff -r vault-vorlage "$RUNNER_TEMP/Studium"
+          test -s "$RUNNER_TEMP/Studium/.claude/skills/start/SKILL.md"
+          grep -q 'Die Befehle liegen im Vault: /start' "$RUNNER_TEMP/ausgabe.txt"
+          if grep -qi 'plugin' "$RUNNER_TEMP/ausgabe.txt"; then echo "Die Ausgabe nennt noch ein Plugin."; exit 1; fi
+      - name: Alter Schalter --ohne-plugin wird noch angenommen
+        run: |
+          bash install/mac.sh --ziel "$RUNNER_TEMP/Studium-alt" --ohne-apps --ohne-plugin --ja
+          diff -r vault-vorlage "$RUNNER_TEMP/Studium-alt"
       - name: Zweiter Lauf überschreibt nichts
         run: |
           echo "meins" > "$RUNNER_TEMP/Studium/eigene.md"
-          if bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ohne-plugin --ja; then
+          if bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ja; then
             echo "Das Skript hätte abbrechen müssen."; exit 1
           fi
           test "$(cat "$RUNNER_TEMP/Studium/eigene.md")" = "meins"
@@ -181,7 +205,7 @@ jobs:
       - name: Hinweis bei belegtem Ordner passt zum Startweg (bash 3.2)
         run: |
           /bin/bash --version | head -n 1 | grep -q 'version 3\.2'
-          if /bin/bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ohne-plugin --ja > "$RUNNER_TEMP/kopie.txt" 2>&1; then
+          if /bin/bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ja > "$RUNNER_TEMP/kopie.txt" 2>&1; then
             echo "Das Skript hätte abbrechen müssen."; exit 1
           fi
           cat "$RUNNER_TEMP/kopie.txt"
@@ -190,7 +214,7 @@ jobs:
             echo "Aus der Kopie gehört der Hinweis mit --ziel dazu, nicht die Zeile mit curl."; exit 1
           fi
           export KNOWLINKED_ZIEL="$RUNNER_TEMP/Studium"
-          export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_OHNE_PLUGIN=1 KNOWLINKED_JA=1
+          export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_JA=1
           if /bin/bash < install/mac.sh > "$RUNNER_TEMP/pipe.txt" 2>&1; then
             echo "Das Skript hätte abbrechen müssen."; exit 1
           fi
@@ -205,7 +229,7 @@ jobs:
           git archive --format=tar.gz --prefix=knowlinked-main/ -o "$RUNNER_TEMP/main.tar.gz" HEAD
           export KNOWLINKED_ARCHIV_URL="file://$RUNNER_TEMP/main.tar.gz"
           export KNOWLINKED_ZIEL="$RUNNER_TEMP/Studium-Pipe"
-          export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_OHNE_PLUGIN=1 KNOWLINKED_JA=1
+          export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_JA=1
           bash < install/mac.sh
           diff -r vault-vorlage "$RUNNER_TEMP/Studium-Pipe"
   installer-windows:
@@ -215,9 +239,13 @@ jobs:
       - name: Probelauf aus der Kopie (Windows PowerShell 5.1)
         shell: powershell
         run: |
-          powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -OhnePlugin -Ja
+          powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -Ja | Tee-Object -FilePath "$env:RUNNER_TEMP\ausgabe.txt"
           if ($LASTEXITCODE -ne 0) { exit 1 }
-      - name: Probelauf aus der Kopie (PowerShell 7)
+          if (-not (Test-Path "$env:RUNNER_TEMP\Studium-51\.claude\skills\start\SKILL.md")) { Write-Host 'Die Befehle fehlen im Vault.'; exit 1 }
+          $ausgabe = Get-Content "$env:RUNNER_TEMP\ausgabe.txt" -Raw
+          if ($ausgabe -notmatch 'Die Befehle liegen im Vault: /start') { Write-Host 'Die Meldung zu den Befehlen fehlt.'; exit 1 }
+          if ($ausgabe -match 'Plugin') { Write-Host 'Die Ausgabe nennt noch ein Plugin.'; exit 1 }
+      - name: Probelauf aus der Kopie (PowerShell 7, alter Schalter -OhnePlugin wird noch angenommen)
         shell: pwsh
         run: |
           pwsh -NoProfile -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-7" -OhneApps -OhnePlugin -Ja
@@ -226,7 +254,7 @@ jobs:
         shell: powershell
         run: |
           Set-Content -Path "$env:RUNNER_TEMP\Studium-51\eigene.md" -Value 'meins'
-          powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -OhnePlugin -Ja
+          powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -Ja
           if ($LASTEXITCODE -eq 0) { Write-Host 'Das Skript haette abbrechen muessen.'; exit 1 }
           if ((Get-Content "$env:RUNNER_TEMP\Studium-51\eigene.md") -ne 'meins') { exit 1 }
           Remove-Item "$env:RUNNER_TEMP\Studium-51\eigene.md"
@@ -242,7 +270,6 @@ jobs:
             $env:KNOWLINKED_ARCHIV_URL = 'http://127.0.0.1:8765/main.zip'
             $env:KNOWLINKED_ZIEL = "$env:RUNNER_TEMP\Studium-iex"
             $env:KNOWLINKED_OHNE_APPS = '1'
-            $env:KNOWLINKED_OHNE_PLUGIN = '1'
             $env:KNOWLINKED_JA = '1'
             Invoke-RestMethod 'http://127.0.0.1:8765/windows.ps1' | Invoke-Expression
           }

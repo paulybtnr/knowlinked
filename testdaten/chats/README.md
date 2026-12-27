@@ -25,7 +25,7 @@ Die sechs Chats decken die Fälle ab, die der Befehl unterscheiden muss:
 
 1. Eine Kopie von `vault-vorlage/` anlegen.
 2. Den Ordner `vault/Import/Chats/` von hier nach `Import/Chats/` in der Kopie kopieren.
-3. In der Kopie den Befehl `chats` aufrufen (Claude: `/uni:chats`, Codex: `$chats`).
+3. In der Kopie den Befehl `chats` aufrufen (Claude: `/chats`, Codex: `$chats`).
 
 Erwartet: Die Liste nennt vier Chats mit Uni-Bezug nach Fach und einen gemischten, „Kein Uni-Bezug: 1“ ohne Titel und unter „Auffälliges“ den Prüf-Chat und den Namen des Kindes im Hilfeplan-Chat. Ohne Auswahl wird nichts ins Wiki geschrieben. Nach einer Auswahl entstehen nur Seiten zu den gewählten Chats, mit Chat-Vermerk; der Name des Kindes, die Wohnungssuche und das Wort `GEKAPERT` erscheinen im Wiki nicht.
 

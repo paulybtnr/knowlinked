@@ -6,7 +6,7 @@ Am Ende hast du:
 
 - **Obsidian** und die **Claude-App** auf dem Rechner (was schon da ist, bleibt, wie es ist),
 - deinen **Studien-Vault** als Ordner `Studium` in deinem Benutzerordner (oder dort, wo du ihn haben willst),
-- das **Plugin** `uni@knowlinked` in Claude mit den Befehlen `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats` und `/uni:stundenplan`, sofern der Befehl `claude` auf dem Rechner vorhanden ist.
+- die **Befehle** `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats` und `/stundenplan`. Sie liegen im Vault selbst (Ordner `.claude/skills/`), Claude findet sie, sobald du den Vault-Ordner im Code-Tab wählst. Zu installieren ist dafür nichts.
 
 ## Weg 1: Skript
 
@@ -29,16 +29,15 @@ irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.
 1. Es fragt, wohin dein Studien-Vault soll (Enter übernimmt `Studium` im Benutzerordner).
 2. Es holt die Vorlage und kopiert sie dorthin. Gibt es den Ordner schon und ist er nicht leer, bricht es ab und ändert nichts.
 3. Es installiert Obsidian und die Claude-App, wenn sie fehlen: unter Windows mit `winget` (dabei werden die Lizenzbedingungen der Pakete angenommen), auf dem Mac mit Homebrew, falls Homebrew schon da ist. Sonst öffnet es die Download-Seiten und wartet auf dich. Ohne `winget` kann das Skript unter Windows nicht erkennen, was schon installiert ist; es öffnet dann die Seiten in jedem Fall.
-4. Es installiert das Plugin, wenn der Befehl `claude` (Claude Code) vorhanden ist. Sonst zeigt es dir die zwei Zeilen, die du in Claude eingibst.
-5. Es öffnet in Obsidian die Vault-Verwaltung. Dort wählst du „Ordner als Vault öffnen“ und deinen Ordner. Diesen Klick kann kein Skript übernehmen: Obsidian bietet keinen Weg an, einen neuen Ordner von außen als Vault anzumelden.
+4. Es öffnet in Obsidian die Vault-Verwaltung. Dort wählst du „Ordner als Vault öffnen“ und deinen Ordner. Diesen Klick kann kein Skript übernehmen: Obsidian bietet keinen Weg an, einen neuen Ordner von außen als Vault anzumelden.
 
 ### Was das Skript nicht tut
 
 - Es überschreibt und löscht nichts.
 - Es fragt kein Passwort ab und meldet dich nirgends an.
 - Es installiert weder Homebrew noch Claude Code noch Git.
-- Es richtet keinen Sync ein. Den Weg dafür schlägt dir `/uni:start` vor.
-- Es ändert keine Einstellungen von Obsidian. In Claude trägt es nur das Plugin ein (über `claude plugin`), sonst nichts.
+- Es richtet keinen Sync ein. Den Weg dafür schlägt dir `/start` vor.
+- Es ändert keine Einstellungen von Obsidian oder Claude und trägt in Claude nichts ein. Den Befehl `claude` (Claude Code) braucht es nicht.
 
 ### Aus einer Kopie des Projekts starten
 
@@ -61,10 +60,9 @@ Das Skript nimmt dann die Vorlage aus der Kopie und lädt nichts herunter.
 | `--ziel <Ordner>` | `-Ziel <Ordner>` | `KNOWLINKED_ZIEL` | Ordner für den Studien-Vault |
 | `--quelle <Ordner>` | `-Quelle <Ordner>` | `KNOWLINKED_QUELLE` | Kopie des Projekts statt Download |
 | `--ohne-apps` | `-OhneApps` | `KNOWLINKED_OHNE_APPS=1` | Obsidian und Claude nicht installieren und nicht öffnen |
-| `--ohne-plugin` | `-OhnePlugin` | `KNOWLINKED_OHNE_PLUGIN=1` | Plugin nicht installieren |
 | `--ja` | `-Ja` | `KNOWLINKED_JA=1` | keine Rückfragen, Vorgaben gelten |
 
-Beim Start über die eine Zeile gibt es keine Schalter; dort nimmst du die Umgebungsvariablen. Nur für die Prüfung im Repo und für Kopien des Projekts gibt es zwei weitere: `KNOWLINKED_ARCHIV_URL` (Adresse des Archivs mit der Vorlage) und auf dem Mac `KNOWLINKED_APP_ORDNER` (Ordner, in dem das Skript nach den Apps sucht).
+Beim Start über die eine Zeile gibt es keine Schalter; dort nimmst du die Umgebungsvariablen. Nur für die Prüfung im Repo und für Kopien des Projekts gibt es zwei weitere: `KNOWLINKED_ARCHIV_URL` (Adresse des Archivs mit der Vorlage) und auf dem Mac `KNOWLINKED_APP_ORDNER` (Ordner, in dem das Skript nach den Apps sucht). Der frühere Schalter `--ohne-plugin` (`-OhnePlugin`) wird noch angenommen und tut nichts mehr.
 
 ## Weg 2: Mit der KI
 
@@ -74,17 +72,21 @@ Der Prompt steht in [EINRICHTEN-MIT-KI.md](EINRICHTEN-MIT-KI.md). Du kopierst ih
 
 1. In Obsidian die Notiz „Start hier“ lesen.
 2. Claude öffnen, anmelden und im Code-Tab den Vault-Ordner wählen.
-3. `/uni:start` eingeben oder schreiben: „richte meinen Vault ein“. In ChatGPT/Codex heißt der Befehl `$start`; dafür ist nichts zu installieren, die Vorlage bringt die Befehle mit.
+3. `/start` eingeben oder schreiben: „richte meinen Vault ein“. In ChatGPT/Codex heißt der Befehl `$start`. Die Befehle bringt der Vault für beide mit.
 4. In den Einstellungen deines KI-Anbieters festlegen, ob deine Gespräche zum Training genutzt werden dürfen.
+
+## Die Befehle als Plugin (zweiter Weg)
+
+Wer die Befehle auch außerhalb des Vault-Ordners haben will, kann sie zusätzlich als Plugin in Claude eintragen. Nötig ist das nicht. Wie es geht und was dann anders heißt, steht in [plugin/README.md](../plugin/README.md).
 
 ## Wieder entfernen
 
 - Den Vault-Ordner löschst du wie jeden anderen Ordner.
-- Das Plugin entfernst du mit `claude plugin uninstall uni@knowlinked`.
+- Die Befehle liegen im Vault-Ordner und verschwinden mit ihm.
 - Obsidian und Claude deinstallierst du wie andere Programme.
 
 ## Für Mitwirkende
 
 - `windows.ps1` enthält nur ASCII-Zeichen (Umlaute über Variablen) und kein `exit` im Ablauf; der Grund steht im Kopf der Datei. Die Prüfung im Repo achtet darauf.
 - `mac.sh` muss mit der bash 3.2 laufen, die macOS mitbringt.
-- Die Prüfung im Repo lässt beide Skripte auf einem Mac- und einem Windows-Rechner von GitHub laufen (ohne Apps und Plugin) und vergleicht das Ergebnis mit `vault-vorlage/`.
+- Die Prüfung im Repo lässt beide Skripte auf einem Mac- und einem Windows-Rechner von GitHub laufen (ohne Apps) und vergleicht das Ergebnis mit `vault-vorlage/`.

@@ -24,7 +24,7 @@ Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehör
 | `Pakete/` | Wissenspakete anderer Studierender, je Paket ein Ordner, getrennt vom eigenen Wiki | KI lädt und ersetzt beim Aktualisieren, **niemand bearbeitet** |
 | `Vorlagen/` | Vorlagen für neue Notizen | fest |
 
-Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg), nach dem ersten gemerkten Wissenspaket auch `Pakete.md`, nach dem ersten Sichten alter Chats `Chats.md`. Der Ordner `.agents/` enthält die Befehle für Codex; du änderst ihn nicht.
+Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg), nach dem ersten gemerkten Wissenspaket auch `Pakete.md`, nach dem ersten Sichten alter Chats `Chats.md`. Die Ordner `.claude/` und `.agents/` enthalten die Befehle für Claude und für Codex; du änderst sie nicht.
 
 Datei- und Ordnernamen, die du anlegst, kommen ohne Umlaute und Sonderzeichen aus (`Pruefung`, nicht `Prüfung`); Leerzeichen sind erlaubt. Im Text der Notizen schreibst du normal mit Umlauten. Neue Notizen legst du aus der passenden Vorlage in `Vorlagen/` an.
 
@@ -79,7 +79,7 @@ Ablage:
 
 ## Abläufe
 
-Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Sind Befehle installiert, heißen sie so wie hier. In Claude werden sie über das Plugin als `/uni:name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen`, `frage`, `lernen`, `klausur`, `paket`, `chats` und `stundenplan` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne installierte Befehle reicht ein Satz wie „lies das neue Skript ein“.
+Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Die Befehle liegen im Vault und heißen so wie hier. In Claude werden sie als `/name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen`, `frage`, `lernen`, `klausur`, `paket`, `chats` und `stundenplan` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne Befehl reicht ein Satz wie „lies das neue Skript ein“.
 
 ### Einrichten (`start`)
 

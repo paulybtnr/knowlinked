@@ -27,18 +27,18 @@ Das ist dein Studien-Vault. Du legst deine Unterlagen ab, die KI baut daraus ein
 
 Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gibt es zusätzlich Befehle:
 
-| Aufgabe | Claude (mit dem knowLinked-Plugin) | ChatGPT/Codex |
+| Aufgabe | Claude | ChatGPT/Codex |
 |---|---|---|
-| Vault einrichten, Semester und Fächer anlegen | `/uni:start` | `$start` |
-| Eine Quelle ins Wiki aufnehmen | `/uni:einlesen` | `$einlesen` |
-| Eine Frage aus dem eigenen Wiki beantworten | `/uni:frage` | `$frage` |
-| Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/uni:lernen` | `$lernen` |
-| Probeklausur bauen und auswerten lassen | `/uni:klausur` | `$klausur` |
-| Wissenspaket von jemand anderem merken, holen, einarbeiten, aktualisieren | `/uni:paket` | `$paket` |
-| Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/uni:chats` | `$chats` |
-| Kurse, Stundenplan und Fristen eintragen, sehen, was im Wiki fehlt | `/uni:stundenplan` | `$stundenplan` |
+| Vault einrichten, Semester und Fächer anlegen | `/start` | `$start` |
+| Eine Quelle ins Wiki aufnehmen | `/einlesen` | `$einlesen` |
+| Eine Frage aus dem eigenen Wiki beantworten | `/frage` | `$frage` |
+| Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/lernen` | `$lernen` |
+| Probeklausur bauen und auswerten lassen | `/klausur` | `$klausur` |
+| Wissenspaket von jemand anderem merken, holen, einarbeiten, aktualisieren | `/paket` | `$paket` |
+| Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/chats` | `$chats` |
+| Kurse, Stundenplan und Fristen eintragen, sehen, was im Wiki fehlt | `/stundenplan` | `$stundenplan` |
 
-Für ChatGPT/Codex sind die Befehle schon in diesem Ordner enthalten. Für Claude installierst du einmal das knowLinked-Plugin; die Anleitung steht in der Projektbeschreibung von knowLinked. Ohne Plugin funktioniert alles genauso, nur eben mit Sätzen statt Befehlen.
+Die Befehle sind schon in diesem Ordner enthalten, für Claude und für ChatGPT/Codex. Du musst dafür nichts installieren. Tippe in Claude einen Schrägstrich, dann siehst du die Liste.
 
 ## Erste Schritte
 

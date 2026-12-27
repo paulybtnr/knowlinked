@@ -18,6 +18,8 @@ param(
     [string]$Ziel = $env:KNOWLINKED_ZIEL,
     [string]$Quelle = $env:KNOWLINKED_QUELLE,
     [switch]$OhneApps,
+    # Ohne Wirkung, fuer alte Aufrufe: Die Befehle liegen im Vault, ein Plugin
+    # traegt das Skript nicht mehr ein.
     [switch]$OhnePlugin,
     [switch]$Ja
 )
@@ -27,7 +29,6 @@ function Start-KnowLinkedEinrichtung {
         [string]$Ziel,
         [string]$Quelle,
         [bool]$OhneApps,
-        [bool]$OhnePlugin,
         [bool]$Ja,
         [string]$SkriptOrdner
     )
@@ -49,7 +50,6 @@ function Start-KnowLinkedEinrichtung {
     # KNOWLINKED_ARCHIV_URL ist fuer Tests und fuer Kopien des Projekts (Forks) da:
     # ein ZIP, das einen Ordner "vault-vorlage" enthaelt.
     if ($env:KNOWLINKED_ARCHIV_URL) { $archivUrl = $env:KNOWLINKED_ARCHIV_URL }
-    $plugin = 'uni@knowlinked'
     $seiteObsidian = 'https://obsidian.md/download'
     $seiteClaude = 'https://claude.com/download'
 
@@ -100,38 +100,6 @@ function Start-KnowLinkedEinrichtung {
             [void](Read-Host "  Installiere $Name, dann Enter dr${ue}cken (oder gleich Enter, um das sp${ae}ter zu tun)")
         }
         $offen.Add("$Name installieren, falls noch nicht geschehen: $Seite")
-    }
-
-    function Add-PluginHinweis {
-        $offen.Add("Plugin in Claude installieren. Im Code-Tab der Claude-App oder in Claude Code, gestartet im Vault-Ordner, nacheinander eingeben:`n      /plugin marketplace add $repo`n      /plugin install $plugin`n    Ohne Plugin geht alles genauso, mit ganzen S${ae}tzen statt Befehlen.")
-    }
-
-    function Install-Plugin {
-        if (-not (Test-Befehl 'claude')) {
-            Sag "  Der Befehl 'claude' (Claude Code) ist auf diesem Rechner nicht vorhanden."
-            Sag "  Das Plugin installierst du mit zwei Zeilen in Claude, sie stehen unten."
-            Add-PluginHinweis
-            return
-        }
-        $liste = (& claude plugin marketplace list | Out-String)
-        if ($liste -notmatch '(^|[^\w/.-])knowlinked($|[^\w/.-])') {
-            Sag "  claude plugin marketplace add $repo"
-            & claude plugin marketplace add $repo | Out-Host
-            if ($LASTEXITCODE -ne 0) {
-                Warne "Der Marketplace 'knowlinked' lie${ss} sich nicht hinzuf${ue}gen."
-                Add-PluginHinweis
-                return
-            }
-        }
-        Sag "  claude plugin install $plugin"
-        & claude plugin install $plugin | Out-Host
-        if ($LASTEXITCODE -eq 0) {
-            Gut "Plugin $plugin ist installiert. Die Befehle hei${ss}en /uni:start, /uni:einlesen, /uni:frage, /uni:lernen, /uni:klausur, /uni:paket, /uni:chats und /uni:stundenplan."
-        }
-        else {
-            Warne "Das Plugin $plugin lie${ss} sich nicht installieren."
-            Add-PluginHinweis
-        }
     }
 
     try {
@@ -205,6 +173,12 @@ function Start-KnowLinkedEinrichtung {
             Copy-Item -LiteralPath $_.FullName -Destination $Ziel -Recurse -Force
         }
         Gut "Studien-Vault angelegt: $Ziel"
+        if (Test-Path -LiteralPath (Join-Path $Ziel '.claude\skills\start\SKILL.md')) {
+            Gut 'Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
+        }
+        else {
+            Warne "Im Vault fehlen die Befehle (.claude\skills). Mit ganzen S${ae}tzen geht alles genauso."
+        }
 
         Schritt '3. Obsidian und Claude'
         if ($OhneApps) {
@@ -215,21 +189,7 @@ function Start-KnowLinkedEinrichtung {
             Install-App 'Claude' 'Anthropic.Claude' $seiteClaude
         }
 
-        Schritt "4. Plugin $plugin"
-        if ($OhnePlugin) {
-            Sag "  ${grossUe}bersprungen (-OhnePlugin)."
-        }
-        else {
-            try {
-                Install-Plugin
-            }
-            catch {
-                Warne "Das Plugin $plugin lie${ss} sich nicht installieren: $($_.Exception.Message)"
-                Add-PluginHinweis
-            }
-        }
-
-        Schritt "5. Vault in Obsidian ${oe}ffnen"
+        Schritt "4. Vault in Obsidian ${oe}ffnen"
         if (-not $OhneApps) {
             try {
                 Start-Process 'obsidian://choose-vault'
@@ -246,8 +206,8 @@ function Start-KnowLinkedEinrichtung {
         Schritt 'Fertig. So geht es weiter'
         Sag "  1. In Obsidian die Notiz 'Start hier' lesen."
         Sag "  2. Claude ${oe}ffnen, anmelden, im Code-Tab den Ordner $Ziel w${ae}hlen."
-        Sag "  3. Dort /uni:start eingeben oder schreiben: 'richte meinen Vault ein'."
-        Sag "     Mit ChatGPT/Codex hei${ss}t der Befehl `$start, daf${ue}r ist nichts zu installieren."
+        Sag "  3. Dort /start eingeben oder schreiben: 'richte meinen Vault ein'."
+        Sag "     Mit ChatGPT/Codex hei${ss}t der Befehl `$start. Die Befehle bringt der Vault mit."
         Sag "  4. Ob Claude deine Gespr${ae}che zum Training nutzen darf, stellst du in Claude"
         Sag "     unter Einstellungen, Datenschutz ein ('Hilf mit, Claude zu verbessern')."
         if ($offen.Count -gt 0) {
@@ -268,7 +228,6 @@ $knowLinkedErgebnis = Start-KnowLinkedEinrichtung `
     -Ziel $Ziel `
     -Quelle $Quelle `
     -OhneApps ([bool]$OhneApps -or ($env:KNOWLINKED_OHNE_APPS -eq '1')) `
-    -OhnePlugin ([bool]$OhnePlugin -or ($env:KNOWLINKED_OHNE_PLUGIN -eq '1')) `
     -Ja ([bool]$Ja -or ($env:KNOWLINKED_JA -eq '1')) `
     -SkriptOrdner $PSScriptRoot
 
