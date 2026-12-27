@@ -469,9 +469,12 @@ function Start-KnowLinkedFenster {
         $st.Thema = $Name
         $werte = $farben[$Name]
         foreach ($schluessel in @($werte.Keys)) {
-            $pinsel = New-Object Windows.Media.SolidColorBrush ([Windows.Media.ColorConverter]::ConvertFromString($werte[$schluessel]))
+            # ::new statt New-Object: New-Object liefert das Objekt in einer Huelle
+            # von PowerShell, und die landet sonst so in den Ressourcen.
+            $pinsel = [Windows.Media.SolidColorBrush]::new([Windows.Media.ColorConverter]::ConvertFromString($werte[$schluessel]))
             $pinsel.Freeze()
-            $win.Resources[$schluessel] = $pinsel
+            $win.Resources.Remove($schluessel)
+            $win.Resources.Add($schluessel, $pinsel)
         }
         # Fokusring wie auf der Website: 3 Punkte in Textfarbe, 3 Punkte Abstand.
         $fokus = @{}
