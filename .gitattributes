@@ -1,0 +1,3 @@
+# Windows liest .cmd-Dateien nur mit CRLF sicher. Git soll die Zeilenenden
+# dieser Datei nicht umwandeln.
+install/knowLinked-einrichten.cmd -text

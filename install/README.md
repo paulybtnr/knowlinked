@@ -1,12 +1,44 @@
 # Einrichten
 
-Zwei Wege führen zum selben Ergebnis: ein Skript, das alles in einem Durchgang erledigt, oder ein Prompt, mit dem dich die KI Schritt für Schritt führt. Nimm, was dir lieber ist.
+Zwei Wege führen zum selben Ergebnis: ein Skript, das alles in einem Durchgang erledigt, oder ein Prompt, mit dem dich die KI Schritt für Schritt führt. Nimm, was dir lieber ist. Unter Windows geht es außerdem per Doppelklick, das steht gleich als Erstes.
 
 Am Ende hast du:
 
 - **Obsidian** und die **Claude-App** auf dem Rechner (was schon da ist, bleibt, wie es ist),
 - deinen **Studien-Vault** als Ordner `Studium` in deinem Benutzerordner (oder dort, wo du ihn haben willst),
 - die **Befehle** `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats` und `/stundenplan`. Sie liegen im Vault selbst (Ordner `.claude/skills/`), Claude findet sie, sobald du den Vault-Ordner im Code-Tab wählst. Zu installieren ist dafür nichts.
+
+## Windows: per Doppelklick
+
+Für Windows gibt es eine Datei, die du nur doppelt anklickst. Sie öffnet ein Fenster, das dich durch die Einrichtung führt. PowerShell musst du dafür nicht öffnen.
+
+1. Lade die Datei [knowLinked-einrichten.cmd](https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd).
+2. Dein Browser warnt vielleicht vor der Datei. In Edge wählst du „Beibehalten“.
+3. Klick die Datei doppelt an. Windows zeigt den Hinweis „Datei öffnen – Sicherheitswarnung“ und fragt, ob du sie wirklich öffnen willst. Bestätige das.
+4. Für einen Moment blitzt ein schwarzes Fenster auf. Das ist normal. Danach erscheint das Fenster „knowLinked einrichten“.
+5. Im Fenster steht, wohin dein Studien-Ordner kommt. Passt das, klickst du auf „Jetzt einrichten“. Am Ende zeigt das Fenster die drei nächsten Schritte, jeden mit einem Knopf.
+
+> Die Adresse oben gilt ab der ersten veröffentlichten Version. Bis dahin lädst du eine Kopie des Projekts (auf GitHub „Code“, dann „Download ZIP“), entpackst sie und klickst darin `install\knowLinked-einrichten.cmd` doppelt an.
+
+> Wie die Hinweise von Edge und Windows genau lauten und welche Knöpfe sie haben, wird nach dem Test an einem Windows-Laptop nachgezogen.
+
+### Was das Fenster tut
+
+Das Fenster zeigt nur an und fragt nach dem Ordner. Die Arbeit macht dasselbe Skript wie in Weg 1 (`windows.ps1`), das Fenster startet es im Hintergrund. Es gilt also alles, was unten unter „Was das Skript tut“ und „Was das Skript nicht tut“ steht. Drei Dinge sind anders:
+
+- **Belegter Ordner:** Liegen im gewählten Ordner schon Dateien, schlägt das Fenster einen neuen Ordner daneben vor. Deine Dateien bleiben, wie sie sind.
+- **Abbrechen:** Der laufende Schritt läuft noch zu Ende, dann hält das Fenster an. Es löscht nichts. Mit „Weitermachen“ oder einem neuen Start geht es an derselben Stelle weiter. Ein Ordner, der schon eingerichtet ist, wird dabei erkannt und nicht noch einmal angelegt. Hängt ein Schritt und es geht gar nicht weiter, beendet ein zweiter Klick auf das X oben rechts den Lauf sofort.
+- **Öffnen in Obsidian:** Lief Obsidian auf deinem Rechner noch nie, trägt das Fenster deinen Studien-Ordner für Obsidian ein. Dafür legt es die Datei `obsidian.json` in deinem Benutzerprofil an (`%APPDATA%\obsidian`), aber nur, wenn es sie noch nicht gibt. Obsidian soll den Ordner dann beim ersten Start von selbst zeigen. Das ist kein Weg, den Obsidian beschreibt; ob er auf einem frischen Rechner hält, wird am Windows-Laptop noch geprüft. Gibt es die Datei schon, fasst das Fenster sie nicht an. Dann öffnet es die Vault-Verwaltung von Obsidian, und du wählst dort „Ordner als Vault öffnen“ und deinen Ordner.
+
+Die Datei zum Doppelklicken lädt das Fenster-Skript und `windows.ps1` von GitHub in einen Ordner bei den temporären Dateien und räumt ihn am Ende wieder weg. Liegt sie in einer Kopie des Projekts, nimmt sie die Skripte von dort und lädt nichts. Eine andere Datei, die zufällig neben ihr liegt, startet sie nicht. Das Protokoll eines Laufs liegt ebenfalls bei den temporären Dateien; nach einem guten Ende räumt das Fenster es weg, nach einem Fehler bleibt es für die Suche liegen („Protokoll zeigen“).
+
+### Wenn Windows die Datei sperrt
+
+Auf manchen Rechnern ist „Smart App Control“ eingeschaltet (Windows-Sicherheit, „App- und Browsersteuerung“). Dann kann Windows eine geladene Datei dieser Art sperren, ohne dass du das übergehen kannst. In dem Fall bleibt die eine Zeile in PowerShell aus Weg 1. Sie führt zum selben Ergebnis, nur ohne Fenster.
+
+Willst du das Fenster trotzdem, startet es auch aus PowerShell, ohne die Datei: „PowerShell“ über das Startmenü öffnen und `irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows-fenster.ps1 | iex` eingeben.
+
+> Ob die beiden Zeilen auf einem Rechner mit eingeschaltetem Smart App Control laufen, ist noch nicht an einem echten Gerät geprüft. Das wird nach dem Test an einem Windows-Laptop nachgezogen.
 
 ## Weg 1: Skript
 
@@ -51,7 +83,7 @@ bash install/mac.sh
 powershell -ExecutionPolicy Bypass -File install\windows.ps1
 ```
 
-Das Skript nimmt dann die Vorlage aus der Kopie und lädt nichts herunter.
+Das Skript nimmt dann die Vorlage aus der Kopie und lädt nichts herunter. Unter Windows kannst du in der Kopie auch `install\knowLinked-einrichten.cmd` doppelt anklicken, dann erscheint das Fenster.
 
 ### Schalter
 
@@ -63,6 +95,8 @@ Das Skript nimmt dann die Vorlage aus der Kopie und lädt nichts herunter.
 | `--ja` | `-Ja` | `KNOWLINKED_JA=1` | keine Rückfragen, Vorgaben gelten |
 
 Beim Start über die eine Zeile gibt es keine Schalter; dort nimmst du die Umgebungsvariablen. Nur für die Prüfung im Repo und für Kopien des Projekts gibt es zwei weitere: `KNOWLINKED_ARCHIV_URL` (Adresse des Archivs mit der Vorlage) und auf dem Mac `KNOWLINKED_APP_ORDNER` (Ordner, in dem das Skript nach den Apps sucht). Der frühere Schalter `--ohne-plugin` (`-OhnePlugin`) wird noch angenommen und tut nichts mehr.
+
+Das Fenster unter Windows kennt `KNOWLINKED_ZIEL` (`-Ziel`) und `KNOWLINKED_OHNE_APPS=1` ebenfalls. Drei Schalter von `windows.ps1` nutzt nur das Fenster: `-NurApps` (der Ordner ist schon eingerichtet, es fehlen nur die Apps), `-OhneOeffnen` (Obsidian nicht starten, das übernimmt das Fenster) und `-HaltDatei <Datei>` (liegt die Datei da, endet der Ablauf vor dem nächsten Schritt). Nur für die Prüfung im Repo und für Kopien des Projekts gibt es beim Fenster `KNOWLINKED_BASIS_URL` (Adresse, unter der die beiden Skripte liegen), `KNOWLINKED_FENSTER_PROBE`, `KNOWLINKED_FENSTER_ERGEBNIS`, `KNOWLINKED_FENSTER_BILDER`, `KNOWLINKED_FENSTER_THEMA`, `KNOWLINKED_OBSIDIAN_JSON` und `KNOWLINKED_OBSIDIAN_EXE`. Was sie tun, steht im Kopf von `windows-fenster.ps1` und in `.github/scripts/fenster-pruefen.ps1`.
 
 ## Weg 2: Mit der KI
 
@@ -87,6 +121,8 @@ Wer die Befehle auch außerhalb des Vault-Ordners haben will, kann sie zusätzli
 
 ## Für Mitwirkende
 
-- `windows.ps1` enthält nur ASCII-Zeichen (Umlaute über Variablen) und kein `exit` im Ablauf; der Grund steht im Kopf der Datei. Die Prüfung im Repo achtet darauf.
+- `windows.ps1` und `windows-fenster.ps1` enthalten nur ASCII-Zeichen (Umlaute über Variablen) und kein `exit` im Ablauf (nur ganz am Ende, wenn das Skript aus einer Datei gestartet wurde); der Grund steht im Kopf der Dateien. Die Prüfung im Repo achtet darauf.
+- `windows-fenster.ps1` enthält keine eigene Einrichtung. Es startet `windows.ps1` und liest dessen Ausgabe mit, erkannt werden nur Teile ohne Umlaute (`== 1.`, `  + `, `  ! `). Wer diese Zeilen in `windows.ps1` ändert, passt das Fenster mit an. Aussehen und Texte folgen [DESIGN.md](../DESIGN.md).
+- `knowLinked-einrichten.cmd` braucht Windows-Zeilenenden (CRLF, in `.gitattributes` festgelegt), nur ASCII und keine Sprungmarken. Beim Veröffentlichen einer Version hängt `.github/workflows/release-anhang.yml` die Datei an, darauf zeigt die Adresse oben.
 - `mac.sh` muss mit der bash 3.2 laufen, die macOS mitbringt.
-- Die Prüfung im Repo lässt beide Skripte auf einem Mac- und einem Windows-Rechner von GitHub laufen (ohne Apps) und vergleicht das Ergebnis mit `vault-vorlage/`.
+- Die Prüfung im Repo lässt beide Skripte auf einem Mac- und einem Windows-Rechner von GitHub laufen (ohne Apps) und vergleicht das Ergebnis mit `vault-vorlage/`. Das Fenster läuft dort ohne Bedienung durch (`.github/scripts/fenster-pruefen.ps1`), auch über die Datei zum Doppelklicken. Jeder Zustand wird hell und dunkel als Bild gespeichert und hängt am Prüflauf (`fenster-bilder`).
