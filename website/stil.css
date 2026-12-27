@@ -544,6 +544,7 @@ h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--a
   font: inherit;
   font-weight: 600;
   min-height: 2.75rem;
+  min-width: 2.75rem;
   margin-bottom: -1px;
   padding: var(--abstand-2) var(--abstand-1);
   border: 0;

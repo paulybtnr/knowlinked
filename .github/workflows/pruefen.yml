@@ -194,6 +194,26 @@ jobs:
               x, y = re.search(r'transform="translate\(([-\d.]+) ([-\d.]+)\)"', svg).groups()
               if f'<TranslateTransform X="{x}" Y="{y}"/>' not in skript:
                   sys.exit(f'{datei}: Der Versatz der Schrift ({x} {y}) fehlt im Fenster.')
+              # Strichbreite der Kante und die drei Farben: Schrift und kleiner
+              # Knoten in Text, Kante in Leise, grosser Knoten in MarkeAkzent
+              kante, breite = re.search(r'stroke="(#[0-9a-f]{6})" stroke-width="([\d.]+)"', svg).groups()
+              if f'<Path Data="__MARKE_KANTE__" Stroke="{{DynamicResource Leise}}" StrokeThickness="{breite}"' not in skript:
+                  sys.exit(f'{datei}: Die Kante der Wortmarke ist im Fenster nicht {breite} breit oder nicht in der Farbe Leise.')
+              text = re.search(r'transform="translate[^"]+" fill="(#[0-9a-f]{6})"', svg).group(1)
+              (cx1, cy1, r1, f1), (cx2, cy2, r2, f2) = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="(#[0-9a-f]{6})"', svg)
+              if f1 != text:
+                  sys.exit(f'{datei}: Der kleine Knoten hat nicht die Farbe der Schrift.')
+              thema = 'dunkel' if 'dunkel' in datei else 'hell  '
+              zeile = re.search(r'^ +' + thema + r' += @\{[^\n]+\}$', skript, re.M).group(0)
+              for rolle, farbe in (('Text', text), ('Leise', kante), ('MarkeAkzent', f2)):
+                  if f"{rolle} = '{farbe}'" not in zeile:
+                      sys.exit(f'{datei}: Im Fenster ist {rolle} ({thema.strip()}) nicht {farbe}.')
+              for (cx, cy, r), rolle in (((cx1, cy1, r1), 'Text'), ((cx2, cy2, r2), 'MarkeAkzent')):
+                  links = float(cx) - float(r)
+                  if not re.search(r'<Ellipse Canvas\.Left="' + re.escape(f'{links:g}') + r'" [^>]*Fill="\{DynamicResource ' + rolle + r'\}"/>', skript):
+                      sys.exit(f'{datei}: Der Kreis um {cx} {cy} hat im Fenster nicht die Farbe {rolle}.')
+              if 'Fill="{DynamicResource Text}">' not in skript[skript.index('<Viewbox x:Name="Marke"'):skript.index('__MARKE_KANTE__" Stroke')]:
+                  sys.exit(f'{datei}: Die Schrift der Wortmarke hat im Fenster nicht die Farbe Text.')
           xaml = skript[skript.index('<Viewbox x:Name="Marke"'):]
           xaml = xaml[:xaml.index('</Viewbox>')]
           if len(re.findall(r'<Path ', xaml)) != 2 or len(re.findall(r'<Ellipse ', xaml)) != 2:

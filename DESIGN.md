@@ -54,10 +54,12 @@ Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reit
 ## Schrift
 
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
-- **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fett (700) gibt es nicht mehr.
-- **Hervorhebung im Text, Knopf, Reiter:** halbfett (600).
+- **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
+- **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge:** halbfett (600).
+- **Hervorhebung im Fließtext** (`strong`) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700), die Vorgabe des Browsers.
 - **Terminal und Code:** `--mono`, Monospace des Systems.
-- **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei und ist die einzige Stelle mit dieser Schrift.
+- **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
+- **Link-Vorschau** (`link-vorschau.png`): Überschrift und Zeile stehen in Familjen Grotesk 700 wie die Wortmarke, damit im Bild keine Systemschrift des Rechners steckt, der es erzeugt hat.
 
 ## Skalen
 
@@ -109,7 +111,7 @@ Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius.
 | `--knoten` | 2.25rem | Knoten an den Schritten |
 | `--punkt` | 0.55rem | kleine Knoten der verknüpften Seiten |
 
-Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px).
+Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px), die Reiter auch so breit.
 
 ## Layout
 
