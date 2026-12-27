@@ -6,7 +6,8 @@ Speicher im Browser nutzen und nur auf bekannte Adressen verlinken. Bilder
 im PNG- oder ICO-Format und Schriften im WOFF2-Format werden nicht als Text
 gelesen, nur ihr Dateikopf, ihre Maße oder ihre Größe geprüft. url() im CSS
 darf nur auf Dateien in website/ zeigen. Die Zeilen fürs Terminal müssen
-denen in install/README.md gleichen. Schriftgröße, Abstand und Radius kommen
+denen in install/README.md gleichen, ebenso die Adresse der Datei zum
+Doppelklicken hinter dem Knopf im Reiter Windows. Schriftgröße, Abstand und Radius kommen
 in stil.css nur aus den Variablen der Skalen (DESIGN.md), und die Zone des
 Graphen passt zu Textspalte und Rahmen.
 
