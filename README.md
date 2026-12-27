@@ -38,7 +38,7 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 
 ## Einrichten
 
-Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App, den Studien-Vault und das Plugin in einem Durchgang ein. Wer lieber geführt wird, nimmt den Prompt für die KI. Beides steht in [install/README.md](install/README.md).
+Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App und den Studien-Vault samt Befehlen in einem Durchgang ein. Wer lieber geführt wird, nimmt den Prompt für die KI. Beides steht in [install/README.md](install/README.md).
 
 ## Vault-Vorlage von Hand ausprobieren
 
@@ -50,10 +50,12 @@ Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App,
 
 Acht Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus) und `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
-- **Claude:** das Plugin aus `plugin/` installieren, Aufruf als `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats`, `/uni:stundenplan`. Anleitung in [plugin/README.md](plugin/README.md).
+- **Claude:** nichts zu installieren. Die Vorlage bringt die Skills unter `.claude/skills/` mit, Aufruf als `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, sobald Claude im Vault-Ordner läuft (Code-Tab der Claude-App oder Claude Code).
 - **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`.
 
-Die Skills liegen dafür zweimal im Repo (`plugin/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass beide Ordner gleich sind.
+Die Skills liegen dafür dreimal im Repo (`plugin/skills/`, `vault-vorlage/.claude/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass die drei Ordner gleich sind.
+
+Der zweite Weg für Claude ist das Plugin aus `plugin/`. Damit gibt es die Befehle auch außerhalb eines Vault-Ordners, sie heißen dann `/uni:start`, `/uni:einlesen` und so weiter. Anleitung in [plugin/README.md](plugin/README.md).
 
 ## Zeichen und Wortmarke
 

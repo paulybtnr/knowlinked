@@ -94,7 +94,7 @@ Das Teilen aus dem Plugin heraus gibt es noch nicht. Bis dahin von Hand:
 
 ## Nutzen
 
-In einem knowLinked-Vault, mit Claude als `/uni:paket …`, mit Codex als `$paket …`:
+In einem knowLinked-Vault, mit Claude als `/paket …`, mit Codex als `$paket …`:
 
 | Schritt | Befehl | Was passiert |
 |---|---|---|
