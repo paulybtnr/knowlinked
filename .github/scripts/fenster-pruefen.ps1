@@ -4,8 +4,9 @@
 #
 # -Teil lauf:   stiller Lauf, zweiter Lauf, belegter Ordner, Abbruch (vor dem
 #               Kopieren und mittendrin)
-# -Teil apps:   Knoten fuer Obsidian und Claude und die Regel fuer obsidian.json,
-#               mit Attrappen fuer winget und Obsidian
+# -Teil apps:   Knoten fuer Obsidian und Claude, die Regel fuer obsidian.json und
+#               der Knopf "Claude oeffnen" ueber den Link claude://, mit Attrappen
+#               fuer winget, Obsidian und Claude
 # -Teil start:  Start ueber die .cmd (aus der Kopie und mit Download) und
 #               ueber "irm | iex"
 # -Teil bilder: jeden Zustand hell und dunkel als PNG speichern
@@ -18,6 +19,7 @@ if (-not $tmp) { $tmp = [IO.Path]::GetTempPath().TrimEnd('\') }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $fenster = Join-Path $repo 'install\windows-fenster.ps1'
 $vorlage = Join-Path $repo 'vault-vorlage'
+$startlink = Join-Path $repo '.github\scripts\startlink-pruefen.py'
 $ae = [string][char]0xE4
 
 function Stopp([string]$Text) {
@@ -67,11 +69,12 @@ function Warte-Auf([string]$Datei, [int]$Sekunden) {
 
 # Liste aller Dateien eines Ordners mit Pruefsumme. Zeilenenden zaehlen nicht,
 # weil ein geladenes Archiv andere haben kann als die Kopie.
-function Liste([string]$Ordner) {
+function Liste([string]$Ordner, [switch]$OhneStart) {
     $wurzel = (Resolve-Path -LiteralPath $Ordner).Path.TrimEnd('\')
     $sha = [Security.Cryptography.SHA256]::Create()
     $latin = [Text.Encoding]::GetEncoding(28591)
     $zeilen = foreach ($datei in (Get-ChildItem -LiteralPath $wurzel -Recurse -Force -File)) {
+        if ($OhneStart -and ($datei.FullName -eq (Join-Path $wurzel 'Start hier.md'))) { continue }
         $text = $latin.GetString([IO.File]::ReadAllBytes($datei.FullName)).Replace("`r", '')
         $summe = [BitConverter]::ToString($sha.ComputeHash($latin.GetBytes($text)))
         $datei.FullName.Substring($wurzel.Length + 1) + ' ' + $summe
@@ -79,12 +82,20 @@ function Liste([string]$Ordner) {
     return @($zeilen | Sort-Object)
 }
 
-function Erwarte-Gleich([string]$Ordner, [string]$Mit) {
-    $unterschied = Compare-Object (Liste $Mit) (Liste $Ordner)
+# Der angelegte Ordner gleicht der Vorlage bis auf "Start hier.md": Dort steht
+# zusaetzlich der Abschnitt mit dem Link zu Claude. Den prueft
+# startlink-pruefen.py (Wortlaut, Kodierung, Ordner und Satz im Link) und
+# vergleicht ihn mit dem Link, den das Fenster fuer seinen Knopf bildet.
+function Erwarte-Gleich([string]$Ordner, [string]$Mit, [string]$Ergebnis = '') {
+    $unterschied = Compare-Object (Liste $Mit -OhneStart) (Liste $Ordner -OhneStart)
     if ($unterschied) {
         $unterschied | ForEach-Object { Write-Host "    $($_.SideIndicator) $($_.InputObject)" }
         Stopp "'$Ordner' gleicht nicht '$Mit'."
     }
+    $werte = @($startlink, '--vorlage', $Mit, '--vault', $Ordner, '--ziel', $Ordner)
+    if ($Ergebnis) { $werte += @('--fenster', $Ergebnis) }
+    & python @werte | ForEach-Object { Write-Host "    $_" }
+    if ($LASTEXITCODE -ne 0) { Stopp "Der Link zu Claude in '$Ordner\Start hier.md' stimmt nicht." }
     Write-Host "    gleicht der Vorlage: $Ordner"
 }
 
@@ -116,7 +127,11 @@ if ($Teil -eq 'lauf') {
     Erwarte $w 'oeffnen' 'uebersprungen'
     Erwarte $w 'json-angelegt' '0'
     Erwarte $w 'ziel' $ziel
-    Erwarte-Gleich $ziel $vorlage
+    # Auf dem Pruefrechner gibt es Claude nicht: Windows kennt den Link nicht,
+    # und ohne Klick wurde der Knopf nicht gedrueckt.
+    Erwarte $w 'claude-bekannt' 'nein'
+    Erwarte $w 'claude-weg' ''
+    Erwarte-Gleich $ziel $vorlage (Join-Path $tmp 'fenster-ergebnis-lauf.txt')
     # Nach einem guten Ende bleibt kein Protokoll-Ordner liegen.
     $reste = @(Get-ChildItem -LiteralPath ([IO.Path]::GetTempPath()) -Directory -Filter 'knowlinked-fenster-*')
     if ($reste.Count -gt 0) { Stopp "Nach dem Lauf liegt noch ein Protokoll-Ordner da: $($reste[0].FullName)" }
@@ -166,7 +181,7 @@ if ($Teil -eq 'lauf') {
     Erwarte $w 'zustand' 'angehalten'
     Erwarte $w 'knoten1' 'fertig'
     Erwarte $w 'knoten2' 'offen'
-    Erwarte-Gleich $spaet (Join-Path $projekt 'vault-vorlage')
+    Erwarte-Gleich $spaet (Join-Path $projekt 'vault-vorlage') (Join-Path $tmp 'fenster-ergebnis-abbruch-kopieren.txt')
 }
 elseif ($Teil -eq 'apps') {
     # Attrappen: winget antwortet mit den Codes aus zwei Variablen, "Obsidian"
@@ -247,6 +262,40 @@ elseif ($Teil -eq 'apps') {
     finally {
         Remove-Item -LiteralPath $schluessel -Recurse -Force
     }
+
+    # D: Claude ist installiert, und Windows kennt claude://. Der Knopf "Claude
+    # oeffnen" startet dann den Link mit dem Studien-Ordner und dem Satz. Die
+    # Attrappe schreibt auf, was bei ihr ankommt.
+    if (Test-Path -LiteralPath 'Registry::HKEY_CLASSES_ROOT\claude') { Stopp 'Auf dem Pruefrechner ist claude:// schon eingetragen.' }
+    $claudeProtokoll = Join-Path $attrappen 'claude-start.txt'
+    $claude = Join-Path $attrappen 'claude-attrappe.ps1'
+    [IO.File]::WriteAllLines($claude, [string[]]@('param([string]$Link)', "[IO.File]::WriteAllText('$claudeProtokoll', `$Link)"), [Text.Encoding]::ASCII)
+    $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $schluessel = 'HKCU:\Software\Classes\claude'
+    [void](New-Item -Path "$schluessel\shell\open\command" -Force)
+    Set-ItemProperty -LiteralPath $schluessel -Name '(default)' -Value 'URL:claude'
+    Set-ItemProperty -LiteralPath $schluessel -Name 'URL Protocol' -Value ''
+    Set-ItemProperty -LiteralPath "$schluessel\shell\open\command" -Name '(default)' -Value "`"$powershell`" -NoProfile -ExecutionPolicy Bypass -File `"$claude`" `"%1`""
+    try {
+        $w = Starte-Fenster 'apps-d' $zielA 'claude'
+        Erwarte $w 'zustand' 'abschluss'
+        Erwarte $w 'schon-da' '1'
+        Erwarte $w 'knoten3' 'fertig'
+        # "api": Windows selbst nennt eine App fuer den Link (AssocQueryString).
+        Erwarte $w 'claude-bekannt' 'api'
+        Erwarte $w 'claude-weg' 'link'
+        Warte-Auf $claudeProtokoll 30
+        $start = [IO.File]::ReadAllText($claudeProtokoll)
+        Write-Host "    Start von Claude: $start"
+        if ($start -ne $w['claude-link']) { Stopp "Bei Claude kam ein anderer Link an als der, den das Fenster gebildet hat: $($w['claude-link'])" }
+        # Der Ordner A wurde in Fall A vom Fenster angelegt: In "Start hier.md"
+        # steht derselbe Link, und er fuehrt zu diesem Ordner.
+        & python $startlink --vorlage $vorlage --vault $zielA --ziel $zielA --fenster (Join-Path $tmp 'fenster-ergebnis-apps-d.txt') | ForEach-Object { Write-Host "    $_" }
+        if ($LASTEXITCODE -ne 0) { Stopp 'Der Link des Knopfs passt nicht zum Link in Start hier.md.' }
+    }
+    finally {
+        Remove-Item -LiteralPath $schluessel -Recurse -Force
+    }
 }
 elseif ($Teil -eq 'start') {
     $env:KNOWLINKED_OHNE_APPS = '1'
@@ -263,7 +312,7 @@ elseif ($Teil -eq 'start') {
     $w = Lies-Ergebnis $ergebnis
     Erwarte $w 'zustand' 'abschluss'
     Erwarte $w 'fensterzustand' 'Normal'
-    Erwarte-Gleich $ziel $vorlage
+    Erwarte-Gleich $ziel $vorlage $ergebnis
 
     # 2. Doppelklick-Datei allein in einem Ordner: Sie laedt beide Skripte, und
     # windows.ps1 laedt die Vorlage. Alles kommt von einem Server auf dem Pruefrechner.
@@ -294,7 +343,7 @@ elseif ($Teil -eq 'start') {
         $w = Lies-Ergebnis $ergebnis
         Erwarte $w 'zustand' 'abschluss'
         Erwarte $w 'fensterzustand' 'Normal'
-        Erwarte-Gleich $ziel $vorlage
+        Erwarte-Gleich $ziel $vorlage $ergebnis
         if (Test-Path -LiteralPath $spur) { Stopp 'Die Startdatei hat eine fremde Datei neben sich gestartet.' }
 
         # 3. Das Fenster-Skript wie "irm | iex": Es laedt windows.ps1 selbst.
@@ -311,7 +360,7 @@ elseif ($Teil -eq 'start') {
         }
         $w = Lies-Ergebnis $ergebnis
         Erwarte $w 'zustand' 'abschluss'
-        Erwarte-Gleich $ziel $vorlage
+        Erwarte-Gleich $ziel $vorlage $ergebnis
     }
     finally {
         Stop-Process -Id $server.Id -Force

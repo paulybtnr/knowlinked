@@ -21,8 +21,9 @@
 param(
     [string]$Ziel = $env:KNOWLINKED_ZIEL,
     # Nur fuer die Pruefung im Repo:
-    # -Probe lauf|abbruch|abbruch-spaet: ohne Bedienung durchlaufen (oder gleich anhalten),
-    #   das Ergebnis in die Datei -Ergebnis schreiben und das Fenster schliessen.
+    # -Probe lauf|abbruch|abbruch-spaet|claude: ohne Bedienung durchlaufen (oder gleich
+    #   anhalten), das Ergebnis in die Datei -Ergebnis schreiben und das Fenster
+    #   schliessen. "claude" drueckt am Ende zusaetzlich den Knopf "Claude oeffnen".
     # -Bilder <Ordner>: jeden Zustand in hell und dunkel als PNG speichern.
     # Dazu fuer die Pruefung: KNOWLINKED_FENSTER_THEMA (hell oder dunkel statt der
     # Einstellung von Windows), KNOWLINKED_OBSIDIAN_JSON und KNOWLINKED_OBSIDIAN_EXE
@@ -63,6 +64,8 @@ function Start-KnowLinkedFenster {
     $seiteAnleitung = "https://github.com/$repo/blob/main/install/README.md#windows-per-doppelklick"
     $seiteObsidian = 'https://obsidian.md/download'
     $seiteClaude = 'https://claude.com/download'
+    # Der Satz, mit dem die Einrichtung in Claude beginnt. Er steht auch in
+    # windows.ps1 und in mac.sh.
     $satz = 'richte meinen Vault ein'
 
     $txt = @{
@@ -113,14 +116,15 @@ function Start-KnowLinkedFenster {
         P1FehltTextKlick  = "Noch offen. Lade Obsidian von der Download-Seite. Dann klickst du auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hlst den Ordner {0}."
         ObsidianOeffnen   = "Obsidian ${oe}ffnen"
         ObsidianLaden     = 'Obsidian laden'
-        P2Titel           = "${grossOe}ffne Claude und melde dich an"
-        P2Text            = "Im Reiter ${an}Code${ab} w${ae}hlst du den Ordner {0}."
+        P2Titel           = "${grossOe}ffne Claude in deinem Studien-Ordner"
+        P2Text            = "Beim ersten Mal meldest du dich an und klickst danach noch einmal hier. Claude fragt dann, ob es dem Ordner {0} vertrauen darf."
         P2FehltTitel      = 'Installiere Claude und melde dich an'
         P2FehltText       = "Noch offen. Lade Claude von der Download-Seite. Im Reiter ${an}Code${ab} w${ae}hlst du dann den Ordner {0}."
+        P2FehltTextLink   = "Noch offen. Lade Claude von der Download-Seite und melde dich an. Danach ${oe}ffnet der Link oben in der Notiz ${an}Start hier${ab} Claude in deinem Ordner."
         ClaudeOeffnen     = "Claude ${oe}ffnen"
         ClaudeLaden       = 'Claude laden'
-        P3Titel           = "Schreib Claude: ${an}$satz${ab}"
-        P3Text            = 'Claude fragt dich dann nach deinem Studium und legt alles an.'
+        P3Titel           = "Best${ae}tige den Ordner und dr${ue}ck Enter"
+        P3Text            = "Der Satz ${an}$satz${ab} steht dann schon im Feld. Wenn nicht: im Reiter ${an}Code${ab} den Ordner {0} w${ae}hlen und den Satz einf${ue}gen."
         SatzKopieren      = 'Satz kopieren'
         Kopiert           = 'Kopiert'
         DeinOrdner        = 'Dein Ordner: '
@@ -425,7 +429,7 @@ function Start-KnowLinkedFenster {
         FertigGesehen = $false; SkriptSchritt = 0; Skript = ''; LaufOrdner = ''
         Protokoll = ''; FehlerDatei = ''; HaltDatei = ''; LaufNr = 0
         Kind = $null; Strom = $null; Rest = ''; Uhr = $null; JsonAngelegt = $false
-        Fehlertext = ''; Gemeldet = $false; Start = 'Normal'
+        Fehlertext = ''; Gemeldet = $false; Start = 'Normal'; ClaudeWeg = ''
     }
     $ui = @{}
     $win = $null
@@ -681,7 +685,9 @@ function Start-KnowLinkedFenster {
         }
         if ($st.Apps['Claude'] -eq 'offen') {
             $ui.P2Titel.Text = $txt.P2FehltTitel
-            $ui.P2Text.Text = ($txt.P2FehltText -f $blatt)
+            # Ein frisch angelegter Ordner hat den Link in "Start hier", einer aus
+            # einer frueheren Einrichtung nicht. Die Bilder zeigen den neuen Fall.
+            if ($Bilder -or (Test-StartLink)) { $ui.P2Text.Text = $txt.P2FehltTextLink } else { $ui.P2Text.Text = ($txt.P2FehltText -f $blatt) }
             $ui.BtnP2.Content = $txt.ClaudeLaden
         }
         else {
@@ -689,9 +695,14 @@ function Start-KnowLinkedFenster {
             $ui.P2Text.Text = ($txt.P2Text -f $blatt)
             $ui.BtnP2.Content = $txt.ClaudeOeffnen
         }
+        $ui.P3Text.Text = ($txt.P3Text -f $blatt)
         $ui.BtnP3.Content = $txt.SatzKopieren
         $ui.RunOrdnerPfad.Text = $st.Ziel
         Show-Seite 'SeiteFertig' 'BtnP1'
+        # Fuer die Pruefung im Repo: den Knopf "Claude oeffnen" einmal druecken.
+        if (($Probe -eq 'claude') -and (-not $Bilder) -and (-not $st.Gemeldet)) {
+            try { $st.ClaudeWeg = [string](Open-Claude) } catch { $st.ClaudeWeg = 'fehler' }
+        }
         Send-Ergebnis
     }
 
@@ -769,6 +780,9 @@ function Start-KnowLinkedFenster {
         $zeilen.Add('ziel=' + $st.Ziel)
         $zeilen.Add('vorschlag=' + $st.Vorschlag)
         $zeilen.Add('fehler=' + ($st.Fehlertext -replace '[\r\n]+', ' '))
+        $zeilen.Add('claude-link=' + (Get-ClaudeLink $st.Ziel))
+        $zeilen.Add('claude-bekannt=' + (Test-ClaudeLink))
+        $zeilen.Add('claude-weg=' + $st.ClaudeWeg)
         if ($Ergebnis) { [IO.File]::WriteAllLines($Ergebnis, $zeilen, (New-Object Text.UTF8Encoding $false)) }
         [void]$win.Dispatcher.BeginInvoke([Windows.Threading.DispatcherPriority]::Background, [Action] { $win.Close() })
     }
@@ -876,18 +890,76 @@ function Start-KnowLinkedFenster {
         else { Start-Process $seiteObsidian }
     }
 
+    # Text fuer eine Adresse: UTF-8, Byte fuer Byte, alles ausser Buchstaben,
+    # Ziffern und . _ ~ - wird zu %XX. Dieselbe Funktion steht in windows.ps1.
+    function ConvertTo-Adresstext([string]$Text) {
+        $aus = New-Object System.Text.StringBuilder
+        foreach ($byte in [Text.Encoding]::UTF8.GetBytes($Text)) {
+            $zeichen = [string][char]$byte
+            if (($byte -lt 128) -and ($zeichen -cmatch '^[A-Za-z0-9._~-]$')) { [void]$aus.Append($zeichen) }
+            else { [void]$aus.Append('%' + $byte.ToString('X2')) }
+        }
+        return $aus.ToString()
+    }
+
+    # Der Link, der Claude im Code-Tab mit dem Studien-Ordner oeffnet und den
+    # Satz ins Eingabefeld legt. Claude fragt vorher, ob es dem Ordner vertrauen
+    # darf, und sendet nichts von selbst. windows.ps1 traegt denselben Link in
+    # "Start hier.md" ein; die Pruefung im Repo vergleicht beide.
+    function Get-ClaudeLink([string]$Ordner) {
+        return 'claude://code/new?folder=' + (ConvertTo-Adresstext $Ordner) + '&q=' + (ConvertTo-Adresstext $satz)
+    }
+
+    # Steht der Link schon in "Start hier.md" des Ordners? Ein Ordner aus einer
+    # frueheren Einrichtung hat ihn noch nicht.
+    function Test-StartLink {
+        try {
+            $datei = Join-Path $st.Ziel 'Start hier.md'
+            if (-not (Test-Path -LiteralPath $datei -PathType Leaf)) { return $false }
+            return [IO.File]::ReadAllText($datei).Contains('claude://')
+        }
+        catch { return $false }
+    }
+
+    # Kennt Windows den Link "claude://"? Je nach Art der Installation traegt
+    # die Claude-App ihn in der Registry ein oder ueber ihr Paket. Darum fragt
+    # das Fenster zuerst Windows selbst (Antwort "api") und sieht dann in der
+    # Registry nach (Antwort "registry"). Sonst: "nein".
+    function Test-ClaudeLink {
+        try {
+            if (-not ('KnowLinked.Fenster.Zuordnung' -as [type])) {
+                Add-Type -Namespace 'KnowLinked.Fenster' -Name 'Zuordnung' -MemberDefinition '[DllImport("shlwapi.dll", CharSet = CharSet.Unicode)] public static extern int AssocQueryString(int schalter, int art, string wofuer, string zusatz, System.Text.StringBuilder antwort, ref uint laenge);'
+            }
+            $antwort = New-Object System.Text.StringBuilder 1024
+            [uint32]$laenge = 1024
+            # 0x1000: der Text ist ein Link-Schema. 4: Name der App, die es oeffnet.
+            $code = [KnowLinked.Fenster.Zuordnung]::AssocQueryString(0x1000, 4, 'claude', [NullString]::Value, $antwort, [ref]$laenge)
+            if ($code -eq 0) { return 'api' }
+        }
+        catch { }
+        if (Test-Path -LiteralPath 'Registry::HKEY_CLASSES_ROOT\claude\shell\open\command') { return 'registry' }
+        return 'nein'
+    }
+
+    # Der Knopf "Claude oeffnen". Kennt Windows den Link, oeffnet er Claude im
+    # Code-Tab mit dem Studien-Ordner und dem Satz im Feld. Sonst startet er
+    # die App wie bisher; dann bleibt der Weg ueber Reiter, Ordner und "Satz
+    # kopieren". Die Antwort nennt den Weg, fuer die Pruefung im Repo.
     function Open-Claude {
-        if ($st.Apps['Claude'] -eq 'offen') { Start-Process $seiteClaude; return }
+        if ($st.Apps['Claude'] -eq 'offen') { Start-Process $seiteClaude; return 'laden' }
+        if ((Test-ClaudeLink) -ne 'nein') {
+            try { Start-Process (Get-ClaudeLink $st.Ziel); return 'link' } catch { }
+        }
         try {
             $app = @(Get-StartApps | Where-Object { $_.Name -eq 'Claude' }) | Select-Object -First 1
-            if ($app) { Start-Process ('shell:AppsFolder\' + $app.AppID); return }
+            if ($app) { Start-Process ('shell:AppsFolder\' + $app.AppID); return 'app' }
         }
         catch { }
         if ($env:LOCALAPPDATA) {
             $programm = Join-Path $env:LOCALAPPDATA 'AnthropicClaude\claude.exe'
-            if (Test-Path -LiteralPath $programm -PathType Leaf) { Start-Process -FilePath $programm; return }
+            if (Test-Path -LiteralPath $programm -PathType Leaf) { Start-Process -FilePath $programm; return 'app' }
         }
-        try { Start-Process 'claude://' } catch { Start-Process $seiteClaude }
+        try { Start-Process 'claude://'; return 'app' } catch { Start-Process $seiteClaude; return 'laden' }
     }
 
     # ---- Ablauf ---------------------------------------------------------
@@ -1290,7 +1362,6 @@ function Start-KnowLinkedFenster {
         $ui.TxtLaufText.Text = $txt.LaufText
         $ui.BtnAbbrechen.Content = $txt.Abbrechen
         $ui.P3Titel.Text = $txt.P3Titel
-        $ui.P3Text.Text = $txt.P3Text
         $ui.RunOrdnerVor.Text = $txt.DeinOrdner
         $ui.BtnSchliessen.Content = $txt.Schliessen
         $ui.BtnMeldungZu.Content = $txt.Schliessen
@@ -1325,7 +1396,7 @@ function Start-KnowLinkedFenster {
         $ui.BtnSchliessen.Add_Click({ $win.Close() })
         $ui.BtnMeldungZu.Add_Click({ $win.Close() })
         $ui.BtnP1.Add_Click({ try { Open-Obsidian } catch { } })
-        $ui.BtnP2.Add_Click({ try { Open-Claude } catch { } })
+        $ui.BtnP2.Add_Click({ try { [void](Open-Claude) } catch { } })
         $ui.BtnP3.Add_Click({
                 try {
                     [Windows.Clipboard]::SetText($satz)
