@@ -8,7 +8,7 @@
                         fürs Terminal und die Links auf GitHub.
   Mehr dazu in README.md in diesem Ordner.
 -->
-<html lang="de" data-stand="bald">
+<html lang="de" data-stand="offen">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -154,10 +154,13 @@
     <!-- Einrichten: die eine Aufgabe der Seite, auf eigenem Grund über die
          ganze Breite. Der Weg steht als drei Stufen an einer Kante, wie die
          Knoten im Graphen. Im Stand "bald" ersetzt der Hinweis die Stufen 2
-         und 3. Die Zeilen fürs Terminal brechen nur an den Schrägstrichen
-         (<wbr>), Kopieren nimmt die Zeile ohne Umbrüche. Jeder Reiter hat
-         seinen Ausschnitt aus dem Terminal: mac.sh schreibt einen Haken,
-         windows.ps1 ein Plus und den Pfad in Windows-Schreibweise. -->
+         und 3. Der Reiter Windows bietet zuerst die Datei zum Doppelklicken
+         an (Adresse wie in install/README.md), die Zeile für PowerShell
+         bleibt als zweiter Weg. Die Zeilen fürs Terminal brechen nur an
+         den Schrägstrichen (<wbr>), Kopieren nimmt die Zeile ohne
+         Umbrüche. Jeder Reiter hat seinen Ausschnitt aus dem Terminal:
+         mac.sh schreibt einen Haken, windows.ps1 ein Plus und den Pfad in
+         Windows-Schreibweise. -->
     <section id="einrichten" class="einrichten" aria-labelledby="einrichten-titel">
       <h2 id="einrichten-titel">Einrichten</h2>
       <p class="einrichten-einstieg">Einmal einrichten, dann liegt dein Studien-Ordner auf deinem Laptop. Das dauert rund eine Viertelstunde, das meiste davon sind die Downloads.</p>
@@ -178,8 +181,8 @@
         </li>
 
         <li class="stufe stufe-haupt nur-offen">
-          <h3>Eine Zeile kopieren und einfügen</h3>
-          <p>Ein Programm zum Doppelklicken gibt es nicht. Du kopierst eine Zeile in das Terminal deines Laptops. Sie richtet deinen Studien-Ordner samt Befehlen ein und hilft dir, Obsidian und die Claude-App zu installieren.</p>
+          <h3>Einrichtung starten</h3>
+          <p>Auf dem Mac kopierst du eine Zeile in das Terminal. Unter Windows lädst du eine Datei und klickst sie doppelt an. Beides richtet deinen Studien-Ordner samt Befehlen ein und hilft dir, Obsidian und die Claude-App zu installieren.</p>
 
           <div class="wahl" id="wahl">
             <div class="reiter" role="tablist" aria-label="Betriebssystem">
@@ -200,7 +203,10 @@
             </div>
 
             <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
-              <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>„PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter.</p>
+              <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>Datei laden, doppelt anklicken und den Hinweis von Windows bestätigen. Dann führt dich ein Fenster durch die Einrichtung.</p>
+              <p><a class="knopf" href="https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd">Für Windows laden</a></p>
+              <p class="fussnote">Dein Browser warnt vielleicht vor der Datei. In Edge wählst du „Beibehalten“.</p>
+              <p class="zweiter-weg">Sperrt Windows die Datei, nimmst du stattdessen eine Zeile: „PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter.</p>
               <div class="terminal">
                 <div class="terminal-kopf">
                   <span class="terminal-name">PowerShell</span>
@@ -208,7 +214,7 @@
                 </div>
                 <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
               </div>
-              <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+              <p class="fussnote">Du kannst beides vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
             </div>
             <p class="meldung" id="meldung" role="status"></p>
           </div>
@@ -246,10 +252,10 @@
 
 <span class="titel-zeile">== 4. Vault in Obsidian öffnen ==</span>
 <span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
-            <figcaption>So läuft es danach in PowerShell ab, gekürzt und unter Windows. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, installiert es die App mit winget. Geht das nicht, öffnet es die Download-Seite und wartet, bis du Enter drückst. Auf dem Mac sind es dieselben vier Schritte.</figcaption>
+            <figcaption>So läuft es in PowerShell ab, wenn du die Zeile nimmst, gekürzt. Das Fenster macht dasselbe und zeigt es in vier eigenen Schritten. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, installiert es die App mit winget. Geht das nicht, öffnet es die Download-Seite und wartet, bis du Enter drückst. Auf dem Mac sind es dieselben vier Schritte.</figcaption>
           </figure>
 
-          <p>Das Skript überschreibt und löscht nichts und fragt kein Passwort ab. Was es genau tut, und wie du dich lieber Schritt für Schritt von der KI führen lässt, steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
+          <p>Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Was sie genau tut, und wie du dich lieber Schritt für Schritt von der KI führen lässt, steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
         </li>
 
         <li class="stufe nur-offen">
