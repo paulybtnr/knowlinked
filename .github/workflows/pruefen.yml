@@ -22,6 +22,12 @@ jobs:
       - name: JSON ist gültig
         run: |
           for f in vault-vorlage/.obsidian/*.json; do python3 -m json.tool "$f" > /dev/null; done
+      # Den Link zu Claude trägt erst der Installer ein, mit dem Pfad des
+      # angelegten Ordners. Die Vorlage bleibt ohne Link und ohne Pfad.
+      - name: Die Vorlage enthält keinen Link zu Claude
+        run: |
+          if grep -rn 'claude://' vault-vorlage; then echo "In der Vorlage steht ein Link zu Claude."; exit 1; fi
+          python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --nur-vorlage
   plugin:
     runs-on: ubuntu-latest
     steps:
@@ -145,6 +151,8 @@ jobs:
             [void][System.Management.Automation.Language.Parser]::ParseFile($datei, [ref]$null, [ref]$fehler)
             if ($fehler.Count -gt 0) { Write-Host $name; $fehler | ForEach-Object { Write-Host $_ }; exit 1 }
           }
+      - name: Die Prüfung für den Link zu Claude hat gültige Syntax
+        run: python3 -m py_compile .github/scripts/startlink-pruefen.py
       - name: Die Windows-Dateien enthalten nur ASCII
         run: |
           if LC_ALL=C grep -n '[^[:print:][:space:]]' install/windows.ps1 install/windows-fenster.ps1 install/knowLinked-einrichten.cmd .github/scripts/fenster-pruefen.ps1; then
@@ -222,21 +230,27 @@ jobs:
         run: |
           set -o pipefail
           bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ja | tee "$RUNNER_TEMP/ausgabe.txt"
-          diff -r vault-vorlage "$RUNNER_TEMP/Studium"
+          # Der Ordner gleicht der Vorlage bis auf "Start hier.md": Dort steht
+          # zusätzlich der Abschnitt mit dem Link zu Claude.
+          diff -r -x 'Start hier.md' vault-vorlage "$RUNNER_TEMP/Studium"
+          python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --vault "$RUNNER_TEMP/Studium" --ziel "$RUNNER_TEMP/Studium" --ausgabe "$RUNNER_TEMP/ausgabe.txt"
           test -s "$RUNNER_TEMP/Studium/.claude/skills/start/SKILL.md"
           grep -q 'Die Befehle liegen im Vault: /start' "$RUNNER_TEMP/ausgabe.txt"
           if grep -qi 'plugin' "$RUNNER_TEMP/ausgabe.txt"; then echo "Die Ausgabe nennt noch ein Plugin."; exit 1; fi
       - name: Alter Schalter --ohne-plugin wird noch angenommen
         run: |
           bash install/mac.sh --ziel "$RUNNER_TEMP/Studium-alt" --ohne-apps --ohne-plugin --ja
-          diff -r vault-vorlage "$RUNNER_TEMP/Studium-alt"
+          diff -r -x 'Start hier.md' vault-vorlage "$RUNNER_TEMP/Studium-alt"
+          python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --vault "$RUNNER_TEMP/Studium-alt" --ziel "$RUNNER_TEMP/Studium-alt"
       - name: Zweiter Lauf überschreibt nichts
         run: |
           echo "meins" > "$RUNNER_TEMP/Studium/eigene.md"
+          cp "$RUNNER_TEMP/Studium/Start hier.md" "$RUNNER_TEMP/start-vorher.md"
           if bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ja; then
             echo "Das Skript hätte abbrechen müssen."; exit 1
           fi
           test "$(cat "$RUNNER_TEMP/Studium/eigene.md")" = "meins"
+          cmp "$RUNNER_TEMP/Studium/Start hier.md" "$RUNNER_TEMP/start-vorher.md"
       # macOS bringt bash 3.2 mit, damit starten die meisten. Der Hinweis nennt
       # den Weg, über den das Skript gestartet wurde: aus der Kopie mit --ziel,
       # über die Pipe mit KNOWLINKED_ZIEL vor bash.
@@ -269,7 +283,18 @@ jobs:
           export KNOWLINKED_ZIEL="$RUNNER_TEMP/Studium-Pipe"
           export KNOWLINKED_OHNE_APPS=1 KNOWLINKED_JA=1
           bash < install/mac.sh
-          diff -r vault-vorlage "$RUNNER_TEMP/Studium-Pipe"
+          diff -r -x 'Start hier.md' vault-vorlage "$RUNNER_TEMP/Studium-Pipe"
+          python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --vault "$RUNNER_TEMP/Studium-Pipe" --ziel "$RUNNER_TEMP/Studium-Pipe"
+      # Der Pfad steht kodiert im Link. Leerzeichen, Umlaute, Klammern, % und &
+      # müssen nach dem Dekodieren unverändert zurückkommen, auch mit der
+      # bash 3.2 von macOS (sie rechnet Bytes über 127 als negative Zahl).
+      - name: "Link zu Claude: Pfad mit Leerzeichen, Umlauten, Klammern und Sonderzeichen (bash 3.2)"
+        run: |
+          set -o pipefail
+          ziel="$RUNNER_TEMP/Büro Übung/Mein Studium (WS 26) 100% & mehr"
+          /bin/bash install/mac.sh --ziel "$ziel" --ohne-apps --ja | tee "$RUNNER_TEMP/ausgabe-sonder.txt"
+          diff -r -x 'Start hier.md' vault-vorlage "$ziel"
+          python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --vault "$ziel" --ziel "$ziel" --ausgabe "$RUNNER_TEMP/ausgabe-sonder.txt"
   installer-windows:
     runs-on: windows-latest
     steps:
@@ -292,9 +317,11 @@ jobs:
         shell: powershell
         run: |
           Set-Content -Path "$env:RUNNER_TEMP\Studium-51\eigene.md" -Value 'meins'
+          $vorher = (Get-FileHash -LiteralPath "$env:RUNNER_TEMP\Studium-51\Start hier.md").Hash
           powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -Ja
           if ($LASTEXITCODE -eq 0) { Write-Host 'Das Skript haette abbrechen muessen.'; exit 1 }
           if ((Get-Content "$env:RUNNER_TEMP\Studium-51\eigene.md") -ne 'meins') { exit 1 }
+          if ((Get-FileHash -LiteralPath "$env:RUNNER_TEMP\Studium-51\Start hier.md").Hash -ne $vorher) { Write-Host 'Start hier.md wurde veraendert.'; exit 1 }
           Remove-Item "$env:RUNNER_TEMP\Studium-51\eigene.md"
           exit 0
       - name: Probelauf wie irm | iex mit Download (Windows PowerShell 5.1)
@@ -318,16 +345,46 @@ jobs:
         shell: bash
         run: |
           tmp="${RUNNER_TEMP//\\//}"
-          diff -r vault-vorlage "$tmp/Studium-51"
-          diff -r vault-vorlage "$tmp/Studium-7"
-          diff -r --strip-trailing-cr vault-vorlage "$tmp/Studium-iex"
+          # Bis auf "Start hier.md": Dort steht zusätzlich der Abschnitt mit dem
+          # Link zu Claude, den prüft der nächste Schritt.
+          diff -r -x 'Start hier.md' vault-vorlage "$tmp/Studium-51"
+          diff -r -x 'Start hier.md' vault-vorlage "$tmp/Studium-7"
+          diff -r -x 'Start hier.md' --strip-trailing-cr vault-vorlage "$tmp/Studium-iex"
+      - name: "Link zu Claude in Start hier.md: Wortlaut und Kodierung (5.1, 7, irm | iex)"
+        shell: powershell
+        run: |
+          foreach ($name in 'Studium-51', 'Studium-7', 'Studium-iex') {
+            $ziel = Join-Path $env:RUNNER_TEMP $name
+            if ($name -eq 'Studium-51') {
+              python .github\scripts\startlink-pruefen.py --vorlage vault-vorlage --vault $ziel --ziel $ziel --ausgabe "$env:RUNNER_TEMP\ausgabe.txt"
+            } else {
+              python .github\scripts\startlink-pruefen.py --vorlage vault-vorlage --vault $ziel --ziel $ziel
+            }
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+      # Der Pfad steht kodiert im Link. Leerzeichen, Umlaute, Klammern, % und &
+      # müssen nach dem Dekodieren unverändert zurückkommen, in Windows
+      # PowerShell 5.1 wie in PowerShell 7. Die Umlaute entstehen aus
+      # Zeichencodes, damit dieser Schritt in jeder Kodierung gleich ankommt.
+      - name: "Link zu Claude: Pfad mit Leerzeichen, Umlauten, Klammern und Sonderzeichen"
+        shell: powershell
+        run: |
+          $ordner = 'B' + [char]0xFC + 'ro ' + [char]0xDC + 'bung\Mein Studium (WS 26) 100% & mehr'
+          foreach ($shell in 'powershell', 'pwsh') {
+            $ziel = Join-Path $env:RUNNER_TEMP "$shell $ordner"
+            $ausgabe = Join-Path $env:RUNNER_TEMP "ausgabe-sonder-$shell.txt"
+            & $shell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel $ziel -OhneApps -Ja | Out-File -FilePath $ausgabe -Encoding utf8
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            python .github\scripts\startlink-pruefen.py --vorlage vault-vorlage --vault $ziel --ziel $ziel --ausgabe $ausgabe
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
       # Das Fenster (FEAT-012). Jeder Schritt startet es ohne Bedienung: Es läuft
       # durch, schreibt seinen Stand in eine Datei und schließt sich.
       - name: "Fenster: stiller Lauf, zweiter Lauf, belegter Ordner, Abbruch"
         shell: powershell
         timeout-minutes: 20
         run: .github\scripts\fenster-pruefen.ps1 -Teil lauf
-      - name: "Fenster: Obsidian und Claude, Regel für obsidian.json (mit Attrappen)"
+      - name: "Fenster: Obsidian und Claude, Regel für obsidian.json, Knopf Claude öffnen über den Link (mit Attrappen)"
         shell: powershell
         timeout-minutes: 20
         run: .github\scripts\fenster-pruefen.ps1 -Teil apps
