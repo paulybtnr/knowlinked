@@ -1,6 +1,6 @@
 # Wissenspakete
 
-Ein **Wissenspaket** ist ein Ordner mit selbst geschriebenen Notizen zu einem Modul: Zusammenfassungen, Themen, Begriffe, Karteikarten. Wer es teilt, legt den Ordner als Repo ab (zum Beispiel bei GitHub oder Codeberg). Wer es nutzt, lässt es von der KI in das eigene Wiki einarbeiten, mit dem Befehl `paket` aus dem [Plugin](../plugin/README.md).
+Ein **Wissenspaket** ist ein Ordner mit selbst geschriebenen Notizen zu einem Modul: Zusammenfassungen, Themen, Begriffe, Karteikarten. Wer es teilt, legt den Ordner als Repo ab (zum Beispiel bei GitHub oder Codeberg). Wer es nutzt, lässt es von der KI in das eigene Wiki einarbeiten, mit dem Befehl `paket` (siehe [Befehle](../plugin/README.md)).
 
 Ein Wissenspaket bringt **Inhalte zu einem Modul**. Ein Fachpaket bringt dagegen Vorlagen und Befehle für einen ganzen Studiengang.
 
@@ -85,7 +85,7 @@ Ein Paket ist reines Markdown mit diesem Aufbau. Es enthält nichts, was nur Cla
 
 ## Teilen
 
-Das Teilen aus dem Plugin heraus gibt es noch nicht. Bis dahin von Hand:
+Einen Befehl zum Teilen gibt es noch nicht. Bis dahin von Hand:
 
 1. Ordner nach dem Aufbau oben anlegen, Seiten hineinkopieren, `paket.md` schreiben.
 2. Durchlesen: nur Eigenes, keine persönlichen Daten, keine fremden Dateien.

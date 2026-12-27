@@ -7,7 +7,7 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), das Plugin (`plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete, alte Chats, Stundenplan) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
+> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), die acht Befehle (im Vault, zusätzlich als Plugin unter `plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete, alte Chats, Stundenplan) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
 
 ## Inhalt (Vorlage, Einrichtung und acht Befehle fertig, Rest geplant)
 

@@ -89,7 +89,7 @@ Die Vault-Vorlage bringt die Skills zweimal mit: unter `.claude/skills/` für Cl
 Die Befehle liegen als Kopie im Vault. Neue oder geänderte Befehle kommen nicht von selbst an. Die Einrichtung überschreibt nichts und bricht bei einem vorhandenen Ordner ab, sie eignet sich dafür also nicht. So geht es von Hand:
 
 1. Das Projekt von GitHub laden (grüner Knopf „Code“, „Download ZIP“) und entpacken.
-2. Aus `vault-vorlage/` die Ordner `.claude/skills/` und `.agents/skills/` über die gleichnamigen Ordner im eigenen Vault kopieren. Fehlt `.claude/` im eigenen Vault, den ganzen Ordner `.claude/` kopieren. Unter Windows und auf dem Mac sind Ordner mit Punkt am Anfang oft ausgeblendet.
+2. Aus `vault-vorlage/` die Ordner `.claude/skills/` und `.agents/skills/` über die gleichnamigen Ordner im eigenen Vault kopieren. Fehlt `.claude/` im eigenen Vault, den ganzen Ordner `.claude/` kopieren. Auf dem Mac blendet der Finder Ordner mit Punkt am Anfang aus; Cmd+Shift+Punkt zeigt sie.
 
 In diesen Ordnern liegt nichts Eigenes, deine Notizen bleiben unberührt.
 
@@ -104,7 +104,7 @@ Dieselben Skills gibt es als Plugin `uni@knowlinked`. Nötig ist es nicht. Es lo
 
 - Über das Plugin heißen die Befehle `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats` und `/uni:stundenplan`.
 - Wer das Plugin hat und in einem knowLinked-Vault arbeitet, sieht jeden Befehl zweimal, zum Beispiel `/start` und `/uni:start`. Beide tun dasselbe. Wen das stört, der entfernt das Plugin mit `/plugin uninstall uni@knowlinked`.
-- Das Plugin aktualisiert Claude über den Marketplace, die Kopie im Vault nicht (siehe oben).
+- Claude aktualisiert das Plugin über den Marketplace. Die Kopie im Vault bleibt dabei, wie sie ist (siehe oben).
 
 Zum Ausprobieren aus einem lokalen Klon, ohne Installation:
 
