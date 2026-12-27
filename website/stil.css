@@ -1,16 +1,5 @@
 /* knowLinked Landingpage. Keine fremden Schriften, keine fremden Adressen. */
 
-/* Schrift der Überschriften, ein Schnitt (700), Latin, aus dem eigenen Ordner.
-   Lizenz: schrift/OFL.txt. "optional": Ist die Datei im ersten Moment nicht
-   da, bleibt die Seite bei der Systemschrift und springt nicht um. */
-@font-face {
-  font-family: "Familjen Grotesk";
-  src: url("schrift/familjen-grotesk-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: optional;
-}
-
 :root {
   color-scheme: dark;
   --grund: #15161c;
@@ -22,10 +11,11 @@
   /* Der Akzent heißt Quelle und Verknüpfung: Quellenangaben, verknüpfte
      Seiten, Links, der leuchtende Knoten im Graphen. Sonst nirgends. */
   --akzent: #f0b860;
-  /* Der Knopf trägt die Textfarbe, nicht den Akzent */
+  /* Der Knopf trägt die Textfarbe, nicht den Akzent. Beim Überfahren
+     wechselt er auf --knopf-ueber, eine Stufe näher am Grund. */
   --knopf: var(--text);
   --knopf-text: var(--grund);
-  --knopf-glut: rgba(231, 226, 215, 0.2);
+  --knopf-ueber: #d5cfc2;
   --code: #111217;
   /* Grund des Abschnitts Einrichten und das Terminal-Feld darin. Das Feld
      bleibt in beiden Farbmodi dunkel, damit es wie ein Terminal aussieht. */
@@ -51,16 +41,15 @@
   --graph-frei: 26.5rem;
   --graph-versatz: 0rem;
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --titel: "Familjen Grotesk", var(--schrift);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Skalen, beschrieben in DESIGN.md. Andere Werte für Schriftgröße,
      Abstand und Radius gibt es in dieser Datei nicht. */
   --groesse-klein: 0.9375rem;
   --groesse-normal: 1.0625rem;
-  --groesse-mittel: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
-  --groesse-titel: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
-  --groesse-gross: clamp(2.35rem, 1.4rem + 4.6vw, 4.2rem);
+  --groesse-mittel: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem);
+  --groesse-titel: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  --groesse-gross: clamp(2.5rem, 1.4rem + 4.8vw, 4.25rem);
 
   --abstand-1: 0.25rem;
   --abstand-2: 0.5rem;
@@ -73,9 +62,13 @@
   --abstand-9: 6rem;
 
   --radius-klein: 0.5rem;
-  --radius-gross: 0.9rem;
+  --radius-gross: 1.25rem;
+  --radius-rund: 62rem;
 
-  /* Maße: Textspalte, Rahmen ab 68.75 rem, Knoten an Schritten und Stufen */
+  /* Maße: Höhe des Kopfs (Wortmarke 1.25 rem, darüber und darunter je
+     1.5 rem, schmal je 1 rem; der erste Blick zieht sie von der Fensterhöhe
+     ab), Textspalte, Rahmen ab 68.75 rem, Knoten an den Schritten */
+  --kopf-hoehe: 4.25rem;
   --spalte: 46rem;
   --rahmen: 66rem;
   --knoten: 2.25rem;
@@ -92,7 +85,7 @@
     --text: #24232b;
     --leise: #4f4b55;
     --akzent: #7a4208;
-    --knopf-glut: rgba(36, 35, 43, 0.18);
+    --knopf-ueber: #3d3c47;
     --code: #e2dacb;
     --buehne: #e3dbcc;
     --terminal: #1f2027;
@@ -162,6 +155,7 @@ body {
 @media (max-width: 60rem) {
   :root {
     --graph-frei: none;
+    --kopf-hoehe: 3.25rem;
     --graph-band-oben: 5rem;
     --graph-band-unten: 11.5rem;
   }
@@ -184,7 +178,7 @@ body {
 }
 
 /* Breit: Kopf und Inhalt im Rahmen (66 rem), die Textspalte (46 rem) steht
-   links darin, rechts bleibt Platz für Graph und Beispiel-Antwort. Die Mitte
+   links darin, rechts bleibt der Graph frei. Die Mitte
    der Spalte liegt damit 10 rem links der Fenstermitte (--graph-versatz).
    Wer --spalte oder --rahmen ändert, rechnet --graph-versatz und
    --graph-frei neu. */
@@ -193,12 +187,6 @@ body {
   .kopf, main { width: var(--rahmen); }
   main > section { max-width: var(--spalte); }
   .fuss { width: var(--spalte); margin-left: calc(50% - var(--rahmen) / 2); }
-  /* die Navigation steht über dem freien Graphen und bekommt eigenen Grund */
-  .kopf nav {
-    padding-inline: var(--abstand-3);
-    border-radius: var(--radius-klein);
-    background: rgba(var(--grund-rgb), 0.88);
-  }
 }
 
 .sprung {
@@ -209,53 +197,21 @@ body {
   left: var(--abstand-4);
   top: var(--abstand-4);
   z-index: 10;
-  padding: var(--abstand-2) var(--abstand-3);
+  padding: var(--abstand-3) var(--abstand-4);
   background: var(--knopf);
   color: var(--knopf-text);
   border-radius: var(--radius-klein);
 }
 
-.kopf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--abstand-2) var(--abstand-5);
-  padding-block: var(--abstand-5);
-}
+/* Kopf: die Wortmarke allein. Sie ist ein Bild und gibt dem Kopf seine
+   Höhe (--kopf-hoehe); schmal ist der Kopf flacher. Der Link um die
+   Wortmarke ist mit seinem Innenabstand 44 px hoch. */
+.kopf { padding-block: var(--abstand-3); }
+.marke { display: block; width: fit-content; padding-block: var(--abstand-3); }
+.marke img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 60rem) {
-  .kopf { padding-block: var(--abstand-4); }
+  .kopf { padding-block: var(--abstand-1); }
 }
-/* Handy: Marke und ein Link in einer Zeile */
-@media (max-width: 31rem) {
-  .kopf { flex-wrap: nowrap; align-items: center; }
-  .nur-breit { display: none; }
-  .marke { min-width: 0; }
-  .marke img { display: block; max-width: 100%; height: auto; }
-}
-@media (max-width: 22rem) {
-  .kopf { gap: var(--abstand-3); }
-}
-
-.marke {
-  font-size: var(--groesse-mittel);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.kopf nav {
-  display: flex;
-  gap: var(--abstand-5);
-  font-size: var(--groesse-klein);
-}
-.kopf nav a {
-  color: var(--leise);
-  text-decoration: none;
-  padding-block: var(--abstand-3);
-}
-.kopf nav a:hover { color: var(--text); text-decoration: underline; }
 
 a { color: var(--akzent); text-underline-offset: 0.18em; }
 
@@ -265,36 +221,26 @@ a { color: var(--akzent); text-underline-offset: 0.18em; }
   border-radius: var(--radius-klein);
 }
 
-h1, h2, h3 {
-  font-family: var(--titel);
-  font-weight: 700;
-  line-height: 1.15;
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.1;
   margin: 0;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--groesse-gross);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
 h2 {
   font-size: var(--groesse-titel);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin-bottom: var(--abstand-4);
 }
 
-h3 { font-size: var(--groesse-mittel); margin-bottom: var(--abstand-2); }
-
-/* nur für Screenreader */
-.unsichtbar {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+h3 { font-size: var(--groesse-mittel); letter-spacing: -0.015em; line-height: 1.25; margin-bottom: var(--abstand-2); }
 
 p { margin: 0 0 var(--abstand-4); }
 
@@ -304,64 +250,64 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   padding-top: clamp(var(--abstand-6), 10vh, var(--abstand-9));
   padding-bottom: clamp(var(--abstand-5), 4vw, var(--abstand-6));
 }
-/* schmal: Platz für das Band des Graphen über der Überschrift */
+/* Schmal steht die Überschrift unter dem Band des Graphen. Der Schleier ist
+   erst 1 rem unter dem Band wieder dicht; die Überschrift beginnt darunter
+   (Band 11.5 rem, Kopf 3.25 rem, Abstand 10 rem: Oberkante bei 13.25 rem),
+   damit kein Knoten sie berührt. */
 @media (max-width: 60rem) {
-  .buehne { padding-top: calc(var(--graph-band-unten) - var(--abstand-7)); }
+  .buehne { padding-top: calc(var(--graph-band-unten) - var(--abstand-5)); }
 }
 
-/* Kopfbereich breit: links Aussage und Knopf, rechts die Beispiel-Antwort,
-   die über den freien Graphen ragt */
-@media (min-width: 68.75rem) {
-  .oben {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 25rem;
-    gap: var(--abstand-7);
-    align-items: start;
-    padding-block: clamp(var(--abstand-5), 7vh, var(--abstand-8)) clamp(var(--abstand-5), 4vw, var(--abstand-6));
-  }
-  .oben > section { padding-block: 0; }
-  .oben .beispiel { margin-top: var(--abstand-6); }
-  /* die Fußnote steht über dem freien Graphen und bekommt eigenen Grund */
-  .oben .beispiel .fussnote {
-    padding: var(--abstand-2) var(--abstand-3);
-    border-radius: var(--radius-klein);
-    background: rgba(var(--grund-rgb), 0.88);
-  }
+/* Erster Blick der Startseite: eine Aussage, ein Satz, ein Knopf. Er füllt
+   das Fenster, der Inhalt sitzt etwas über der Mitte. Alles Weitere kommt
+   erst beim Scrollen. */
+.oben {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--kopf-hoehe));
+  min-height: calc(100svh - var(--kopf-hoehe));
+  padding-bottom: var(--abstand-9);
 }
-
-.vorzeile {
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: var(--abstand-3);
+.oben > .buehne { padding-block: 0; }
+.oben h1 { max-width: 38rem; }
+.oben .einstieg { max-width: 30rem; }
+.oben .aktionen { margin-bottom: 0; }
+@media (max-width: 60rem) {
+  .oben { justify-content: flex-start; padding-bottom: var(--abstand-7); }
+  .oben > .buehne { padding-top: calc(var(--graph-band-unten) - var(--abstand-5)); }
 }
 
 .einstieg {
   font-size: var(--groesse-mittel);
+  line-height: 1.4;
   margin-top: var(--abstand-5);
-  max-width: 38rem;
+  max-width: 36rem;
 }
 
 .aktionen {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--abstand-4) var(--abstand-5);
+  gap: var(--abstand-2) var(--abstand-5);
   margin-block: var(--abstand-6) var(--abstand-4);
 }
 
+/* Der Knopf: eine Form für jede Hauptaktion, rund wie ein Knoten */
 .knopf {
-  display: inline-block;
-  padding: var(--abstand-4) var(--abstand-6);
-  border-radius: var(--radius-gross);
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: var(--abstand-2) var(--abstand-5);
+  border-radius: var(--radius-rund);
   background: var(--knopf);
   color: var(--knopf-text);
-  font-size: var(--groesse-mittel);
-  font-weight: 700;
+  font-size: var(--groesse-normal);
+  font-weight: 600;
   text-decoration: none;
-  transition: box-shadow 0.2s ease;
+  transition: background-color 0.2s ease;
 }
-/* Beim Überfahren bekommt der Knopf einen Hof wie ein Knoten im Graphen */
-.knopf:hover { box-shadow: 0 0 0 var(--abstand-2) var(--knopf-glut); }
+.knopf:hover { background: var(--knopf-ueber); }
 
 .hinweis, .fussnote {
   color: var(--leise);
@@ -369,7 +315,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 }
 
 /* Beispiel-Antwort: die einzige Karte der Seite */
-.beispiel { padding-top: var(--abstand-4); }
+.beispiel .gespraech { max-width: 30rem; margin-top: var(--abstand-5); }
 
 .gespraech {
   padding: var(--abstand-5);
@@ -380,6 +326,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 }
 
 .gespraech p { margin-bottom: var(--abstand-3); }
+.gespraech .du { font-size: var(--groesse-normal); }
 
 .wer {
   display: inline-block;
@@ -461,9 +408,26 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   border: 2px solid var(--linie);
   border-radius: 50%;
   color: var(--text);
-  font-weight: 700;
+  font-size: var(--groesse-klein);
+  font-weight: 600;
 }
-.schritte p { margin: 0; }
+.schritte p { margin: 0; color: var(--leise); }
+.schritte h3 { margin-bottom: var(--abstand-1); }
+/* Ab 44 rem stehen die drei Schritte nebeneinander: Knoten an einer Kante */
+@media (min-width: 44rem) {
+  .schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-6); margin-top: var(--abstand-6); }
+  .schritte li { padding-left: 0; padding-top: calc(var(--knoten) + var(--abstand-4)); }
+  .schritte li::before { top: 0; }
+  .schritte li::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--knoten) / 2 - 1px);
+    left: calc(var(--knoten) + var(--abstand-3));
+    right: calc(var(--abstand-3) - var(--abstand-6));
+    border-top: 2px solid var(--linie);
+  }
+  .schritte li:last-child::after { display: none; }
+}
 
 /* Was schon geht und was kommt: zwei Spalten ohne Kasten, eine Linie
    dazwischen; schmal untereinander, die Linie liegt dann dazwischen quer */
@@ -494,6 +458,8 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   padding-left: var(--abstand-5);
 }
 .liste li { margin-bottom: var(--abstand-2); }
+.zwei h3, .drei h3 { font-size: var(--groesse-normal); letter-spacing: 0; }
+.drei p { color: var(--leise); }
 .liste li::marker { color: var(--leise); }
 
 /* Einrichten: die Aufgabe der Seite, auf eigenem Grund bis an die
@@ -509,95 +475,110 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 }
 .einrichten-einstieg {
   font-size: var(--groesse-mittel);
-  max-width: 38rem;
-}
-
-/* Der Weg: drei Stufen an einer Kante, die Hauptstufe ist ein gefüllter
-   Knoten in der Textfarbe */
-.weg {
-  list-style: none;
-  counter-reset: stufe;
-  margin: var(--abstand-6) 0 0;
-  padding: 0;
-}
-.stufe {
-  counter-increment: stufe;
-  position: relative;
-  padding: 0 0 var(--abstand-7) calc(var(--knoten) + var(--abstand-4));
-}
-.stufe:last-child,
-[data-stand="bald"] .stufe.nur-bald { padding-bottom: 0; }
-.stufe::before {
-  content: counter(stufe);
-  position: absolute;
-  left: 0;
-  top: calc(-1 * var(--abstand-1));
-  z-index: 1;
-  width: var(--knoten);
-  height: var(--knoten);
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--linie);
-  border-radius: 50%;
-  background: var(--buehne);
-  color: var(--text);
-  font-weight: 700;
-}
-/* Kante vom Knoten bis zum nächsten */
-.stufe::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--knoten) / 2 - 1px);
-  top: calc(var(--knoten) - var(--abstand-1));
-  bottom: 0;
-  border-left: 2px solid var(--linie);
-}
-.stufe:last-child::after,
-[data-stand="bald"] .stufe.nur-bald::after { display: none; }
-.stufe h3 { margin-bottom: var(--abstand-2); }
-.stufe > :last-child { margin-bottom: 0; }
-
-.stufe-haupt::before {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--buehne);
-  box-shadow: 0 0 0 var(--abstand-2) var(--knopf-glut);
+  line-height: 1.4;
+  max-width: 36rem;
 }
 
 .wahl { margin-block: var(--abstand-5) var(--abstand-2); }
+.einrichten > .hinweis { max-width: 36rem; }
+
+/* Die Nachfragen von Browser und Windows, direkt unter dem Knopf: drei
+   kleine nachgezeichnete Dialoge, der Knopf zum Klicken hat den kräftigen
+   Rand. Es sind Bilder, keine Knöpfe: nichts davon ist gefüllt. */
+.nachfragen { margin-top: var(--abstand-6); }
+.nachfragen-titel { font-weight: 600; margin-bottom: var(--abstand-4); }
+.dialoge {
+  list-style: none;
+  display: grid;
+  gap: var(--abstand-5);
+  margin: 0 0 var(--abstand-4);
+  padding: 0;
+}
+.dialoge p { margin: var(--abstand-3) 0 0; font-size: var(--groesse-klein); color: var(--leise); }
+.dialoge strong { color: var(--text); }
+.dialog {
+  display: grid;
+  gap: var(--abstand-2);
+  padding: var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--grund);
+  font-size: var(--groesse-klein);
+  cursor: default;
+  user-select: none;
+}
+.dialog-titel { font-weight: 600; }
+.dialog-text { color: var(--leise); }
+.dialog-datei { justify-self: start; padding: var(--abstand-1) var(--abstand-2); border: 2px solid var(--text); border-radius: var(--radius-klein); font-family: var(--mono); font-weight: 600; overflow-wrap: anywhere; }
+/* erscheint nach dem Klick auf den Knopf */
+.geladen { font-weight: 600; }
+.geladen[hidden] { display: none; }
+.dialog-zeile { height: 0.5rem; width: 70%; border-radius: var(--radius-klein); background: var(--linie); }
+.dialog-knoepfe { display: flex; gap: var(--abstand-2); justify-content: flex-end; margin-top: var(--abstand-1); }
+.dialog-knopf {
+  padding: var(--abstand-1) var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-klein);
+  color: var(--leise);
+}
+.dialog-knopf.klick { border: 2px solid var(--text); color: var(--text); font-weight: 600; }
+@media (min-width: 44rem) {
+  .dialoge { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.danach { margin-top: var(--abstand-7); }
+.danach .fussnote { margin-top: var(--abstand-5); }
+h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--abstand-1); }
 
 .reiter { display: none; }
 
+/* Wahl des Geräts: ein leiser Umschalter mit Unterstrich, damit er nicht
+   wie der Knopf aussieht. Gefüllt ist in diesem Abschnitt nur der Knopf. */
 .mit-js .reiter {
   display: inline-flex;
-  gap: var(--abstand-1);
-  padding: var(--abstand-1);
-  margin-bottom: var(--abstand-4);
-  border: 1px solid var(--linie);
-  border-radius: var(--radius-gross);
-  background: var(--grund);
+  gap: var(--abstand-5);
+  margin-bottom: var(--abstand-5);
+  border-bottom: 1px solid var(--linie);
 }
 .reiter button {
   font: inherit;
   font-weight: 600;
   min-height: 2.75rem;
-  padding: var(--abstand-2) var(--abstand-4);
+  margin-bottom: -1px;
+  padding: var(--abstand-2) var(--abstand-1);
   border: 0;
-  border-radius: var(--radius-klein);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: var(--leise);
   cursor: pointer;
 }
 .reiter button[aria-selected="true"] {
-  background: var(--knopf);
-  color: var(--knopf-text);
+  color: var(--text);
+  border-bottom-color: var(--text);
 }
 
 .mit-js .nur-ohne-reiter { display: none; }
 .feld[hidden] { display: none; }
 .feld .fussnote { margin-bottom: var(--abstand-1); }
-/* Reiter Windows: unter dem Knopf mit seiner Fußnote beginnt der zweite Weg */
-.feld .zweiter-weg { margin-top: var(--abstand-5); }
+/* Aufklappen: der zweite Weg und der Blick ins Terminal stehen eine Ebene tiefer */
+.mehr { margin-top: var(--abstand-4); border-top: 1px solid var(--linie); }
+.mehr:last-of-type { border-bottom: 1px solid var(--linie); }
+.mehr summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-4);
+  min-height: 3rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.mehr summary::-webkit-details-marker { display: none; }
+.mehr summary::after { content: "+"; color: var(--leise); font-size: var(--groesse-mittel); font-weight: 400; }
+.mehr[open] summary::after { content: "−"; }
+.mehr + .mehr { margin-top: 0; }
+.mehr > :last-child { margin-bottom: var(--abstand-4); }
 .feld + .feld { margin-top: var(--abstand-5); }
 .mit-js .feld + .feld { margin-top: 0; }
 
@@ -644,25 +625,26 @@ code { font-family: var(--mono); }
 
 .kopieren {
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   min-height: 2.75rem;
+  margin: var(--abstand-1);
   padding: var(--abstand-2) var(--abstand-4);
   border: 0;
-  border-radius: var(--radius-klein);
+  border-radius: var(--radius-rund);
   background: var(--terminal-knopf);
   color: var(--terminal-knopf-text);
   cursor: pointer;
 }
 .kopieren:focus-visible { outline-color: var(--terminal-knopf); }
 
-/* Breit nimmt die Hauptstufe die ganze Breite von Kopf und Inhalt
-   (66 rem): die Zeile passt dann in eine Zeile, der Ausschnitt aus dem
-   Terminal steht neben seiner Bildunterschrift. Der Text bleibt in der
-   Spalte. */
+/* Breit nimmt die Wahl des Geräts die ganze Breite von Kopf und Inhalt
+   (66 rem): die drei Dialoge und die Zeile fürs Terminal haben Platz, der
+   Ausschnitt aus dem Terminal steht neben seiner Bildunterschrift. Der Text
+   bleibt in der Spalte. */
 @media (min-width: 68.75rem) {
   main > .einrichten { max-width: none; }
-  .stufe > *, .feld > p { max-width: calc(var(--spalte) - var(--knoten) - var(--abstand-4)); }
-  .stufe > .wahl, .stufe > .ablauf { max-width: none; }
+  .einrichten > *, .feld > *, #laden-windows > * { max-width: var(--spalte); }
+  .einrichten > .wahl, .wahl > .feld, .feld > #laden-windows, .feld > .mehr, .feld > .terminal { max-width: none; }
 }
 
 /* Ausschnitt dessen, was das Skript danach im Terminal zeigt */

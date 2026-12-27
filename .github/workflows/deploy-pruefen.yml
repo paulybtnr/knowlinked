@@ -93,13 +93,16 @@ jobs:
           done
           # Die Fehlerseite lädt alles mit Pfaden ab der Wurzel. Diese Dateien
           # und die Startseite kommen weiter mit 200.
-          for pfad in / /stil.css /favicon.svg /graph.js; do
+          for pfad in / /stil.css /favicon.svg /graph.js /wortmarke-dunkel.svg /wortmarke-hell.svg; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "http://$ip$pfad")"
             if [ "$code" != "200" ]; then echo "$pfad: erwartet war 200, bekommen: $code"; exit 1; fi
           done
-          # Die Schrift kommt mit dem Typ, den der Browser für @font-face erwartet
-          typ="$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://$ip/schrift/familjen-grotesk-700.woff2")"
-          if [ "$typ" != "200 font/woff2" ]; then echo "Schrift: erwartet war 200 font/woff2, bekommen: $typ"; exit 1; fi
+          # Die Wortmarke im Kopf kommt mit dem Typ, den der Browser für ein Bild erwartet
+          typ="$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://$ip/wortmarke-dunkel.svg")"
+          if [ "$typ" != "200 image/svg+xml" ]; then echo "Wortmarke: erwartet war 200 image/svg+xml, bekommen: $typ"; exit 1; fi
+          # Die Schrift der Überschriften ist entfallen (CHG-013), die Seite lädt keine Schriftdatei mehr
+          code="$(curl -s -o /dev/null -w '%{http_code}' "http://$ip/schrift/familjen-grotesk-700.woff2")"
+          if [ "$code" != "404" ]; then echo "Schrift: erwartet war 404, bekommen: $code"; exit 1; fi
       - name: Öffentlicher Modus hat keine Kennwort-Middleware
         run: |
           kette="$(docker inspect knowlinked --format '{{index .Config.Labels "traefik.http.routers.knowlinked.middlewares"}}')"
