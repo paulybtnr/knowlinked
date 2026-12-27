@@ -21,7 +21,7 @@
 param(
     [string]$Ziel = $env:KNOWLINKED_ZIEL,
     # Nur fuer die Pruefung im Repo:
-    # -Probe lauf|abbruch: ohne Bedienung durchlaufen (oder gleich anhalten),
+    # -Probe lauf|abbruch|abbruch-spaet: ohne Bedienung durchlaufen (oder gleich anhalten),
     #   das Ergebnis in die Datei -Ergebnis schreiben und das Fenster schliessen.
     # -Bilder <Ordner>: jeden Zustand in hell und dunkel als PNG speichern.
     # Dazu fuer die Pruefung: KNOWLINKED_FENSTER_THEMA (hell oder dunkel statt der
@@ -591,6 +591,8 @@ function Start-KnowLinkedFenster {
 
     function Get-Vorschlag([string]$Ordner) {
         $basis = $Ordner.TrimEnd('\') + '-knowLinked'
+        # "D:\" hat keinen Namen, an den sich etwas haengen laesst.
+        if ($Ordner.TrimEnd('\') -match '^[A-Za-z]:$') { $basis = Join-Path ($Ordner.TrimEnd('\') + '\') 'Studium-knowLinked' }
         $kandidat = $basis
         $nr = 1
         while (Test-Belegt $kandidat) {
@@ -718,6 +720,9 @@ function Start-KnowLinkedFenster {
     }
 
     function Show-Halt {
+        # Haelt der Lauf an, waehrend die Vorlage kopiert wird, ist der Ordner
+        # trotzdem fertig: windows.ps1 prueft erst nach dem Kopieren wieder.
+        if (($st.Knoten[1].Art -ne 'fertig') -and (Test-Eingerichtet $st.Ziel)) { Set-Knoten 1 'fertig' $txt.Angelegt }
         $da = @()
         $fehlt = @()
         foreach ($nr in 1..4) {
@@ -738,6 +743,8 @@ function Start-KnowLinkedFenster {
         try { $einzelheit = $Fehler.Exception.Message + ' ' + $Fehler.ScriptStackTrace } catch { }
         try {
             if ($st.Uhr) { $st.Uhr.Stop() }
+            # Das Kind soll vor dem naechsten Schritt anhalten, nicht allein weiterlaufen.
+            if ($st.HaltDatei -and $st.Kind -and (-not $st.Kind.HasExited)) { [IO.File]::WriteAllText($st.HaltDatei, 'halt') }
             if ($st.Protokoll) { [IO.File]::AppendAllText($st.Protokoll + '.fenster.txt', $einzelheit + [Environment]::NewLine) }
         }
         catch { }
@@ -843,6 +850,11 @@ function Start-KnowLinkedFenster {
         elseif ((Test-VaultBekannt $datei) -and (Test-ObsidianLink)) {
             try { Start-Process ('obsidian://open?path=' + [Uri]::EscapeDataString($st.Ziel)); return 'geoeffnet' } catch { }
         }
+        elseif ((Test-VaultBekannt $datei) -and $programm) {
+            # Die Datei stammt aus einem frueheren Lauf, Obsidian lief noch nie
+            # (der Link ist erst danach eingetragen): Der Start zeigt den Ordner.
+            try { Start-Process -FilePath $programm; return 'geoeffnet' } catch { }
+        }
         $link = Test-ObsidianLink
         if ((-not $programm) -and (-not $link)) { return 'fehlt' }
         try {
@@ -921,6 +933,11 @@ function Start-KnowLinkedFenster {
         $st.Protokoll = Join-Path $st.LaufOrdner ("protokoll-{0}.txt" -f $st.LaufNr)
         $st.FehlerDatei = Join-Path $st.LaufOrdner ("fehler-{0}.txt" -f $st.LaufNr)
         $st.HaltDatei = Join-Path $st.LaufOrdner 'halt.txt'
+        # Laeuft nach einem Fehler im Fenster noch ein Kind, endet es zuerst.
+        if ($st.Kind -and (-not $st.Kind.HasExited)) {
+            [IO.File]::WriteAllText($st.HaltDatei, 'halt')
+            if (-not $st.Kind.WaitForExit(5000)) { Stop-Kind }
+        }
         if (Test-Path -LiteralPath $st.HaltDatei) { Remove-Item -LiteralPath $st.HaltDatei -Force }
         if (-not (Get-Skript)) {
             $st.Protokoll = ''
@@ -994,6 +1011,8 @@ function Start-KnowLinkedFenster {
             $st.SkriptSchritt = $nr
             if ($nr -le 2) {
                 if ($st.Knoten[1].Art -ne 'fertig') { Show-Lauf 1 }
+                # Fuer die Pruefung im Repo: anhalten, waehrend die Vorlage kopiert wird.
+                if (($nr -eq 2) -and ($Probe -eq 'abbruch-spaet')) { Request-Abbruch }
             }
             elseif ($nr -eq 3) {
                 if ($st.Knoten[1].Art -ne 'fertig') { Set-Knoten 1 'fertig' $txt.Angelegt }
@@ -1007,6 +1026,9 @@ function Start-KnowLinkedFenster {
             }
         }
         elseif ($Zeile -match '^== Fertig') { $st.FertigGesehen = $true }
+        elseif ($Zeile -match '^\s+\+ Studien-Vault angelegt') {
+            if ($st.Knoten[1].Art -ne 'fertig') { Set-Knoten 1 'fertig' $txt.Angelegt }
+        }
         elseif ($Zeile -match '^\s+\+ (Obsidian|Claude) ist schon installiert') { Set-App $Matches[1] 'da' }
         elseif ($Zeile -match '^\s+\+ (Obsidian|Claude) ist installiert') { Set-App $Matches[1] 'neu' }
         elseif ($Zeile -match 'Download-Seite von (Obsidian|Claude):') { Set-App $Matches[1] 'offen' }
@@ -1314,7 +1336,19 @@ function Start-KnowLinkedFenster {
         $ui.LinkWas.Add_Click({ try { Start-Process $seiteAnleitung } catch { } })
         $ui.LinkProtokoll.Add_Click({
                 try {
-                    if ($st.Protokoll -and (Test-Path -LiteralPath $st.Protokoll)) { Start-Process -FilePath 'notepad.exe' -ArgumentList (Format-Wert $st.Protokoll) }
+                    if ($st.Protokoll -and (Test-Path -LiteralPath $st.Protokoll)) {
+                        $zeigen = $st.Protokoll
+                        try {
+                            # Die Ausgabe kommt in der Codepage der Konsole an. Der Editor
+                            # liest sie anders, darum eine Fassung in UTF-8 daneben.
+                            $seite = [Text.Encoding]::GetEncoding([Globalization.CultureInfo]::CurrentCulture.TextInfo.OEMCodePage)
+                            $lesbar = $st.Protokoll + '.lesbar.txt'
+                            [IO.File]::WriteAllText($lesbar, $seite.GetString([IO.File]::ReadAllBytes($st.Protokoll)), (New-Object Text.UTF8Encoding $true))
+                            $zeigen = $lesbar
+                        }
+                        catch { }
+                        Start-Process -FilePath 'notepad.exe' -ArgumentList (Format-Wert $zeigen)
+                    }
                 }
                 catch { }
             })
@@ -1368,6 +1402,11 @@ function Start-KnowLinkedFenster {
     finally {
         if ($st.Uhr) { try { $st.Uhr.Stop() } catch { } }
         Close-Strom
+        # Nach einem guten Ende braucht niemand das Protokoll. Sonst bleibt es
+        # fuer die Fehlersuche liegen.
+        if ($st.LaufOrdner -and ($st.Zustand -eq 'abschluss')) {
+            try { Remove-Item -LiteralPath $st.LaufOrdner -Recurse -Force -ErrorAction SilentlyContinue } catch { }
+        }
     }
 }
 

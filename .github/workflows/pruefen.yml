@@ -150,6 +150,13 @@ jobs:
           if LC_ALL=C grep -n '[^[:print:][:space:]]' install/windows.ps1 install/windows-fenster.ps1 install/knowLinked-einrichten.cmd .github/scripts/fenster-pruefen.ps1; then
             echo "Nur ASCII erlaubt, Umlaute über die Variablen im Skript."; exit 1
           fi
+      - name: Die Windows-Skripte beenden PowerShell nicht (exit nur am Ende beim Start aus einer Datei)
+        run: |
+          for f in install/windows.ps1 install/windows-fenster.ps1; do
+            treffer="$(grep -nw 'exit' "$f" | grep -vE '^[0-9]+:[[:space:]]*#' | grep -v 'PSCommandPath' || true)"
+            if [ -n "$treffer" ]; then echo "$f: exit im Ablauf, so schließt sich PowerShell bei irm | iex."; echo "$treffer"; exit 1; fi
+            test "$(grep -cw 'exit 1' "$f")" -eq 1 || { echo "$f: genau ein exit 1 am Ende erwartet."; exit 1; }
+          done
       - name: Die Doppelklick-Datei hat Windows-Zeilenenden und keine Sprungmarken
         run: |
           f=install/knowLinked-einrichten.cmd

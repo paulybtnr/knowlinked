@@ -28,7 +28,7 @@ param(
     # -HaltDatei: Liegt diese Datei da, endet der Ablauf vor dem naechsten Schritt.
     [switch]$NurApps,
     [switch]$OhneOeffnen,
-    [string]$HaltDatei = $env:KNOWLINKED_HALT_DATEI
+    [string]$HaltDatei
 )
 
 function Start-KnowLinkedEinrichtung {
@@ -96,9 +96,9 @@ function Start-KnowLinkedEinrichtung {
     }
 
     # Das Fenster (windows-fenster.ps1) liest die Ausgabe dieses Skripts mit. Es
-    # erkennt "== N.", "  + <App> ist schon installiert.", "  + <App> ist
-    # installiert.", "Download-Seite von <App>:", "(-OhneApps)" und
-    # "  ! Angehalten". Wer diese Zeilen aendert, passt das Fenster mit an; die
+    # erkennt "== N.", "  + Studien-Vault angelegt", "  + <App> ist schon
+    # installiert.", "  + <App> ist installiert.", "Download-Seite von <App>:",
+    # "(-OhneApps)" und "  ! Angehalten". Wer diese Zeilen aendert, passt das Fenster mit an; die
     # Pruefung im Repo laesst beide zusammen laufen.
     function Install-App([string]$Name, [string]$Id, [string]$Seite) {
         if (Test-Befehl 'winget') {
@@ -269,8 +269,8 @@ $knowLinkedErgebnis = Start-KnowLinkedEinrichtung `
     -Quelle $Quelle `
     -OhneApps ([bool]$OhneApps -or ($env:KNOWLINKED_OHNE_APPS -eq '1')) `
     -Ja ([bool]$Ja -or ($env:KNOWLINKED_JA -eq '1')) `
-    -NurApps ([bool]$NurApps -or ($env:KNOWLINKED_NUR_APPS -eq '1')) `
-    -OhneOeffnen ([bool]$OhneOeffnen -or ($env:KNOWLINKED_OHNE_OEFFNEN -eq '1')) `
+    -NurApps ([bool]$NurApps) `
+    -OhneOeffnen ([bool]$OhneOeffnen) `
     -HaltDatei $HaltDatei `
     -SkriptOrdner $PSScriptRoot
 

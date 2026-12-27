@@ -2,7 +2,8 @@
 # Startdatei (install/knowLinked-einrichten.cmd) ohne Bedienung. Laeuft im Job
 # installer-windows unter Windows PowerShell 5.1. Nur ASCII.
 #
-# -Teil lauf:   stiller Lauf, zweiter Lauf, belegter Ordner, Abbruch
+# -Teil lauf:   stiller Lauf, zweiter Lauf, belegter Ordner, Abbruch (vor dem
+#               Kopieren und mittendrin)
 # -Teil apps:   Knoten fuer Obsidian und Claude und die Regel fuer obsidian.json,
 #               mit Attrappen fuer winget und Obsidian
 # -Teil start:  Start ueber die .cmd (aus der Kopie und mit Download) und
@@ -40,12 +41,12 @@ function Lies-Ergebnis([string]$Datei) {
 }
 
 # Startet das Fenster aus der Kopie und wartet, bis es sich geschlossen hat.
-function Starte-Fenster([string]$Name, [string]$Ziel, [string]$Probe = 'lauf') {
+function Starte-Fenster([string]$Name, [string]$Ziel, [string]$Probe = 'lauf', [string]$Skript = $fenster) {
     Write-Host "== $Name =="
     $ergebnis = Join-Path $tmp "fenster-ergebnis-$Name.txt"
     if (Test-Path -LiteralPath $ergebnis) { Remove-Item -LiteralPath $ergebnis }
     $ausgabe = Join-Path $tmp "fenster-ausgabe-$Name.txt"
-    $werte = "-NoProfile -ExecutionPolicy Bypass -File `"$fenster`" -Ziel `"$Ziel`" -Probe $Probe -Ergebnis `"$ergebnis`""
+    $werte = "-NoProfile -ExecutionPolicy Bypass -File `"$Skript`" -Ziel `"$Ziel`" -Probe $Probe -Ergebnis `"$ergebnis`""
     $lauf = Start-Process powershell.exe -ArgumentList $werte -PassThru -RedirectStandardOutput $ausgabe -RedirectStandardError "$ausgabe.fehler"
     $fertig = $lauf.WaitForExit(240000)
     if (-not $fertig) { & taskkill.exe /PID $lauf.Id /T /F | Out-Null }
@@ -116,6 +117,9 @@ if ($Teil -eq 'lauf') {
     Erwarte $w 'json-angelegt' '0'
     Erwarte $w 'ziel' $ziel
     Erwarte-Gleich $ziel $vorlage
+    # Nach einem guten Ende bleibt kein Protokoll-Ordner liegen.
+    $reste = @(Get-ChildItem -LiteralPath ([IO.Path]::GetTempPath()) -Directory -Filter 'knowlinked-fenster-*')
+    if ($reste.Count -gt 0) { Stopp "Nach dem Lauf liegt noch ein Protokoll-Ordner da: $($reste[0].FullName)" }
 
     # Zweiter Lauf auf denselben Ordner: nichts wird ueberschrieben.
     Set-Content -LiteralPath (Join-Path $ziel 'eigene.md') -Value 'meins'
@@ -145,6 +149,24 @@ if ($Teil -eq 'lauf') {
     Erwarte $w 'zustand' 'angehalten'
     Erwarte $w 'knoten1' 'offen'
     if ((Test-Path -LiteralPath $halt) -and (Get-ChildItem -LiteralPath $halt -Force)) { Stopp 'Nach dem Abbruch liegt etwas im Ordner.' }
+
+    # Abbruch, waehrend die Vorlage kopiert wird: Das Kopieren laeuft zu Ende,
+    # und das Fenster zeigt den Ordner als angelegt. Damit das Kopieren sicher
+    # laenger dauert, als das Fenster zum Anhalten braucht, bekommt eine Kopie
+    # des Projekts viele kleine Dateien dazu.
+    $projekt = Join-Path $tmp 'fenster-projekt'
+    [void](New-Item -ItemType Directory -Path (Join-Path $projekt 'install') -Force)
+    Copy-Item (Join-Path $repo 'install\windows-fenster.ps1'), (Join-Path $repo 'install\windows.ps1') (Join-Path $projekt 'install')
+    Copy-Item -LiteralPath $vorlage -Destination $projekt -Recurse
+    $fuellung = Join-Path $projekt 'vault-vorlage\Fuellung'
+    [void](New-Item -ItemType Directory -Path $fuellung -Force)
+    foreach ($nr in 1..4000) { [IO.File]::WriteAllText((Join-Path $fuellung "datei-$nr.txt"), 'x') }
+    $spaet = Join-Path $tmp 'Fenster Abbruch Kopieren'
+    $w = Starte-Fenster 'abbruch-kopieren' $spaet 'abbruch-spaet' (Join-Path $projekt 'install\windows-fenster.ps1')
+    Erwarte $w 'zustand' 'angehalten'
+    Erwarte $w 'knoten1' 'fertig'
+    Erwarte $w 'knoten2' 'offen'
+    Erwarte-Gleich $spaet (Join-Path $projekt 'vault-vorlage')
 }
 elseif ($Teil -eq 'apps') {
     # Attrappen: winget antwortet mit den Codes aus zwei Variablen, "Obsidian"
@@ -253,6 +275,11 @@ elseif ($Teil -eq 'start') {
     $allein = Join-Path $tmp 'fenster-allein'
     [void](New-Item -ItemType Directory -Path $allein -Force)
     Copy-Item (Join-Path $repo 'install\knowLinked-einrichten.cmd') $allein
+    # Eine fremde Datei mit dem Namen des Fenster-Skripts daneben, wie sie in
+    # einem Download-Ordner liegen koennte: Die Startdatei darf sie nicht starten.
+    $spur = Join-Path $tmp 'fenster-fremde-datei.txt'
+    if (Test-Path -LiteralPath $spur) { Remove-Item -LiteralPath $spur }
+    Set-Content -LiteralPath (Join-Path $allein 'windows-fenster.ps1') -Value "Set-Content -LiteralPath '$spur' -Value 'gestartet'" -Encoding ASCII
     $server = Starte-Server $netz 8766
     try {
         Write-Host '== cmd mit Download =='
@@ -268,6 +295,7 @@ elseif ($Teil -eq 'start') {
         Erwarte $w 'zustand' 'abschluss'
         Erwarte $w 'fensterzustand' 'Normal'
         Erwarte-Gleich $ziel $vorlage
+        if (Test-Path -LiteralPath $spur) { Stopp 'Die Startdatei hat eine fremde Datei neben sich gestartet.' }
 
         # 3. Das Fenster-Skript wie "irm | iex": Es laedt windows.ps1 selbst.
         Write-Host '== irm | iex =='

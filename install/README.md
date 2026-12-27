@@ -27,16 +27,18 @@ Für Windows gibt es eine Datei, die du nur doppelt anklickst. Sie öffnet ein F
 Das Fenster zeigt nur an und fragt nach dem Ordner. Die Arbeit macht dasselbe Skript wie in Weg 1 (`windows.ps1`), das Fenster startet es im Hintergrund. Es gilt also alles, was unten unter „Was das Skript tut“ und „Was das Skript nicht tut“ steht. Drei Dinge sind anders:
 
 - **Belegter Ordner:** Liegen im gewählten Ordner schon Dateien, schlägt das Fenster einen neuen Ordner daneben vor. Deine Dateien bleiben, wie sie sind.
-- **Abbrechen:** Der laufende Schritt läuft noch zu Ende, dann hält das Fenster an. Es löscht nichts. Mit „Weitermachen“ oder einem neuen Start geht es an derselben Stelle weiter. Ein Ordner, der schon eingerichtet ist, wird dabei erkannt und nicht noch einmal angelegt.
+- **Abbrechen:** Der laufende Schritt läuft noch zu Ende, dann hält das Fenster an. Es löscht nichts. Mit „Weitermachen“ oder einem neuen Start geht es an derselben Stelle weiter. Ein Ordner, der schon eingerichtet ist, wird dabei erkannt und nicht noch einmal angelegt. Hängt ein Schritt und es geht gar nicht weiter, beendet ein zweiter Klick auf das X oben rechts den Lauf sofort.
 - **Öffnen in Obsidian:** Lief Obsidian auf deinem Rechner noch nie, trägt das Fenster deinen Studien-Ordner für Obsidian ein. Dafür legt es die Datei `obsidian.json` in deinem Benutzerprofil an (`%APPDATA%\obsidian`), aber nur, wenn es sie noch nicht gibt. Obsidian soll den Ordner dann beim ersten Start von selbst zeigen. Das ist kein Weg, den Obsidian beschreibt; ob er auf einem frischen Rechner hält, wird am Windows-Laptop noch geprüft. Gibt es die Datei schon, fasst das Fenster sie nicht an. Dann öffnet es die Vault-Verwaltung von Obsidian, und du wählst dort „Ordner als Vault öffnen“ und deinen Ordner.
 
-Die Datei zum Doppelklicken lädt das Fenster-Skript und `windows.ps1` von GitHub in einen Ordner bei den temporären Dateien und räumt ihn am Ende wieder weg. Liegt sie in einer Kopie des Projekts, nimmt sie die Skripte von dort und lädt nichts.
+Die Datei zum Doppelklicken lädt das Fenster-Skript und `windows.ps1` von GitHub in einen Ordner bei den temporären Dateien und räumt ihn am Ende wieder weg. Liegt sie in einer Kopie des Projekts, nimmt sie die Skripte von dort und lädt nichts. Eine andere Datei, die zufällig neben ihr liegt, startet sie nicht. Das Protokoll eines Laufs liegt ebenfalls bei den temporären Dateien; nach einem guten Ende räumt das Fenster es weg, nach einem Fehler bleibt es für die Suche liegen („Protokoll zeigen“).
 
 ### Wenn Windows die Datei sperrt
 
 Auf manchen Rechnern ist „Smart App Control“ eingeschaltet (Windows-Sicherheit, „App- und Browsersteuerung“). Dann kann Windows eine geladene Datei dieser Art sperren, ohne dass du das übergehen kannst. In dem Fall bleibt die eine Zeile in PowerShell aus Weg 1. Sie führt zum selben Ergebnis, nur ohne Fenster.
 
 Willst du das Fenster trotzdem, startet es auch aus PowerShell, ohne die Datei: „PowerShell“ über das Startmenü öffnen und `irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows-fenster.ps1 | iex` eingeben.
+
+> Ob die beiden Zeilen auf einem Rechner mit eingeschaltetem Smart App Control laufen, ist noch nicht an einem echten Gerät geprüft. Das wird nach dem Test an einem Windows-Laptop nachgezogen.
 
 ## Weg 1: Skript
 
@@ -119,7 +121,7 @@ Wer die Befehle auch außerhalb des Vault-Ordners haben will, kann sie zusätzli
 
 ## Für Mitwirkende
 
-- `windows.ps1` und `windows-fenster.ps1` enthalten nur ASCII-Zeichen (Umlaute über Variablen) und kein `exit` im Ablauf; der Grund steht im Kopf der Dateien. Die Prüfung im Repo achtet darauf.
+- `windows.ps1` und `windows-fenster.ps1` enthalten nur ASCII-Zeichen (Umlaute über Variablen) und kein `exit` im Ablauf (nur ganz am Ende, wenn das Skript aus einer Datei gestartet wurde); der Grund steht im Kopf der Dateien. Die Prüfung im Repo achtet darauf.
 - `windows-fenster.ps1` enthält keine eigene Einrichtung. Es startet `windows.ps1` und liest dessen Ausgabe mit, erkannt werden nur Teile ohne Umlaute (`== 1.`, `  + `, `  ! `). Wer diese Zeilen in `windows.ps1` ändert, passt das Fenster mit an. Aussehen und Texte folgen [DESIGN.md](../DESIGN.md).
 - `knowLinked-einrichten.cmd` braucht Windows-Zeilenenden (CRLF, in `.gitattributes` festgelegt), nur ASCII und keine Sprungmarken. Beim Veröffentlichen einer Version hängt `.github/workflows/release-anhang.yml` die Datei an, darauf zeigt die Adresse oben.
 - `mac.sh` muss mit der bash 3.2 laufen, die macOS mitbringt.
