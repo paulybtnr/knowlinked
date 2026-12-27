@@ -170,19 +170,69 @@ jobs:
           python3 - <<'PRUEFUNG'
           import re, sys
           skript = open('install/windows-fenster.ps1', encoding='ascii').read()
-          for datei in ('website/marke-dunkel.svg', 'website/marke-hell.svg'):
+
+          # Die Wortmarke in der Schiene: wortgleich mit website/wortmarke-*.svg
+          for datei in ('website/wortmarke-dunkel.svg', 'website/wortmarke-hell.svg'):
               svg = open(datei, encoding='utf-8').read()
               pfade = re.findall(r'<path d="([^"]+)"', svg)
-              if len(pfade) != 3:
-                  sys.exit(f'{datei}: erwartet waren drei Pfade.')
+              if len(pfade) != 2:
+                  sys.exit(f'{datei}: erwartet waren zwei Pfade (Schrift und Kante).')
               for pfad in pfade:
                   if f"'{pfad}'" not in skript:
                       sys.exit(f'{datei}: Ein Pfad steht nicht wortgleich in install/windows-fenster.ps1.')
-              for cx, cy, r in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', svg):
+              kreise = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', svg)
+              if len(kreise) != 2:
+                  sys.exit(f'{datei}: erwartet waren zwei Kreise (die beiden Knoten).')
+              for cx, cy, r in kreise:
                   links, oben, breit = float(cx) - float(r), float(cy) - float(r), 2 * float(r)
                   kreis = f'Canvas.Left="{links:g}" Canvas.Top="{oben:g}" Width="{breit:g}" Height="{breit:g}"'
                   if kreis not in skript:
                       sys.exit(f'{datei}: Der Kreis um {cx} {cy} fehlt im Fenster ({kreis}).')
+              breit, hoch = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
+              if f'<Canvas Width="{breit}" Height="{hoch}">' not in skript:
+                  sys.exit(f'{datei}: Die Zeichenfläche im Fenster ist nicht {breit} mal {hoch}.')
+              x, y = re.search(r'transform="translate\(([-\d.]+) ([-\d.]+)\)"', svg).groups()
+              if f'<TranslateTransform X="{x}" Y="{y}"/>' not in skript:
+                  sys.exit(f'{datei}: Der Versatz der Schrift ({x} {y}) fehlt im Fenster.')
+          xaml = skript[skript.index('<Viewbox x:Name="Marke"'):]
+          xaml = xaml[:xaml.index('</Viewbox>')]
+          if len(re.findall(r'<Path ', xaml)) != 2 or len(re.findall(r'<Ellipse ', xaml)) != 2:
+              sys.exit('install/windows-fenster.ps1: In der Wortmarke stehen genau zwei Pfade und zwei Kreise, kein weiteres Zeichen.')
+
+          # Das Icon der Titelleiste: wie website/favicon.svg
+          datei = 'website/favicon.svg'
+          svg = open(datei, encoding='utf-8').read()
+          icon = skript[skript.index('function New-Icon {'):]
+          icon = icon[:icon.index('\n    }\n')]
+          pinsel = {farbe: name for name, farbe in re.findall(r"\$(\w+) = New-Object Windows\.Media\.SolidColorBrush \(\[Windows\.Media\.ColorConverter\]::ConvertFromString\('(#[0-9a-f]{6})'\)\)", icon)}
+          def name(farbe):
+              if farbe not in pinsel:
+                  sys.exit(f'{datei}: Die Farbe {farbe} fehlt in New-Icon.')
+              return pinsel[farbe]
+          seite, rx, grund = re.search(r'<rect width="(\d+)" height="\1" rx="([\d.]+)" fill="(#[0-9a-f]{6})"', svg).groups()
+          if re.search(r'viewBox="0 0 (\d+) \1"', svg).group(1) != seite:
+              sys.exit(f'{datei}: Die Kachel füllt die Zeichenfläche nicht.')
+          if 64 % int(seite):
+              sys.exit(f'{datei}: Das Raster {seite} teilt die 64 Pixel des Icons nicht.')
+          teile = [f'ScaleTransform {64 // int(seite)}, {64 // int(seite)}))',
+                   f'DrawRoundedRectangle(${name(grund)}, $null, (New-Object Windows.Rect 0, 0, {seite}, {seite}), {rx}, {rx})']
+          pfad, strich, breite = re.search(r'<path d="([^"]+)" stroke="(#[0-9a-f]{6})" stroke-width="([\d.]+)" stroke-linecap="round"', svg).groups()
+          teile += [f'Windows.Media.Pen ${name(strich)}, {breite}\n', f"[Windows.Media.Geometry]::Parse('{pfad}'))"]
+          kreise = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="(#[0-9a-f]{6})"', svg)
+          if len(kreise) != 2:
+              sys.exit(f'{datei}: erwartet waren zwei Kreise (die beiden Knoten).')
+          teile += [f'DrawEllipse(${name(farbe)}, $null, (New-Object Windows.Point {cx}, {cy}), {r}, {r})' for cx, cy, r, farbe in kreise]
+          for teil in teile:
+              if teil not in icon:
+                  sys.exit(f'{datei}: Im Icon der Titelleiste (New-Icon) fehlt: {teil.strip()}')
+          if icon.count('$stift.Draw') != len(teile) - 2:
+              sys.exit('install/windows-fenster.ps1: New-Icon zeichnet mehr oder weniger als die Kachel, die Kante und die zwei Knoten.')
+
+          # Das Zeichen ohne runde Ecken (zeichen.svg) zeigt dasselbe wie favicon.svg
+          gross = open('website/zeichen.svg', encoding='utf-8').read()
+          for stueck in re.findall(r'<(?:path|circle) [^>]+>', svg):
+              if stueck not in gross:
+                  sys.exit(f'website/zeichen.svg: weicht von favicon.svg ab, es fehlt {stueck}')
           PRUEFUNG
       - name: Standardweg kommt ohne Plugin aus
         run: |
