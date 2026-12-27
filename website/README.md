@@ -11,6 +11,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `seite.js` | Umschalter zwischen Windows und Mac, Hinweis nach dem Laden der Datei, Kopier-Knopf |
+| `vorfuehrung.js` | die Vorführung „Probier es aus“: vier Befehle, Chat, Ordner und Netz, siehe „Vorführung“ |
 | `favicon.svg` | Zeichen für den Browser-Tab: zwei Knoten an einer Kante auf dunkler Kachel mit runden Ecken |
 | `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
 | `zeichen.svg` | dasselbe Zeichen ohne runde Ecken, Vorlage für `apple-touch-icon.png` |
@@ -40,7 +41,7 @@ Der Hintergrund ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen A
 - **Ohne Maus** (Handy, Tablet) und bei „Bewegung reduzieren“: Bis zu fünf Begriffe stehen von selbst, fest und ohne Bewegung.
 - **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Ab 68.75 rem steht die Textspalte links in einem 66 rem breiten Rahmen, rechts hat der Graph den meisten Platz; wie weit die Mitte der Spalte links der Fenstermitte liegt, steht als `--graph-versatz`. Spalte und Rahmen stehen als `--spalte` und `--rahmen`. `graph.js` rechnet kein `calc()`, deshalb stehen `--graph-frei` und `--graph-versatz` als Zahlen da; wer Spalte oder Rahmen ändert, rechnet beide neu. Die Prüfung im Repo rechnet nach.
 - **Band auf Handy und Tablet:** Unter 60 rem liegt der Schleier über allem, nur zwischen Wortmarke und Überschrift bleibt ein Band frei (`--graph-band-oben` bis `--graph-band-unten`). Dort stehen die festen Begriffe. Die Überschrift beginnt 1.75 rem unter dem Band, kein Knoten berührt sie. Der Schleier läuft hier mit der Seite und schiebt sich beim Scrollen über das Band.
-- **Was den Graphen verdeckt:** Elemente mit `data-graph-deckt` liegen am Seitenanfang über der freien Zone, dorthin setzt `graph.js` keine festen Begriffe. Heute trägt kein Element diese Marke: Der Kopf zeigt nur die Wortmarke, die Beispiel-Antwort steht weiter unten im eigenen Abschnitt.
+- **Was den Graphen verdeckt:** Elemente mit `data-graph-deckt` liegen am Seitenanfang über der freien Zone, dorthin setzt `graph.js` keine festen Begriffe. Heute trägt kein Element diese Marke: Der Kopf zeigt nur die Wortmarke, die Vorführung steht weiter unten im eigenen Abschnitt.
 
 ## Schrift
 
@@ -96,11 +97,22 @@ Sie gelten für alle Seiten in diesem Ordner.
 
 - Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler, und keine eigene Schriftdatei. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
-- Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es.
+- Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es. Setzt ein Skript einen Wert am Element, dann über `style.setProperty` (so macht es `vorfuehrung.js` mit der Wartezeit `--warten`); das lässt die Content-Security-Policy zu.
 - Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild ohne Mausreaktion.
 - Farben, Schriftgrößen, Abstände und Radien stehen als Variablen am Anfang von `stil.css`, beschrieben in [DESIGN.md](../DESIGN.md) im Wurzelordner. Andere Werte gibt es daneben nicht, die Prüfung meldet sie.
 - Der Akzent (Bernstein) steht nur für Quelle und Verknüpfung.
 - Kein reines Weiß. Wer Farben ändert, prüft den Kontrast (mindestens 4,5 zu 1 für Text).
+
+## Vorführung
+
+Der Abschnitt „Probier es aus“ spielt einen festen Ablauf aus vier Befehlen ab (`/einlesen` für ein Skript, `/einlesen` für Folien, `/frage`, `/lernen`). Mit jedem Klick auf „Ausführen“ zeigen drei Felder denselben neuen Stand: der Chat, der Studien-Ordner und das Wiki als Netz. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote sagt das. `vorfuehrung.js` lädt und speichert nichts.
+
+- **Ohne JavaScript** steht an derselben Stelle die Beispiel-Antwort, der Abschnitt heißt dann „So sieht eine Antwort aus“. Was nur mit Skript gilt, trägt die Klasse `vf-mit`, was nur ohne gilt, `vf-ohne`.
+- **Der Inhalt steht an zwei Stellen:** Befehle, Antworten, Knoten und Linien des Netzes im Block `DATEN` am Anfang von `vorfuehrung.js` (reines JSON), die Zeilen des Ordners in `index.html` (`#vf-baum`). `data-ab` nennt den Befehl, mit dem eine Seite entsteht, `data-nutzt` den, dessen Antwort sie nutzt.
+- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`, Ordner in `vault-vorlage/`. Eine Zusammenfassung heißt „Zusammenfassung“ plus Name der Quelle, Seitennamen haben keine Umlaute, `/frage` belegt jede Aussage mit Seite und Quelle, `/lernen` schreibt den Lernstand erst nach der Runde. Wer die Befehle ändert, zieht die Vorführung nach.
+- **Das Netz** hat zwei Lagen: `hoch` für breite Bildschirme, `quer` für schmale. Keine Linie kreuzt einen Namen. Wer einen Knoten verschiebt, lässt die Prüfung laufen; sie rechnet beide Lagen nach.
+- **Der Knopf bleibt an seiner Stelle:** Die Felder sind von Anfang an so hoch wie am Ende. `--vf-zeilen` in `stil.css` ist die Zahl der Zeilen im Ordner; kommt eine Zeile dazu, ändert sich diese Zahl mit.
+- **Schmal** zeigt ein Feld das Netz oder den Ordner, der Umschalter steht darüber. Die Grenze zu breit (68.75 rem) steht in `stil.css` und in `vorfuehrung.js`.
 
 ## Prüfung
 

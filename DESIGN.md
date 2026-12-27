@@ -25,7 +25,7 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 | Variable | Dunkel | Hell | Rolle |
 |---|---|---|---|
 | `--grund` | `#15161c` | `#ece5d8` | Grund der Seite |
-| `--flaeche` | `#1f2129` | `#f3ede2` | Fläche der Beispiel-Antwort, der einzigen Karte |
+| `--flaeche` | `#1f2129` | `#f3ede2` | Fläche der Karten: die Felder der Vorführung und die Beispiel-Antwort |
 | `--buehne` | `#1c1d24` | `#e3dbcc` | Grund des Abschnitts Einrichten |
 | `--linie` | `#3a3d49` | `#b9ae9a` | Linien, Kanten, Ränder der Knoten |
 | `--text` | `#e7e2d7` | `#24232b` | Text, Wortmarke, Nummern, Knopf, Fokusring |
@@ -44,7 +44,8 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 
 Bernstein heißt **Quelle und Verknüpfung**, wie der leuchtende Knoten im Graphen und der große Knoten in Zeichen und Wortmarke. Er steht nur an:
 
-- der Quellenangabe in der Beispiel-Antwort (`.quelle`),
+- der Quellenangabe in der Beispiel-Antwort und dem Beleg unter einer Aussage im Chat der Vorführung (`.quelle`),
+- in der Vorführung den Seiten, Quellen und Verknüpfungen, auf die sich die Antwort stützt (`.genutzt` im Ordner und im Netz),
 - den verknüpften Seiten darunter (Knoten von `.verknuepft`),
 - Links (`a`), denn ein Link ist eine Verknüpfung,
 - im Graphen: dem Knoten, der aufleuchtet, und Begriffen als `[[Link]]`.
@@ -55,7 +56,7 @@ Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reit
 
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
-- **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge:** halbfett (600).
+- **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge, in der Vorführung der Umschalter, die Köpfe der Felder und die Ordner im Baum:** halbfett (600).
 - **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
 - **Terminal und Code:** `--mono`, Monospace des Systems.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
@@ -69,7 +70,7 @@ Schriftgröße, Abstand und Radius kommen nur aus diesen Variablen. Die Prüfung
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen |
+| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen, Text in den Feldern der Vorführung |
 | `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem |
 | `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3` |
 | `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2` |
@@ -96,7 +97,7 @@ Fließende Abstände entstehen aus zwei Stufen, etwa `clamp(var(--abstand-6), 6v
 | Variable | Wert | Wofür |
 |---|---|---|
 | `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, nachgezeichnete Dialoge |
-| `--radius-gross` | 1.25rem | Flächen: Beispiel-Antwort, Terminal-Feld |
+| `--radius-gross` | 1.25rem | Flächen: Felder der Vorführung, Beispiel-Antwort, Terminal-Feld |
 | `--radius-rund` | 62rem | Knöpfe: der Knopf und „Kopieren“. Der Wert ist größer als jede Knopfhöhe, der Browser rundet deshalb auf die halbe Höhe |
 
 Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius.
@@ -111,17 +112,30 @@ Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius.
 | `--knoten` | 2.25rem | Knoten an den Schritten |
 | `--punkt` | 0.55rem | kleine Knoten der verknüpften Seiten |
 
-Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px), die Reiter auch so breit.
+Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px), die Reiter auch so breit. Der Umschalter der Vorführung hat die Maße der Reiter.
 
 ## Layout
 
 - Linksbündig. Ab 68.75 rem steht die Textspalte links im Rahmen, rechts davon der freie Graph.
 - **Der erste Blick** (`.oben`) füllt das Fenster: Fensterhöhe minus `--kopf-hoehe`. Darin stehen nur die Überschrift, ein Satz und der Knopf „Jetzt einrichten“, ab 60 rem senkrecht mittig. Der Kopf darüber trägt die Wortmarke allein: keine Navigation, keine Zeile über der Überschrift, kein zweiter Link, kein Hinweis unter dem Knopf. Unter 60 rem beginnt die Überschrift 1.75 rem unter dem Band des Graphen (`--graph-band-unten` − `--abstand-5` Abstand zum Kopf, zusammen 13.25 rem von oben), dort ist der Schleier wieder dicht.
 - **Drei Schritte** stehen ab 44 rem nebeneinander als Knoten an einer Kante, darunter untereinander.
-- **Eine Karte:** Nur die Beispiel-Antwort ist eine Fläche mit Rand. Sie steht nach den drei Schritten im eigenen Abschnitt „So sieht eine Antwort aus“. „Schon da“ und „In Arbeit oder geplant“ stehen ohne Kasten in zwei Spalten mit einer Linie dazwischen (schmal untereinander, die Linie quer). „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
+- **Karten nur in der Vorführung:** Flächen mit Rand sind allein die Felder der Vorführung „Probier es aus“ nach den drei Schritten (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „In Arbeit oder geplant“ stehen ohne Kasten in zwei Spalten mit einer Linie dazwischen (schmal untereinander, die Linie quer). „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
 - **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder. Oben steht der Knopf „Für Windows laden“; wer im ersten Blick „Jetzt einrichten“ klickt, sieht ihn ohne Scrollen. Die Wahl des Geräts ist ein leiser Umschalter mit Unterstrich, kein Knopf. Gefüllt sind in diesem Abschnitt nur der Knopf und „Kopieren“.
 - **Ein Knopf, eine Form:** rund, Fläche in Textfarbe, Schrift halbfett in normaler Größe. Beim Überfahren wechselt nur die Fläche auf `--knopf-ueber`.
 - Trefferflächen mindestens 44 px hoch, auch der Link um die Wortmarke (Bild 20 px, Innenabstand je 12 px).
+
+## Vorführung
+
+Der Abschnitt „Probier es aus“ (`#vorfuehrung`, `vorfuehrung.js`) spielt vier Befehle ab. Drei Felder zeigen denselben Stand: der Chat mit dem nächsten Befehl und dem Knopf „Ausführen“, der Studien-Ordner als Baum, das Wiki als Netz. Unter den Feldern steht je Befehl der Vorteil in ein, zwei kurzen Sätzen in `--groesse-mittel`. Es ist ein Beispiel ohne KI, die Fußnote sagt das.
+
+- **Breit (ab 68.75 rem)** stehen die drei Felder nebeneinander über die ganze Breite des Rahmens (`--rahmen`); Überschrift, Einstieg, Vorteil und Fußnote bleiben in der Textspalte. Das Netz ist hoch (320 mal 456 Einheiten).
+- **Schmal** stehen zwei Felder da: Netz oder Ordner mit einem Umschalter darüber („Wiki“, „Ordner“, in der Form der Reiter), dazu der Chat. Unter 44 rem liegt das Feld mit dem Netz oben und der Chat darunter, beide zusammen so hoch wie ein Handy-Bildschirm: Wer den Knopf sieht, hat auch das Netz im Blick. Im Dokument steht der Chat zuerst, die Tab-Reihenfolge ist dort deshalb Chat, dann Umschalter. Das Netz wächst mit dem Feld bis 22.5 rem Breite. Von 44 bis 68.75 rem stehen sie nebeneinander, der Chat links. Das Netz ist quer (300 mal 270 Einheiten).
+- **Nichts springt:** Die Felder sind von Anfang an so hoch wie am Ende. Der Verlauf rollt in seinem Feld, schmal auch der Ordner; breit hält `--vf-zeilen` (die Zahl der Zeilen im Baum) den Platz frei. Der Knopf bleibt beim Durchklicken an seiner Stelle und behält den Fokus (`aria-disabled` statt `disabled`).
+- **Chat ohne Marke:** kein Name und kein Zeichen eines Anbieters. Was man schreibt, steht rechts in einer Blase in `--mono`, die Antwort links, der Beleg darunter in Bernstein. Blase und Eingabe sind kleine Kästen auf `--grund` mit `--radius-klein`, wie die nachgezeichneten Dialoge. Der Text in den Feldern steht in `--groesse-klein`, damit drei Felder nebeneinander passen; Knopf und Umschalter behalten `--groesse-normal`. Während ein Befehl läuft, trägt der Knopf `--knopf-ueber`.
+- **Netz:** Quellen sind Ringe, Seiten Punkte, Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zur Fläche, weil sie den Inhalt tragen). Namen stehen in `--leise` mit 12.5 Einheiten des Bilds (bei 375 px Fensterbreite und breit rund 12.5 px, höchstens 15 px); die Größe gehört zum Bild und nicht zur Schrift-Skala. Lange Namen stehen im Netz gekürzt („Zusammenfassung Skript“), im Ordner ganz. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen. Was die Antwort nutzt, wird Bernstein: Punkt, Linie und Name im Netz, die Zeile im Ordner.
+- **Ordner:** ein Baum mit Einrückung, Ordner mit Kästchen, Datei mit Ring, Seite mit Punkt wie im Netz. Breit kürzt er lange Namen mit Auslassungspunkten wie die Dateiliste von Obsidian, damit seine Höhe feststeht; schmal brechen sie um.
+- **Bewegung:** Neues erscheint nacheinander. Bei „Bewegung reduzieren“ steht jeder Stand sofort da, ohne Wartezeit.
+- **Nur was es gibt:** Befehle, Ordner und Namen von Seiten folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
 
 ## Zeichen und Wortmarke
 

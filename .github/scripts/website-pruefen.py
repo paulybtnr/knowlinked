@@ -20,8 +20,14 @@ Impressum und Datenschutz (impressum.html, datenschutz.html) sind eigene
 Seiten mit denselben Regeln. Jede Seite verlinkt beide im Fuß, Links auf
 Seiten in website/ müssen auf eine Datei zeigen, die es gibt.
 
+Die Vorführung „Probier es aus“ (vorfuehrung.js) zeigt nur, was die Vorlage
+wirklich tut: Befehle, Ordner und Namen von Seiten werden mit vault-vorlage/
+abgeglichen, die Zahlen im Chat mit dem Ordner, und im Netz darf keine Linie
+den Namen eines Knotens kreuzen (pruefe_vorfuehrung).
+
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -352,6 +358,315 @@ def pruefe_fusslinks(seiten):
                 melde(f"{seite.name}: Link auf {ziel} fehlt im Fuß (<footer>, nicht in .nur-offen)")
 
 
+VORLAGE = Path("vault-vorlage")
+# Namen von Anbietern und ihren Produkten: der Chat der Vorführung bleibt neutral
+MARKEN = ("claude", "anthropic", "chatgpt", "openai", "codex", "gemini", "copilot", "mistral")
+# Breite eines Zeichens im Netz als Anteil der Schriftgröße. Gemessen sind
+# höchstens 0,59 (Systemschrift, „Zusammenfassung“); 0,6 rechnet auf der sicheren Seite.
+ZEICHENBREITE = 0.6
+
+
+class Vorfuehrung(HTMLParser):
+    """Liest aus index.html, was die Vorführung zeigt: Abschnitte, Baum, Text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.abschnitte = []     # ids der <section> in ihrer Reihenfolge
+        self.ids = set()
+        self.baum = []           # Zeilen des Ordners: Klassen, ab, nutzt, Text
+        self.offen = []          # Stapel: (Name, id, Klassen)
+        self.text = []           # Text im Abschnitt #vorfuehrung
+        self.fussnote = []
+
+    def handle_starttag(self, name, attribute):
+        a = dict(attribute)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        if name == "section":
+            self.abschnitte.append(a.get("id"))
+        if name == "li" and any(i == "vf-baum" for _, i, _ in self.offen):
+            self.baum.append({"klassen": (a.get("class") or "").split(), "ab": int(a.get("data-ab") or 0),
+                              "nutzt": int(a.get("data-nutzt") or 0), "text": ""})
+        if name not in OHNE_ENDE:
+            self.offen.append((name, a.get("id"), (a.get("class") or "").split()))
+
+    def handle_endtag(self, name):
+        for i in range(len(self.offen) - 1, -1, -1):
+            if self.offen[i][0] == name:
+                del self.offen[i:]
+                return
+
+    def handle_data(self, daten):
+        if not any(i == "vorfuehrung" for _, i, _ in self.offen):
+            return
+        self.text.append(daten)
+        if self.offen[-1][0] == "li" and any(i == "vf-baum" for _, i, _ in self.offen):
+            self.baum[-1]["text"] += daten
+        if any("fussnote" in ks for _, _, ks in self.offen):
+            self.fussnote.append(daten)
+
+
+def strecke_trifft_kasten(a, b, kasten, rand):
+    """Schneidet die Strecke a–b das Rechteck (x0, y0, x1, y1) samt Rand?"""
+    x0, y0, x1, y1 = kasten[0] - rand, kasten[1] - rand, kasten[2] + rand, kasten[3] + rand
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+        if p == 0:
+            if q < 0:
+                return False
+            continue
+        t = q / p
+        if p < 0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+        if t0 > t1:
+            return False
+    return True
+
+
+def abstand_punkt_strecke(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    laenge = dx * dx + dy * dy
+    t = 0 if laenge == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / laenge))
+    return ((p[0] - a[0] - t * dx) ** 2 + (p[1] - a[1] - t * dy) ** 2) ** 0.5
+
+
+def strecken_kreuzen(a, b, c, d):
+    def seite(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return seite(a, b, c) * seite(a, b, d) < 0 and seite(c, d, a) * seite(c, d, b) < 0
+
+
+def pruefe_netz(daten, lage):
+    """Rechnet das Netz einer Lage nach, mit denselben Regeln wie vorfuehrung.js:
+    kein Name unter einer Linie, unter einem anderen Namen oder einem Punkt,
+    keine Linie durch einen fremden Punkt, keine Kreuzung, alles im Bild."""
+    netz, knoten = daten["netz"], daten["knoten"]
+    breite, hoehe = netz[lage]["breite"], netz[lage]["hoehe"]
+    schrift, zeile = netz["schrift"], netz["zeile"]
+    wo = f"vorfuehrung.js, Netz „{lage}“"
+    punkte, kaesten = {}, {}
+    for kennung, k in knoten.items():
+        x, y, seite = k[lage]
+        r = k.get("r", 6)
+        b = max(len(z) for z in k["name"]) * schrift * ZEICHENBREITE
+        h = zeile * len(k["name"])
+        if seite == "u":
+            kasten = (x - b / 2, y + r + 4, x + b / 2, y + r + 4 + h)
+        elif seite == "o":
+            kasten = (x - b / 2, y - r - 4 - h, x + b / 2, y - r - 4)
+        elif seite == "r":
+            kasten = (x + r + 5, y - h / 2, x + r + 5 + b, y + h / 2)
+        elif seite == "l":
+            kasten = (x - r - 5 - b, y - h / 2, x - r - 5, y + h / 2)
+        else:
+            melde(f"{wo}: {kennung} nennt die Seite {seite!r}, erlaubt sind o, u, l, r")
+            continue
+        punkte[kennung], kaesten[kennung] = (x, y, r), kasten
+        if kasten[0] < 0 or kasten[1] < 0 or kasten[2] > breite or kasten[3] > hoehe \
+                or x - r < 0 or y - r < 0 or x + r > breite or y + r > hoehe:
+            melde(f"{wo}: {kennung} ragt aus dem Bild ({breite} x {hoehe})")
+    name = lambda kennung: " ".join(knoten[kennung]["name"])
+    strecken = [(v, n, punkte[v][:2], punkte[n][:2]) for v, n, _ in daten["kanten"] if v in punkte and n in punkte]
+    for kennung, kasten in kaesten.items():
+        for v, n, a, b in strecken:
+            if strecke_trifft_kasten(a, b, kasten, 1):
+                melde(f"{wo}: die Linie {v}–{n} kreuzt den Namen „{name(kennung)}“")
+        for andere, (x, y, r) in punkte.items():
+            if andere != kennung and x + r > kasten[0] and x - r < kasten[2] and y + r > kasten[1] and y - r < kasten[3]:
+                melde(f"{wo}: der Punkt {andere} liegt auf dem Namen „{name(kennung)}“")
+            k2 = kaesten[andere]
+            if andere > kennung and kasten[0] < k2[2] and k2[0] < kasten[2] and kasten[1] < k2[3] and k2[1] < kasten[3]:
+                melde(f"{wo}: die Namen „{name(kennung)}“ und „{name(andere)}“ liegen übereinander")
+    for i, (v, n, a, b) in enumerate(strecken):
+        for kennung, (x, y, r) in punkte.items():
+            if kennung not in (v, n) and abstand_punkt_strecke((x, y), a, b) < r + 3:
+                melde(f"{wo}: die Linie {v}–{n} läuft durch den Punkt {kennung}")
+        for v2, n2, c, d in strecken[i + 1:]:
+            if not {v, n} & {v2, n2} and strecken_kreuzen(a, b, c, d):
+                melde(f"{wo}: die Linien {v}–{n} und {v2}–{n2} kreuzen sich")
+
+
+def pruefe_vorfuehrung(stil):
+    """Die Vorführung zeigt nur, was die Vorlage wirklich tut."""
+    skript = ORDNER / "vorfuehrung.js"
+    if not skript.is_file():
+        melde("website/vorfuehrung.js fehlt")
+        return
+    code = skript.read_text(encoding="utf-8")
+    block = re.search(r"/\* DATEN-ANFANG \*/\s*const DATEN = (\{.*\});\s*/\* DATEN-ENDE \*/", code, re.DOTALL)
+    if not block:
+        melde("vorfuehrung.js: der Block zwischen DATEN-ANFANG und DATEN-ENDE fehlt")
+        return
+    try:
+        daten = json.loads(block.group(1))
+    except ValueError as grund:
+        melde(f"vorfuehrung.js: der Block DATEN ist kein reines JSON ({grund})")
+        return
+    seite = Vorfuehrung()
+    seite.feed((ORDNER / STARTSEITE).read_text(encoding="utf-8"))
+    seite.close()
+
+    # Der Abschnitt steht nach den drei Schritten und vor der Einrichtung,
+    # der erste Blick der Seite bleibt, wie er ist.
+    lage = [seite.abschnitte.index(i) if i in seite.abschnitte else -1 for i in ("so-gehts", "vorfuehrung", "einrichten")]
+    if -1 in lage or lage != sorted(lage):
+        melde("index.html: die Abschnitte #so-gehts, #vorfuehrung und #einrichten gehören in dieser Reihenfolge auf die Seite")
+    for kennung in re.findall(r"getElementById\('([^']+)'\)", code):
+        if kennung not in seite.ids:
+            melde(f"vorfuehrung.js sucht #{kennung}, das Element fehlt in index.html")
+    # Es ist ein Beispiel ohne KI, und das steht da
+    fussnote = " ".join("".join(seite.fussnote).split())
+    for satzteil in ("ausgedachtem Inhalt", "keine KI"):
+        if satzteil not in fussnote:
+            melde(f"index.html: die Fußnote der Vorführung muss „{satzteil}“ nennen")
+    # Der Chat bleibt neutral
+    sichtbar = ("".join(seite.text) + block.group(1)).lower()
+    for marke in MARKEN:
+        if marke in sichtbar:
+            melde(f"Vorführung: der Name „{marke}“ steht im Text, der Chat nennt keine Anbieter")
+    # Kein Schalter über die Adresse, kein fremder Zustand
+    if "location" in code or "URLSearchParams" in code:
+        melde("vorfuehrung.js: die Adresse der Seite wird gelesen, die Vorführung hat keinen Schalter")
+    # Die Grenze zwischen schmal und breit steht im Skript und im CSS
+    grenzen = re.findall(r"matchMedia\('\(min-width: ([0-9.]+rem)\)'\)", code)
+    if len(grenzen) != 1 or f"@media (min-width: {grenzen[0]})" not in stil:
+        melde("vorfuehrung.js: die Grenze in matchMedia('(min-width: …)') muss als @media in stil.css stehen")
+
+    # Befehle: jeden gibt es in der Vorlage, und die Zahl aller stimmt
+    befehle = sorted(d.name for d in (VORLAGE / ".claude" / "skills").iterdir() if (d / "SKILL.md").is_file())
+    if daten["befehle"] != len(befehle):
+        melde(f"vorfuehrung.js: \"befehle\" nennt {daten['befehle']}, die Vorlage hat {len(befehle)}")
+    schritte = daten["schritte"]
+    aufrufe = []
+    for s in schritte:
+        treffer = re.match(r"^/([a-z]+) (.+)$", s["befehl"])
+        if not treffer or treffer.group(1) not in befehle:
+            melde(f"vorfuehrung.js: den Befehl „{s['befehl']}“ gibt es in vault-vorlage/.claude/skills/ nicht")
+            aufrufe.append(("", ""))
+        else:
+            aufrufe.append(treffer.groups())
+
+    # Ordner: die obersten Ordner und die im Wiki sind die der Vorlage, in der
+    # Reihenfolge, in der Obsidian sie zeigt (nach dem Alphabet)
+    def ordner_in(pfad):
+        return sorted((d.name for d in pfad.iterdir() if d.is_dir() and not d.name.startswith(".")), key=str.lower)
+
+    baum = seite.baum
+    stufe = lambda z: next((k for k in z["klassen"] if k in ("t0", "t1", "t2")), "")
+    art = lambda z: next((k for k in z["klassen"] if k in ("ordner", "datei", "seite")), "")
+    wurzel = [z["text"] for z in baum if stufe(z) == "t0"]
+    if any(art(z) != "ordner" for z in baum if stufe(z) == "t0") or wurzel != ordner_in(VORLAGE):
+        melde(f"index.html: die obersten Ordner im Baum sind {wurzel}, die Vorlage hat {ordner_in(VORLAGE)}")
+    # Jede Zeile bekommt ihren Pfad aus den Ordnern über ihr
+    pfad, zeilen = [], []
+    for z in baum:
+        tiefe = ("t0", "t1", "t2").index(stufe(z)) if stufe(z) else 0
+        del pfad[tiefe:]
+        zeilen.append(("/".join(pfad), z))
+        if art(z) == "ordner":
+            pfad.append(z["text"])
+        elif z["text"] != z["text"].strip() or not z["text"]:
+            melde("index.html: eine Zeile im Baum ist leer oder hat Leerzeichen am Rand")
+    im_wiki = [z["text"] for ort, z in zeilen if ort == "Wiki" and art(z) == "ordner"]
+    if im_wiki != ordner_in(VORLAGE / "Wiki") or any(art(z) != "ordner" for ort, z in zeilen if ort == "Wiki"):
+        melde(f"index.html: die Ordner unter Wiki sind {im_wiki}, die Vorlage hat {ordner_in(VORLAGE / 'Wiki')}")
+    for ort, z in zeilen:
+        if art(z) == "datei" and ort != "Quellen":
+            melde(f"index.html: die Datei „{z['text']}“ gehört in den Ordner Quellen")
+        if art(z) == "seite" and ort.split("/")[0] != "Wiki":
+            melde(f"index.html: die Seite „{z['text']}“ gehört in einen Ordner unter Wiki")
+        if art(z) == "seite" and not z["ab"]:
+            melde(f"index.html: der Seite „{z['text']}“ fehlt data-ab, sie stünde schon vor dem ersten Befehl im Wiki")
+        # Dateinamen im Wiki haben keine Umlaute und keine Sonderzeichen
+        if art(z) == "seite" and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 -]*", z["text"]):
+            melde(f"index.html: der Seitenname „{z['text']}“ hat Umlaute oder Sonderzeichen, /einlesen schreibt ohne")
+    quellen = {z["text"] for ort, z in zeilen if art(z) == "datei"}
+    seiten = {z["text"]: (ort, z) for ort, z in zeilen if art(z) == "seite"}
+    if len(seiten) != sum(1 for _, z in zeilen if art(z) == "seite"):
+        melde("index.html: ein Seitenname steht im Baum doppelt")
+
+    # Was die Befehle nennen, liegt im Ordner, und was sie schreiben, heißt so,
+    # wie die Vorlage es schreibt
+    for nummer, (befehl, rest) in enumerate(aufrufe, 1):
+        if befehl == "einlesen":
+            if rest not in quellen:
+                melde(f"vorfuehrung.js: /einlesen nennt „{rest}“, die Datei fehlt im Baum unter Quellen")
+            name = "Zusammenfassung " + rest.rsplit(".", 1)[0]
+            ort, z = seiten.get(name, ("", None))
+            if z is None or ort != "Wiki/Zusammenfassungen" or z["ab"] != nummer:
+                melde(f"index.html: zu Befehl {nummer} gehört die Seite „{name}“ in Wiki/Zusammenfassungen mit data-ab=\"{nummer}\"")
+        if befehl == "lernen":
+            name = "Lernstand " + rest
+            ort, z = seiten.get(name, ("", None))
+            if z is None or ort != "Wiki/Lernen" or z["ab"] != nummer:
+                melde(f"index.html: zu Befehl {nummer} gehört die Seite „{name}“ in Wiki/Lernen mit data-ab=\"{nummer}\"")
+    for name, (ort, z) in seiten.items():
+        if name.startswith("Zusammenfassung ") and not any(b == "einlesen" and name == "Zusammenfassung " + r.rsplit(".", 1)[0] for b, r in aufrufe):
+            melde(f"index.html: die Seite „{name}“ gehört zu keiner eingelesenen Datei")
+        # Seiten schreiben nur /einlesen und /lernen, /frage liest
+        if not 0 < z["ab"] <= len(aufrufe) or aufrufe[z["ab"] - 1][0] not in ("einlesen", "lernen"):
+            melde(f"index.html: die Seite „{name}“ entsteht mit Befehl {z['ab']}, der keine Seiten schreibt")
+
+    # Die Zahl im Chat ist die Zahl der Seiten im Ordner
+    for nummer, s in enumerate(schritte, 1):
+        soll = sum(1 for _, z in seiten.values() if z["ab"] <= nummer)
+        if s["seiten"] != soll:
+            melde(f"vorfuehrung.js: Befehl {nummer} nennt {s['seiten']} Seiten, im Baum sind es dann {soll}")
+        # Jeder Beleg nennt eine Seite und eine Quelle, die es dann gibt und die leuchten
+        for teil in s["antwort"]:
+            if "beleg" not in teil:
+                continue
+            beleg = re.fullmatch(r"(.+); Quelle: (.+\.pdf), (S\.|Folie) \d+", teil["beleg"])
+            if not beleg:
+                melde(f"vorfuehrung.js: der Beleg „{teil['beleg']}“ hat nicht die Form „Seite; Quelle: Datei.pdf, S. 14“")
+                continue
+            ort, z = seiten.get(beleg.group(1), ("", None))
+            if z is None or z["ab"] > nummer or z["nutzt"] != nummer:
+                melde(f"vorfuehrung.js: der Beleg nennt die Seite „{beleg.group(1)}“, sie fehlt bei Befehl {nummer} oder leuchtet nicht (data-nutzt)")
+            if beleg.group(2) not in quellen or not any(z2["text"] == beleg.group(2) and z2["nutzt"] == nummer for _, z2 in zeilen):
+                melde(f"vorfuehrung.js: der Beleg nennt die Quelle „{beleg.group(2)}“, sie fehlt im Baum oder leuchtet nicht (data-nutzt)")
+
+    # Baum und Netz zeigen dasselbe: jede Seite und jede Quelle ist ein Knoten
+    knoten = daten["knoten"]
+    im_netz = {}
+    for kennung, k in knoten.items():
+        if k["datei"] in im_netz:
+            melde(f"vorfuehrung.js: „{k['datei']}“ steht im Netz doppelt")
+        im_netz[k["datei"]] = k
+    for ort, z in zeilen:
+        if art(z) == "ordner":
+            continue
+        k = im_netz.get(z["text"])
+        if k is None:
+            melde(f"vorfuehrung.js: „{z['text']}“ steht im Baum, fehlt aber im Netz")
+        elif (k.get("art") == "quelle") != (art(z) == "datei") or k.get("nutzt", 0) != z["nutzt"] \
+                or (art(z) == "seite" and k["ab"] != z["ab"]):
+            melde(f"„{z['text']}“: Baum (index.html) und Netz (vorfuehrung.js) nennen verschiedene Art, ab oder nutzt")
+    for datei in im_netz:
+        if datei not in quellen and datei not in seiten:
+            melde(f"vorfuehrung.js: „{datei}“ steht im Netz, fehlt aber im Baum")
+    for kennung, k in knoten.items():
+        # Eine Quelle steht im Netz, sobald der Befehl läuft, der sie einliest
+        if k.get("art") == "quelle" and (not 0 < k["ab"] <= len(aufrufe) or aufrufe[k["ab"] - 1] != ("einlesen", k["datei"])):
+            melde(f"vorfuehrung.js: die Quelle {kennung} erscheint mit Befehl {k['ab']}, der sie nicht einliest")
+    for von, nach, ab in daten["kanten"]:
+        if von not in knoten or nach not in knoten:
+            melde(f"vorfuehrung.js: die Linie {von}–{nach} nennt einen Knoten, den es nicht gibt")
+        elif ab < max(knoten[von]["ab"], knoten[nach]["ab"]):
+            melde(f"vorfuehrung.js: die Linie {von}–{nach} erscheint mit Befehl {ab}, bevor beide Knoten da sind")
+    if all(v in knoten and n in knoten for v, n, _ in daten["kanten"]):
+        for lage_name in ("hoch", "quer"):
+            pruefe_netz(daten, lage_name)
+
+    # Breit ist der Baum von Anfang an so hoch wie am Ende
+    zahl = re.findall(r"--vf-zeilen:\s*(\d+)\s*;", stil)
+    if zahl != [str(len(baum))]:
+        melde(f"stil.css: --vf-zeilen muss die Zahl der Zeilen im Baum sein, also {len(baum)}")
+
+
 def main():
     if not (ORDNER / STARTSEITE).is_file():
         print(f"website/{STARTSEITE} fehlt")
@@ -390,6 +705,7 @@ def main():
     if not re.search(r'\[data-stand="bald"\]\s+\.nur-offen\s*,\s*\[data-stand="offen"\]\s+\.nur-bald\s*\{\s*display:\s*none\s*!important;?\s*\}', stil):
         melde("stil.css: die Regel für den Schalter data-stand fehlt oder ist verändert")
     pruefe_skalen(stil)
+    pruefe_vorfuehrung(stil)
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")

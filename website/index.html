@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="stil.css">
   <script src="graph.js" defer></script>
   <script src="seite.js" defer></script>
+  <script src="vorfuehrung.js" defer></script>
 </head>
 <body>
   <canvas id="graph" class="graph" aria-hidden="true"></canvas>
@@ -81,9 +82,86 @@
       </ol>
     </section>
 
-    <section class="beispiel" aria-labelledby="beispiel-titel">
-      <h2 id="beispiel-titel">So sieht eine Antwort aus</h2>
-      <div class="gespraech">
+    <!-- Vorführung: ein fester Ablauf aus vier Befehlen, den vorfuehrung.js
+         abspielt. Chat, Ordner und Netz zeigen denselben Stand. Hier läuft
+         keine KI. Ohne JavaScript steht an dieser Stelle die Beispiel-Antwort
+         (.vf-ohne). Schmal zeigt ein Feld Netz oder Ordner, der Umschalter
+         steht darüber; breit stehen alle drei nebeneinander.
+         Namen von Ordnern, Dateien und Seiten folgen vault-vorlage/ und den
+         Befehlen darin; die Prüfung im Repo gleicht sie ab. -->
+    <section id="vorfuehrung" class="vorfuehrung" aria-labelledby="vorfuehrung-titel">
+      <h2 id="vorfuehrung-titel"><span class="vf-mit">Probier es aus</span><span class="vf-ohne">So sieht eine Antwort aus</span></h2>
+      <p class="einstieg vf-mit">Mit der Einrichtung lernt deine KI neue Befehle. Führe sie hier aus und sieh, was in deinem Studien-Ordner passiert.</p>
+
+      <div class="vf vf-mit" id="vf" data-sicht="netz">
+        <div class="vf-chat" role="group" aria-labelledby="vf-chat-titel">
+          <p class="vf-kopf" id="vf-chat-titel">Chat mit deiner KI</p>
+          <div class="vf-verlauf" id="vf-verlauf" role="log" aria-label="Verlauf des Chats" tabindex="0"></div>
+          <div class="vf-eingabe">
+            <p class="vf-befehl" id="vf-befehl"></p>
+            <button type="button" class="knopf vf-los" id="vf-los" aria-describedby="vf-befehl">Ausführen</button>
+          </div>
+        </div>
+
+        <div class="vf-sicht">
+          <div class="vf-leiste">
+            <div class="vf-wahl" role="group" aria-label="Ansicht">
+              <button type="button" data-sicht="netz" aria-pressed="true">Wiki</button>
+              <button type="button" data-sicht="ordner" aria-pressed="false">Ordner</button>
+            </div>
+            <p class="vf-zahl">0 Seiten</p>
+          </div>
+
+          <div class="vf-buehne">
+            <div class="vf-ordner" id="vf-ordner" role="group" aria-labelledby="vf-ordner-titel">
+              <p class="vf-kopf" id="vf-ordner-titel">Dein Studien-Ordner</p>
+              <ul class="vf-baum" id="vf-baum">
+                <li class="t0 ordner">00-Eingang</li>
+                <li class="t0 ordner">01-Semester</li>
+                <li class="t0 ordner">02-Arbeiten</li>
+                <li class="t0 ordner">03-Klausuren</li>
+                <li class="t0 ordner">Import</li>
+                <li class="t0 ordner">Pakete</li>
+                <li class="t0 ordner">Quellen</li>
+                <li class="t1 datei" data-nutzt="3">Folien Woche 3.pdf</li>
+                <li class="t1 datei" data-nutzt="3">Skript Entwicklungspsychologie.pdf</li>
+                <li class="t0 ordner">Vorlagen</li>
+                <li class="t0 ordner">Wiki</li>
+                <li class="t1 ordner">Begriffe</li>
+                <li class="t2 seite" data-ab="1">Bezugsperson</li>
+                <li class="t2 seite" data-ab="1">Fremde-Situations-Test</li>
+                <li class="t2 seite" data-ab="2">Inneres Arbeitsmodell</li>
+                <li class="t2 seite" data-ab="1">Sichere Basis</li>
+                <li class="t1 ordner">Lernen</li>
+                <li class="t2 seite" data-ab="4">Lernstand Entwicklungspsychologie</li>
+                <li class="t1 ordner">Themen</li>
+                <li class="t2 seite" data-ab="2">Bindung im Erwachsenenalter</li>
+                <li class="t2 seite" data-ab="1" data-nutzt="3">Bindungstheorie</li>
+                <li class="t2 seite" data-ab="1" data-nutzt="3">Bindungstypen</li>
+                <li class="t1 ordner">Zusammenfassungen</li>
+                <li class="t2 seite" data-ab="2">Zusammenfassung Folien Woche 3</li>
+                <li class="t2 seite" data-ab="1">Zusammenfassung Skript Entwicklungspsychologie</li>
+              </ul>
+            </div>
+
+            <div class="vf-netz" role="group" aria-labelledby="vf-netz-titel">
+              <p class="vf-kopf"><span id="vf-netz-titel">Dein Wiki</span> <span class="vf-zahl">0 Seiten</span></p>
+              <div class="vf-bild">
+                <svg class="vf-graph" id="vf-graph" viewBox="0 0 300 270" role="img" aria-labelledby="vf-graph-titel vf-graph-stand"><title id="vf-graph-titel">Die Seiten deines Wikis als Netz. Mit jedem Befehl kommen Seiten und Verknüpfungen dazu.</title><desc id="vf-graph-stand">Noch leer.</desc></svg>
+                <p class="vf-leer" id="vf-leer">Noch leer. Mit dem ersten Befehl entstehen die ersten Seiten.</p>
+              </div>
+              <p class="vf-legende"><span class="vf-probe"></span> Quelle <span class="vf-probe seite-probe"></span> Seite im Wiki</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vf-fuss vf-mit">
+        <p class="vf-stand" id="vf-stand"></p>
+        <p class="vf-vorteil" id="vf-vorteil" role="status"></p>
+      </div>
+
+      <div class="gespraech vf-ohne">
         <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
         <div class="ki">
           <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
@@ -95,7 +173,7 @@
           </ul>
         </div>
       </div>
-      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
+      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. <span class="vf-mit">Hier läuft keine KI, die Vorführung spielt einen festen Ablauf ab. Die echte KI kann sich irren.</span><span class="vf-ohne">Die KI kann sich irren.</span> Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
     </section>
 
     <section aria-labelledby="stand-titel">
