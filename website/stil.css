@@ -674,6 +674,22 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   background: var(--grund);
 }
 
+/* Sinnbilder: kleine Zeichnungen aus Linien im Raster 32 mal 32, wie das
+   Zeichen mit runden Enden, in Textfarbe. Eigene Zeichnungen, kein fremder
+   Satz. Sie stehen neben Text, der dasselbe sagt (aria-hidden). */
+.sinnbild {
+  display: block;
+  flex: none;
+  width: var(--abstand-7);
+  height: var(--abstand-7);
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sinnbild .voll { fill: var(--text); stroke: none; }
+
 /* Drei Schritte: Nummern als Knoten in der Textfarbe */
 .schritte {
   list-style: none;
@@ -730,9 +746,19 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 }
 .zwei > * > :last-child { margin-bottom: 0; }
 
-/* Gut zu wissen: ab 44 rem drei Spalten */
+/* Gut zu wissen: je Punkt ein Sinnbild, ein Name, ein Satz. Schmal steht das
+   Sinnbild links daneben, ab 44 rem darüber, dann in drei Spalten. */
 .drei { display: grid; gap: var(--abstand-5); }
 .drei p { margin: 0; }
+h2 + .drei { margin-top: var(--abstand-5); }
+.drei .sinnbild { float: left; }
+.drei h3, .drei p { margin-left: calc(var(--abstand-7) + var(--abstand-4)); }
+.drei + .mehr { margin-top: var(--abstand-6); }
+@media (min-width: 44rem) {
+  /* Die Zeichnung hat links Luft, so steht ihr Strich an der Textkante */
+  .drei .sinnbild { float: none; margin: 0 0 var(--abstand-3) calc(-1 * var(--abstand-1)); }
+  .drei h3, .drei p { margin-left: 0; }
+}
 
 @media (min-width: 44rem) {
   .zwei { grid-template-columns: 1fr 1fr; gap: var(--abstand-6); }
