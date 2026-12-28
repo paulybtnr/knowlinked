@@ -14,4 +14,3 @@ Diese Datei gilt für die Arbeit am Projekt selbst. Die Regeln für die KI im St
 
 - Das Repo wird samt Historie öffentlich: keine persönlichen Daten, keine Namen von Testerinnen und Testern, keine privaten Adressen in Dateien, Commits oder Pull Requests.
 - Texte auf Deutsch, Du-Form.
-- Studierende lesen „Studien-Ordner“, nicht „Vault“. „Vault“ steht nur, wo Obsidian selbst so heißt, und wird dort erklärt. `.github/scripts/wortwahl-pruefen.py` prüft das.

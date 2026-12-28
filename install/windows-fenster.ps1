@@ -119,10 +119,10 @@ function Start-KnowLinkedFenster {
         P1Titel           = "Lies in Obsidian die Notiz ${an}Start hier${ab}"
         P1Text            = 'Obsidian zeigt deinen Studien-Ordner schon an.'
         P1KlickTitel      = "${grossOe}ffne deinen Ordner in Obsidian"
-        P1KlickText       = "Klick in Obsidian auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hle den Ordner {0}. Obsidian nennt deinen Studien-Ordner ${an}Vault${ab}."
+        P1KlickText       = "Klick auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hle {0}. Obsidian nennt deinen Studien-Ordner ${an}Vault${ab}."
         P1FehltTitel      = 'Installiere Obsidian'
         P1FehltText       = 'Noch offen. Lade Obsidian von der Download-Seite. Beim ersten Start zeigt es deinen Studien-Ordner.'
-        P1FehltTextKlick  = "Noch offen. Lade Obsidian von der Download-Seite. Dann klickst du auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hlst den Ordner {0}. Obsidian nennt deinen Studien-Ordner ${an}Vault${ab}."
+        P1FehltTextKlick  = "Noch offen. Lade Obsidian und klick dort auf ${an}Ordner als Vault ${oe}ffnen${ab}. W${ae}hle {0}. Obsidian nennt deinen Studien-Ordner ${an}Vault${ab}."
         ObsidianOeffnen   = "Obsidian ${oe}ffnen"
         ObsidianLaden     = 'Obsidian laden'
         P2Titel           = "${grossOe}ffne Claude in deinem Ordner"
@@ -133,7 +133,7 @@ function Start-KnowLinkedFenster {
         ClaudeOeffnen     = "Claude ${oe}ffnen"
         ClaudeLaden       = 'Claude laden'
         P3Titel           = "Best${ae}tige den Ordner und dr${ue}ck Enter"
-        P3Text            = "Claude fragt, ob es dem Ordner vertrauen darf. Der Satz ${an}$satz${ab} steht schon im Feld. Wenn nicht: Reiter ${an}Code${ab}, Ordner {0} w${ae}hlen, Satz einf${ue}gen."
+        P3Text            = "Claude fragt, ob es dem Ordner vertrauen darf. Der Satz ${an}$satz${ab} steht schon im Feld. Wenn nicht: Reiter ${an}Code${ab}, {0} w${ae}hlen, Satz einf${ue}gen."
         SatzKopieren      = 'Satz kopieren'
         Kopiert           = 'Kopiert'
         DeinOrdner        = 'Dein Ordner: '
