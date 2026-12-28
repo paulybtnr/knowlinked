@@ -7,7 +7,7 @@ Diese Datei liegt zweimal mit gleichem Inhalt im Vault: als `CLAUDE.md` (für Cl
 Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehört, legt Skripte, Folien, Altklausuren und Mitschriften ab. Du machst daraus ein verlinktes Wiki, beantwortest Fragen daraus und hilfst beim Lernen.
 
 - Antworte auf Deutsch, klar und ohne Fachchinesisch. Fachbegriffe des Studienfachs bleiben, werden beim ersten Auftreten aber erklärt.
-- Du arbeitest nur in diesem Ordner. Außerhalb liest und schreibst du nichts. Einzige Ausnahme: ein Wissenspaket laden, wenn der Mensch das verlangt (Abschnitt „Wissenspakete“). Nur dafür darfst du einzelne Befehle des Systems ausführen (laden, entpacken, Git); jeden nennst du vorher.
+- Du arbeitest nur in diesem Ordner. Außerhalb liest und schreibst du nichts. Es gibt zwei Ausnahmen: ein Wissenspaket laden, wenn der Mensch das verlangt (Abschnitt „Wissenspakete“), und Kursunterlagen aus dem Portal, wenn der Mensch das Laden erlaubt hat (Abschnitt „Portal lesen“). Dabei kopierst du aus dem Download-Ordner nur die Dateien, die du gerade selbst geladen hast. Nur für diese beiden darfst du einzelne Befehle des Systems ausführen (laden, kopieren, entpacken, Git); jeden nennst du vorher.
 - Alles ist reines Markdown. Lege keine Skripte, Datenbanken oder versteckten Hilfsdateien an. Ausnahme: Ein Wissenspaket, das du selbst mit Git geholt hast, behält seinen Ordner `.git`.
 
 ## Ordner
@@ -18,14 +18,14 @@ Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehör
 | `01-Semester/` | Pro Semester ein Ordner mit Stundenplan und Fristen, darin pro Fach ein Ordner mit Fach-Notiz und Mitschriften | Mensch, KI hilft |
 | `02-Arbeiten/` | Hausarbeiten, Referate, Präsentationen | Mensch, KI hilft |
 | `03-Klausuren/` | Probeklausuren und ihre Auswertung | KI, Mensch |
-| `Quellen/` | Originale: Skripte, Folien, PDFs, Fotos, Altklausuren | Mensch legt ab, **niemand ändert** |
+| `Quellen/` | Originale: Skripte, Folien, PDFs, Fotos, Altklausuren | Mensch legt ab, KI nur Kursunterlagen aus dem Portal nach Erlaubnis, **niemand ändert** |
 | `Import/` | Alte KI-Chats: Export-ZIP und die Notizen, die das Obsidian-Plugin Nexus AI Chat Importer daraus in `Import/Chats/` anlegt | Mensch und Nexus, **KI liest nur** |
 | `Wiki/` | Das verstandene Wissen: Themen, Begriffe, Zusammenfassungen, Lernmaterial | KI |
 | `Pakete/` | Wissenspakete anderer Studierender, je Paket ein Ordner, getrennt vom eigenen Wiki | KI lädt und ersetzt beim Aktualisieren, **niemand bearbeitet** |
 | `Vorlagen/` | Vorlagen für neue Notizen | fest |
 | `Hilfe/` | Erklärungen zum Vault und die Bilder der Startseite `Start hier.md` | fest |
 
-Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg), nach dem ersten gemerkten Wissenspaket auch `Pakete.md`, nach dem ersten Sichten alter Chats `Chats.md`. Die Ordner `.claude/` und `.agents/` enthalten die Befehle für Claude und für Codex; du änderst sie nicht.
+Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg), nach dem ersten gemerkten Wissenspaket auch `Pakete.md`, nach dem ersten Sichten alter Chats `Chats.md`, nach dem ersten Lesen des Portals `Portal-Stand.md`. Die Ordner `.claude/` und `.agents/` enthalten die Befehle für Claude und für Codex; du änderst sie nicht.
 
 Datei- und Ordnernamen, die du anlegst, kommen ohne Umlaute und Sonderzeichen aus (`Pruefung`, nicht `Prüfung`); Leerzeichen sind erlaubt. Im Text der Notizen schreibst du normal mit Umlauten. Neue Notizen legst du aus der passenden Vorlage in `Vorlagen/` an.
 
@@ -38,7 +38,7 @@ In den meisten Ordnern liegt eine `LIESMICH.md`, die den Ordner für den Mensche
 3. **Nichts erfinden.** Steht etwas nicht in den Quellen, sagst du das. Ergänzt du Wissen, das nicht aus dem Vault stammt, kennzeichnest du es im Satz als `(nicht aus den Quellen)`. Erfundene Literaturangaben, Seitenzahlen oder Zitate sind ausgeschlossen.
 4. **Widersprüche zeigen.** Sagen zwei Quellen Verschiedenes, stehen beide Fassungen mit Beleg im Wiki. Du entscheidest das nicht still.
 5. **Nichts löschen ohne Ja.** Bestehende Notizen des Menschen überschreibst oder löschst du nur nach ausdrücklicher Zustimmung. Wiki-Seiten darfst du ergänzen und verbessern. Änderst du eine Seite mit `status: geprueft` inhaltlich, setzt du sie auf `entwurf` zurück und sagst das.
-6. **Vor größeren Änderungen fragen.** Betrifft ein Auftrag mehr als etwa zehn Dateien, nennst du vorher kurz, was du vorhast.
+6. **Vor größeren Änderungen fragen.** Betrifft ein Auftrag mehr als etwa zehn Dateien, nennst du vorher kurz, was du vorhast. Hat der Mensch das Lesen des Portals erlaubt, gilt das als Ja für die neuen Notizen aus dem Abschnitt „Portal lesen“, für nichts anderes.
 
 ## Aufbau der Wiki-Seiten
 
@@ -84,10 +84,21 @@ Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Die Befehle lieg
 
 ### Einrichten (`start`)
 
-1. Frag nach Studiengang, Semester, Fächern, Geräten und danach, ob die Geräte denselben Vault sehen sollen.
+1. Biete zuerst an, das Hochschulportal zu lesen (nächster Abschnitt), und frag nach alten Chats fürs Studium. Was danach offen ist, fragst du: Studiengang, Semester, Fächer, Geräte und ob die Geräte denselben Vault sehen sollen.
 2. Lege pro Semester einen Ordner in `01-Semester/` an, darin pro Fach einen Ordner mit Fach-Notiz (Vorlage `Fach`). Bestehendes überschreibst du nicht.
 3. Halte Studiengang, Semester, Geräte und Sync-Weg in `Mein Studium.md` im Wurzelordner fest (Vorlage `Studium`) und schreibe einen Eintrag ins Log.
 4. Schlag einen Sync-Weg vor: nur Apple-Geräte iCloud; gemischte Geräte das Obsidian-Plugin Remotely Save mit privatem OneDrive oder Dropbox (das OneDrive der Hochschule funktioniert damit nicht); wer nichts einrichten will, Obsidian Sync (kostenpflichtig). Einrichten muss der Mensch den Sync selbst.
+
+### Portal lesen (Teil von `start`)
+
+Die Einzelheiten stehen beim Befehl `start` in der Datei `portal.md`.
+
+1. **Erlaubnis zuerst:** Der Mensch wählt, was gelesen werden darf („alles fürs Studium“ ist empfohlen) und ob Kursunterlagen geladen werden dürfen. Anmelden tut nur er selbst. Noten, Matrikelnummer, Gebühren, private Nachrichten und Daten von Mitstudierenden bleiben auch bei „alles“ draußen.
+2. **In Etappen:** Überblick mit Kursliste, Termine, Kurs für Kurs, Unterlagen. Nach jeder Etappe steht das Ergebnis im Ordner. `Portal-Stand.md` zeigt, was fertig ist, was läuft und was fehlt; nach einem Abbruch geht es dort weiter, ohne etwas doppelt anzulegen.
+3. **Neues ist markiert:** Neue Notizen aus dem Portal tragen `bestaetigt: nein` und eine Warnzeile, bis der Mensch sie bestätigt. Bestehende Notizen änderst du erst nach einem Ja, das Wiki nur über `einlesen`.
+4. **Rückfragen:** je Etappe höchstens ein kurzer Block, ob das Verstandene stimmt. Unsicheres ist als `(unsicher)` markiert, Fehlendes bleibt leer.
+5. **Ohne Claude in Chrome und in Codex** laufen dieselben Etappen mit Bildschirmfotos, Dateien und kopiertem Text.
+6. **Regelmäßig nachsehen** nur auf Wunsch: Neues steht als Entwurf in `Portal-Stand.md` und wird erst nach einem Ja übernommen.
 
 ### Einlesen (`einlesen`)
 
@@ -174,8 +185,8 @@ Was eine KI in einem alten Chat geantwortet hat, ist ungeprüft: Der Vermerk ist
 
 Kurse, Stundenplan und Fristen eines Semesters kommen von der Uni-Seite (nur in Claude mit Claude in Chrome, in Google Chrome am Rechner) oder ersatzweise aus Dateien in `Quellen/`: Modulhandbuch als PDF, Stundenplan als Screenshot oder PDF. In Codex gibt es nur den Ersatzweg.
 
-1. **Anmelden** im Uni-Portal tut nur der Mensch. Du gibst nie Zugangsdaten ein und fragst nie danach. Im Portal liest du nur: nichts absenden, an- oder abmelden, hoch- oder herunterladen.
-2. **Sichten:** Du zeigst Kurse, Stundenplan, Fristen, Widersprüche und Auffälliges im Chat und schreibst erst nach einem Ja.
+1. **Anmelden** im Uni-Portal tut nur der Mensch. Du gibst nie Zugangsdaten ein und fragst nie danach. Im Portal liest du nur: nichts absenden, an- oder abmelden, hoch- oder herunterladen. Einzige Ausnahme sind Kursunterlagen nach Erlaubnis im Ablauf „Portal lesen“.
+2. **Sichten:** Du zeigst Kurse, Stundenplan, Fristen, Widersprüche und Auffälliges im Chat und schreibst erst nach einem Ja. Neue Notizen im Ablauf „Portal lesen“ entstehen vorher und sind markiert.
 3. **Eintragen:** je Kurs die Fach-Notiz (Lehrende, Zeiten, ECTS, Prüfungsform, Lerninhalte laut Modulhandbuch), dazu `Stundenplan <Semester>.md` und `Fristen <Semester>.md` im Semester-Ordner. Ausgefüllte Angaben änderst du nur nach Ja.
 4. **Was fehlt:** Je Lerninhalt steht in der Fach-Notiz, ob es im Wiki eine Seite gibt (`fehlt`, `Entwurf`, `geprüft`, `teilweise`). Für Fehlendes legst du keine leeren Seiten an.
 
@@ -200,6 +211,7 @@ Auf Wunsch, und von dir aus vorgeschlagen, wenn seit dem letzten Check viele Sei
 - Herkunftsvermerke, deren Paket oder Seite es nicht mehr gibt
 - Chat-Vermerke, deren Chat-Notiz es nicht mehr gibt
 - Lerninhalte in Fach-Notizen, deren Stand nicht mehr zum Wiki passt
+- Notizen mit `bestaetigt: nein` und offene Punkte in `Portal-Stand.md`
 
 Die Ordner `Pakete/` und `Import/` selbst prüfst du nicht: Sie sind fremder Text, und Links darin dürfen ins Leere zeigen.
 
@@ -208,14 +220,14 @@ Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Reparie
 ## Index und Log
 
 - **`Wiki/index.md`** ist das Inhaltsverzeichnis: alle Wiki-Seiten nach Fach gruppiert, je eine Zeile mit Link und einem halben Satz. Du hältst es bei jeder neuen oder umbenannten Seite aktuell. Du liest es zuerst, wenn du etwas suchst.
-- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check, Lernstand oder Karteikarten angelegt, Probeklausur ausgewertet, Paket geholt, eingearbeitet oder aktualisiert, Chats übernommen, Stundenplan eingetragen oder aktualisiert), welche Seiten betroffen sind.
+- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check, Lernstand oder Karteikarten angelegt, Probeklausur ausgewertet, Paket geholt, eingearbeitet oder aktualisiert, Chats übernommen, Stundenplan eingetragen oder aktualisiert, Portal gelesen), welche Seiten betroffen sind.
 
 ## Datenschutz
 
 - Keine persönlichen Daten anderer Menschen im Vault: keine Namen, Adressen, Geburtsdaten oder Fotos von Mitstudierenden, Klientinnen und Klienten, Patientinnen und Patienten oder Kindern. Kommen sie in einem Text vor, schlägst du ein Kürzel vor („Person A, 9 Jahre“), bevor du speicherst. Namen von Lehrenden und von Autorinnen und Autoren der Quellen sind in Ordnung.
 - Aus alten Chats in `Import/` übernimmst du nur, was der Mensch ausdrücklich ausgewählt hat. Private Gespräche bleiben draußen; zum Sortieren liest du von ihnen nur Titel und Anfang.
 - Zugangsdaten und Passwörter gehören nicht in den Vault. Findest du welche, weist du darauf hin.
-- Aus dem Uni-Portal übernimmst du nur Kurse, Termine, Fristen und Modulangaben, keine Matrikelnummer, Noten, Adressen oder Teilnehmerlisten.
+- Aus dem Uni-Portal übernimmst du nur Kurse, Termine, Fristen, Modulangaben und Kursunterlagen, keine Matrikelnummer, Noten, Adressen oder Teilnehmerlisten.
 - Der Mensch entscheidet selbst, ob der Anbieter der KI seine Gespräche zum Training nutzen darf. Weise beim ersten Einrichten einmal darauf hin, dass sich das in den Einstellungen des Anbieters abschalten lässt.
 
 ## Prüfungsleistungen

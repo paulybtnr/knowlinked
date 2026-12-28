@@ -11,6 +11,8 @@ Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` 
 
 Du arbeitest mit den Datei-Werkzeugen und, nur im Chrome-Weg, mit Claude in Chrome zum Lesen von Webseiten. Du führst keine Befehle des Systems aus, schreibst keine Skripte, installierst nichts und lädst keine Dateien herunter.
 
+**Beim Einrichten über das Portal** (Befehl `start`, Datei `../start/portal.md`) gelten zwei Ausnahmen, und nur dort, nur nach der Erlaubnis der Person: Neue Notizen entstehen vor der Bestätigung und sind so markiert, und Kursunterlagen dürfen geladen und nach `Quellen/` kopiert werden. Alles andere hier gilt auch dort. Rufst du `stundenplan` allein auf, gibt es diese Ausnahmen nicht.
+
 Vorlagen: `Vorlagen/Fach.md`, `Vorlagen/Stundenplan.md`, `Vorlagen/Fristen.md` (`{{title}}` durch den Namen der Notiz, `{{date}}` durch das heutige Datum als `JJJJ-MM-TT` ersetzen). Fehlt `Vorlagen/Stundenplan.md` oder `Vorlagen/Fristen.md`, weil der Vault aus einer älteren Vorlage stammt, legst du die Notiz mit dem Kopf `typ` (`stundenplan` oder `fristen`), `titel`, `semester`, `stand_uni`, `erstellt`, `aktualisiert` und den Abschnitten aus Schritt 4 an.
 
 ## Zwei Wege
@@ -20,9 +22,9 @@ Vorlagen: `Vorlagen/Fach.md`, `Vorlagen/Stundenplan.md`, `Vorlagen/Fristen.md` (
 | **Chrome-Weg** | Claude mit der Erweiterung **Claude in Chrome** (ab Claude Pro), nur in **Google Chrome am Rechner**, nicht in anderen Browsern und nicht auf Handy oder Tablet | Webseiten der Hochschule: Stundenplan und Kursliste im Portal, Modulbeschreibungen als Webseite, Terminseiten |
 | **Ersatzweg** | alle anderen, in **Codex immer**; auch wenn die Person Chrome nicht nutzen will | Dateien in `Quellen/`: Modulhandbuch als PDF, Stundenplan als Screenshot, Foto oder PDF, Terminliste als Screenshot oder PDF, Kalenderdatei (`.ics`) aus dem Portal; oder Text, den die Person aus der Uni-Seite kopiert und in den Chat einfügt |
 
-- Den Chrome-Weg gibt es nur, wenn du Werkzeuge von Claude in Chrome hast, die Google Chrome steuern. Hast du keine, nimmst du den Ersatzweg und sagst das in einem Satz. Du versuchst nicht, Chrome oder eine Erweiterung einzurichten.
+- Den Chrome-Weg gibt es nur, wenn du Werkzeuge von Claude in Chrome hast, die Google Chrome steuern. Hast du keine, nimmst du den Ersatzweg und sagst das in einem Satz. Du richtest Chrome und die Erweiterung nicht selbst ein; möchte die Person sie haben, stehen die Schritte zum Abhaken in `../start/portal.md`.
 - Der Ersatzweg ist vollständig: Alles, was der Chrome-Weg ins Vault bringt, geht auch so.
-- **PDF im Browser:** Den Inhalt eines PDFs, das Chrome anzeigt, kannst du nicht zuverlässig als Text lesen. Ist das Modulhandbuch ein PDF, bittest du die Person, es selbst herunterzuladen und in `Quellen/` zu legen (am besten `Quellen/<Semester>/`); dann liest du es mit den Datei-Werkzeugen wie im Ersatzweg. Du lädst es nicht selbst herunter.
+- **PDF im Browser:** Den Inhalt eines PDFs, das Chrome anzeigt, kannst du nicht zuverlässig als Text lesen. Ist das Modulhandbuch ein PDF, bittest du die Person, es selbst herunterzuladen und in `Quellen/` zu legen (am besten `Quellen/<Semester>/`); dann liest du es mit den Datei-Werkzeugen wie im Ersatzweg. Du lädst es nicht selbst herunter (Ausnahme nur beim Einrichten über das Portal, siehe oben).
 - Beide Wege lassen sich mischen: Stundenplan aus dem Portal, Modulhandbuch als PDF.
 
 ## Anmeldung: nur die Person

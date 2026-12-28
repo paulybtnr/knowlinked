@@ -1,20 +1,32 @@
 ---
 name: start
-description: "Richtet den Studien-Vault ein: fragt Studiengang, Semester, Fächer, Geräte und Sync-Weg ab, legt Semester- und Fach-Ordner mit Fach-Notiz an und schlägt den passenden Sync-Weg vor. Verwenden beim ersten Einrichten, zu Beginn eines neuen Semesters oder wenn ein Fach dazukommt, zum Beispiel bei „richte meinen Vault ein“, „neues Semester anlegen“ oder „Fach hinzufügen“."
+description: "Richtet den Studien-Vault ein: liest mit Erlaubnis das Hochschulportal in Etappen (Studiengang, Semester, Kurse, Termine, Module, Unterlagen) oder fragt die Angaben ab, legt Semester- und Fach-Ordner mit Fach-Notiz an und schlägt den passenden Sync-Weg vor. Verwenden beim ersten Einrichten, zu Beginn eines neuen Semesters wenn ein Fach dazukommt oder wenn das Portal gelesen werden soll, zum Beispiel bei „richte meinen Vault ein“, „neues Semester anlegen“, „Fach hinzufügen“, „lies mein Portal“, „mach mit dem Portal weiter“ oder „gibt es im Portal etwas Neues?“."
 ---
 
 # Einrichten (`start`)
 
 Du richtest den Studien-Vault zusammen mit der Person ein. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
-Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Du führst keine Skripte aus und installierst nichts.
+Du arbeitest mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Nur für das Portal kommen mit Erlaubnis Claude in Chrome, ein Helfer im Hintergrund und eine geplante Aufgabe dazu; wie, steht in `portal.md` neben dieser Datei. Du führst keine Skripte aus und installierst nichts.
 
 ## 1. Prüfen, wo du bist
 
 1. Im aktuellen Ordner müssen die Regeldatei und die Ordner `01-Semester/`, `Quellen/`, `Wiki/` und `Vorlagen/` liegen. Fehlen sie, ist das nicht der Studien-Vault: Sag das und bitte die Person, die KI im Vault-Ordner zu starten. Lege die Struktur nicht selbst irgendwo an.
 2. Lies `Mein Studium.md` im Wurzelordner, falls es die Notiz schon gibt, und sieh nach, welche Ordner in `01-Semester/` schon liegen. Ist der Vault schon eingerichtet, fragst du nur, was dazukommen soll (neues Semester, weiteres Fach, anderes Gerät), und überspringst, was schon feststeht.
 
-## 2. Fragen
+Liegt im Wurzelordner `Portal-Stand.md` mit offenen Etappen, sagst du, wie weit das Portal gelesen ist, und bietest an, dort weiterzumachen. Will die Person nur das Portal lesen oder nachsehen, gehst du direkt zu `portal.md`.
+
+## 2. Zuerst das Portal anbieten
+
+Fast alles, was du wissen musst, steht im Hochschulportal. Frag deshalb nicht zuerst Studiengang und Fächer ab, sondern stell diese Fragen in einem Block:
+
+1. **Portal:** „Darf ich dein Hochschulportal lesen und daraus deinen Studien-Ordner anlegen? Du meldest dich selbst an, ich ändere dort nichts.“ Die Stufen mit Zweck, die Empfehlung und die Frage nach den Unterlagen stehen in `portal.md`, Abschnitt 2.
+2. **Alte Chats:** „Hast du mit ChatGPT oder Claude schon fürs Studium gearbeitet? Darf ich diese Chats später durchsehen?“ Bei Ja erklärst du gleich, wie sie den Export anfordert (Befehl `chats`), denn er kann Tage dauern. Das Übernehmen kommt nach dem Portal. Übernommen wird nur, was die Person dort auswählt.
+3. **Geräte** und 4. **Sync** wie in Abschnitt 3.
+
+Sagt die Person Ja zum Portal, liest du `portal.md` und arbeitest danach; Studiengang, Semester und Fächer fragst du dann nicht ab, sondern lässt sie bestätigen. Während ein Helfer im Hintergrund liest, machst du mit Abschnitt 5 weiter. Sagt sie Nein oder bleibt danach etwas offen, stellst du die Fragen aus Abschnitt 3.
+
+## 3. Fragen, was noch offen ist
 
 Stell die Fragen in einem Block, nicht einzeln hintereinander. Kann die Person etwas noch nicht sagen, bleibt es leer; rate nichts.
 
@@ -22,13 +34,13 @@ Stell die Fragen in einem Block, nicht einzeln hintereinander. Kann die Person e
 2. **Semester**, das gerade läuft (Zahl oder Bezeichnung wie „Wintersemester 2026/27“)
 3. **Fächer** dieses Semesters; wenn bekannt je Fach Dozentin oder Dozent, Prüfungsform und Prüfungstermin
 4. **Geräte**, auf denen der Vault genutzt wird: Windows-Laptop, Mac, iPad, iPhone, Android-Tablet, Android-Handy
-5. **Sync:** Sollen die Geräte denselben Vault sehen? Wenn ja, schlägst du nach Abschnitt 4 einen Weg vor, die Person entscheidet.
+5. **Sync:** Sollen die Geräte denselben Vault sehen? Wenn ja, schlägst du nach Abschnitt 5 einen Weg vor, die Person entscheidet.
 
 Hat die Person hinter dem Befehl schon Angaben mitgegeben, übernimmst du sie und fragst nur nach dem Rest.
 
-## 3. Anlegen
+## 4. Anlegen
 
-Nenne vor dem Schreiben kurz, was du anlegst (Ordner und Notizen). Bei bis zu etwa zehn Dateien legst du danach direkt an, bei mehr wartest du auf ein Ja.
+Für Notizen aus dem Portal gilt zusätzlich `portal.md`, Abschnitt 5. Sonst: Nenne vor dem Schreiben kurz, was du anlegst (Ordner und Notizen). Bei bis zu etwa zehn Dateien legst du danach direkt an, bei mehr wartest du auf ein Ja.
 
 - **Namen:** Datei- und Ordnernamen ohne Umlaute und Sonderzeichen (`Einfuehrung in die Soziale Arbeit`, nicht `Einführung …`); im Kopf (`titel`) und im Text schreibst du normal mit Umlauten. Links nennen immer den Dateinamen der Notiz, nicht den Titel: `[[Einfuehrung in die Soziale Arbeit]]`.
 - **Semester-Ordner:** `01-Semester/Semester <Zahl>/`, zum Beispiel `01-Semester/Semester 3/`. Nennt die Person keine Zahl, nimmst du ihre Bezeichnung (`Wintersemester 2026-27`).
@@ -37,7 +49,9 @@ Nenne vor dem Schreiben kurz, was du anlegst (Ordner und Notizen). Bei bis zu et
 - **`Mein Studium.md`** im Wurzelordner aus der Vorlage `Vorlagen/Studium.md`: Studiengang, Hochschule, aktuelles Semester, Geräte, gewählter Sync-Weg, Links zu den Fach-Notizen. `{{date}}` ersetzt du durch das heutige Datum, auch in der Zeile „Eingerichtet am“. Was die Person nicht genannt hat, bleibt leer. Gibt es die Notiz schon, ergänzt du sie, statt sie neu zu schreiben, und setzt `aktualisiert` auf heute.
 - **Log:** ein Eintrag oben in `Wiki/log.md` (Datum, „eingerichtet“, angelegte Fächer). Die Platzhalter-Zeile „Noch leer.“ ersetzt du beim ersten Eintrag.
 
-## 4. Sync-Weg vorschlagen
+## 5. Sync-Weg vorschlagen
+
+Will die Person den Sync erst später einrichten, schlägst du den Weg trotzdem vor und trägst ihn mit „noch nicht eingerichtet“ ein.
 
 Schlag genau einen Weg vor, begründe ihn in einem Satz mit den genannten Geräten und nenne die Alternative. Die Einrichtung macht die Person selbst in Obsidian; du erklärst die Schritte und trägst die Entscheidung in `Mein Studium.md` ein.
 
@@ -57,12 +71,12 @@ Das sagst du bei Remotely Save immer dazu:
 
 Allgemein: nie zwei Sync-Wege gleichzeitig auf demselben Vault. Die KI-Arbeit läuft am Laptop; Tablet und Handy sind zum Lesen, Mitschreiben und Wiederholen da.
 
-## 5. Hinweise, die du einmal gibst
+## 6. Hinweise, die du einmal gibst
 
 - **Training:** Ob der Anbieter der KI die Gespräche zum Training nutzen darf, entscheidet die Person selbst; das lässt sich in den Einstellungen des Anbieters abschalten.
 - **KI-Regeln der Hochschule:** Vor der ersten Hausarbeit oder dem ersten Referat nachsehen, was erlaubt ist und was angegeben werden muss. Das steht dann in der Fach-Notiz im Feld `ki_regeln`.
 - **Daten anderer Menschen** (Mitstudierende, Klientinnen und Klienten, Kinder) gehören nicht in den Vault.
 
-## 6. Abschluss
+## 7. Abschluss
 
-Melde kurz: was angelegt wurde (mit Links), welcher Sync-Weg gewählt ist und was die Person als Nächstes tut: ein erstes Skript in `Quellen/` legen und einlesen lassen, danach eine Frage dazu stellen.
+Hast du das Portal gelesen, gilt `portal.md`, Abschnitt 7. Sonst melde kurz: was angelegt wurde (mit Links), welcher Sync-Weg gewählt ist und was die Person als Nächstes tut: ein erstes Skript in `Quellen/` legen und einlesen lassen, danach eine Frage dazu stellen.

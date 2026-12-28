@@ -18,7 +18,7 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 | `install/` | Einrichtung für Windows und Mac: als Skript oder als geführter Prompt |
 | `fachpakete/` | Zusätzliche Vorlagen und Befehle pro Studiengang |
 | `wissenspakete/` | Format für geteilte Notizen zu einem Modul, mit Beispielpaket, siehe [wissenspakete/README.md](wissenspakete/README.md) |
-| `testdaten/` | Erfundene Unterlagen zum Ausprobieren: Mini-Exporte von ChatGPT und Claude für `chats` ([testdaten/chats/README.md](testdaten/chats/README.md)), Modulhandbuch und Stundenplan für `stundenplan` ([testdaten/stundenplan/README.md](testdaten/stundenplan/README.md)) |
+| `testdaten/` | Erfundene Unterlagen zum Ausprobieren: Mini-Exporte von ChatGPT und Claude für `chats` ([testdaten/chats/README.md](testdaten/chats/README.md)), Modulhandbuch und Stundenplan für `stundenplan` ([testdaten/stundenplan/README.md](testdaten/stundenplan/README.md)), ein erfundenes Hochschulportal für `start` ([testdaten/portal/README.md](testdaten/portal/README.md)) |
 | `website/` | Landingpage unter `knowlinked.de`: eine statische Seite ohne Build-Schritt, siehe [website/README.md](website/README.md) |
 | `deploy/` | Veröffentlichen der Landingpage als Container, siehe [deploy/README.md](deploy/README.md) |
 
@@ -48,7 +48,7 @@ Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App 
 
 ## Befehle
 
-Acht Befehle gibt es schon: `start` (einrichten), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus) und `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
+Acht Befehle gibt es schon: `start` (einrichten, auf Wunsch aus dem Hochschulportal), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus) und `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
 - **Claude:** nichts zu installieren. Die Vorlage bringt die Skills unter `.claude/skills/` mit, Aufruf als `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, sobald Claude im Vault-Ordner läuft (Code-Tab der Claude-App oder Claude Code).
 - **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`.
