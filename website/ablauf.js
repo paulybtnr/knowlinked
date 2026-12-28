@@ -3,7 +3,7 @@
   wie ein kurzes Video abläuft. Ein gezeichneter Mauszeiger klickt, danach
   sieht man, was passiert. Aufbau und Muster wie vorfuehrung.js, nur hängt
   hier jedes Bild allein von der Stelle in der Zeit ab: Anhalten hält es
-  wirklich an, und eine Tonspur kann später die Zeit vorgeben.
+  wirklich an, und mit Ton gibt die Aufnahme die Zeit vor.
   Die Zeichnungen und Untertitel stehen in index.html, ohne JavaScript stehen
   sie als Liste da. Keine Cookies, kein Speicher im Browser, keine
   Netzwerkzugriffe.
@@ -17,11 +17,15 @@
     Komma am Ende, keine Kommentare. Alle Zeiten in Millisekunden ab Beginn
     des Schritts, alle Orte in Einheiten des Bilds (320 mal 200).
 
-    tonspur:   eine Tondatei für den ganzen Ablauf, noch keine (null).
     schritte:  ein Eintrag je Listenpunkt in #ablauf, gleiche Reihenfolge.
-      text:    Untertitel und zugleich Sprechtext, wörtlich wie in index.html.
-      ton:     eine Tondatei für diesen Schritt, noch keine (null).
-      dauer:   so lange läuft der Schritt.
+      text:    Untertitel, wörtlich wie in index.html.
+      sprechtext: was jemand dazu vorliest, etwas länger als der Untertitel.
+      sprechzeit: so lang darf die Aufnahme höchstens sein.
+      ton:     die Tondatei des Schritts, "ton/ablauf-1.mp3" und so weiter.
+               Noch keine: null. Erst wenn alle Schritte eine haben,
+               erscheint der Knopf „Mit Ton“.
+      dauer:   so lange läuft der Schritt. Mit Ton wartet er zusätzlich, bis
+               die Aufnahme zu Ende ist.
       stand:   diese Stelle zeigt das stehende Bild (Blättern in der Pause,
                „Bewegung reduzieren“). Das Bild in index.html zeigt dieselbe.
       maus:    Weg des Zeigers: Zeit, x, y. Dazwischen bewegt er sich weich.
@@ -32,10 +36,11 @@
   */
   /* DATEN-ANFANG */
   const DATEN = {
-    "tonspur": null,
     "schritte": [
       {
         "text": "Klicke auf „Für Windows laden“.",
+        "sprechtext": "Klicke auf „Für Windows laden“. Dein Browser zeigt dir danach die geladene Datei.",
+        "sprechzeit": 6500,
         "ton": null,
         "dauer": 4600,
         "stand": 4600,
@@ -46,6 +51,8 @@
       },
       {
         "text": "Klicke die Datei in deinen Downloads doppelt an.",
+        "sprechtext": "Öffne deinen Ordner Downloads. Dort klickst du die Datei doppelt an.",
+        "sprechzeit": 6000,
         "ton": null,
         "dauer": 4200,
         "stand": 2300,
@@ -56,6 +63,8 @@
       },
       {
         "text": "Windows fragt nach. Klicke auf „Ausführen“.",
+        "sprechtext": "Windows fragt jetzt nach, das ist normal. Klicke auf „Ausführen“.",
+        "sprechzeit": 5500,
         "ton": null,
         "dauer": 4800,
         "stand": 2700,
@@ -66,6 +75,8 @@
       },
       {
         "text": "Klicke auf „Jetzt einrichten“ und warte kurz.",
+        "sprechtext": "Das Fenster von knowLinked geht auf. Klicke auf „Jetzt einrichten“. Es legt deinen Studien-Ordner an, das dauert ein paar Minuten.",
+        "sprechzeit": 10000,
         "ton": null,
         "dauer": 7600,
         "stand": 2300,
@@ -91,7 +102,8 @@
   const zurueck = document.getElementById('ablauf-zurueck');
   const vor = document.getElementById('ablauf-vor');
   const leiste = document.getElementById('ablauf-leiste');
-  if (!film || !steuer || !halt || !zurueck || !vor || !leiste) { return; }
+  const tonKnopf = document.getElementById('ablauf-ton');
+  if (!film || !steuer || !halt || !zurueck || !vor || !leiste || !tonKnopf) { return; }
 
   const schritte = DATEN.schritte;
   const punkte = Array.prototype.slice.call(film.children);
@@ -155,6 +167,34 @@
   let zuletzt = 0;
   let bild = 0;
 
+  // Der Ton: eine Aufnahme je Schritt, abgespielt von einem einzigen Element.
+  // Es entsteht erst beim Druck auf „Mit Ton“, vorher wird nichts geladen.
+  const hatTon = schritte.every(function (s) { return s.ton; });
+  let mitTon = false;
+  let ton = null;
+  let tonSchritt = -1;   // zu diesem Schritt gehört, was im Element steckt
+
+  // Den Ton dem Bild nachführen: Er läuft nur, wenn auch das Bild läuft
+  function tonFolgen() {
+    if (!ton) { return; }
+    if (!mitTon || !laeuft || !sichtbar) { ton.pause(); return; }
+    if (tonSchritt !== schritt) {
+      tonSchritt = schritt;
+      ton.src = schritte[schritt].ton;
+    }
+    if (ton.paused && !ton.ended) {
+      // Abgebrochen wird auch beim Blättern, das ist kein Fehler
+      ton.play().catch(function (fehler) { if (fehler.name !== 'AbortError') { ohneTon(); } });
+    }
+  }
+
+  // Lässt sich eine Aufnahme nicht abspielen, geht es ohne Ton weiter
+  function ohneTon() {
+    mitTon = false;
+    if (ton) { ton.pause(); }
+    knoepfe();
+  }
+
   function strich() {
     striche.forEach(function (s, k) {
       const voll = k < schritt || (k === schritt && steht) ? 1 : (k > schritt ? 0 : anteil(stelle, 0, schritte[k].dauer));
@@ -165,6 +205,8 @@
   function knoepfe() {
     const zeigt = laeuft ? 'pause' : (zuEnde ? 'neu' : 'start');
     halt.hidden = ruhig.matches;
+    tonKnopf.hidden = ruhig.matches || !hatTon;
+    tonKnopf.setAttribute('aria-pressed', mitTon ? 'true' : 'false');
     halt.setAttribute('data-zeigt', zeigt);
     halt.setAttribute('aria-label', zeigt === 'pause' ? 'Anhalten' : (zeigt === 'neu' ? 'Nochmal abspielen' : 'Abspielen'));
     // aria-disabled statt disabled: der Fokus der Tastatur bleibt am Knopf
@@ -177,6 +219,7 @@
   // Einen Schritt zeigen: abspielbereit von vorn, oder als stehendes Bild
   function zeigen(n, stehend) {
     schritt = n;
+    tonSchritt = -1;     // die Aufnahme beginnt von vorn
     steht = stehend;
     zuEnde = false;
     stelle = stehend ? schritte[n].stand : 0;
@@ -186,9 +229,13 @@
     knoepfe();
   }
 
-  // Wie weit der Schritt ist. Heute zählt die Uhr. Mit einer Tonspur gibt
-  // diese Funktion stattdessen die Stelle im Ton zurück; alles andere bleibt.
+  // Wie weit der Schritt ist. Solange eine Aufnahme spricht, gibt sie die
+  // Stelle vor, sonst zählt die Uhr.
   function weiter(jetzt) {
+    if (mitTon && sichtbar && tonSchritt === schritt && !ton.ended) {
+      zuletzt = jetzt;
+      return Math.max(stelle, ton.currentTime * 1000);
+    }
     const dazu = sichtbar ? Math.min(100, Math.max(0, jetzt - zuletzt)) : 0;
     zuletzt = jetzt;
     return stelle + dazu;
@@ -198,8 +245,9 @@
   function takt(jetzt) {
     bild = 0;
     if (!laeuft) { return; }
+    tonFolgen();
     stelle = Math.min(weiter(jetzt), schritte[schritt].dauer);
-    if (stelle >= schritte[schritt].dauer) {
+    if (stelle >= schritte[schritt].dauer && (!mitTon || ton.ended)) {
       if (schritt < schritte.length - 1) {
         zeigen(schritt + 1, false);
       } else {
@@ -224,6 +272,7 @@
 
   function anhalten() {
     laeuft = false;
+    tonFolgen();
     knoepfe();
   }
 
@@ -238,6 +287,20 @@
   halt.addEventListener('click', function () {
     warDa = true;
     if (laeuft) { anhalten(); } else { starten(); }
+  });
+  // „Mit Ton“ spricht den Schritt von vorn. Der erste Druck spielt sofort,
+  // sonst erlauben manche Browser den Ton nicht.
+  tonKnopf.addEventListener('click', function () {
+    warDa = true;
+    if (mitTon) { ohneTon(); return; }
+    mitTon = true;
+    if (!ton) {
+      ton = new window.Audio();
+      ton.addEventListener('error', ohneTon);
+    }
+    if (!zuEnde) { zeigen(schritt, false); }
+    starten();
+    tonFolgen();
   });
   zurueck.addEventListener('click', function () { blaettern(-1); });
   vor.addEventListener('click', function () { blaettern(1); });
@@ -255,6 +318,7 @@
 
   function imFenster(da) {
     sichtbar = da;
+    tonFolgen();
     if (da && !warDa) {
       warDa = true;
       starten();
@@ -262,7 +326,7 @@
   }
 
   ruhig.addEventListener('change', function () {
-    if (ruhig.matches) { laeuft = false; zeigen(schritt, true); }
+    if (ruhig.matches) { ohneTon(); laeuft = false; zeigen(schritt, true); }
     knoepfe();
   });
 

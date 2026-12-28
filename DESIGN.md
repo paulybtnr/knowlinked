@@ -144,7 +144,7 @@ Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine 
 
 Unter „Für Windows laden“ zeigt eine Bühne (`#ablauf`, `ablauf.js`) wie ein kurzes Video, was zu tun ist: laden, doppelt anklicken, „Ausführen“, „Jetzt einrichten“. Zu sehen ist immer nur ein Schritt.
 
-- **Ein Bild, ein Satz:** oben das Bild in der Breite der Textspalte, darunter ein Untertitel (halbfett, `--groesse-mittel`) mit höchstens acht Wörtern. Er sagt, was man tut, und ist zugleich der Sprechtext für eine spätere Tonspur. Mehr Text gibt es auf der Bühne nicht; im Bild steht nur, was man auf dem Bildschirm wiedererkennt (Knopf, Datei, Titel des Fensters). Ausnahmen und Gründe stehen im Aufklappfeld „Sieht es bei dir anders aus?“.
+- **Ein Bild, ein Satz:** oben das Bild in der Breite der Textspalte, darunter ein Untertitel (halbfett, `--groesse-mittel`) mit höchstens acht Wörtern. Er sagt, was man tut. Der etwas längere Text zum Vorlesen steht in `ablauf.js`. Mehr Text gibt es auf der Bühne nicht; im Bild steht nur, was man auf dem Bildschirm wiedererkennt (Knopf, Datei, Titel des Fensters). Ausnahmen und Gründe stehen im Aufklappfeld „Sieht es bei dir anders aus?“.
 - **Erst der Klick, dann die Folge:** Ein gezeichneter Zeiger fährt zum Ziel und klickt (ein Ring, der Knopf gibt kurz nach), danach sieht man, was passiert. Der Zeiger setzt im nächsten Schritt dort an, wo er war, oder kommt von unten rechts.
 - **Gezeichnet, nicht fotografiert:** inline SVG im Raster 320 mal 200 auf `--flaeche`, Rand `--linie`, `--radius-gross`. Fenster haben Fläche `--grund`; Unwichtiges ist ein Balken in `--linie`. Kein Zeichen, keine Farbe und kein Name eines Browsers oder von Windows, außer in der Beschriftung unseres eigenen Knopfs. Der Akzent kommt nicht vor.
 - **Was gemeint ist,** trägt einen kräftigen Rand (2 Einheiten in Textfarbe) oder die gefüllte Fläche eines Knopfs. Die Datei sieht überall gleich aus und heißt wie die echte.
@@ -152,7 +152,7 @@ Unter „Für Windows laden“ zeigt eine Bühne (`#ablauf`, `ablauf.js`) wie ei
 - **Bedienung wie bei einem Video:** unter dem Satz drei runde Knöpfe in der Form des Knopfs der Vorführung (zurück, Abspielen oder Anhalten, vor), daneben ein Strich je Schritt, der sich füllt. Am Anfang und Ende ist der Knopf ohne Wirkung gestrichelt und in `--leise`.
 - **Ablauf:** startet einmal, wenn die Bühne zur Hälfte zu sehen ist, auf allen Breiten, rund 21 Sekunden, ohne Schleife. Außerhalb des Fensters steht die Zeit. Wer den echten Knopf drückt, sieht ab dem zweiten Schritt weiter. Blättern in der Pause zeigt ein stehendes Bild vom Augenblick des Klicks.
 - **Bewegung reduzieren:** nichts läuft, der Knopf zum Abspielen fehlt, man blättert durch die stehenden Bilder. Ohne JavaScript stehen alle vier mit ihrem Satz untereinander.
-- **Ton:** noch keiner. Er startet nie von allein, sondern nur über einen eigenen Knopf „Mit Ton“.
+- **Ton:** vorbereitet, noch ohne Aufnahmen. Der Umschalter „Mit Ton“ steht dann in der Reihe der Knöpfe: runde Form, Fläche `--grund`, Rand `--linie`, eingeschaltet Rand in Textfarbe. Ton startet nie von allein.
 - **Für Screenreader** tragen die Bilder `aria-hidden`, der Satz sagt alles Nötige.
 - **Keine Code-Optik:** Wie Code sehen nur die zwei Zeilen zum Kopieren aus.
 - **Ehrlich bleiben:** Der Wortlaut im Bild folgt den echten Dialogen, gekürzt. Was ein Browser zeigt, steht nur so genau da, wie es geprüft ist.

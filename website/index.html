@@ -12,7 +12,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>knowLinked: Obsidian und KI fürs Studium</title>
   <meta name="description" content="knowLinked macht aus Skripten, Folien und Altklausuren ein verlinktes Wiki auf deinem Laptop. Du fragst, die KI antwortet aus deinem eigenen Stoff, mit Quelle.">
@@ -275,7 +275,7 @@
                  kommt. ablauf.js spielt sie ab; ohne JavaScript stehen die
                  vier Bilder mit ihren Sätzen als Liste da. Die Bilder sind
                  gezeichnet und für Screenreader nicht da, der Satz darunter
-                 sagt, was zu tun ist. Er steht wörtlich auch in ablauf.js.
+                 sagt, was zu tun ist. Er steht wörtlich auch in ablauf.js, der Sprechtext nur dort.
                  Kein Zeichen und kein Name eines Browsers im Bild. -->
             <div class="nachfragen">
               <h3>So geht es</h3>
@@ -360,6 +360,8 @@
                   <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5"/></svg>
                 </button>
                 <div class="ablauf-leiste" id="ablauf-leiste" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <!-- erscheint erst, wenn in ablauf.js alle Schritte eine Aufnahme haben -->
+                <button type="button" class="ablauf-ton" id="ablauf-ton" aria-pressed="false" tabindex="0" hidden>Mit Ton</button>
               </div>
             </div>
           </div>
@@ -370,6 +372,7 @@
               <li>Fragt dein Browser nach, bestätige das. In Firefox klickst du auf „OK“.</li>
               <li>Kommt die Frage von Windows ein zweites Mal, klicke noch einmal auf „Ausführen“.</li>
               <li>Kurz blitzt etwas Schwarzes auf. Das ist normal.</li>
+              <li>Fragt Windows, ob das Programm etwas ändern darf, klicke auf „Ja“.</li>
             </ul>
             <p>Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
           </details>

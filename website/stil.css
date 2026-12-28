@@ -837,13 +837,28 @@ h2 + .drei { margin-top: var(--abstand-5); }
   transition: opacity 0.25s var(--weich), visibility 0s 0.25s;
 }
 .mit-ablauf .ablauf-film > .aktiv { opacity: 1; visibility: visible; transition: opacity 0.25s var(--weich); }
-.ablauf-steuer { display: flex; align-items: center; gap: var(--abstand-2); margin-top: var(--abstand-4); }
+.ablauf-steuer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-2); margin-top: var(--abstand-4); }
 .ablauf-steuer[hidden] { display: none; }
 .vf-halt .ab-zeichen { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .vf-halt[aria-disabled="true"] { color: var(--leise); border-style: dashed; cursor: default; }
 .vf-halt[aria-disabled="true"]:hover { border-color: var(--linie); }
 /* Der Fortschritt: ein Strich je Schritt, --ab-fort (0 bis 1) füllt ihn */
-.ablauf-leiste { display: flex; flex: 1; gap: var(--abstand-2); margin-left: var(--abstand-3); }
+/* „Mit Ton“: ein Umschalter, nicht gefüllt. An ist er mit Rand in Textfarbe */
+.ablauf-ton {
+  min-height: 2.75rem;
+  padding: var(--abstand-2) var(--abstand-4);
+  background: var(--grund);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius-rund);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--groesse-klein);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ablauf-ton[hidden] { display: none; }
+.ablauf-ton:hover, .ablauf-ton[aria-pressed="true"] { border-color: var(--text); }
+.ablauf-leiste { display: flex; flex: 1 0 5rem; gap: var(--abstand-2); margin-left: var(--abstand-3); }
 .ablauf-leiste span { flex: 1; height: var(--abstand-1); overflow: hidden; background: var(--linie); border-radius: var(--radius-rund); }
 .ablauf-leiste span::after { content: ""; display: block; width: calc(var(--ab-fort, 0) * 100%); height: 100%; background: var(--text); }
 

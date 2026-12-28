@@ -30,8 +30,8 @@ die Befehle; das prüft hier nichts.
 
 Die Vorführung unter dem Knopf für Windows (#ablauf, ablauf.js) zeigt den
 echten Dateinamen und die echte Beschriftung des Knopfs, ohne Namen von
-Anbietern im Bild. Untertitel und Sprechtext sind gleich und kurz, die Zeiten
-passen zusammen, und jeder Klick trifft, was gemeint ist (pruefe_ablauf).
+Anbietern im Bild. Die Untertitel sind kurz, der Sprechtext passt in seine
+Zeit, Tondateien gibt es für alle Schritte oder für keinen, und jeder Klick trifft, was gemeint ist (pruefe_ablauf).
 
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
@@ -59,10 +59,13 @@ LADEN = {
     ("form", "action"), ("track", "src"), ("use", "href"),
 }
 # Dateien, die keine Textdateien sind: Endung und die ersten Bytes der Datei
-BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00", ".woff2": b"wOF2"}
+BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00", ".woff2": b"wOF2",
+          # mit Angaben am Anfang (ID3) oder gleich mit dem ersten Tonblock
+          ".mp3": (b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2")}
 # Höchstgröße in Bytes. Eine Schrift ist ein Schnitt mit Latin-Zeichen, rund
 # 12 KB; was deutlich größer ist, hat zu viele Zeichen oder Schnitte.
-GROESSE = {".woff2": 20 * 1024}
+# Eine Aufnahme von zehn Sekunden hat bei 96 kbit/s rund 120 KB.
+GROESSE = {".woff2": 20 * 1024, ".mp3": 150 * 1024}
 # Feste Maße einzelner Bilder (Breite, Höhe)
 MASSE = {"apple-touch-icon.png": (180, 180), "link-vorschau.png": (1200, 630)}
 OHNE_ENDE = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
@@ -236,6 +239,8 @@ def lies_seite(name):
         # Doppelte zählen nicht, denn der Browser wertet nur die erste.
         soll = {"default-src": "'none'", "script-src": "'self'", "style-src": "'self'",
                 "img-src": "'self'", "font-src": "'self'", "base-uri": "'none'", "form-action": "'none'"}
+        if name == STARTSEITE:   # die Tonspur der Vorführung, nur aus website/
+            soll["media-src"] = "'self'"
         direktiven = {}
         for teil in seite.csp.split(";"):
             woerter = teil.split()
@@ -409,20 +414,27 @@ def pruefe_ablauf():
         return
     if sum(s["dauer"] for s in schritte) > ABLAUF_HOECHSTENS:
         melde(f"ablauf.js: der Ablauf dauert länger als {ABLAUF_HOECHSTENS // 1000} Sekunden")
-    # Ton gibt es nur als eigene Datei und nur mit einem Knopf dafür
-    toene = [t for t in [daten["tonspur"], *(s["ton"] for s in schritte)] if t is not None]
-    for ton in toene:
-        if not (ORDNER / ton).is_file():
-            melde(f"ablauf.js nennt die Tondatei {ton}, sie fehlt in website/")
-    if toene and 'id="ablauf-ton"' not in seite:
-        melde("index.html: mit Ton braucht die Vorführung den Knopf „Mit Ton“ (#ablauf-ton), Ton startet nie von allein")
+    # Ton: je Schritt eine Datei mit festem Namen, alle oder keine. Der Knopf
+    # ist in index.html versteckt, ablauf.js zeigt ihn erst mit allen Dateien.
+    if not re.search(r'<button type="button"[^>]* id="ablauf-ton"[^>]* hidden>Mit Ton</button>', seite):
+        melde("index.html: der Knopf „Mit Ton“ (#ablauf-ton) fehlt oder ist ohne ablauf.js zu sehen")
+    toene = [s["ton"] for s in schritte]
+    namen = [f"ton/ablauf-{i}.mp3" for i in range(1, len(schritte) + 1)]
+    if any(toene) and toene != namen:
+        melde(f"ablauf.js: \"ton\" steht bei allen Schritten auf null oder der Reihe nach auf {', '.join(namen)}")
+    da = sorted(d.relative_to(ORDNER).as_posix() for d in ORDNER.rglob("*.mp3"))
+    if da != sorted(t for t in toene if t):
+        melde(f"website/: Tondateien und \"ton\" in ablauf.js passen nicht zusammen, gefunden: {', '.join(da) or 'keine'}")
 
     for nummer, (s, (attribute, inhalt, satz)) in enumerate(zip(schritte, bilder), 1):
         wo = f"Vorführung unter dem Knopf, Schritt {nummer}"
         if 'aria-hidden="true"' not in attribute:
             melde(f"{wo}: das Bild braucht aria-hidden, der Satz darunter sagt alles Nötige")
         if satz != s["text"]:
-            melde(f"{wo}: Untertitel „{satz}“ und Sprechtext „{s['text']}“ sind verschieden")
+            melde(f"{wo}: Untertitel „{satz}“ und \"text\" in ablauf.js „{s['text']}“ sind verschieden")
+        # Ruhig gesprochen sind es rund zweieinhalb Wörter in der Sekunde
+        if len(s["sprechtext"].split()) / 2.5 > s["sprechzeit"] / 1000:
+            melde(f"{wo}: der Sprechtext ist zu lang für {s['sprechzeit'] / 1000:g} Sekunden")
         if len(satz.split()) > WOERTER_JE_SATZ:
             melde(f"{wo}: der Untertitel hat mehr als {WOERTER_JE_SATZ} Wörter")
         worte = " ".join(re.findall(r"<text[^>]*>([^<]*)</text>", inhalt)).lower()
