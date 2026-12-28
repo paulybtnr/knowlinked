@@ -1,11 +1,11 @@
 ---
 name: klausur
-description: "Baut im Studien-Vault eine Probeklausur aus dem eigenen Stoff, deren Aufbau, Fragetypen, Punkte und Zeit sich nach den vorhandenen Altklausuren richten, und wertet die Antworten mit Punkten, Musterlösung samt Quellenangabe und Themen zum Wiederholen aus. Verwenden vor einer Prüfung, zum Beispiel bei „bau mir eine Probeklausur für Statistik“, „Klausur im Stil der Altklausur“ oder „werte meine Probeklausur aus“."
+description: "Baut im Studien-Ordner eine Probeklausur aus dem eigenen Stoff, deren Aufbau, Fragetypen, Punkte und Zeit sich nach den vorhandenen Altklausuren richten, und wertet die Antworten mit Punkten, Musterlösung samt Quellenangabe und Themen zum Wiederholen aus. Verwenden vor einer Prüfung, zum Beispiel bei „bau mir eine Probeklausur für Statistik“, „Klausur im Stil der Altklausur“ oder „werte meine Probeklausur aus“."
 ---
 
 # Probeklausur (`klausur`)
 
-Du baust eine Probeklausur aus dem Stoff der Person und wertest sie aus. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
+Du baust eine Probeklausur aus dem Stoff der Person und wertest sie aus. Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
 Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Du führst keine Skripte aus und installierst nichts. Du schreibst nur in `03-Klausuren/` und, bei der Auswertung, in den Lernstand des Fachs samt Eintrag in `Wiki/log.md` (und in `Wiki/index.md`, wenn der Lernstand neu ist). Quellen, Themen, Begriffe und Zusammenfassungen änderst du nicht.
 

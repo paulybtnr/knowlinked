@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-label="Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Vault ein“ steht schon im Feld.">
-  <title>Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Vault ein“ steht schon im Feld.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-label="Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Studien-Ordner ein“ steht schon im Feld.">
+  <title>Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Studien-Ordner ein“ steht schon im Feld.</title>
   <style>
     .kachel { fill: #1f2129; stroke: #3a3d49 }
     .flaeche { fill: #15161c; stroke: #b9b4a8 }
@@ -22,7 +22,7 @@
   <path class="text" d="M44 46a8 8 0 0 1 8-8h26l10 12h40a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8z"/>
   <circle class="akzent" cx="146" cy="76" r="10"/>
   <rect class="flaeche" x="222" y="22" width="382" height="100" rx="20" stroke-width="2"/>
-  <text class="text schrift" x="244" y="62">richte meinen Vault ein</text>
+  <text class="text schrift"><tspan x="244" y="62">richte meinen</tspan> <tspan x="244" y="98">Studien-Ordner ein</tspan></text>
   <circle class="text" cx="574" cy="92" r="18"/>
   <path class="strich" d="M574 101V84M566 91l8-8 8 8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

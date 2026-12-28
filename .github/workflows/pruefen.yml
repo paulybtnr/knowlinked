@@ -11,6 +11,12 @@ permissions:
   contents: read
 
 jobs:
+  wortwahl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Studierende lesen „Studien-Ordner“ statt „Vault“
+        run: python3 .github/scripts/wortwahl-pruefen.py
   vorlage:
     runs-on: ubuntu-latest
     steps:
@@ -331,7 +337,7 @@ jobs:
           PRUEFUNG
       - name: Standardweg kommt ohne Plugin aus
         run: |
-          # Die Befehle liegen im Vault und heißen /start, /einlesen ... Das Plugin
+          # Die Befehle liegen im Studien-Ordner und heißen /start, /einlesen ... Das Plugin
           # (uni@knowlinked, Aufruf /uni:start) steht nur in plugin/README.md und README.md.
           if grep -rnE '/uni:|uni@knowlinked' install vault-vorlage website wissenspakete testdaten plugin/skills; then
             echo "Im Standardweg steht noch ein Verweis auf das Plugin."; exit 1
@@ -372,7 +378,7 @@ jobs:
           diff -r -x 'Start hier.md' vault-vorlage "$RUNNER_TEMP/Studium"
           python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --vault "$RUNNER_TEMP/Studium" --ziel "$RUNNER_TEMP/Studium" --ausgabe "$RUNNER_TEMP/ausgabe.txt"
           test -s "$RUNNER_TEMP/Studium/.claude/skills/start/SKILL.md"
-          grep -q 'Die Befehle liegen im Vault: /start' "$RUNNER_TEMP/ausgabe.txt"
+          grep -q 'Die Befehle liegen im Studien-Ordner: /start' "$RUNNER_TEMP/ausgabe.txt"
           if grep -qi 'plugin' "$RUNNER_TEMP/ausgabe.txt"; then echo "Die Ausgabe nennt noch ein Plugin."; exit 1; fi
       - name: Alter Schalter --ohne-plugin wird noch angenommen
         run: |
@@ -441,9 +447,9 @@ jobs:
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File install\windows.ps1 -Ziel "$env:RUNNER_TEMP\Studium-51" -OhneApps -Ja | Tee-Object -FilePath "$env:RUNNER_TEMP\ausgabe.txt"
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          if (-not (Test-Path "$env:RUNNER_TEMP\Studium-51\.claude\skills\start\SKILL.md")) { Write-Host 'Die Befehle fehlen im Vault.'; exit 1 }
+          if (-not (Test-Path "$env:RUNNER_TEMP\Studium-51\.claude\skills\start\SKILL.md")) { Write-Host 'Die Befehle fehlen im Studien-Ordner.'; exit 1 }
           $ausgabe = Get-Content "$env:RUNNER_TEMP\ausgabe.txt" -Raw
-          if ($ausgabe -notmatch 'Die Befehle liegen im Vault: /start') { Write-Host 'Die Meldung zu den Befehlen fehlt.'; exit 1 }
+          if ($ausgabe -notmatch 'Die Befehle liegen im Studien-Ordner: /start') { Write-Host 'Die Meldung zu den Befehlen fehlt.'; exit 1 }
           if ($ausgabe -match 'Plugin') { Write-Host 'Die Ausgabe nennt noch ein Plugin.'; exit 1 }
       - name: Probelauf aus der Kopie (PowerShell 7, alter Schalter -OhnePlugin wird noch angenommen)
         shell: pwsh

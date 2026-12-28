@@ -24,7 +24,7 @@ SEITE_OBSIDIAN="https://obsidian.md/download"
 SEITE_CLAUDE="https://claude.com/download"
 # Der Satz, mit dem die Einrichtung in Claude beginnt. Er steht auch in
 # windows.ps1 und in windows-fenster.ps1.
-SATZ="richte meinen Vault ein"
+SATZ="richte meinen Studien-Ordner ein"
 
 ZIEL="${KNOWLINKED_ZIEL:-}"
 QUELLE="${KNOWLINKED_QUELLE:-}"
@@ -48,7 +48,7 @@ knowLinked einrichten (Mac)
 
   bash install/mac.sh [Optionen]
 
-  --ziel <Ordner>   Wohin der Studien-Vault kommt (Vorgabe: ~/Studium)
+  --ziel <Ordner>   Wohin der Studien-Ordner kommt (Vorgabe: ~/Studium)
   --quelle <Ordner> Kopie des Projekts statt Download von GitHub
   --ohne-apps       Obsidian und Claude nicht installieren und nicht öffnen
   --ja              Keine Rückfragen, Vorgaben übernehmen
@@ -57,7 +57,7 @@ knowLinked einrichten (Mac)
 Dieselben Schalter gibt es als Umgebungsvariablen: KNOWLINKED_ZIEL,
 KNOWLINKED_QUELLE, KNOWLINKED_OHNE_APPS=1, KNOWLINKED_JA=1.
 
-Die Befehle (/start, /einlesen ...) liegen im Vault, es ist kein Plugin nötig.
+Die Befehle (/start, /einlesen ...) liegen im Studien-Ordner, es ist kein Plugin nötig.
 Der alte Schalter --ohne-plugin wird noch angenommen und tut nichts.
 EOF
 }
@@ -120,7 +120,7 @@ url_kodieren() { # $1 = Text; Ergebnis auf stdout
 # Der Link, der Claude im Code-Tab mit diesem Ordner öffnet und den Satz ins
 # Eingabefeld legt. Claude fragt vorher, ob es dem Ordner vertrauen darf, und
 # sendet nichts von selbst.
-claude_link() { # $1 = Vault-Ordner; Ergebnis auf stdout
+claude_link() { # $1 = Studien-Ordner; Ergebnis auf stdout
   printf 'claude://code/new?folder=%s&q=%s' "$(url_kodieren "$1")" "$(url_kodieren "$SATZ")"
 }
 
@@ -129,7 +129,7 @@ claude_link() { # $1 = Vault-Ordner; Ergebnis auf stdout
 # „Einrichten starten“ öffnet diesen Ordner mit dem Satz (Schritt 2). Die
 # Vorlage im Projekt bleibt ohne Link und ohne Pfad. Die Prüfung im Repo
 # (startlink-pruefen.py) kennt die zwei Aktionen; windows.ps1 macht dasselbe.
-start_link_eintragen() { # $1 = Vault-Ordner
+start_link_eintragen() { # $1 = Studien-Ordner
   local datei="$1/Start hier.md" text="" paar="" aktion="" link=""
   [ -f "$datei" ] || return 0
   # Das x hält die Zeilenenden am Schluss fest, $(...) schneidet sie sonst ab.
@@ -247,9 +247,9 @@ main() {
   trap aufraeumen EXIT
 
   sag "knowLinked einrichten"
-  sag "Obsidian, Claude und dein Studien-Vault. Es wird nichts überschrieben."
+  sag "Obsidian, Claude und dein Studien-Ordner. Es wird nichts überschrieben."
 
-  schritt "1. Wohin soll dein Studien-Vault?"
+  schritt "1. Wohin soll dein Studien-Ordner?"
   if [ -z "$ZIEL" ]; then
     eingabe="$(frage "  Ordner (Enter für ${HOME}/Studium):" "")"
     # Aus dem Finder ins Terminal gezogene Ordner kommen mit "\ " und einem
@@ -283,11 +283,11 @@ main() {
   # Der Link zu Claude kommt in die eigene, eben kopierte Notiz. Klappt das
   # nicht, bleibt die Notiz wie in der Vorlage, und es geht weiter.
   start_link_eintragen "$ZIEL" || true
-  ok "Studien-Vault angelegt: ${ZIEL}"
+  ok "Studien-Ordner angelegt: ${ZIEL}"
   if [ -f "${ZIEL}/.claude/skills/start/SKILL.md" ]; then
-    ok "Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan."
+    ok "Die Befehle liegen im Studien-Ordner: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan."
   else
-    warn "Im Vault fehlen die Befehle (.claude/skills). Mit ganzen Sätzen geht alles genauso."
+    warn "Im Studien-Ordner fehlen die Befehle (.claude/skills). Mit ganzen Sätzen geht alles genauso."
   fi
 
   schritt "3. Obsidian und Claude"
@@ -298,13 +298,14 @@ main() {
     app_einrichten "Claude" "claude" "$SEITE_CLAUDE"
   fi
 
-  schritt "4. Vault in Obsidian öffnen"
+  schritt "4. Studien-Ordner in Obsidian öffnen"
   if [ -z "$OHNE_APPS" ] && app_da "Obsidian"; then
     open "obsidian://choose-vault" 2>/dev/null || open -a "Obsidian" 2>/dev/null || true
-    sag "  Obsidian zeigt die Vault-Verwaltung."
+    sag "  Obsidian zeigt die Auswahl der Ordner."
   fi
   sag "  Wähle dort „Ordner als Vault öffnen“ und dann diesen Ordner:"
   sag "    ${ZIEL}"
+  sag "  „Vault“ ist das Wort von Obsidian für deinen Studien-Ordner."
   sag "  Diesen einen Klick kann das Skript dir nicht abnehmen."
 
   schritt "Fertig. So geht es weiter"
@@ -319,7 +320,7 @@ main() {
   sag "     Claude fragt, ob es dem Ordner vertrauen darf. Bestätige das und drück Enter."
   sag "  4. Ohne den Link: im Code-Tab den Ordner ${ZIEL} wählen und /start eingeben"
   sag "     oder schreiben: „${SATZ}“."
-  sag "     Mit ChatGPT/Codex heißt der Befehl \$start. Die Befehle bringt der Vault mit."
+  sag "     Mit ChatGPT/Codex heißt der Befehl \$start. Die Befehle bringt der Studien-Ordner mit."
   sag "  5. Ob Claude deine Gespräche zum Training nutzen darf, stellst du in Claude"
   sag "     unter Einstellungen, Datenschutz ein („Hilf mit, Claude zu verbessern“)."
   if [ -n "$OFFEN" ]; then

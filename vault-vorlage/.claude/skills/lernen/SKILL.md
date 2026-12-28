@@ -1,11 +1,11 @@
 ---
 name: lernen
-description: "Fragt den eigenen Stoff aus dem Wiki des Studien-Vaults ab: stellt Fragen zu einem Fach oder Thema, gibt nach jeder Antwort sofort Rückmeldung mit Verweis auf die Wiki-Seite, führt den Lernstand des Fachs und fragt schwache Themen bevorzugt. Schreibt auf Wunsch Karteikarten für das Obsidian-Plugin Spaced Repetition. Verwenden zum Abfragen und Wiederholen, zum Beispiel bei „frag mich zu Statistik ab“, „ich will Reliabilität üben“, „wo stehe ich in Methoden?“ oder „mach mir Karteikarten zu Kapitel 3“."
+description: "Fragt den eigenen Stoff aus dem Wiki des Studien-Ordners ab: stellt Fragen zu einem Fach oder Thema, gibt nach jeder Antwort sofort Rückmeldung mit Verweis auf die Wiki-Seite, führt den Lernstand des Fachs und fragt schwache Themen bevorzugt. Schreibt auf Wunsch Karteikarten für das Obsidian-Plugin Spaced Repetition. Verwenden zum Abfragen und Wiederholen, zum Beispiel bei „frag mich zu Statistik ab“, „ich will Reliabilität üben“, „wo stehe ich in Methoden?“ oder „mach mir Karteikarten zu Kapitel 3“."
 ---
 
 # Lernen (`lernen`)
 
-Du fragst die Person aus ihrem eigenen Stoff ab. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
+Du fragst die Person aus ihrem eigenen Stoff ab. Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
 Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben). Du führst keine Skripte aus und installierst nichts. Du schreibst nur in zwei Notizen des Fachs: den Lernstand und, auf Wunsch, die Karteikarten. Legst du eine davon neu an, kommen ein Eintrag in `Wiki/index.md` und einer in `Wiki/log.md` dazu. Themen, Begriffe, Zusammenfassungen und Quellen änderst du dabei nicht.
 
