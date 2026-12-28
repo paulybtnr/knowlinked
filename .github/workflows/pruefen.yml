@@ -173,6 +173,45 @@ jobs:
           $env:KNOWLINKED_BASH = 'C:\Program Files\Git\bin\bash.exe'
           python .github\scripts\sammlung-testarchive.py pruefen "$env:RUNNER_TEMP\sammlung-bash" --shell bash
           exit $LASTEXITCODE
+  # praesentation: Die Befehle und XML-Beispiele aus bauen.md laufen wörtlich,
+  # das Ergebnis liest python-pptx. PowerPoint selbst prüft nur ein Mensch.
+  praesentation-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Präsentation nach bauen.md bauen
+        run: |
+          pip install --quiet python-pptx==1.0.2
+          tar --version
+          python3 .github/scripts/praesentation-pruefen.py pruefen "$RUNNER_TEMP/praesentation"
+  praesentation-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Präsentation nach bauen.md bauen (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          pip install --quiet python-pptx==1.0.2
+          C:\Windows\System32\tar.exe --version
+          python .github\scripts\praesentation-pruefen.py pruefen "$env:RUNNER_TEMP\praesentation-51" --shell powershell
+          exit $LASTEXITCODE
+      - name: Präsentation nach bauen.md bauen (PowerShell 7)
+        shell: powershell
+        run: |
+          python .github\scripts\praesentation-pruefen.py pruefen "$env:RUNNER_TEMP\praesentation-7" --shell pwsh
+          exit $LASTEXITCODE
+      - name: Präsentation nach bauen.md bauen (aus Git Bash über PowerShell)
+        shell: powershell
+        run: |
+          $env:KNOWLINKED_BASH = 'C:\Program Files\Git\bin\bash.exe'
+          python .github\scripts\praesentation-pruefen.py pruefen "$env:RUNNER_TEMP\praesentation-bash" --shell bash
+          exit $LASTEXITCODE
   testdaten-chats:
     runs-on: ubuntu-latest
     steps:

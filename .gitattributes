@@ -2,3 +2,7 @@
 # dieser Datei nicht umwandeln.
 install/knowLinked-einrichten.cmd -text
 website/test/knowLinked-zuruecksetzen.cmd -text
+
+# PowerPoint-Dateien sind ZIP-Archive.
+*.pptx binary
+*.potx binary
