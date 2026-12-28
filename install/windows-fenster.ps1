@@ -634,7 +634,7 @@ function Start-KnowLinkedFenster {
         if ($anteil -le 1) { $wert = 90 * $anteil }
         else { $wert = 90 + 9 * (1 - [Math]::Exp(1 - $anteil)) }
         # Der kleine Zuschlag faengt Rundungsfehler ab (64,9999 ist 65).
-        return [int][Math]::Min(99, [Math]::Floor($wert + 0.0001))
+        return [int][Math]::Min([double]99, [Math]::Floor($wert + 0.0001))
     }
 
     # Nach "Abbrechen" bleibt die Zahl stehen, nach einem Fehler laeuft die Uhr
@@ -1234,7 +1234,8 @@ function Start-KnowLinkedFenster {
             elseif ($Zeile -match '(\d+(?:[.,]\d+)?) ([KMG]B) / (\d+(?:[.,]\d+)?) ([KMG]B)') {
                 $geladen = ConvertTo-Megabyte $Matches[1] $Matches[2]
                 $gesamt = ConvertTo-Megabyte $Matches[3] $Matches[4]
-                if ($gesamt -gt 0) { Set-Zwischenstand 'Laden' (10 + 55 * [Math]::Min(1, $geladen / $gesamt)) }
+                # [double]: Mit einer ganzen Zahl rundet Min den Anteil auf 0 oder 1.
+                if ($gesamt -gt 0) { Set-Zwischenstand 'Laden' (10 + 55 * [Math]::Min([double]1, $geladen / $gesamt)) }
             }
             # Die Pruefsumme stimmt, winget startet das Setup (englisch und deutsch).
             elseif ($Zeile -match 'installer.?hash|package install|Paketinstallation') { Set-Zwischenstand 'Installieren' 65 }
