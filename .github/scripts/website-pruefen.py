@@ -24,11 +24,11 @@ Die Startseite ist ein Pfad aus Stationen: Reihenfolge, Punkte und „Weiter“
 gehören zusammen (pruefe_pfad). Die Übung (#ueben, ueben.js) zeigt dieselbe
 Datei und denselben Knopf wie die Einrichtung und lädt nichts (pruefe_uebung).
 
-Die Szenen der Stationen „Einlesen“, „Fragen“ und „Lernen“ (vorfuehrung.js)
-zeigen nur, was die Vorlage wirklich tut: Die Befehle gibt es in vault-vorlage/, Namen von Seiten folgen
-ihren Regeln, der Beleg von /frage und das Ergebnis von /lernen haben die
-Form, die die Befehle vorschreiben, und im Netz kreuzt keine Linie einen
-Namen, kein Name liegt auf einem anderen und jeder steht bei seinem Punkt
+Die Station „Was geht“ nennt nur Befehle, die es in vault-vorlage/ gibt
+(pruefe_was_geht). Die Szenen der Stationen „Fragen“ und „Lernen“
+(vorfuehrung.js) zeigen nur, was die Vorlage wirklich tut: Die Befehle gibt
+es, Namen von Seiten folgen ihren Regeln, und der Beleg von /frage und das
+Ergebnis von /lernen haben die Form, die die Befehle vorschreiben
 (pruefe_vorfuehrung). Ob die Sätze inhaltlich stimmen, liest ein Mensch gegen
 die Befehle; das prüft hier nichts.
 
@@ -480,33 +480,19 @@ def pruefe_ablauf():
 VORLAGE = Path("vault-vorlage")
 # Namen von Anbietern und ihren Produkten: die Vorführung bleibt neutral
 MARKEN = ("claude", "anthropic", "chatgpt", "openai", "codex", "gemini", "copilot", "mistral")
-# Breite eines Zeichens im Netz als Anteil der Schriftgröße. Gemessen sind
-# höchstens 0,59 (Systemschrift am Mac, „Zusammenfassung“); 0,6 rechnet auf
-# der sicheren Seite.
-ZEICHENBREITE = 0.6
-# Ein Name reicht von 0,92 Schriftgrößen über bis 0,28 unter seine Grundlinie
-OBERLAENGE, UNTERLAENGE = 0.92, 0.28
-# Ein Name steht bei seinem Punkt, wenn jeder andere Punkt mindestens so viel
-# mal weiter von ihm weg ist
-ZUORDNUNG = 1.5
-# Art eines Knotens und der Ordner der Vorlage, in dem so eine Datei liegt
-ORDNER_JE_ART = {"quelle": "Quellen", "zusammenfassung": "Wiki/Zusammenfassungen",
-                 "thema": "Wiki/Themen", "begriff": "Wiki/Begriffe"}
-# Wie viele Seiten jeder Art das Netz zeigt
-SEITEN_JE_ART = {"zusammenfassung": 1, "thema": 2, "begriff": 3}
 # Eine Runde von /lernen hat fünf Fragen; schwach ist ein Thema unter dieser Quote
 FRAGEN_JE_RUNDE = 5
 SCHWACH_UNTER = 0.7
 
 
 # Stationen mit einer Szene aus vorfuehrung.js und das Element, in dem sie steht
-SZENEN = {"einlesen": "vf-einlesen", "fragen": "vf-frage", "lernen": "vf-lernen"}
+SZENEN = {"fragen": "vf-frage", "lernen": "vf-lernen"}
 # So lange darf es dauern, bis ein getippter Befehl sein Ergebnis zeigt
 ERGEBNIS_NACH = 3000
 
 
 class Vorfuehrung(HTMLParser):
-    """Liest aus index.html, was die drei Szenen zeigen: Abschnitte, ids, Text, Fußnoten."""
+    """Liest aus index.html, was die zwei Szenen zeigen: Abschnitte, ids, Text, Fußnoten."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -545,97 +531,9 @@ class Vorfuehrung(HTMLParser):
             self.fussnoten[station] = self.fussnoten.get(station, "") + daten
 
 
-def strecke_trifft_kasten(a, b, kasten, rand):
-    """Schneidet die Strecke a–b das Rechteck (x0, y0, x1, y1) samt Rand?"""
-    x0, y0, x1, y1 = kasten[0] - rand, kasten[1] - rand, kasten[2] + rand, kasten[3] + rand
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    t0, t1 = 0.0, 1.0
-    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
-        if p == 0:
-            if q < 0:
-                return False
-            continue
-        t = q / p
-        if p < 0:
-            t0 = max(t0, t)
-        else:
-            t1 = min(t1, t)
-        if t0 > t1:
-            return False
-    return True
-
-
-def abstand_punkt_strecke(p, a, b):
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    laenge = dx * dx + dy * dy
-    t = 0 if laenge == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / laenge))
-    return ((p[0] - a[0] - t * dx) ** 2 + (p[1] - a[1] - t * dy) ** 2) ** 0.5
-
-
-def abstand_punkt_kasten(p, kasten):
-    dx = max(kasten[0] - p[0], 0, p[0] - kasten[2])
-    dy = max(kasten[1] - p[1], 0, p[1] - kasten[3])
-    return (dx * dx + dy * dy) ** 0.5
-
-
-def strecken_kreuzen(a, b, c, d):
-    def seite(p, q, r):
-        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
-    return seite(a, b, c) * seite(a, b, d) < 0 and seite(c, d, a) * seite(c, d, b) < 0
-
-
-def pruefe_netz(netz):
-    """Rechnet das Netz nach: kein Name unter einer Linie, unter einem anderen
-    Namen oder einem Punkt, keine Linie durch einen fremden Punkt, keine
-    Kreuzung, alles im Bild, und jeder Name steht bei seinem eigenen Punkt.
-    Die Breite eines Namens ist geschätzt (ZEICHENBREITE), nicht gemessen."""
-    knoten = netz["knoten"]
-    breite, hoehe, schrift = netz["breite"], netz["hoehe"], netz["schrift"]
-    wo = "vorfuehrung.js, Netz"
-    punkte, kaesten = {}, {}
-    for kennung, k in knoten.items():
-        x, y, r = k["x"], k["y"], k["r"]
-        sx, sy, anker = k["schild"]
-        b = len(k["name"]) * schrift * ZEICHENBREITE
-        if anker not in ("start", "middle", "end"):
-            melde(f"{wo}: {kennung} nennt die Ausrichtung {anker!r}, erlaubt sind start, middle, end")
-            continue
-        links = {"start": sx, "middle": sx - b / 2, "end": sx - b}[anker]
-        kasten = (links, sy - OBERLAENGE * schrift, links + b, sy + UNTERLAENGE * schrift)
-        punkte[kennung], kaesten[kennung] = (x, y, r), kasten
-        if kasten[0] < 0 or kasten[1] < 0 or kasten[2] > breite or kasten[3] > hoehe \
-                or x - r < 0 or y - r < 0 or x + r > breite or y + r > hoehe:
-            melde(f"{wo}: {kennung} ragt aus dem Bild ({breite} x {hoehe})")
-    name = lambda kennung: knoten[kennung]["name"]
-    strecken = [(v, n, punkte[v][:2], punkte[n][:2]) for v, n in netz["kanten"] if v in punkte and n in punkte]
-    for kennung, kasten in kaesten.items():
-        for v, n, a, b in strecken:
-            if strecke_trifft_kasten(a, b, kasten, 1):
-                melde(f"{wo}: die Linie {v}–{n} kreuzt den Namen „{name(kennung)}“")
-        eigener = max(abstand_punkt_kasten(punkte[kennung][:2], kasten), punkte[kennung][2])
-        for andere, (x, y, r) in punkte.items():
-            if andere == kennung:
-                continue
-            if x + r > kasten[0] and x - r < kasten[2] and y + r > kasten[1] and y - r < kasten[3]:
-                melde(f"{wo}: der Punkt {andere} liegt auf dem Namen „{name(kennung)}“")
-            elif abstand_punkt_kasten((x, y), kasten) < ZUORDNUNG * eigener:
-                melde(f"{wo}: der Name „{name(kennung)}“ steht so nah am Punkt {andere} wie an seinem eigenen, "
-                      "er liest sich wie dessen Name")
-            k2 = kaesten[andere]
-            if andere > kennung and kasten[0] < k2[2] and k2[0] < kasten[2] and kasten[1] < k2[3] and k2[1] < kasten[3]:
-                melde(f"{wo}: die Namen „{name(kennung)}“ und „{name(andere)}“ liegen übereinander")
-    for i, (v, n, a, b) in enumerate(strecken):
-        for kennung, (x, y, r) in punkte.items():
-            if kennung not in (v, n) and abstand_punkt_strecke((x, y), a, b) < r + 3:
-                melde(f"{wo}: die Linie {v}–{n} läuft durch den Punkt {kennung}")
-        for v2, n2, c, d in strecken[i + 1:]:
-            if not {v, n} & {v2, n2} and strecken_kreuzen(a, b, c, d):
-                melde(f"{wo}: die Linien {v}–{n} und {v2}–{n2} kreuzen sich")
-
-
 # Die Stationen des Pfads in ihrer Reihenfolge. Auf #einrichten zeigt der Link,
 # den man sich vom Handy an den Laptop schickt; der Name bleibt.
-STATIONEN = ["start", "warum", "ablegen", "einlesen", "fragen", "lernen",
+STATIONEN = ["start", "warum", "ablegen", "was-geht", "fragen", "lernen",
              "brauchst", "ueben", "einrichten", "loslegen"]
 NACH_DEM_PFAD = "nachlesen"
 
@@ -711,6 +609,27 @@ def pruefe_uebung():
             melde(f"index.html: Übung für Windows, Schritt {n + 1}: der Knopf „{wort[1:-9] if wort[0] == '>' else datei}“ fehlt")
     if any("<" + t in text for t in ("form", "input", "a class=\"knopf\" href=\"http")):
         melde("index.html: die Übung hat ein Formular oder lädt etwas")
+
+
+def pruefe_was_geht():
+    """Jeder Befehl bei „Was geht“ gehört zur Vorlage und steht nur einmal da."""
+    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
+    liste = re.search(r'<section id="was-geht".*?<ul class="geht">(.*?)</ul>', seite, re.DOTALL)
+    if not liste:
+        melde("index.html: die Liste (.geht) der Station #was-geht fehlt")
+        return
+    genannt = re.findall(r'<span class="geht-befehl">([^<]*)</span>', liste.group(1))
+    if not genannt or len(set(genannt)) != len(genannt):
+        melde("index.html: bei „Was geht“ steht kein Befehl oder einer doppelt")
+    for befehl in genannt:
+        if not re.fullmatch(r"/[a-z]+", befehl) or not (VORLAGE / ".claude/skills" / befehl[1:] / "SKILL.md").is_file():
+            melde(f"index.html: „Was geht“ nennt „{befehl}“, den Befehl gibt es in vault-vorlage/.claude/skills/ nicht")
+
+
+def pruefe_seitenname(name):
+    """Dateinamen im Wiki haben keine Umlaute und keine Sonderzeichen."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 -]*", name):
+        melde(f"vorfuehrung.js: der Seitenname „{name}“ hat Umlaute oder Sonderzeichen, die Vorlage schreibt ohne")
 
 
 def pruefe_vorfuehrung():
@@ -789,90 +708,32 @@ def pruefe_vorfuehrung():
             melde(f"vorfuehrung.js: „{s['befehl']}“ passt nicht zu \"art\": \"{s['art']}\", oder die Art steht doppelt")
         else:
             aufrufe[s["art"]] = (s, treffer.group(2))
-    if set(aufrufe) != {"einlesen", "frage", "lernen"}:
-        melde("vorfuehrung.js: die Vorführung zeigt genau die Befehle einlesen, frage und lernen")
+    if set(aufrufe) != {"frage", "lernen"}:
+        melde("vorfuehrung.js: die Vorführung zeigt genau die Befehle frage und lernen")
         return
 
-    # Netz: eine Quelle und die Seiten, die /einlesen daraus macht. Jede Art
-    # von Datei hat ihren Ordner in der Vorlage.
-    netz = daten["netz"]
-    knoten = netz["knoten"]
-    for art, ordner in ORDNER_JE_ART.items():
-        if not (VORLAGE / ordner).is_dir():
-            melde(f"vault-vorlage/{ordner} fehlt, dorthin gehört im Netz die Art „{art}“")
-    dateien = [k["datei"] for k in knoten.values()]
-    if len(set(dateien)) != len(dateien):
-        melde("vorfuehrung.js: ein Name steht im Netz doppelt")
-    quellen = [k["datei"] for k in knoten.values() if k["art"] == "quelle"]
-    seiten = {k["datei"]: k["art"] for k in knoten.values() if k["art"] != "quelle"}
-    for kennung, k in knoten.items():
-        if k["art"] not in ORDNER_JE_ART:
-            melde(f"vorfuehrung.js: {kennung} hat die Art „{k['art']}“, erlaubt sind {', '.join(ORDNER_JE_ART)}")
-        # Im Bild steht der Name ganz oder sein Anfang
-        if not k["name"] or not k["datei"].startswith(k["name"]):
-            melde(f"vorfuehrung.js: im Netz steht „{k['name']}“, die Datei heißt „{k['datei']}“")
-        # Dateinamen im Wiki haben keine Umlaute und keine Sonderzeichen
-        if k["art"] != "quelle" and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 -]*", k["datei"]):
-            melde(f"vorfuehrung.js: der Seitenname „{k['datei']}“ hat Umlaute oder Sonderzeichen, /einlesen schreibt ohne")
-    for art, zahl in SEITEN_JE_ART.items():
-        if sum(1 for a in seiten.values() if a == art) != zahl:
-            melde(f"vorfuehrung.js: das Netz zeigt {sum(1 for a in seiten.values() if a == art)} mal die Art „{art}“, "
-                  f"vorgesehen ist {zahl} mal (DESIGN.md)")
-    datei = aufrufe["einlesen"][1]
-    if quellen != [datei]:
-        melde(f"vorfuehrung.js: /einlesen nennt „{datei}“, die Quellen im Netz sind {quellen}")
-    # Die Zusammenfassung heißt nach ihrer Quelle
-    zusammenfassung = "Zusammenfassung " + datei.rsplit(".", 1)[0]
-    if seiten.get(zusammenfassung) != "zusammenfassung":
-        melde(f"vorfuehrung.js: zur Quelle gehört im Netz die Seite „{zusammenfassung}“ mit der Art zusammenfassung")
-    # Linien: Es gibt beide Enden, keine doppelt, und jede Seite hängt über
-    # Linien an der Quelle. Die Quelle selbst hängt nur an ihrer Zusammenfassung.
-    kanten = [tuple(k) for k in netz["kanten"]]
-    if any(len(k) != 2 or k[0] not in knoten or k[1] not in knoten or k[0] == k[1] for k in kanten):
-        melde("vorfuehrung.js: eine Linie im Netz nennt einen Knoten, den es nicht gibt")
-        return
-    if len({frozenset(k) for k in kanten}) != len(kanten):
-        melde("vorfuehrung.js: eine Linie steht im Netz doppelt")
-    erreicht = {kennung for kennung, k in knoten.items() if k["art"] == "quelle"}
-    for kennung in list(erreicht):
-        nachbarn = [knoten[n if v == kennung else v]["art"] for v, n in kanten if kennung in (v, n)]
-        if nachbarn != ["zusammenfassung"]:
-            melde("vorfuehrung.js: die Quelle ist im Netz nur mit ihrer Zusammenfassung verbunden")
-    while True:
-        neu = {n for v, n in kanten if v in erreicht} - erreicht
-        if not neu:
-            break
-        erreicht |= neu
-    if erreicht != set(knoten):
-        melde(f"vorfuehrung.js: {', '.join(sorted(set(knoten) - erreicht))} hängt nicht an der Quelle; "
-              "jede Linie führt von der Quelle weg (von, nach)")
-    pruefe_netz(netz)
-
-    # /frage: Der Beleg nennt eine Seite des Netzes und die eingelesene Quelle
-    # mit Stelle, in der Form des Befehls
+    # /frage: Der Beleg nennt eine Seite und ihre Quelle mit Stelle, in der
+    # Form des Befehls
     frage = aufrufe["frage"][0]
     beleg = re.fullmatch(r"(.+); Quelle: (.+\.pdf), (S\.|Folie) \d+", frage["beleg"])
     if not beleg:
         melde(f"vorfuehrung.js: der Beleg „{frage['beleg']}“ hat nicht die Form „Seite; Quelle: Datei.pdf, S. 14“")
     else:
-        if beleg.group(1) not in seiten:
-            melde(f"vorfuehrung.js: der Beleg nennt die Seite „{beleg.group(1)}“, sie steht nicht im Netz")
-        if beleg.group(2) != datei:
-            melde(f"vorfuehrung.js: der Beleg nennt die Quelle „{beleg.group(2)}“, eingelesen ist „{datei}“")
+        pruefe_seitenname(beleg.group(1))
 
-    # /lernen: das Fach der Quelle, die erste Frage aus einer Seite des Netzes,
-    # und ein Ergebnis, wie der Befehl es nach der Runde meldet
+    # /lernen: dasselbe Fach wie die Quelle bei „Fragen“, die erste Frage aus
+    # ihrer Seite, und ein Ergebnis, wie der Befehl es nach der Runde meldet
     lernen, fach = aufrufe["lernen"]
-    if fach not in datei:
-        melde(f"vorfuehrung.js: /lernen nennt das Fach „{fach}“, eingelesen ist „{datei}“")
-    if lernen["seite"] not in seiten or lernen["seite"] not in lernen["frage"]:
-        melde(f"vorfuehrung.js: die Frage von /lernen kommt aus „{lernen['seite']}“; die Seite steht nicht im Netz oder nicht in der Frage")
+    if beleg and fach not in beleg.group(2):
+        melde(f"vorfuehrung.js: /lernen nennt das Fach „{fach}“, die Quelle bei /frage ist „{beleg.group(2)}“")
+    pruefe_seitenname(lernen["seite"])
+    if lernen["seite"] not in lernen["frage"]:
+        melde(f"vorfuehrung.js: die Frage von /lernen kommt aus „{lernen['seite']}“; die Seite steht nicht in der Frage")
     if lernen["fragen"] != FRAGEN_JE_RUNDE or not 0 <= lernen["richtig"] <= lernen["fragen"]:
         melde(f"vorfuehrung.js: eine Runde von /lernen hat {FRAGEN_JE_RUNDE} Fragen, richtig sind höchstens so viele")
     falsch = 0
     for thema in lernen["schwach"]:
-        if thema["seite"] not in seiten:
-            melde(f"vorfuehrung.js: das schwache Thema „{thema['seite']}“ ist keine Seite des Netzes")
+        pruefe_seitenname(thema["seite"])
         if not 0 <= thema["richtig"] < thema["gefragt"] or thema["richtig"] / thema["gefragt"] >= SCHWACH_UNTER:
             melde(f"vorfuehrung.js: „{thema['seite']}“ ist mit {thema['richtig']} von {thema['gefragt']} nicht schwach "
                   f"(unter {int(SCHWACH_UNTER * 100)} Prozent)")
@@ -945,6 +806,7 @@ def main():
         melde("stil.css: die Regel für den Schalter data-stand fehlt oder ist verändert")
     pruefe_skalen(stil)
     pruefe_stand()
+    pruefe_was_geht()
     pruefe_vorfuehrung()
     pruefe_pfad(stil)
     pruefe_uebung()

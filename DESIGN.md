@@ -46,6 +46,7 @@ Bernstein heißt **Quelle und Verknüpfung**, wie der leuchtende Knoten im Graph
 - der Quellenangabe in der Beispiel-Antwort und dem Beleg unter der Aussage bei „Fragen“ (`.quelle`),
 - den verknüpften Seiten darunter (Knoten von `.verknuepft`),
 - Links (`a`), denn ein Link ist eine Verknüpfung,
+- dem Knoten „Dein Studium“ im Bild bei „Warum“ und seinen Linien zu den vier Beispielen,
 - der Linie vom Handy zum Laptop im Bild der Übergabe, denn sie ist der Link, den man sich schickt,
 - im Graphen: dem Knoten, der aufleuchtet, und Begriffen als `[[Link]]`.
 
@@ -55,7 +56,7 @@ Alles andere nimmt Text oder Leise: Wortmarke, der Pfad mit seinen Punkten, Numm
 
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
-- **Knopf, Reiter, „Kopieren“, die Namen am Pfad, der Satz der Übung, der Untertitel unter den Bildern der Einrichtung, die Aussage bei „Fragen“ und der Name der Quelle im Netz:** halbfett (600).
+- **Knopf, Reiter, „Kopieren“, die Namen am Pfad, der Satz der Übung, der Untertitel unter den Bildern der Einrichtung und die Aussage bei „Fragen“:** halbfett (600).
 - **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
 - **Terminal und Code:** `--mono`, Monospace des Systems. Ausnahme: Der Befehl im Eingabefeld der Szenen steht in der Schrift der Seite, weil man ihn in einen Chat tippt und nicht in ein Terminal.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
@@ -116,7 +117,7 @@ Weitere Breiten (Worte einer Station 36 rem, Beispiel-Antwort und Szenen 30 rem)
 
 ## Layout
 
-Die Startseite ist ein Pfad aus zehn Stationen, durch den man scrollt oder wischt: Start, Warum, Ablegen, Einlesen, Fragen, Lernen, Was du brauchst, Üben, Einrichten, Loslegen. Danach kommt „Zum Nachlesen“.
+Die Startseite ist ein Pfad aus zehn Stationen, durch den man scrollt oder wischt: Start, Warum, Ablegen, Was geht, Fragen, Lernen, Was du brauchst, Üben, Einrichten, Loslegen. Danach kommt „Zum Nachlesen“.
 
 ### Eine Station
 
@@ -152,17 +153,24 @@ Einrichten geht nur am Laptop. Wo nur ein Finger und keine Maus da ist (`(hover:
 - Die Wahl zwischen Windows und Mac ist ein leiser Umschalter mit Unterstrich, kein Knopf. Übung und Einrichtung merken sich die Wahl gemeinsam.
 - Trefferflächen mindestens 44 px hoch, auch der Link um die Wortmarke (Bild 20 px, Innenabstand je 12 px).
 
-## Szenen: Einlesen, Fragen, Lernen
+## Warum und Was geht
 
-Drei Stationen zeigen je einen Befehl und was er bringt (`#vf-einlesen`, `#vf-frage`, `#vf-lernen`, `vorfuehrung.js`): oben das Eingabefeld, darunter das Ergebnis. Es sind ausgedachte Beispiele ohne KI, die Fußnote jeder Station sagt das.
+Wer hier ankommt, kennt Obsidian, Wikis und Befehle für eine KI oft noch nicht. Beide Stationen zeigen deshalb Beispiele aus dem Studium und keine Technik: keine Graphen-Ansicht, kein „Wiki“, kein „Kontext“.
+
+- **Warum** (`#warum`): In der Mitte steht der Knoten „Dein Studium“, vier Linien führen zu Notizzetteln für Fragen, Lernen, Abgaben und Fristen. Jeder Zettel nennt ein ausgedachtes Beispiel in zwei kurzen Zeilen, im Bild 13 Einheiten, der Name 14.
+- **Was geht** (`#was-geht`, `.geht`): sechs Zeilen, getrennt durch `--linie`, ohne Kästen. Halbfett steht, was man davon hat (ab 60 rem `--groesse-mittel`, darunter `--groesse-normal`, bis 23 rem `--groesse-klein`), rechts klein in `--leise` der Befehl, darunter ein Satz. Name und Befehl passen auch bei 360 px in eine Zeile. „Fragen“ und „Lernen“ zeigen danach zwei davon im Einzelnen.
+- **Nur was es gibt:** Jeder Befehl steht in `vault-vorlage/`, die Prüfung im Repo gleicht das ab. Fristen sind eine Liste zum Abhaken, eine Erinnerung verspricht die Seite nicht. Bei der Hausarbeit hilft die KI beim Gliedern und Gegenlesen, den Text schreibt man selbst; einen eigenen Befehl gibt es dafür nicht.
+
+## Szenen: Fragen und Lernen
+
+Zwei Stationen zeigen je einen Befehl und was er bringt (`#vf-frage`, `#vf-lernen`, `vorfuehrung.js`): oben das Eingabefeld, darunter das Ergebnis. Es sind ausgedachte Beispiele ohne KI, die Fußnote jeder Station sagt das.
 
 - **Eingabefeld:** Der Befehl steht in einem Feld, wie man es aus KI-Chats kennt: Fläche `--flaeche`, Rand `--linie`, `--radius-gross`, rechts ein Kreis von 2 rem in Textfarbe mit einem Pfeil nach oben. Der Pfeil ist nur gezeichnet und für Screenreader nicht da (`aria-hidden`). Der Zeiger bleibt ein Pfeil, kein Textcursor; ein Feld zum Tippen verspräche einen Chat, den es hier nicht gibt. Das Feld baut keinen bestimmten Chat nach: kein Zeichen, kein Name und keine Farbe eines Anbieters.
-- **Einlesen und Lernen spielen sich einmal ab,** sobald die Szene zur Hälfte zu sehen ist: Der Befehl tippt sich, der Pfeil wird gedrückt, das Ergebnis erscheint gestaffelt. Es ist nach höchstens drei Sekunden da und bleibt stehen; eine Schleife gibt es nicht und deshalb auch keinen Knopf zum Anhalten.
+- **Lernen spielt sich einmal ab,** sobald die Szene zur Hälfte zu sehen ist: Der Befehl tippt sich, der Pfeil wird gedrückt, das Ergebnis erscheint gestaffelt. Es ist nach höchstens drei Sekunden da und bleibt stehen; eine Schleife gibt es nicht und deshalb auch keinen Knopf zum Anhalten.
 - **Bei „Fragen“ drückt man selbst:** Das ganze Eingabefeld ist ein Knopf, Rand `--leise`, darunter „Drück auf die Frage.“. Danach stehen Aussage (halbfett, `--groesse-mittel`) und Beleg in Bernstein da, in der Form, die der Befehl vorschreibt. Der Platz ist vorher schon frei, nichts springt.
 - **Lernen** zeigt die erste Frage der Runde und unter einer Linie das Ergebnis „Nach der Runde“: ein Punkt je Frage (gefüllt heißt richtig, die Zahl steht daneben als Text), das schwache Thema mit Quote und der Satz, dass der Lernstand geschrieben ist. In kurzen schmalen Fenstern (unter 47 rem Höhe) entfällt der Befehl, das Ergebnis ist wichtiger.
-- **Netz:** Die Quelle ist ein Ring, Seiten sind Punkte (Themen größer als Begriffe), Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zum Grund, weil sie den Inhalt tragen). Es zeigt eine Quelle, eine Zusammenfassung, zwei Themen und drei Begriffe. Namen stehen in `--leise`, der Name der Quelle halbfett; ihre Größe gehört zum Bild und nicht zur Schrift-Skala, `vorfuehrung.js` setzt sie als Attribut. Lange Namen stehen gekürzt („Zusammenfassung“, „Skript“), der ganze Name steht in den Daten und im Namen des Bilds für Screenreader. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen, und jeder Name steht deutlich näher an seinem Punkt als an jedem anderen.
 - **Bewegung reduzieren:** kein Tippen, keine Schreibmarke, jeder Stand steht sofort da.
-- **Nur was es gibt:** Befehle, Namen von Seiten, die Form des Belegs und die Zahlen der Lernrunde folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
+- **Nur was es gibt:** Befehle, Namen von Seiten, die Form des Belegs und die Zahlen der Lernrunde folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab.
 
 ## Übung
 
