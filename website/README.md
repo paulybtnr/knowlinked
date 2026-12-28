@@ -11,6 +11,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `seite.js` | Umschalter zwischen Windows und Mac, Hinweis nach dem Laden der Datei, Kopier-Knopf |
+| `ablauf.js` | die Vorführung unter dem Knopf „Für Windows laden“ |
 | `vorfuehrung.js` | die Vorführung „So sieht es aus“: eine Bühne mit drei Schritten (Einlesen, Fragen, Lernen), siehe „Vorführung“ |
 | `favicon.svg` | Zeichen für den Browser-Tab: zwei Knoten an einer Kante auf dunkler Kachel mit runden Ecken |
 | `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
@@ -77,7 +78,7 @@ Die Texte sind keine Rechtsberatung; der Anbieter prüft sie bei jeder Änderung
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
 
 - `bald`: Das Projekt ist noch nicht öffentlich. Der große Knopf heißt „Bald verfügbar“. Die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
-- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“. Dort steht oben, im Reiter Windows, der Knopf „Für Windows laden“ mit der Datei zum Doppelklicken, darunter drei nachgezeichnete Nachfragen des Laptops, nach dem Klick der Hinweis „Die Datei ist geladen. Einmal reicht.“ und das Aufklappfeld „Windows lässt die Datei nicht zu?“ mit der Zeile für PowerShell. Der Reiter Mac zeigt die Zeile fürs Terminal. Je Reiter gibt es einen gekürzten Ausschnitt dessen, was das Skript danach zeigt: für den Mac nach `install/mac.sh`, für Windows nach `install/windows.ps1`. Ändert sich dort die Ausgabe, zieht der Ausschnitt nach.
+- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“. Dort steht oben, im Reiter Windows, der Knopf „Für Windows laden“ mit der Datei zum Doppelklicken, darunter die Vorführung in vier Schritten (siehe „Vorführung unter dem Download-Knopf“), nach dem Klick der Hinweis „Die Datei ist geladen. Einmal reicht.“, das Aufklappfeld „Sieht es bei dir anders aus?“ und das Aufklappfeld „Windows lässt die Datei nicht zu?“ mit der Zeile für PowerShell. Der Reiter Mac zeigt die Zeile fürs Terminal und in einem Aufklappfeld, was das Skript der Reihe nach tut, als Text nach `install/mac.sh`. Ändert sich dort der Ablauf, zieht der Text nach; dasselbe gilt für den Satz unter der PowerShell-Zeile und `install/windows.ps1`.
 
 Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
@@ -115,6 +116,16 @@ Der Abschnitt „So sieht es aus“ ist eine Bühne mit drei Schritten: „Einle
 - **Das Eingabefeld ist Zierde:** `vorfuehrung.js` baut es je Schritt. Plus und Pfeil sind gezeichnet, keine Knöpfe, und tragen `aria-hidden`; vorgelesen wird der Befehl aus dem Platzhalter. Die Prüfung meldet, wenn das Skript einen Knopf oder ein Feld zum Tippen baut. Kein Zeichen, kein Name und keine Farbe eines Anbieters.
 - **Eintippen:** `vorlauf` (Feld leer, Schreibmarke blinkt), `tippen` (Zeit je Zeichen, im Mittel) und `nachlauf` (Pause vor dem Abschicken) stehen in den Daten, in Millisekunden. Wer einen Befehl verlängert oder das Tippen verlangsamt, lässt die Prüfung laufen: Der längste Befehl muss in der ersten Hälfte des Schritts fertig sein, und unter 30 ms je Zeichen sieht man das Tippen nicht mehr. Ein Schritt tippt sich beim ersten Zeigen und im Selbstlauf; wer zurückkommt, findet ihn fertig vor, ein zweiter Druck auf den gewählten Reiter spielt ihn neu ab.
 - **Selbstlauf:** Die Dauer je Schritt (`dauer`) steht in den Daten. Die Grenze, ab der es von selbst läuft (44 rem), steht in `stil.css` und in `vorfuehrung.js`; die Prüfung meldet, wenn sie auseinanderlaufen. Bei „Bewegung reduzieren“ läuft und tippt nichts.
+
+## Vorführung unter dem Download-Knopf
+
+Vier Schritte, je ein Bild und ein Satz (`#ablauf` in `index.html`), abgespielt von `ablauf.js`. Wie sie aussieht, steht in [DESIGN.md](../DESIGN.md).
+
+- **Der Inhalt steht an zwei Stellen:** die Zeichnungen und Untertitel in `index.html`, Zeiten, Weg des Zeigers, Klicks, Untertitel und Sprechtext im Block `DATEN` in `ablauf.js` (reines JSON). Die Prüfung vergleicht die Untertitel an beiden Stellen.
+- **Alles hängt an der Zeit:** `malen(n, t)` zeichnet Schritt n so, wie er nach t Millisekunden aussieht. Es gibt keine Animation im CSS, die weiterlaufen könnte. Das Bild in `index.html` zeigt denselben Augenblick wie `stand` in den Daten; wer das eine ändert, zieht das andere nach.
+- **Ton:** eine Aufnahme je Schritt, `website/ton/ablauf-1.mp3` bis `ablauf-4.mp3`: MP3, Mono, 44,1 kHz, 96 kbit/s, je höchstens 150 KB und nicht länger als `sprechzeit`. Der Text zum Vorlesen steht als `sprechtext` in den Daten. Noch fehlen die Dateien. Zum Einschalten die vier Dateien ablegen und in `ablauf.js` bei jedem Schritt `"ton": null` durch `"ton": "ton/ablauf-1.mp3"` (und so weiter) ersetzen; dann erscheint der Knopf „Mit Ton“. Ton startet nie von allein und lädt erst beim Druck auf den Knopf. Mit Ton gibt die Aufnahme die Zeit vor, ein Schritt wartet, bis sie zu Ende ist. Wer spricht, ist noch offen; bis dahin bleibt die Vorführung stumm. Vor dem Ausrollen prüfen, dass der Webserver `.mp3` als `audio/mpeg` ausliefert und seine eigenen Kopfzeilen `media-src 'self'` erlauben.
+- **Was die Prüfung meldet:** falscher Dateiname oder Knopf, Namen von Anbietern im Bild, mehr als acht Wörter je Satz, mehr als 30 Sekunden, Zeiten außerhalb des Schritts, einen Klick, der nichts trifft, und jede nachgestellte Ausgabe eines Terminals (`<pre>`).
+- **Was ein Mensch nachzieht:** das Fenster im vierten Bild, wenn sich `install/windows-fenster.ps1` sichtbar ändert, und den Text zu den Browsern, wenn ein weiterer am echten Gerät geprüft ist.
 
 ## Hilfsdatei für den Test
 

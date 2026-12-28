@@ -1,7 +1,7 @@
 /*
   Bedienung der knowLinked-Seite: Wahl zwischen Windows und Mac, der Hinweis
-  nach dem Klick auf den Knopf für Windows und der Kopier-Knopf. Ohne
-  JavaScript stehen beide Wege untereinander, Windows zuerst.
+  nach dem Klick auf den Knopf für Windows und der Kopier-Knopf. Die Vorführung
+  darunter steuert ablauf.js. Ohne JavaScript stehen beide Wege untereinander, Windows zuerst.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
 */
 (function () {

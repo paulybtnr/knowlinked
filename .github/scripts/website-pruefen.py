@@ -28,6 +28,11 @@ Namen, kein Name liegt auf einem anderen und jeder steht bei seinem Punkt
 (pruefe_vorfuehrung). Ob die Sätze inhaltlich stimmen, liest ein Mensch gegen
 die Befehle; das prüft hier nichts.
 
+Die Vorführung unter dem Knopf für Windows (#ablauf, ablauf.js) zeigt den
+echten Dateinamen und die echte Beschriftung des Knopfs, ohne Namen von
+Anbietern im Bild. Die Untertitel sind kurz, der Sprechtext passt in seine
+Zeit, Tondateien gibt es für alle Schritte oder für keinen, und jeder Klick trifft, was gemeint ist (pruefe_ablauf).
+
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
 import json
@@ -54,10 +59,13 @@ LADEN = {
     ("form", "action"), ("track", "src"), ("use", "href"),
 }
 # Dateien, die keine Textdateien sind: Endung und die ersten Bytes der Datei
-BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00", ".woff2": b"wOF2"}
+BINAER = {".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\x00\x00\x01\x00", ".woff2": b"wOF2",
+          # mit Angaben am Anfang (ID3) oder gleich mit dem ersten Tonblock
+          ".mp3": (b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2")}
 # Höchstgröße in Bytes. Eine Schrift ist ein Schnitt mit Latin-Zeichen, rund
 # 12 KB; was deutlich größer ist, hat zu viele Zeichen oder Schnitte.
-GROESSE = {".woff2": 20 * 1024}
+# Eine Aufnahme von zehn Sekunden hat bei 96 kbit/s rund 120 KB.
+GROESSE = {".woff2": 20 * 1024, ".mp3": 150 * 1024}
 # Feste Maße einzelner Bilder (Breite, Höhe)
 MASSE = {"apple-touch-icon.png": (180, 180), "link-vorschau.png": (1200, 630)}
 OHNE_ENDE = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
@@ -231,6 +239,8 @@ def lies_seite(name):
         # Doppelte zählen nicht, denn der Browser wertet nur die erste.
         soll = {"default-src": "'none'", "script-src": "'self'", "style-src": "'self'",
                 "img-src": "'self'", "font-src": "'self'", "base-uri": "'none'", "form-action": "'none'"}
+        if name == STARTSEITE:   # die Tonspur der Vorführung, nur aus website/
+            soll["media-src"] = "'self'"
         direktiven = {}
         for teil in seite.csp.split(";"):
             woerter = teil.split()
@@ -359,6 +369,108 @@ def pruefe_fusslinks(seiten):
         for ziel in RECHTSSEITEN:
             if ziel not in seite.fusslinks:
                 melde(f"{seite.name}: Link auf {ziel} fehlt im Fuß (<footer>, nicht in .nur-offen)")
+
+
+# Ein Untertitel hat höchstens so viele Wörter, der ganze Ablauf dauert
+# höchstens so lange (Millisekunden)
+WOERTER_JE_SATZ = 8
+ABLAUF_HOECHSTENS = 30000
+
+
+def pruefe_ablauf():
+    """Die Vorführung unter dem Knopf zeigt die echte Datei und den echten Knopf, kurz und stimmig."""
+    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
+    # Code-Optik haben nur die zwei Zeilen zum Kopieren
+    if len(re.findall(r"<pre\b", seite)) != 2:
+        melde("index.html: <pre> gehört nur um die zwei Zeilen zum Kopieren, keine nachgestellte Ausgabe eines Terminals")
+    skript = ORDNER / "ablauf.js"
+    code = skript.read_text(encoding="utf-8") if skript.is_file() else ""
+    block = re.search(r"/\* DATEN-ANFANG \*/\s*const DATEN = (\{.*\});\s*/\* DATEN-ENDE \*/", code, re.DOTALL)
+    liste = re.search(r'<ol class="ablauf-film" id="ablauf">(.*?)</ol>', seite, re.DOTALL)
+    if not block or not liste or '<script src="ablauf.js" defer></script>' not in seite:
+        melde("Vorführung unter dem Knopf: ablauf.js mit dem Block DATEN, sein <script> und die Liste #ablauf in index.html gehören zusammen")
+        return
+    try:
+        daten = json.loads(block.group(1))
+    except ValueError as grund:
+        melde(f"ablauf.js: der Block DATEN ist kein reines JSON ({grund})")
+        return
+    for kennung in re.findall(r"getElementById\('([^']+)'\)", code):
+        if f'id="{kennung}"' not in seite:
+            melde(f"ablauf.js sucht #{kennung}, das Element fehlt in index.html")
+    if "prefers-reduced-motion: reduce" not in code:
+        melde("ablauf.js: „Bewegung reduzieren“ wird nicht gelesen")
+    for kennung in ("ablauf-zurueck", "ablauf-halt", "ablauf-vor"):
+        if not re.search(rf'<button type="button"[^>]* id="{kennung}"[^>]* aria-label="[^"]+"', seite):
+            melde(f"index.html: der Knopf #{kennung} fehlt oder hat keinen Namen (aria-label)")
+
+    bilder = re.findall(r'<li>\s*<svg class="bild"([^>]*)>(.*?)</svg>\s*<p>([^<]*)</p>\s*</li>', liste.group(1), re.DOTALL)
+    leiste = re.search(r'id="ablauf-leiste"[^>]*>(.*?)</div>', seite, re.DOTALL)
+    schritte = daten["schritte"]
+    striche = leiste.group(1).count("<span>") if leiste else 0
+    if not len(schritte) == len(bilder) == liste.group(1).count("<li>") == striche:
+        melde(f"Vorführung unter dem Knopf: {len(schritte)} Schritte in ablauf.js, {len(bilder)} Bilder mit Satz "
+              f"und {striche} Striche in index.html, die Zahlen müssen gleich sein")
+        return
+    if sum(s["dauer"] for s in schritte) > ABLAUF_HOECHSTENS:
+        melde(f"ablauf.js: der Ablauf dauert länger als {ABLAUF_HOECHSTENS // 1000} Sekunden")
+    # Ton: je Schritt eine Datei mit festem Namen, alle oder keine. Der Knopf
+    # ist in index.html versteckt, ablauf.js zeigt ihn erst mit allen Dateien.
+    if not re.search(r'<button type="button"[^>]* id="ablauf-ton"[^>]* hidden>Mit Ton</button>', seite):
+        melde("index.html: der Knopf „Mit Ton“ (#ablauf-ton) fehlt oder ist ohne ablauf.js zu sehen")
+    toene = [s["ton"] for s in schritte]
+    namen = [f"ton/ablauf-{i}.mp3" for i in range(1, len(schritte) + 1)]
+    if any(toene) and toene != namen:
+        melde(f"ablauf.js: \"ton\" steht bei allen Schritten auf null oder der Reihe nach auf {', '.join(namen)}")
+    da = sorted(d.relative_to(ORDNER).as_posix() for d in ORDNER.rglob("*.mp3"))
+    if da != sorted(t for t in toene if t):
+        melde(f"website/: Tondateien und \"ton\" in ablauf.js passen nicht zusammen, gefunden: {', '.join(da) or 'keine'}")
+
+    for nummer, (s, (attribute, inhalt, satz)) in enumerate(zip(schritte, bilder), 1):
+        wo = f"Vorführung unter dem Knopf, Schritt {nummer}"
+        if 'aria-hidden="true"' not in attribute:
+            melde(f"{wo}: das Bild braucht aria-hidden, der Satz darunter sagt alles Nötige")
+        if satz != s["text"]:
+            melde(f"{wo}: Untertitel „{satz}“ und \"text\" in ablauf.js „{s['text']}“ sind verschieden")
+        # Ruhig gesprochen sind es rund zweieinhalb Wörter in der Sekunde
+        if len(s["sprechtext"].split()) / 2.5 > s["sprechzeit"] / 1000:
+            melde(f"{wo}: der Sprechtext ist zu lang für {s['sprechzeit'] / 1000:g} Sekunden")
+        if len(satz.split()) > WOERTER_JE_SATZ:
+            melde(f"{wo}: der Untertitel hat mehr als {WOERTER_JE_SATZ} Wörter")
+        worte = " ".join(re.findall(r"<text[^>]*>([^<]*)</text>", inhalt)).lower()
+        for marke in (*MARKEN, "chrome", "firefox", "edge", "microsoft"):
+            if marke in worte:
+                melde(f"{wo}: das Bild nennt „{marke}“, Namen gehören in den Text")
+        teile = {**s["teile"], **s["fuellt"]}
+        if set(teile) != set(re.findall(r'data-teil="([^"]+)"', inhalt)):
+            melde(f"{wo}: die Teile in ablauf.js und data-teil in index.html passen nicht zusammen")
+        zeiten = [t for t, _, _ in s["maus"]]
+        alle = [*zeiten, *s["klicks"], s["stand"], *(t for paar in teile.values() for t in paar if t is not None)]
+        if zeiten != sorted(set(zeiten)) or zeiten[0] != 0 or min(alle) < 0 or max(alle) > s["dauer"]:
+            melde(f"{wo}: eine Zeit liegt außerhalb des Schritts oder der Weg der Maus ist nicht der Reihe nach")
+        # Der Zeiger steht beim Klick still, auf einem Knopf oder dem, was gemeint ist
+        ziele = [tuple(map(float, z)) for z in re.findall(
+            r'<(?:rect class="gemeint"|g class="taste"[^>]*><rect)[^>]*? x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', inhalt)]
+        if not s["klicks"]:
+            melde(f"{wo}: kein Klick")
+        for k in s["klicks"]:
+            davor = [m for m in s["maus"] if m[0] <= k][-1]
+            danach = [m for m in s["maus"] if m[0] > k][:1]
+            if danach and danach[0][1:] != davor[1:]:
+                melde(f"{wo}: beim Klick nach {k} ms bewegt sich der Zeiger noch")
+            if not any(x <= davor[1] <= x + b and y <= davor[2] <= y + h for x, y, b, h in ziele):
+                melde(f"{wo}: der Klick nach {k} ms trifft keinen Knopf und keine Datei")
+
+    knopf = re.search(r'<a class="knopf" href="[^"]*/([^"/]+\.cmd)">([^<]+)</a>', seite)
+    if not knopf:
+        melde("index.html: der Knopf mit der Datei zum Doppelklicken fehlt, die Vorführung lässt sich nicht vergleichen")
+        return
+    datei, beschriftung = knopf.groups()
+    if f">{beschriftung}</text>" not in bilder[0][1] or f"„{beschriftung}“" not in bilder[0][2]:
+        melde(f"Vorführung unter dem Knopf, Schritt 1: Bild und Satz nennen nicht den Knopf „{beschriftung}“")
+    for nummer in (1, 2, 3):
+        if f">{datei}</text>" not in bilder[nummer - 1][1]:
+            melde(f"Vorführung unter dem Knopf, Schritt {nummer}: das Bild zeigt nicht die Datei {datei}")
 
 
 VORLAGE = Path("vault-vorlage")
@@ -775,6 +887,7 @@ def main():
     pruefe_skalen(stil)
     pruefe_stand()
     pruefe_vorfuehrung(stil)
+    pruefe_ablauf()
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")
