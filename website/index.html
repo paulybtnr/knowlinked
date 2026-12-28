@@ -141,8 +141,9 @@
       <!--
         Stand der Befehle. „Schon da“ zeigt jeden Befehl aus
         vault-vorlage/.claude/skills/ genau einmal (data-befehl), die Prüfung
-        im Repo vergleicht das. Ist ein Befehl fertig, wandert sein Punkt aus
-        der zweiten Liste in die erste. Genaueres steht im Aufklappfeld.
+        im Repo vergleicht das. Was noch kommt, steht in einer zweiten Liste
+        #kommt-noch; ohne solche Punkte entfällt sie. Genaueres steht im
+        Aufklappfeld.
       -->
       <h3>Schon da</h3>
       <ul class="koennen" id="schon-da">
@@ -186,10 +187,7 @@
           <h4>Wissenspakete</h4>
           <p>Notizen anderer nutzen</p>
         </li>
-      </ul>
-      <h3>Kommt noch</h3>
-      <ul class="koennen kommt" id="kommt-noch">
-        <li>
+        <li data-befehl="praesentation">
           <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M6 6v14h20V6M16 20v3M11 27.5l5-4.5 5 4.5"/><path d="M11.5 16v-3M16 16v-6M20.5 16v-4"/></svg>
           <h4>Präsentation</h4>
           <p>PowerPoint aus deinem Wiki</p>
@@ -206,7 +204,7 @@
           <li><strong>Stundenplan:</strong> Kurse, Termine und Fristen von der Uni-Seite lesen (dafür brauchst du Google Chrome am Laptop und die Erweiterung „Claude in Chrome“, ab Claude Pro) oder aus Modulhandbuch und Bildschirmfoto</li>
           <li><strong>Alte KI-Chats:</strong> Uni-Wissen aus früheren Chats ins Wiki holen</li>
           <li><strong>Wissenspakete:</strong> Lernmaterial, das andere mit dir geteilt haben: Notizen oder eine Sammlung mit Zusammenfassungen und alten Klausuren. Die KI sortiert es nach deinem Ja und zeigt, was in deinem Wiki noch fehlt</li>
-          <li><strong>Präsentation, kommt noch:</strong> PowerPoint aus den Inhalten deines Wikis</li>
+          <li><strong>Präsentation:</strong> PowerPoint aus den Inhalten deines Wikis</li>
         </ul>
       </details>
     </section>

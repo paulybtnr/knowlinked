@@ -84,7 +84,7 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
 ## Was bei Änderungen am Projekt mitzieht
 
-- **Neue Befehle:** Im Abschnitt „Was schon geht und was kommt“ wandert der Punkt von „Kommt noch“ nach „Schon da“ und bekommt `data-befehl` mit dem Namen des Skills; im Aufklappfeld darunter steht zu jedem Punkt eine Zeile. Die Prüfung im Repo vergleicht „Schon da“ mit den Befehlen in `vault-vorlage/.claude/skills/`.
+- **Neue Befehle:** Im Abschnitt „Was schon geht und was kommt“ wandert der Punkt von „Kommt noch“ (`#kommt-noch`, entfällt samt Überschrift, wenn nichts geplant ist) nach „Schon da“ und bekommt `data-befehl` mit dem Namen des Skills; im Aufklappfeld darunter steht zu jedem Punkt eine Zeile. Die Prüfung im Repo vergleicht „Schon da“ mit den Befehlen in `vault-vorlage/.claude/skills/`.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Datei für Windows:** Knopf, Ziel-Adresse und Hinweis stehen zusammen im Block `#laden-windows` und lassen sich als Ganzes tauschen, falls später eine andere Datei geladen wird. Der Knopf zeigt auf die Adresse der Datei am neuesten Release. Sie muss wörtlich der in `install/README.md` gleichen, auch das vergleicht die Prüfung. Die Adresse gibt es erst, wenn eine Version veröffentlicht ist und `release-anhang.yml` die Datei angehängt hat.
 - **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.

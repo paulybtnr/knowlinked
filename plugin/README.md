@@ -12,13 +12,14 @@ Die Befehle für den Studien-Ordner. Sie sind Skills, also Anleitungen in Markdo
 | `paket` | Wissenspakete, also Lernmaterial, das andere geteilt haben: `sortieren` für eine Sammlung mit Zusammenfassungen und alten Klausuren, `merken`, `holen` und `aktualisieren` für Notizen, `einarbeiten` für beide. Einarbeiten zeigt erst den Lücken-Abgleich und ändert das Wiki nur nach Bestätigung, jede Stelle mit Herkunftsvermerk. |
 | `chats` | Uni-Wissen aus alten Chats mit ChatGPT oder Claude: sortiert die importierten Chats nach Fach, übernimmt nur ausgewählte, jede Aussage mit Chat-Vermerk. Den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus. |
 | `stundenplan` | Kurse, Stundenplan und Fristen eines Semesters: liest die Uni-Seite über Claude in Chrome (die Person meldet sich selbst an) oder ersatzweise Modulhandbuch (PDF) und Stundenplan (Screenshot) aus `Quellen/`. Füllt die Fach-Notizen, legt Stundenplan und Fristen an und zeigt je Fach, welche Lerninhalte im Wiki noch fehlen. |
+| `praesentation` | PowerPoint-Datei aus dem eigenen Wiki: zeigt erst einen Folienplan mit Quelle je Folie und baut nach dem Ja eine `.pptx` zum Weiterbearbeiten, siehe [Präsentation](#präsentation). |
 
 ## Aufruf
 
 | KI | Aufruf | Woher die Befehle kommen |
 |---|---|---|
-| Claude (Code-Tab der Desktop-App, Claude Code) | `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan` | Ordner `.claude/skills/` in der Vorlage |
-| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vorlage |
+| Claude (Code-Tab der Desktop-App, Claude Code) | `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, `/praesentation` | Ordner `.claude/skills/` in der Vorlage |
+| ChatGPT/Codex | `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`, `$praesentation` oder Auswahl über `/skills` | Ordner `.agents/skills/` in der Vorlage |
 
 Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, die Abläufe stehen zusätzlich in der Regeldatei des Studien-Ordners.
 
@@ -98,6 +99,21 @@ Der Befehl `stundenplan` trägt Kurse, Stundenplan und Fristen eines Semesters e
 - Zum Ausprobieren liegen ein erfundenes Modulhandbuch und ein erfundener Stundenplan in [`testdaten/stundenplan/`](../testdaten/stundenplan/README.md).
 - **Schon eingerichtete Studien-Ordner:** siehe [Befehle in einem bestehenden Studien-Ordner aktualisieren](#befehle-in-einem-bestehenden-studien-ordner-aktualisieren); zusätzlich die Vorlagen `Stundenplan.md`, `Fristen.md` und `Portal-Stand.md` nach `Vorlagen/` kopieren.
 
+## Präsentation
+
+Der Befehl `praesentation` macht aus Wiki-Seiten eine PowerPoint-Datei.
+
+1. `/praesentation Gütekriterien` (Codex: `$praesentation`): Die KI fragt nach der Redezeit und danach, was die Hochschule zur KI-Nutzung erlaubt.
+2. Sie zeigt einen Folienplan im Chat, je Folie mit Quelle. Erst nach dem Ja entsteht die Datei.
+3. `Folien <Titel>.pptx` und `Folienplan <Titel>.md` liegen im Ordner der Arbeit in `02-Arbeiten/`. Vorhandenes wird nie überschrieben.
+
+- **Vorlage der Hochschule:** als `.pptx` oder `.potx` in `Vorlagen/Folien/` legen, dann wird sie genutzt. Sonst gilt das schlichte Design `knowLinked Standard.pptx` im selben Ordner.
+- **Wie die Datei entsteht:** Die KI entpackt die Vorlage, schreibt die Folien als XML und packt alles wieder, nur mit dem, was Windows und macOS mitbringen. Anleitung: [`skills/praesentation/bauen.md`](skills/praesentation/bauen.md). In PowerPoint selbst ist das noch wenig erprobt, sieh die Datei vor dem Vortrag durch.
+- **Verbietet die Hochschule fertige KI-Texte**, entsteht nur ein Gerüst aus Themen, Fragen und Quellen.
+- **Noch nicht dabei:** eingebettete Bilder, Sprechnotizen in der `.pptx` (dafür ist Platz im Folienplan) und das Ändern einer schon bearbeiteten Präsentation.
+- Zum Ausprobieren: [`testdaten/praesentation/`](../testdaten/praesentation/README.md).
+- **Schon eingerichtete Studien-Ordner:** siehe [Befehle in einem bestehenden Studien-Ordner aktualisieren](#befehle-in-einem-bestehenden-studien-ordner-aktualisieren). `praesentation` braucht dazu die neue Regeldatei und hält sonst an.
+
 ## Woher die Befehle kommen
 
 Die Vorlage bringt die Skills zweimal mit: unter `.claude/skills/` für Claude und unter `.agents/skills/` für Codex. Beide suchen dort, sobald sie im Studien-Ordner gestartet werden. Zu installieren ist nichts, und der Befehl `claude` muss auf dem Rechner nicht vorhanden sein: Im Code-Tab der Claude-App genügt es, den Studien-Ordner zu wählen.
@@ -108,7 +124,8 @@ Die Befehle liegen als Kopie im Studien-Ordner. Neue oder geänderte Befehle kom
 
 1. Das Projekt von GitHub laden (grüner Knopf „Code“, „Download ZIP“) und entpacken.
 2. Aus `vault-vorlage/` die Ordner `.claude/skills/` und `.agents/skills/` über die gleichnamigen Ordner im eigenen Studien-Ordner kopieren. Fehlt `.claude/` im eigenen Studien-Ordner, den ganzen Ordner `.claude/` kopieren. Auf dem Mac blendet der Finder Ordner mit Punkt am Anfang aus; Cmd+Shift+Punkt zeigt sie. In diesen Ordnern liegt nichts Eigenes.
-3. **Die Regeldatei**, nötig für `/paket sortieren`: `CLAUDE.md` und `AGENTS.md` aus `vault-vorlage/` über die beiden gleichnamigen Dateien im eigenen Studien-Ordner kopieren. **Achtung:** Hast du darin selbst etwas geändert, geht das sonst verloren. Sichere die alten Dateien vorher und trag deine Änderungen danach in beide neuen Dateien ein.
+3. **Die Regeldatei**, nötig für `/paket sortieren` und `/praesentation`: `CLAUDE.md` und `AGENTS.md` aus `vault-vorlage/` über die beiden gleichnamigen Dateien im eigenen Studien-Ordner kopieren. **Achtung:** Hast du darin selbst etwas geändert, geht das sonst verloren. Sichere die alten Dateien vorher und trag deine Änderungen danach in beide neuen Dateien ein.
+4. **Für `/praesentation`** zusätzlich aus `vault-vorlage/Vorlagen/` den Ordner `Folien/` und die Notiz `Folienplan.md` in den eigenen Ordner `Vorlagen/` kopieren.
 
 Deine Notizen bleiben unberührt.
 
@@ -121,7 +138,7 @@ Dieselben Skills gibt es als Plugin `uni@knowlinked`. Nötig ist es nicht. Es lo
 /plugin install uni@knowlinked
 ```
 
-- Über das Plugin heißen die Befehle `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats` und `/uni:stundenplan`.
+- Über das Plugin heißen die Befehle `/uni:start`, `/uni:einlesen`, `/uni:frage`, `/uni:lernen`, `/uni:klausur`, `/uni:paket`, `/uni:chats`, `/uni:stundenplan` und `/uni:praesentation`.
 - Wer das Plugin hat und in einem knowLinked-Studien-Ordner arbeitet, sieht jeden Befehl zweimal, zum Beispiel `/start` und `/uni:start`. Beide tun dasselbe. Wen das stört, der entfernt das Plugin mit `/plugin uninstall uni@knowlinked`.
 - Claude aktualisiert das Plugin über den Marketplace. Die Kopie im Studien-Ordner bleibt dabei, wie sie ist (siehe oben).
 

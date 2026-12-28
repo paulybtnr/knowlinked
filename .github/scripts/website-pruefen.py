@@ -832,10 +832,11 @@ def pruefe_stand():
     listen = {}
     for kennung in ("schon-da", "kommt-noch"):
         liste = re.search(rf'<ul class="koennen[^"]*" id="{kennung}">(.*?)</ul>', seite, re.DOTALL)
-        if not liste:
+        # Ist gerade nichts geplant, entfällt „Kommt noch“ samt Überschrift
+        if not liste and kennung == "schon-da":
             melde(f"index.html: die Liste #{kennung} fehlt")
             return
-        listen[kennung] = liste.group(1)
+        listen[kennung] = liste.group(1) if liste else ""
     da = sorted(re.findall(r'<li data-befehl="([^"]*)">', listen["schon-da"]))
     gibt_es = sorted(p.parent.name for p in (VORLAGE / ".claude/skills").glob("*/SKILL.md"))
     if da != gibt_es or listen["schon-da"].count("<li") != len(da):
