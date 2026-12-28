@@ -57,7 +57,7 @@ Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reit
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
 - **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge, in der Vorführung der Satz, die Aussage und der Name der Quelle im Netz:** halbfett (600).
 - **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
-- **Terminal und Code:** `--mono`, Monospace des Systems.
+- **Terminal und Code:** `--mono`, Monospace des Systems. Ausnahme: Der Befehl im Eingabefeld der Vorführung steht in der Schrift der Seite, weil man ihn in einen Chat tippt und nicht in ein Terminal.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
 - **Link-Vorschau** (`link-vorschau.png`): Überschrift und Zeile stehen in Familjen Grotesk 700 wie die Wortmarke, damit im Bild keine Systemschrift des Rechners steckt, der es erzeugt hat.
 
@@ -69,8 +69,8 @@ Schriftgröße, Abstand und Radius kommen nur aus diesen Variablen. Die Prüfung
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen, in der Vorführung der Befehl und die kleinen Zeilen |
-| `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem, schmal der Untersatz der Vorführung |
+| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen, in der Vorführung die kleinen Zeilen und schmal der Befehl im Eingabefeld |
+| `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem, schmal der Untersatz der Vorführung, ab 44 rem der Befehl im Eingabefeld |
 | `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3`, in der Vorführung die Aussage, schmal der Satz, ab 44 rem der Untersatz |
 | `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2`, ab 44 rem der Satz der Vorführung |
 | `--groesse-gross` | 2.5 bis 4.25rem, fließend | `h1` |
@@ -95,11 +95,11 @@ Fließende Abstände entstehen aus zwei Stufen, etwa `clamp(var(--abstand-6), 6v
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, nachgezeichnete Dialoge, der Befehl in der Vorführung |
-| `--radius-gross` | 1.25rem | Flächen: Feld der Vorführung, Beispiel-Antwort, Terminal-Feld |
+| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, nachgezeichnete Dialoge |
+| `--radius-gross` | 1.25rem | Flächen: Feld der Vorführung und das Eingabefeld darin, Beispiel-Antwort, Terminal-Feld |
 | `--radius-rund` | 62rem | Knöpfe: der Knopf und „Kopieren“. Der Wert ist größer als jede Knopfhöhe, der Browser rundet deshalb auf die halbe Höhe |
 
-Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius. Dasselbe gilt für die Punkte der Lernrunde und den runden Knopf der Vorführung.
+Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius. Dasselbe gilt für die Punkte der Lernrunde, den runden Knopf der Vorführung und den gezeichneten Pfeil in ihrem Eingabefeld.
 
 ### Maße
 
@@ -127,15 +127,17 @@ Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem,
 
 Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine Bühne: ein Feld, darin ein Satz und ein Bild, darunter drei Reiter. Jeder Schritt zeigt einen Befehl und was er bringt: „Einlesen“, „Fragen“, „Lernen“. Es ist ein Beispiel ohne KI, die Fußnote sagt das.
 
-- **Ein Feld, ein Gedanke:** Links steht der Satz des Schritts (halbfett, ab 44 rem in `--groesse-titel`) mit einem Untersatz in `--leise`. Rechts steht das Bild: oben der Befehl, darunter sein Ergebnis. Unter 44 rem steht der Satz über dem Bild, der Rand links und rechts ist dort eine Stufe schmaler (`--abstand-4`), damit das Netz so groß wie möglich bleibt. Ab 68.75 rem nimmt das Feld die ganze Breite des Rahmens (`--rahmen`); Überschrift und Fußnote bleiben in der Textspalte.
-- **Befehl:** ein kleiner Kasten auf `--grund` mit `--radius-klein` in `--mono`, wie die nachgezeichneten Dialoge. Er tippt sich Zeichen für Zeichen über einem unsichtbaren Platzhalter in voller Länge, der Kasten hat deshalb von Anfang an seine Größe.
+- **Ein Feld, ein Gedanke:** Links steht der Satz des Schritts (halbfett, ab 44 rem in `--groesse-titel`) mit einem Untersatz in `--leise`. Rechts steht das Bild: oben das Eingabefeld mit dem Befehl, darunter sein Ergebnis. Unter 44 rem steht der Satz über dem Bild, der Rand links und rechts ist dort eine Stufe schmaler (`--abstand-4`), damit das Netz so groß wie möglich bleibt. Ab 68.75 rem nimmt das Feld die ganze Breite des Rahmens (`--rahmen`); Überschrift und Fußnote bleiben in der Textspalte.
+- **Eingabefeld:** Der Befehl steht in einem Feld, wie man es aus KI-Chats kennt: Fläche `--grund`, Rand `--linie`, `--radius-gross`, so breit wie das Bild. Oben der Text in der Schrift der Seite (`--groesse-klein`, ab 44 rem `--groesse-normal`), darunter links ein Plus in `--leise` und rechts ein Kreis von 2 rem in Textfarbe mit einem Pfeil nach oben. Plus und Pfeil sind nur gezeichnet: keine Knöpfe, nicht in der Reihenfolge der Tastatur, für Screenreader nicht da (`aria-hidden`). Wer sie bedienbar macht, verspricht einen Chat, den es hier nicht gibt. Das Feld erinnert an einen KI-Chat und baut keinen bestimmten nach: kein Zeichen, kein Name und keine Farbe eines Anbieters, der Pfeil steht in Textfarbe und nicht in Bernstein.
+- **Eintippen:** Wird ein Schritt abgespielt, steht das Feld eine halbe Sekunde leer, die Schreibmarke (ein Strich in Textfarbe) blinkt, der Pfeil ist blass. Dann tippt sich der Befehl Zeichen für Zeichen (im Mittel 36 ms je Zeichen, leicht ungleichmäßig), die Marke steht dabei. Nach dem letzten Zeichen folgt eine kurze Pause, der Pfeil wird einmal gedrückt, die Marke verschwindet, und das Ergebnis erscheint. Getippt wird über einem unsichtbaren Platzhalter in voller Länge, das Feld hat deshalb von Anfang an seine Größe. Der Befehl bricht zwischen Wörtern um, nie mitten im Wort (ab 320 px bei normaler Schriftgröße). Die Prüfung im Repo rechnet nach, dass der längste Befehl in der ersten Hälfte des Schritts fertig ist und dass das Tippen nicht schneller als 30 ms je Zeichen wird.
+- **Einmal:** Jeder Schritt tippt sich, wenn er zum ersten Mal gezeigt wird, und im Selbstlauf. Wer zu einem Schritt zurückkommt, findet den Befehl und das Ergebnis fertig vor. Neu getippt wird nur auf Wunsch: über „Nochmal abspielen“ oder mit einem zweiten Druck auf den gewählten Reiter.
 - **Einlesen** zeigt das Wiki als Netz, das von der Quelle aus wächst. **Fragen** zeigt eine Aussage (halbfett, `--groesse-mittel`) und darunter den Beleg in Bernstein, in der Form, die der Befehl vorschreibt. **Lernen** zeigt die erste Frage der Runde und unter einer Linie das Ergebnis „Nach der Runde“: ein Punkt je Frage (gefüllt heißt richtig, die Zahl steht daneben als Text), das schwache Thema mit Quote und der Satz, dass der Lernstand geschrieben ist. So meldet es der echte Befehl.
 - **Netz:** Die Quelle ist ein Ring, Seiten sind Punkte (Themen größer als Begriffe), Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zur Fläche, weil sie den Inhalt tragen). Es zeigt eine Quelle, eine Zusammenfassung, zwei Themen und drei Begriffe. Namen stehen in `--leise` mit 12.5 Einheiten des Bilds, der Name der Quelle halbfett; die Größe gehört zum Bild und nicht zur Schrift-Skala, `vorfuehrung.js` setzt sie als Attribut. Bei 375 px Fensterbreite sind das rund 11 px, bei 320 px rund 9 px, breit höchstens 19 px. Lange Namen stehen gekürzt („Zusammenfassung“, „Skript“), der ganze Name steht in den Daten und im Namen des Bilds für Screenreader. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen, und jeder Name steht deutlich näher an seinem Punkt als an jedem anderen.
 - **Nichts springt:** Die drei Sätze liegen in einer Rasterzelle übereinander, die drei Bilder ebenso. Das Feld ist immer so hoch wie der höchste Satz und das höchste Bild.
 - **Reiter und runder Knopf:** Unter dem Feld stehen links die Schritte in der Form der Reiter (`role="tablist"`, Pfeiltasten, Pos1 und Ende), rechts der runde Knopf. Der Strich unter dem gewählten Reiter füllt sich, solange die Vorführung läuft. Der Knopf ist ein Kreis von 2.75 rem mit Rand in `--linie` auf `--grund` und zeigt ein Zeichen: Anhalten, Abspielen oder Nochmal. Sein Name für Screenreader wechselt mit.
 - **Selbstlauf:** Ab 44 rem läuft die Vorführung einmal von selbst durch, sobald das Feld zur Hälfte im Fenster steht: 6,2 Sekunden je Schritt, nach dem dritten ist Schluss, ohne Schleife. Sie hält an, solange sich die Maus über dem Feld bewegt hat und dort liegt (ein Zeiger, der beim Scrollen nur zufällig dort ruht, zählt nicht), und sie stoppt, wenn jemand einen Reiter wählt oder mit der Tastatur ins Feld oder auf die Reiter kommt; weiter geht es dann nur über den runden Knopf. Unter 44 rem gibt es keinen Selbstlauf und keinen runden Knopf, dort wählt man die Schritte selbst.
 - **Reihenfolge mit der Tastatur:** Feld, Reiter, runder Knopf, wie im Bild von oben nach unten. Der Knopf steht nicht vor dem Feld, weil der Lauf schon beim ersten Halt der Tastatur im Feld stoppt; niemand muss an ihm vorbei, um ihn anzuhalten. Das Feld ist ein `tabpanel` und selbst erreichbar. Der runde Knopf trägt ausdrücklich `tabindex="0"`, weil Safari mit der Tabulatortaste sonst nur Felder und Elemente mit `tabindex` erreicht. Solange es von selbst läuft, liest ein Screenreader die Wechsel nicht vor (`aria-live="off"`), danach schon (`polite`).
-- **Bewegung:** Altes geht schnell (0,25 s), Neues kommt etwas langsamer von unten (0,5 s), das Ergebnis gestaffelt, alles mit `--weich`. Bei „Bewegung reduzieren“ gibt es keinen Selbstlauf und kein Tippen, jeder Stand steht sofort da.
+- **Bewegung:** Altes geht schnell (0,25 s), Neues kommt etwas langsamer von unten (0,5 s), das Ergebnis gestaffelt, alles mit `--weich`. Bei „Bewegung reduzieren“ gibt es keinen Selbstlauf, kein Tippen und keine Schreibmarke, jeder Stand steht sofort da.
 - **Nur was es gibt:** Befehle, Namen von Seiten, die Form des Belegs und die Zahlen der Lernrunde folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
 
 ## Zeichen und Wortmarke
@@ -167,7 +169,7 @@ Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Les
 
 Ruhig. Der Graph wächst und kommt zur Ruhe. Der Knopf wechselt beim Überfahren die Fläche auf `--knopf-ueber` und hebt sich nicht an. Weiches Scrollen zu Ankern. Bei „Bewegung reduzieren“ steht alles.
 
-Übergänge der Vorführung nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe.
+Übergänge der Vorführung nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe. Die einzigen beiden Animationen mit `@keyframes` gehören zum Eingabefeld der Vorführung: die blinkende Schreibmarke (`vf-blinken`) und der einmal gedrückte Pfeil (`vf-druck`). Beide laufen nur beim Eintippen und nie bei „Bewegung reduzieren“.
 
 ## Sprache
 
@@ -182,7 +184,7 @@ Deutsch, Du-Form, ganze Sätze, kein Werbedeutsch. Ehrlich darüber, was schon g
 - feste Werte für Schriftgröße, Abstand oder Radius neben die Skalen stellen,
 - den Akzent für etwas anderes nutzen als Quelle und Verknüpfung,
 - Kästen um Inhalte ziehen, die keine Karte brauchen,
-- Großbuchstaben-Etiketten, Abzeichen in Pillenform (rund sind nur der Knopf und der kleine Knopf zum Anhalten in der Vorführung), Pfeile an Knöpfen, Verläufe in Lila,
+- Großbuchstaben-Etiketten, Abzeichen in Pillenform (rund sind nur der Knopf, der kleine Knopf zum Anhalten in der Vorführung und der gezeichnete Pfeil in ihrem Eingabefeld), Pfeile an Knöpfen (der Pfeil im Eingabefeld ist kein Knopf), Verläufe in Lila,
 - mehr als einen gefüllten Knopf im ersten Blick, fremde Marken oder Logos zeigen,
 - Effekte aus Bibliotheken, Anheben beim Überfahren,
 - Text unter 4,5 zu 1 Kontrast.

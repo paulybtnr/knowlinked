@@ -569,6 +569,14 @@ def pruefe_vorfuehrung(stil):
         melde("index.html: der Knopf zum Anhalten (#vf-halt) fehlt oder hat keinen Namen (aria-label)")
     if "prefers-reduced-motion: reduce" not in code:
         melde("vorfuehrung.js: „Bewegung reduzieren“ wird nicht gelesen")
+    # Das Eingabefeld sieht aus wie die Eingabe eines Chats, ist aber keine:
+    # Plus und Pfeil sind gezeichnet, keine Knöpfe, und für Screenreader
+    # nicht da. Sonst erwartet jemand, dass sie etwas tun.
+    if re.search(r"el\('(button|input|textarea)'", code):
+        melde("vorfuehrung.js: das Skript baut einen Knopf oder ein Feld zum Tippen, "
+              "im Eingabefeld der Vorführung ist alles nur gezeichnet")
+    if not re.search(r"el\('div', 'vf-zier'\);\s*zier\.setAttribute\('aria-hidden', 'true'\)", code):
+        melde("vorfuehrung.js: Plus und Pfeil im Eingabefeld (.vf-zier) sind Zierde und brauchen aria-hidden=\"true\"")
 
     # Schritte, Reiter und Sätze gehören zusammen: je Schritt einer, und der
     # erste Reiter ist gewählt
@@ -583,6 +591,22 @@ def pruefe_vorfuehrung(stil):
         feld = seite.ids.get(r["attribute"].get("aria-controls") or "")
         if feld is None or feld.get("role") != "tabpanel":
             melde(f"index.html: der Reiter „{r['text']}“ zeigt mit aria-controls auf kein Feld mit role=\"tabpanel\"")
+
+    # Der Befehl tippt sich so langsam, dass man es als Tippen sieht, und
+    # der längste ist fertig, bevor der halbe Schritt um ist: Die zweite
+    # Hälfte gehört dem Ergebnis.
+    zeiten = {k: daten.get(k) for k in ("dauer", "vorlauf", "tippen", "nachlauf")}
+    if not all(isinstance(z, int) and not isinstance(z, bool) and z > 0 for z in zeiten.values()):
+        melde("vorfuehrung.js: \"dauer\", \"vorlauf\", \"tippen\" und \"nachlauf\" sind ganze Zahlen über null (Millisekunden)")
+    else:
+        if zeiten["tippen"] < 30:
+            melde(f"vorfuehrung.js: \"tippen\": {zeiten['tippen']} ist zu schnell, unter 30 Millisekunden je Zeichen "
+                  "sieht man das Tippen nicht mehr")
+        laengster = max(len(s.get("befehl", "")) for s in schritte)
+        fertig = zeiten["vorlauf"] + laengster * zeiten["tippen"] + zeiten["nachlauf"]
+        if fertig * 2 > zeiten["dauer"]:
+            melde(f"vorfuehrung.js: der längste Befehl ist erst nach {fertig} ms getippt, das ist mehr als die "
+                  f"Hälfte des Schritts ({zeiten['dauer']} ms); fürs Ergebnis bleibt zu wenig Zeit")
 
     # Befehle: jeden gibt es in der Vorlage, jeder Schritt zeigt einen anderen
     befehle = sorted(d.name for d in (VORLAGE / ".claude" / "skills").iterdir() if (d / "SKILL.md").is_file())

@@ -379,35 +379,76 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   letter-spacing: 0;
 }
 
-/* Ein Bild: oben der Befehl, darunter das Ergebnis. Der Befehl ist ein
-   kleiner Kasten wie die nachgezeichneten Dialoge. Er tippt sich über einem
-   unsichtbaren Platzhalter in voller Länge, damit der Kasten von Anfang an
-   seine Größe hat. */
+/* Ein Bild: oben das Eingabefeld mit dem Befehl, darunter das Ergebnis. Das
+   Feld sieht aus wie die Eingabe eines KI-Chats: abgerundet, der Text in der
+   Schrift der Seite, darunter links ein Plus und rechts ein runder Pfeil zum
+   Senden. Plus und Pfeil sind nur gezeichnet, keine Knöpfe. Keine Marke und
+   keine Farbe eines Anbieters. */
 .vf-szene { display: flex; flex-direction: column; gap: var(--abstand-4); }
-.vf-befehl {
-  position: relative;
-  align-self: flex-start;
-  max-width: 100%;
-  padding: var(--abstand-2) var(--abstand-3);
+.vf-eingabe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding: var(--abstand-3);
   background: var(--grund);
   border: 1px solid var(--linie);
-  border-radius: var(--radius-klein);
-  font-family: var(--mono);
+  border-radius: var(--radius-gross);
+}
+/* Der Befehl tippt sich über einem unsichtbaren Platzhalter in voller Länge,
+   damit das Feld von Anfang an seine Größe hat. Er bricht zwischen Wörtern
+   um; mitten im Wort nur, wenn ein Wort allein nicht in die Zeile passt
+   (stark vergrößerte Schrift). */
+.vf-befehl {
+  position: relative;
+  padding-inline: var(--abstand-1);
   font-size: var(--groesse-klein);
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
-.vf-platz { color: transparent; forced-color-adjust: none; user-select: none; }
-.vf-tipp { position: absolute; inset: var(--abstand-2) var(--abstand-3); }
+.vf-platz { font-family: inherit; color: transparent; forced-color-adjust: none; user-select: none; }
+.vf-tipp { position: absolute; inset: 0 var(--abstand-1); }
+/* Die Schreibmarke steht hinter dem letzten Zeichen und nimmt keinen Platz
+   weg, sonst bräche der getippte Text anders um als der Platzhalter. Sie
+   blinkt, solange niemand tippt (.wartet), und steht beim Tippen. */
 .vf-tipp::after {
   content: "";
-  display: inline-block;
-  width: 0.5em;
-  height: 1em;
-  vertical-align: text-bottom;
-  background: var(--leise);
+  position: absolute;
+  width: 2px;
+  height: 1.2em;
+  background: var(--text);
+  transform: translateY(0.15em);
   opacity: 0;
 }
 .vf-szene.tippt .vf-tipp::after { opacity: 1; }
+.vf-szene.wartet .vf-tipp::after { animation: vf-blinken 0.7s step-end infinite; }
+@keyframes vf-blinken { 50% { opacity: 0; } }
+.vf-zier { display: flex; align-items: center; justify-content: space-between; }
+.vf-zier svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vf-plus { display: grid; align-items: center; height: 2rem; color: var(--leise); }
+/* Der Pfeil ist blass, solange das Feld leer ist, und wird einmal gedrückt,
+   wenn der Befehl „abgeschickt“ wird. */
+.vf-senden {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--text);
+  border-radius: 50%;
+  color: var(--grund);
+  transition: opacity 0.25s var(--weich);
+}
+.vf-szene.leer .vf-senden { opacity: 0.35; }
+.vf-szene.gesendet .vf-senden { animation: vf-druck 0.35s var(--weich); }
+@keyframes vf-druck { 40% { transform: scale(0.8); } }
 
 /* Das Ergebnis erscheint gestaffelt; --vf-warten setzt vorfuehrung.js. */
 .vf-rest { display: flex; flex-direction: column; gap: var(--abstand-3); min-width: 0; }
@@ -550,6 +591,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   .vf-text { align-items: center; }
   .vf-satz { font-size: var(--groesse-titel); line-height: 1.12; letter-spacing: -0.025em; }
   .vf-satz span { margin-top: var(--abstand-4); font-size: var(--groesse-mittel); line-height: 1.4; }
+  .vf-befehl { font-size: var(--groesse-normal); }
 }
 /* Breit nimmt die Vorführung die ganze Breite von Kopf und Inhalt (66 rem).
    Überschrift und Fußnote bleiben in der Textspalte. */
@@ -562,7 +604,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
    reduzieren“: Jeder Stand steht sofort da. */
 .vf-sofort, .vf-sofort * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .vf-feld * { transition: none !important; }
+  .vf-feld *, .vf-feld *::after { transition: none !important; animation: none !important; }
 }
 
 .gespraech {

@@ -1,7 +1,7 @@
 /*
   Vorführung „So sieht es aus“ auf der knowLinked-Seite: eine Bühne mit drei
-  Schritten. Je Schritt tippt sich ein Befehl, darunter erscheint sein
-  Ergebnis. Ab 44 rem laufen die Schritte einmal von selbst durch, mit einem
+  Schritten. Je Schritt tippt sich ein Befehl in ein Eingabefeld, wie man es
+  aus KI-Chats kennt, darunter erscheint sein Ergebnis. Ab 44 rem laufen die Schritte einmal von selbst durch, mit einem
   Knopf zum Anhalten; darunter wählt man sie über die Reiter.
   Hier läuft keine KI, der Inhalt ist ausgedacht und steht unten in DATEN.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
@@ -17,7 +17,13 @@
     Kommentare.
 
     dauer:    so lange steht ein Schritt im Selbstlauf, in Millisekunden.
-    tippen:   Zeit je Zeichen des Befehls, in Millisekunden.
+    vorlauf:  so lange steht das Eingabefeld leer, mit blinkender
+              Schreibmarke, bevor das Tippen beginnt.
+    tippen:   Zeit je Zeichen des Befehls, im Mittel.
+    nachlauf: Pause nach dem letzten Zeichen, dann ist der Befehl
+              „abgeschickt“ und das Ergebnis erscheint.
+              Alle drei in Millisekunden. Die Prüfung rechnet nach, dass der
+              längste Befehl in der ersten Hälfte des Schritts fertig ist.
     schritte: ein Eintrag je Reiter, in der Reihenfolge der Reiter und der
               Sätze in index.html. "art" ist der Name des Befehls.
               frage:  "aussage" und ihr "beleg" in der Form, die der Befehl
@@ -35,7 +41,9 @@
   /* DATEN-ANFANG */
   const DATEN = {
     "dauer": 6200,
-    "tippen": 22,
+    "vorlauf": 500,
+    "tippen": 36,
+    "nachlauf": 350,
     "schritte": [
       {
         "art": "einlesen",
@@ -160,15 +168,37 @@
     };
   }
 
-  // Das Bild eines Schritts: oben der Befehl, darunter das Ergebnis
+  // Ein gezeichnetes Zeichen für das Eingabefeld
+  function zeichen(klasse, pfad) {
+    const huelle = el('span', klasse);
+    const bild = svg('svg', { viewBox: '0 0 16 16' });
+    bild.appendChild(svg('path', { d: pfad }));
+    huelle.appendChild(bild);
+    return huelle;
+  }
+
+  // Niemand tippt gleichmäßig: Die Zeit je Zeichen schwankt um ihr Mittel.
+  const TAKT = [1, 0.8, 1.25, 0.9, 1.05];
+
+  // Das Bild eines Schritts: oben das Eingabefeld mit dem Befehl, darunter
+  // das Ergebnis. Das Feld sieht aus wie die Eingabe eines KI-Chats, ist aber
+  // keine: Plus und Pfeil sind nur gezeichnet, keine Knöpfe, und für
+  // Screenreader nicht da. Vorgelesen wird der Befehl aus dem Platzhalter.
   function szeneBauen(s) {
     const root = el('div', 'vf-szene');
+    const eingabe = el('div', 'vf-eingabe');
     const zeile = el('p', 'vf-befehl');
     const tipp = el('span', 'vf-tipp');
     tipp.setAttribute('aria-hidden', 'true');
     zeile.appendChild(el('code', 'vf-platz', s.befehl));
     zeile.appendChild(tipp);
-    root.appendChild(zeile);
+    const zier = el('div', 'vf-zier');
+    zier.setAttribute('aria-hidden', 'true');
+    zier.appendChild(zeichen('vf-plus', 'M8 3v10M3 8h10'));
+    zier.appendChild(zeichen('vf-senden', 'M8 13V3.5M3.5 8 8 3.5 12.5 8'));
+    eingabe.appendChild(zeile);
+    eingabe.appendChild(zier);
+    root.appendChild(eingabe);
 
     const rest = el('div', 'vf-rest');
     let netzStand = null;
@@ -195,7 +225,7 @@
       punkte.setAttribute('aria-hidden', 'true');
       for (let i = 0; i < s.fragen; i += 1) {
         const punkt = el('span', 'vf-punkt' + (i < s.richtig ? ' voll' : ''));
-        punkt.style.setProperty('--vf-warten', '1.2s');
+        punkt.style.setProperty('--vf-warten', '0.8s');
         punkt.style.setProperty('--vf-punkt', (0.5 + i * 0.14).toFixed(2) + 's');
         punkte.appendChild(punkt);
       }
@@ -205,52 +235,75 @@
         return t.seite + ' (' + t.richtig + ' von ' + t.gefragt + ')';
       }).join(', ');
       runde.appendChild(el('p', 'vf-klein', 'Noch schwach: ' + schwach + '. Dein Lernstand ist geschrieben.'));
-      teil(runde, 1.2);
+      teil(runde, 0.8);
     }
     root.appendChild(rest);
     bildfeld.appendChild(root);
 
     let lauf = 0;
     let uhr = 0;
+    let gespielt = false;
     function zeig() {
       root.classList.add('an');
       if (netzStand) { netzStand(1); }
     }
+    // Was gerade läuft, abbrechen. Die Klassen am Bild: „tippt“ zeigt die
+    // Schreibmarke, „wartet“ lässt sie blinken, „leer“ macht den Pfeil blass,
+    // „gesendet“ drückt ihn einmal.
+    function stopp() {
+      lauf += 1;
+      window.clearTimeout(uhr);
+      root.classList.remove('tippt', 'wartet', 'leer', 'gesendet');
+    }
     // Den fertigen Stand zeigen, ohne Bewegung
     function fertig() {
-      lauf += 1;
-      window.clearInterval(uhr);
-      root.classList.remove('tippt');
+      stopp();
       tipp.textContent = s.befehl;
       sofort(root, zeig);
     }
-    // Den Schritt abspielen: Der Befehl tippt sich, dann kommt das Ergebnis
+    // Den Schritt abspielen: Das Feld steht kurz leer, die Schreibmarke
+    // blinkt. Dann tippt sich der Befehl, er wird „abgeschickt“, und das
+    // Ergebnis kommt.
     function spielen() {
       if (ruhig.matches) { fertig(); return; }
-      lauf += 1;
-      window.clearInterval(uhr);
+      stopp();
+      gespielt = true;
       const meins = lauf;
       let i = 0;
+      // Das leere Feld steht sofort da, ohne Übergang vom Stand davor
       sofort(root, function () {
         root.classList.remove('an');
         if (netzStand) { netzStand(0); }
+        tipp.textContent = '';
+        root.classList.add('tippt', 'wartet', 'leer');
       });
-      tipp.textContent = '';
-      root.classList.add('tippt');
-      uhr = window.setInterval(function () {
-        if (meins !== lauf) { window.clearInterval(uhr); return; }
+      function senden() {
+        if (meins !== lauf) { return; }
+        root.classList.remove('tippt', 'wartet');
+        root.classList.add('gesendet');
+        zeig();
+      }
+      function tippen() {
+        if (meins !== lauf) { return; }
         i += 1;
         tipp.textContent = s.befehl.slice(0, i);
-        if (i >= s.befehl.length) {
-          window.clearInterval(uhr);
-          window.setTimeout(function () {
-            if (meins === lauf) { root.classList.remove('tippt'); zeig(); }
-          }, 280);
+        root.classList.remove('wartet', 'leer');
+        if (i < s.befehl.length) {
+          uhr = window.setTimeout(tippen, DATEN.tippen * TAKT[i % TAKT.length]);
+        } else {
+          root.classList.add('wartet');
+          uhr = window.setTimeout(senden, DATEN.nachlauf);
         }
-      }, DATEN.tippen);
+      }
+      uhr = window.setTimeout(tippen, DATEN.vorlauf);
     }
     fertig();
-    return { root: root, spielen: spielen, fertig: fertig };
+    return {
+      root: root,
+      spielen: spielen,
+      fertig: fertig,
+      gespielt: function () { return gespielt; }
+    };
   }
 
   document.documentElement.classList.add('mit-vf');
@@ -285,7 +338,10 @@
     feld.setAttribute('aria-live', laeuft ? 'off' : 'polite');
   }
 
-  function zeigen(n, spielen) {
+  // Einen Schritt zeigen. wie: 'neu' spielt ihn ab, 'einmal' nur, wenn er
+  // noch nie getippt wurde (sonst steht er fertig da), false zeigt den
+  // fertigen Stand.
+  function zeigen(n, wie) {
     schritt = n;
     vergangen = 0;
     reiter.forEach(function (r, k) {
@@ -295,7 +351,11 @@
     szenen.forEach(function (s, k) { s.root.classList.toggle('aktiv', k === n); });
     saetze.forEach(function (s, k) { s.classList.toggle('aktiv', k === n); });
     feld.setAttribute('aria-labelledby', reiter[n].id);
-    if (spielen) { szenen[n].spielen(); } else { szenen[n].fertig(); }
+    if (wie === 'neu' || (wie === 'einmal' && !szenen[n].gespielt())) {
+      szenen[n].spielen();
+    } else {
+      szenen[n].fertig();
+    }
     strich();
   }
 
@@ -308,7 +368,7 @@
     zuletzt = jetzt;
     if (vergangen >= DATEN.dauer) {
       if (schritt < schritte.length - 1) {
-        zeigen(schritt + 1, true);
+        zeigen(schritt + 1, 'neu');
       } else {
         laeuft = false;
         zuEnde = true;
@@ -337,16 +397,20 @@
     knopf();
   }
 
+  // Wer einen Schritt wählt, sieht ihn beim ersten Mal getippt. Wer zu einem
+  // Schritt zurückkommt, findet ihn fertig vor. Wer den gewählten Reiter noch
+  // einmal drückt, spielt den Schritt neu ab.
   function waehlen(n) {
+    const nochmal = n === schritt && warDa;
     warDa = true;        // wer selbst wählt, wird nicht mehr auf den Anfang gesetzt
     zuEnde = false;
     anhalten();
-    zeigen(n, true);
+    zeigen(n, nochmal ? 'neu' : 'einmal');
   }
 
   halt.addEventListener('click', function () {
     if (laeuft) { anhalten(); return; }
-    if (zuEnde) { zeigen(0, true); }
+    if (zuEnde) { zeigen(0, 'neu'); }
     starten();
   });
 
@@ -400,7 +464,7 @@
     sichtbar = da;
     if (da && !warDa) {
       warDa = true;
-      zeigen(0, true);
+      zeigen(0, 'neu');
       if (!tastaturDrin()) { starten(); }
     }
   }
