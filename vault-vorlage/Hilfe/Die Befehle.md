@@ -10,9 +10,12 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 | Eine Frage aus dem eigenen Wiki beantworten | `/frage` | `$frage` |
 | Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/lernen` | `$lernen` |
 | Probeklausur bauen und auswerten lassen | `/klausur` | `$klausur` |
-| Wissenspaket von jemand anderem merken, holen, einarbeiten, aktualisieren | `/paket` | `$paket` |
+| Geteilte Sammlung mit Zusammenfassungen und alten Klausuren sortieren | `/paket sortieren` | `$paket sortieren` |
+| Wissenspaket aus Notizen von jemand anderem merken, holen, einarbeiten, aktualisieren | `/paket` | `$paket` |
 | Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/chats` | `$chats` |
 | Kurse, Stundenplan und Fristen eintragen, sehen, was im Wiki fehlt | `/stundenplan` | `$stundenplan` |
+
+Ein **Wissenspaket** ist Lernmaterial, das andere mit dir geteilt haben: entweder selbst geschriebene Notizen oder eine Sammlung mit Zusammenfassungen und alten Klausuren.
 
 Die Befehle sind schon in diesem Ordner enthalten, für Claude und für ChatGPT/Codex. Du musst dafür nichts installieren. Tippe in Claude einen Schrägstrich, dann siehst du die Liste.
 

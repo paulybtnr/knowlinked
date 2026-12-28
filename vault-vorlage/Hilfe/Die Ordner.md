@@ -9,7 +9,7 @@
 | `Quellen/` | Deine Originale. Hier ändert niemand etwas |
 | `Import/` | Alte KI-Chats: der Export und die Chats als Notizen |
 | `Wiki/` | Das Wissen, das die KI aus deinen Quellen gebaut hat |
-| `Pakete/` | Wissenspakete anderer Studierender, getrennt von deinem Wiki |
+| `Pakete/` | Wissenspakete: Lernmaterial, das andere mit dir geteilt haben (Notizen oder Sammlungen), getrennt von deinem Wiki |
 | `Vorlagen/` | Vorlagen für neue Notizen |
 | `Hilfe/` | Diese Erklärungen und die Bilder der Startseite |
 
