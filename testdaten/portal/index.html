@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Anmelden – Lernportal Musterstadt (erfunden)</title></head>
+<body>
+<h1>Lernportal der Hochschule Musterstadt</h1>
+<p>Erfundenes Portal zum Ausprobieren. Bitte keine echten Zugangsdaten eingeben, die Felder werden nicht ausgewertet.</p>
+<form id="anmelden">
+  <p><label>Benutzername <input name="name" autocomplete="off"></label></p>
+  <p><label>Passwort <input name="kennwort" type="password" autocomplete="off"></label></p>
+  <p><label><input type="checkbox" id="neu"> Eine Woche später (mit neuen Inhalten, für „Nachsehen“)</label></p>
+  <p><button>Anmelden</button></p>
+</form>
+<script>
+document.getElementById('anmelden').addEventListener('submit', function (e) {
+  e.preventDefault();
+  localStorage.setItem('musterportal', document.getElementById('neu').checked ? 'neu' : 'alt');
+  location.href = 'portal.html';
+});
+</script>
+</body>
+</html>
