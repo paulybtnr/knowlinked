@@ -23,12 +23,13 @@ Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehör
 | `Wiki/` | Das verstandene Wissen: Themen, Begriffe, Zusammenfassungen, Lernmaterial | KI |
 | `Pakete/` | Wissenspakete anderer Studierender, je Paket ein Ordner, getrennt vom eigenen Wiki | KI lädt und ersetzt beim Aktualisieren, **niemand bearbeitet** |
 | `Vorlagen/` | Vorlagen für neue Notizen | fest |
+| `Hilfe/` | Erklärungen zum Vault und die Bilder der Startseite `Start hier.md` | fest |
 
 Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg), nach dem ersten gemerkten Wissenspaket auch `Pakete.md`, nach dem ersten Sichten alter Chats `Chats.md`. Die Ordner `.claude/` und `.agents/` enthalten die Befehle für Claude und für Codex; du änderst sie nicht.
 
 Datei- und Ordnernamen, die du anlegst, kommen ohne Umlaute und Sonderzeichen aus (`Pruefung`, nicht `Prüfung`); Leerzeichen sind erlaubt. Im Text der Notizen schreibst du normal mit Umlauten. Neue Notizen legst du aus der passenden Vorlage in `Vorlagen/` an.
 
-In den meisten Ordnern liegt eine `LIESMICH.md`, die den Ordner für den Menschen erklärt. Diese Dateien sind keine Wiki-Seiten: Du verlinkst sie nicht, änderst sie nicht und lässt sie beim Gesundheitscheck aus.
+In den meisten Ordnern liegt eine `LIESMICH.md`, die den Ordner für den Menschen erklärt. Diese Dateien sind keine Wiki-Seiten: Du verlinkst sie nicht, änderst sie nicht und lässt sie beim Gesundheitscheck aus. Dasselbe gilt für `Start hier.md` und die Notizen in `Hilfe/`.
 
 ## Grundregeln
 

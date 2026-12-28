@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-label="Du meldest dich in der Claude-App an.">
+  <title>Du meldest dich in der Claude-App an.</title>
+  <style>
+    .kachel { fill: #1f2129; stroke: #3a3d49 }
+    .flaeche { fill: #15161c; stroke: #b9b4a8 }
+    .linie { stroke: #b9b4a8; fill: none }
+    .text { fill: #e7e2d7 }
+    .gegen { fill: #15161c }
+    .schrift { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 22px; font-weight: 600 }
+    @media (prefers-color-scheme: light) {
+      .kachel { fill: #ece5d8; stroke: #b9ae9a }
+      .flaeche { fill: #f3ede2; stroke: #4f4b55 }
+      .linie { stroke: #4f4b55 }
+      .text { fill: #24232b }
+      .gegen { fill: #ece5d8 }
+    }
+  </style>
+  <rect class="kachel" x="1" y="1" width="638" height="142" rx="20" stroke-width="1.5"/>
+  <path class="linie" d="M168 72H262" stroke-width="3" stroke-linecap="round"/>
+  <circle class="text" cx="120" cy="54" r="17"/>
+  <path class="text" d="M86 110a34 32 0 0 1 68 0z"/>
+  <rect class="flaeche" x="272" y="22" width="272" height="100" rx="14" stroke-width="2"/>
+  <path class="linie" d="M272 54H544" stroke-width="2"/>
+  <text class="text schrift" x="292" y="46">Claude</text>
+  <rect class="text" x="328" y="69" width="160" height="38" rx="19"/>
+  <text class="gegen schrift" x="408" y="96" text-anchor="middle">Anmelden</text>
+</svg>

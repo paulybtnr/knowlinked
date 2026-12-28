@@ -673,6 +673,21 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   background: var(--grund);
 }
 
+/* Sinnbilder: kleine Zeichnungen aus Linien im Raster 32 mal 32, wie das
+   Zeichen mit runden Enden, in Textfarbe. Eigene Zeichnungen, kein fremder
+   Satz. Sie stehen neben Text, der dasselbe sagt (aria-hidden). */
+.sinnbild {
+  display: block;
+  width: var(--abstand-7);
+  height: var(--abstand-7);
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sinnbild .voll { fill: var(--text); stroke: none; }
+
 /* Drei Schritte: Nummern als Knoten in der Textfarbe */
 .schritte {
   list-style: none;
@@ -720,27 +735,51 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   .schritte li:last-child::after { display: none; }
 }
 
-/* Was schon geht und was kommt: zwei Spalten ohne Kasten, eine Linie
-   dazwischen; schmal untereinander, die Linie liegt dann dazwischen quer */
-.zwei { display: grid; gap: var(--abstand-5); }
-.zwei > * + * {
-  border-top: 1px solid var(--linie);
-  padding-top: var(--abstand-5);
+/* Was schon geht und was kommt: je Punkt ein Sinnbild, ein Name, wenige
+   Worte. Schmal eine Zeile je Punkt, ab 44 rem vier nebeneinander. Was noch
+   kommt, ist leiser und gestrichelt gezeichnet. */
+h2 + h3 { margin-top: var(--abstand-5); }
+.koennen {
+  list-style: none;
+  display: grid;
+  gap: var(--abstand-4);
+  margin: var(--abstand-4) 0 var(--abstand-6);
+  padding: 0;
 }
-.zwei > * > :last-child { margin-bottom: 0; }
+.koennen li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: var(--abstand-4);
+}
+.koennen .sinnbild { grid-row: span 2; }
+.koennen h4 { align-self: end; margin-bottom: 0; }
+.koennen p { margin: 0; color: var(--leise); font-size: var(--groesse-klein); line-height: 1.4; }
+.koennen.kommt h4 { color: var(--leise); }
+.koennen.kommt .sinnbild { stroke: var(--leise); stroke-dasharray: 2.5 2.5; }
+@media (min-width: 44rem) {
+  .koennen { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--abstand-6) var(--abstand-5); }
+  .koennen li { display: block; align-content: start; }
+  /* Die Zeichnung hat links Luft, so steht ihr Strich an der Textkante */
+  .koennen .sinnbild { margin: 0 0 var(--abstand-3) calc(-1 * var(--abstand-1)); }
+  .koennen h4 { margin-bottom: var(--abstand-1); }
+}
 
-/* Gut zu wissen: ab 44 rem drei Spalten */
+/* Gut zu wissen: je Punkt ein Sinnbild, ein Name, ein Satz. Schmal steht das
+   Sinnbild links daneben, ab 44 rem darüber, dann in drei Spalten. */
 .drei { display: grid; gap: var(--abstand-5); }
 .drei p { margin: 0; }
+h2 + .drei { margin-top: var(--abstand-5); }
+.drei .sinnbild { float: left; }
+.drei h3, .drei p { margin-left: calc(var(--abstand-7) + var(--abstand-4)); }
+.drei + .mehr { margin-top: var(--abstand-6); }
+@media (min-width: 44rem) {
+  /* Die Zeichnung hat links Luft, so steht ihr Strich an der Textkante */
+  .drei .sinnbild { float: none; margin: 0 0 var(--abstand-3) calc(-1 * var(--abstand-1)); }
+  .drei h3, .drei p { margin-left: 0; }
+}
 
 @media (min-width: 44rem) {
-  .zwei { grid-template-columns: 1fr 1fr; gap: var(--abstand-6); }
-  .zwei > * + * {
-    border-top: 0;
-    padding-top: 0;
-    border-left: 1px solid var(--linie);
-    padding-left: var(--abstand-6);
-  }
   .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-6); }
 }
 
@@ -749,7 +788,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   padding-left: var(--abstand-5);
 }
 .liste li { margin-bottom: var(--abstand-2); }
-.zwei h3, .drei h3 { font-size: var(--groesse-normal); letter-spacing: 0; }
+.drei h3 { font-size: var(--groesse-normal); letter-spacing: 0; }
 .drei p { color: var(--leise); }
 .liste li::marker { color: var(--leise); }
 

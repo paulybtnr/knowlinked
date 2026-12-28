@@ -118,7 +118,7 @@ Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem,
 - Linksbündig. Ab 68.75 rem steht die Textspalte links im Rahmen, rechts davon der freie Graph.
 - **Der erste Blick** (`.oben`) füllt das Fenster: Fensterhöhe minus `--kopf-hoehe`. Darin stehen nur die Überschrift, ein Satz und der Knopf „Jetzt einrichten“, ab 60 rem senkrecht mittig. Der Kopf darüber trägt die Wortmarke allein: keine Navigation, keine Zeile über der Überschrift, kein zweiter Link, kein Hinweis unter dem Knopf. Unter 60 rem beginnt die Überschrift 1.75 rem unter dem Band des Graphen (`--graph-band-unten` − `--abstand-5` Abstand zum Kopf, zusammen 13.25 rem von oben), dort ist der Schleier wieder dicht.
 - **Drei Schritte** stehen ab 44 rem nebeneinander als Knoten an einer Kante, darunter untereinander.
-- **Eine Karte, in der Vorführung:** Eine Fläche mit Rand ist allein das Feld der Vorführung „So sieht es aus“ nach den drei Schritten (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „In Arbeit oder geplant“ stehen ohne Kasten in zwei Spalten mit einer Linie dazwischen (schmal untereinander, die Linie quer). „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
+- **Eine Karte, in der Vorführung:** Eine Fläche mit Rand ist allein das Feld der Vorführung „So sieht es aus“ nach den drei Schritten (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „Kommt noch“ stehen ohne Kasten untereinander: je Punkt ein Sinnbild, ein Name und wenige Worte, ab 44 rem vier nebeneinander, schmal eine Zeile je Punkt. Was noch kommt, steht in Leise und ist gestrichelt gezeichnet; das Wort „Kommt noch“ sagt dasselbe. Die Einzelheiten liegen in einem Aufklappfeld darunter. „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
 - **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder. Oben steht der Knopf „Für Windows laden“; wer im ersten Blick „Jetzt einrichten“ klickt, sieht ihn ohne Scrollen. Die Wahl des Geräts ist ein leiser Umschalter mit Unterstrich, kein Knopf. Gefüllt sind in diesem Abschnitt nur der Knopf und „Kopieren“.
 - **Ein Knopf, eine Form:** rund, Fläche in Textfarbe, Schrift halbfett in normaler Größe. Beim Überfahren wechselt nur die Fläche auf `--knopf-ueber`. Bewusste Ausnahme ist der runde Knopf der Vorführung zum Anhalten und Abspielen: ein Kreis mit Rand und einem Zeichen, nicht gefüllt, weil er ein Bedienteil der Vorführung ist und keine Handlung der Seite.
 - Trefferflächen mindestens 44 px hoch, auch der Link um die Wortmarke (Bild 20 px, Innenabstand je 12 px).
@@ -161,9 +161,23 @@ Unter dem Knopf „Für Windows laden“ zeigen vier Bilder, was man danach vor 
 - **Wo die Wortmarke allein steht:** im Kopf jeder Seite und in der Schiene des Einrichtungs-Fensters. Das Zeichen steht dort nicht daneben, die Wortmarke trägt die zwei Knoten schon in sich.
 - Die Prüfung im Repo (Schritt „Das Zeichen im Fenster gleicht der Marke der Website“) vergleicht Wortmarke und Icon des Fensters mit `wortmarke-*.svg` und `favicon.svg`. Wer das Zeichen ändert, ändert Website und Fenster zusammen.
 
+## Sinnbilder
+
+Wo ein Punkt schneller zu sehen als zu lesen ist, steht ein Sinnbild vor seinem Namen (`.sinnbild` in `stil.css`).
+
+- **Zeichnung:** eigene inline SVG im Raster 32 mal 32, nur Linien, 1.5 Einheiten breit, runde Enden und Ecken. Gefüllt sind nur Knoten (`.voll`); wo es um das Wiki geht, stehen zwei verbundene Knoten wie im Zeichen. Kein fremder Icon-Satz, keine Emojis, keine Marken.
+- **Farbe:** Textfarbe. Der Akzent bleibt Quelle und Verknüpfung.
+- **Größe:** 3 rem (`--abstand-7`), überall gleich. Kein Kreis und kein Kasten darum.
+- **Immer mit Text:** Der Name steht daneben oder darunter, das Bild trägt `aria-hidden`. Ein Sinnbild ist nie ein Knopf und nie die einzige Auskunft.
+- **Wenig Worte:** unter dem Namen höchstens ein kurzer Satz. Was mehr braucht, steht in einem Aufklappfeld (`.mehr`) unter den Punkten.
+
 ## Einrichtungs-Fenster
 
 Das Fenster (`install/windows-fenster.ps1`) folgt denselben Formen in Segoe UI: Knöpfe rund, der Hauptknopf 48 Punkte hoch in normaler Schriftgröße (17), Überschriften und Nummern halbfett statt fett, das Feld mit dem Ordner mit Radius 14. Bewusst anders als auf der Seite: Die Überschrift bleibt bei 28 Punkten, damit kein Titel neu umbricht, und der kleine Knopf „Ändern“ bleibt 44 Punkte hoch.
+
+## Bilder im Studien-Ordner
+
+Die Startseite `vault-vorlage/Start hier.md` zeigt je Schritt ein gezeichnetes Bild aus `vault-vorlage/Hilfe/Bilder/`: SVG, 640 mal 144, links ein Ding, rechts ein Ding, dazwischen eine Kante. Keine Bildschirmfotos, keine fremden Logos. Die Farben sind die der Website als feste Werte, weil ein Bild `stil.css` nicht sieht. Jedes Bild bringt seinen Grund mit (dunkel `--flaeche`, hell `--grund`) und bleibt so auf jedem Hintergrund lesbar; die helle Fassung kommt über `prefers-color-scheme`, in Obsidian folgt sie dem dort gewählten Design. Bernstein steht auch hier nur am Knoten, an dem Quelle oder Ordner verknüpft sind. Schrift im Bild ist so groß, dass sie im schmalen Fenster lesbar bleibt (mindestens 22 Einheiten).
 
 ## Rechtsseiten
 
