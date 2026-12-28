@@ -21,33 +21,30 @@
 
   // Die Bildfolge nach dem Laden: Jedes Bild läuft einmal, wenn es ins Fenster
   // kommt. Nach dem Klick auf den Knopf läuft das erste noch einmal: Es zeigt
-  // den Weg vom Knopf zur eben geladenen Datei. Bei „Bewegung reduzieren“ und
+  // den Weg vom Knopf zur eben geladenen Datei. Auf kleinen Bildschirmen liegt
+  // es dann noch unter dem Rand, deshalb wartet es, bis es zu sehen ist. Bei „Bewegung reduzieren“ und
   // ohne IntersectionObserver stehen alle Bilder fertig da.
   const bilder = Array.prototype.slice.call(document.querySelectorAll('#bildfolge > li'));
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (bilder.length && !ruhig.matches && 'IntersectionObserver' in window) {
-    const abspielen = function (bild) {
-      bild.classList.remove('wartet', 'laeuft');
-      // Layout lesen, sonst beginnt die Animation beim zweiten Mal nicht neu
-      bild.getBoundingClientRect();
-      bild.classList.add('laeuft');
-    };
     const waechter = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (eintrag) {
         if (!eintrag.isIntersecting) { return; }
         waechter.unobserve(eintrag.target);
-        abspielen(eintrag.target);
+        eintrag.target.parentNode.classList.replace('wartet', 'laeuft');
       });
-    }, { threshold: 0.5 });
-    bilder.forEach(function (bild) {
-      bild.classList.add('wartet');
+    }, { threshold: 0.6 });
+    // Beobachtet wird die Zeichnung selbst, die Klassen trägt ihr Listenpunkt
+    const bereitstellen = function (punkt) {
+      const bild = punkt.querySelector('.bild');
+      punkt.classList.remove('laeuft');
+      punkt.classList.add('wartet');
+      waechter.unobserve(bild);
       waechter.observe(bild);
-    });
+    };
+    bilder.forEach(bereitstellen);
     if (laden) {
-      laden.addEventListener('click', function () {
-        waechter.unobserve(bilder[0]);
-        abspielen(bilder[0]);
-      });
+      laden.addEventListener('click', function () { bereitstellen(bilder[0]); });
     }
   }
 
