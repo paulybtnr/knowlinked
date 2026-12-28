@@ -121,34 +121,23 @@ function Start-KnowLinkedEinrichtung {
         return 'claude://code/new?folder=' + (ConvertTo-Adresstext $Ordner) + '&q=' + (ConvertTo-Adresstext $satz)
     }
 
-    # Traegt den Link oben in "Start hier.md" des frisch angelegten Ordners
-    # ein, gleich nach der Ueberschrift. Die Vorlage im Projekt bleibt ohne
-    # Pfad. Die Datei bleibt UTF-8 ohne BOM und behaelt ihre Zeilenenden. Die
-    # Pruefung im Repo (startlink-pruefen.py) kennt den Wortlaut; mac.sh
-    # schreibt denselben.
+    # Macht in "Start hier.md" des frisch angelegten Ordners aus den zwei fett
+    # gedruckten Aktionen Links: "Claude oeffnen" startet nur die App (Schritt 1),
+    # "Einrichten starten" oeffnet diesen Ordner mit dem Satz (Schritt 2). Die
+    # Vorlage im Projekt bleibt ohne Link und ohne Pfad. Die Datei bleibt UTF-8
+    # ohne BOM und behaelt ihre Zeilenenden. Die Pruefung im Repo
+    # (startlink-pruefen.py) kennt die zwei Aktionen; mac.sh macht dasselbe.
     function Add-StartLink([string]$Ordner) {
         $datei = Join-Path $Ordner 'Start hier.md'
         if (-not (Test-Path -LiteralPath $datei -PathType Leaf)) { return $false }
         $utf8 = New-Object System.Text.UTF8Encoding $false
         $text = [IO.File]::ReadAllText($datei, $utf8)
-        # [char]10 statt "`n": Die Suche nach einem Text vergleicht in PowerShell 7
-        # nach Sprachregeln und findet das Zeilenende hinter einem "`r" nicht sicher.
-        $ende = $text.IndexOf([char]10)
-        if ((-not $text.StartsWith('# ')) -or ($ende -lt 0) -or $text.Contains('claude://')) { return $false }
-        $umbruch = "`n"
-        if ($text.Contains("`r`n")) { $umbruch = "`r`n" }
-        $zeilen = @(
-            '',
-            '## Jetzt loslegen',
-            '',
-            "**[Claude in diesem Ordner ${oe}ffnen]($(Get-ClaudeLink $Ordner))**",
-            '',
-            "Obsidian fragt, ob es den Link ${oe}ffnen darf: Klick auf ${an}Link ${oe}ffnen${ab}. Claude fragt dann, ob es diesem Ordner vertrauen darf. Best${ae}tige das und dr${ue}ck Enter, der Satz ${an}$satz${ab} steht schon im Feld.",
-            '',
-            "Bist du in Claude noch nicht angemeldet, melde dich an und klick den Link danach noch einmal. Hast du den Ordner verschoben, gilt der Link nicht mehr: Dann w${ae}hlst du den Ordner in Claude im Reiter ${an}Code${ab} selbst und schreibst den Satz."
-        )
-        $neu = $text.Substring(0, $ende + 1) + ($zeilen -join $umbruch) + $umbruch + $text.Substring($ende + 1)
-        [IO.File]::WriteAllText($datei, $neu, $utf8)
+        $oeffnen = "Claude ${oe}ffnen"
+        $starten = 'Einrichten starten'
+        if ($text.Contains('claude://') -or (-not $text.Contains("**$oeffnen**")) -or (-not $text.Contains("**$starten**"))) { return $false }
+        $text = $text.Replace("**$oeffnen**", "**[$oeffnen](claude://)**")
+        $text = $text.Replace("**$starten**", "**[$starten]($(Get-ClaudeLink $Ordner))**")
+        [IO.File]::WriteAllText($datei, $text, $utf8)
         return $true
     }
 
@@ -317,7 +306,7 @@ function Start-KnowLinkedEinrichtung {
         }
         catch { $linkInNotiz = $false }
         if ($linkInNotiz) {
-            Sag "     Er steht auch oben in der Notiz 'Start hier', dort klickst du ihn nur an."
+            Sag "     Er steht auch in der Notiz 'Start hier' bei Schritt 2, dort klickst du ihn nur an."
         }
         Sag "     Claude fragt, ob es dem Ordner vertrauen darf. Best${ae}tige das und dr${ue}ck Enter."
         Sag "  4. Ohne den Link: im Code-Tab den Ordner $Ziel w${ae}hlen und /start eingeben"

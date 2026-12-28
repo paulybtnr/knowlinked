@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-label="Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Vault ein“ steht schon im Feld.">
+  <title>Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Vault ein“ steht schon im Feld.</title>
+  <style>
+    .kachel { fill: #1f2129; stroke: #3a3d49 }
+    .flaeche { fill: #15161c; stroke: #b9b4a8 }
+    .linie { stroke: #b9b4a8; fill: none }
+    .text { fill: #e7e2d7 }
+    .gegen { fill: #15161c }
+    .strich { stroke: #15161c; fill: none }
+    .akzent { fill: #f0b860 }
+    .schrift { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 27px; font-weight: 600 }
+    @media (prefers-color-scheme: light) {
+      .kachel { fill: #ece5d8; stroke: #b9ae9a }
+      .flaeche { fill: #f3ede2; stroke: #4f4b55 }
+      .linie { stroke: #4f4b55 }
+      .text { fill: #24232b }
+      .gegen { fill: #ece5d8 }
+      .strich { stroke: #ece5d8 }
+      .akzent { fill: #7a4208 }
+    }
+  </style>
+  <rect class="kachel" x="1" y="1" width="638" height="142" rx="20" stroke-width="1.5"/>
+  <path class="linie" d="M146 76H214" stroke-width="3" stroke-linecap="round"/>
+  <path class="text" d="M44 46a8 8 0 0 1 8-8h26l10 12h40a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8z"/>
+  <circle class="akzent" cx="146" cy="76" r="10"/>
+  <rect class="flaeche" x="222" y="22" width="382" height="100" rx="20" stroke-width="2"/>
+  <text class="text schrift" x="244" y="62">richte meinen Vault ein</text>
+  <circle class="text" cx="574" cy="92" r="18"/>
+  <path class="strich" d="M574 101V84M566 91l8-8 8 8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

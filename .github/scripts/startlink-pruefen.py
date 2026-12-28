@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Prüft den Link zu Claude in „Start hier.md“ eines frisch angelegten Vaults.
 
-Die Installer (install/mac.sh, install/windows.ps1) tragen nach dem Kopieren
-der Vorlage oben in „Start hier.md“ einen Abschnitt mit dem Link
-claude://code/new?folder=<Ordner>&q=<Satz> ein. Diese Prüfung stellt sicher:
+Die Vorlage nennt zwei Aktionen fett gedruckt und ohne Link. Die Installer
+(install/mac.sh, install/windows.ps1) machen daraus nach dem Kopieren Links:
+„Claude öffnen“ führt zu claude:// (nur die App, Schritt 1), „Einrichten
+starten“ zu claude://code/new?folder=<Ordner>&q=<Satz> (Schritt 2). Diese
+Prüfung stellt sicher:
 
-1. Ohne den eingefügten Abschnitt bleibt genau die Vorlage übrig (es wurde
-   sonst nichts verändert, die Datei ist UTF-8 ohne BOM).
-2. Der Abschnitt hat den erwarteten Wortlaut, auf dem Mac wie unter Windows.
+1. Bis auf die zwei Links gleicht die Notiz der Vorlage (es wurde sonst
+   nichts verändert, die Datei ist UTF-8 ohne BOM).
+2. Beide Links stehen an ihrer Stelle, auf dem Mac wie unter Windows.
 3. Der Link ist sauber kodiert und führt nach dem Dekodieren genau zum
    Ordner und zum Satz.
 4. Mit --fenster: Das Einrichtungs-Fenster bildet denselben Link (Zeile
@@ -20,8 +22,9 @@ Aufruf:
   startlink-pruefen.py --vorlage vault-vorlage --nur-vorlage
 
 --ziel ist der Pfad, wie der Installer ihn bekommen hat (unter Windows mit
-umgekehrten Schrägstrichen). --nur-vorlage prüft nur, dass die Vorlage im
-Projekt keinen Link und keinen Pfad enthält.
+umgekehrten Schrägstrichen). --nur-vorlage prüft nur die Vorlage im Projekt:
+kein Link, beide Aktionen je einmal, und das Bild zu Schritt 2 zeigt den Satz,
+der im Link steht.
 """
 
 import argparse
@@ -34,23 +37,12 @@ SATZ = "richte meinen Vault ein"
 ANFANG = "claude://code/new?folder="
 DATEI = "Start hier.md"
 
-# Der Abschnitt, den die Installer nach der Überschrift einfügen. {link} steht
-# für den Link. Wer den Wortlaut ändert, ändert ihn hier, in install/mac.sh
-# und in install/windows.ps1.
-ABSCHNITT = [
-    "",
-    "## Jetzt loslegen",
-    "",
-    "**[Claude in diesem Ordner öffnen]({link})**",
-    "",
-    "Obsidian fragt, ob es den Link öffnen darf: Klick auf „Link öffnen“. Claude fragt dann, "
-    "ob es diesem Ordner vertrauen darf. Bestätige das und drück Enter, der Satz "
-    "„richte meinen Vault ein“ steht schon im Feld.",
-    "",
-    "Bist du in Claude noch nicht angemeldet, melde dich an und klick den Link danach noch "
-    "einmal. Hast du den Ordner verschoben, gilt der Link nicht mehr: Dann wählst du den "
-    "Ordner in Claude im Reiter „Code“ selbst und schreibst den Satz.",
-]
+BILD = Path("Hilfe/Bilder/schritt-2-einrichten.svg")
+
+# Die Aktionen, wie sie in der Vorlage stehen. Wer sie ändert, ändert sie hier,
+# in vault-vorlage/Start hier.md, in install/mac.sh und in install/windows.ps1.
+OEFFNEN = "Claude öffnen"
+STARTEN = "Einrichten starten"
 
 
 def stopp(text: str) -> None:
@@ -112,31 +104,32 @@ def main() -> None:
     vorlage = lies(wahl.vorlage / DATEI)
     if any("claude://" in zeile for zeile in vorlage):
         stopp(f"Die Vorlage {wahl.vorlage / DATEI} enthält schon einen Link zu Claude. Sie bleibt ohne Pfad.")
-    if not vorlage[0].startswith("# "):
-        stopp(f"Die Vorlage {wahl.vorlage / DATEI} beginnt nicht mit einer Überschrift; dahinter fügen die Installer den Link ein.")
+    text = "\n".join(vorlage)
+    for aktion in (OEFFNEN, STARTEN):
+        if text.count(f"**{aktion}**") != 1:
+            stopp(f"Die Vorlage {wahl.vorlage / DATEI} nennt „**{aktion}**“ nicht genau einmal; daraus machen die Installer den Link.")
+    if f">{SATZ}</text>" not in (wahl.vorlage / BILD).read_text(encoding="utf-8"):
+        stopp(f"{wahl.vorlage / BILD}: Im Bild steht nicht der Satz aus dem Link („{SATZ}“).")
     if wahl.nur_vorlage:
-        print("In Ordnung: Die Vorlage enthält keinen Link und beginnt mit einer Überschrift.")
+        print("In Ordnung: Die Vorlage enthält keinen Link, nennt beide Aktionen, und das Bild zeigt den Satz.")
         return
     if not wahl.vault or wahl.ziel is None:
         stopp("--vault und --ziel fehlen.")
 
     notiz = lies(wahl.vault / DATEI)
-    mehr = len(notiz) - len(vorlage)
-    if mehr != len(ABSCHNITT):
-        stopp(f"{wahl.vault / DATEI}: {mehr} Zeilen mehr als die Vorlage, erwartet waren {len(ABSCHNITT)}.")
-    if notiz[:1] + notiz[1 + mehr:] != vorlage:
-        stopp(f"{wahl.vault / DATEI}: Ohne den eingefügten Abschnitt bleibt nicht die Vorlage übrig.")
-    eingefuegt = notiz[1:1 + mehr]
-    treffer = re.fullmatch(r"\*\*\[Claude in diesem Ordner öffnen\]\((\S+)\)\*\*", eingefuegt[3])
-    if not treffer:
-        stopp(f"{wahl.vault / DATEI}: Die Zeile mit dem Link sieht anders aus als erwartet: {eingefuegt[3]}")
-    link = treffer.group(1)
-    erwartet = [zeile.format(link=link) for zeile in ABSCHNITT]
-    for nr, (ist, soll) in enumerate(zip(eingefuegt, erwartet), start=2):
+    treffer = re.findall(r"\*\*\[" + re.escape(STARTEN) + r"\]\((\S+)\)\*\*", "\n".join(notiz))
+    if len(treffer) != 1:
+        stopp(f"{wahl.vault / DATEI}: „{STARTEN}“ ist nicht genau einmal ein Link.")
+    link = treffer[0]
+    erwartet = text.replace(f"**{OEFFNEN}**", f"**[{OEFFNEN}](claude://)**")
+    erwartet = erwartet.replace(f"**{STARTEN}**", f"**[{STARTEN}]({link})**").split("\n")
+    if len(notiz) != len(erwartet):
+        stopp(f"{wahl.vault / DATEI}: {len(notiz)} Zeilen, erwartet waren {len(erwartet)}.")
+    for nr, (ist, soll) in enumerate(zip(notiz, erwartet), start=1):
         if ist != soll:
-            stopp(f"{wahl.vault / DATEI}, Zeile {nr}: Wortlaut weicht ab.\n  ist:  {ist}\n  soll: {soll}")
+            stopp(f"{wahl.vault / DATEI}, Zeile {nr}: weicht ab.\n  ist:  {ist}\n  soll: {soll}")
     pruefe_link(link, wahl.ziel, str(wahl.vault / DATEI))
-    print(f"In Ordnung: {wahl.vault / DATEI} gleicht der Vorlage bis auf den Abschnitt mit dem Link.")
+    print(f"In Ordnung: {wahl.vault / DATEI} gleicht der Vorlage bis auf die zwei Links.")
     print(f"  Link: {link}")
 
     if wahl.fenster:

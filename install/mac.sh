@@ -124,27 +124,27 @@ claude_link() { # $1 = Vault-Ordner; Ergebnis auf stdout
   printf 'claude://code/new?folder=%s&q=%s' "$(url_kodieren "$1")" "$(url_kodieren "$SATZ")"
 }
 
-# Trägt den Link oben in „Start hier.md“ des frisch angelegten Ordners ein,
-# gleich nach der Überschrift. Die Vorlage im Projekt bleibt ohne Pfad. Die
-# Prüfung im Repo (startlink-pruefen.py) kennt den Wortlaut; windows.ps1
-# schreibt denselben.
+# Macht in „Start hier.md“ des frisch angelegten Ordners aus den zwei fett
+# gedruckten Aktionen Links: „Claude öffnen“ startet nur die App (Schritt 1),
+# „Einrichten starten“ öffnet diesen Ordner mit dem Satz (Schritt 2). Die
+# Vorlage im Projekt bleibt ohne Link und ohne Pfad. Die Prüfung im Repo
+# (startlink-pruefen.py) kennt die zwei Aktionen; windows.ps1 macht dasselbe.
 start_link_eintragen() { # $1 = Vault-Ordner
-  local datei="$1/Start hier.md" neu=""
+  local datei="$1/Start hier.md" text="" paar="" aktion="" link=""
   [ -f "$datei" ] || return 0
-  case "$(head -n 1 "$datei")" in
-    "# "*) ;;
-    *) return 0 ;;
-  esac
-  if grep -q 'claude://' "$datei"; then return 0; fi
-  neu="$(mktemp "${TMPDIR:-/tmp}/knowlinked-start.XXXXXX")" || return 0
-  {
-    head -n 1 "$datei"
-    printf '\n## Jetzt loslegen\n\n**[Claude in diesem Ordner öffnen](%s)**\n\n' "$(claude_link "$1")"
-    printf 'Obsidian fragt, ob es den Link öffnen darf: Klick auf „Link öffnen“. Claude fragt dann, ob es diesem Ordner vertrauen darf. Bestätige das und drück Enter, der Satz „%s“ steht schon im Feld.\n\n' "$SATZ"
-    printf 'Bist du in Claude noch nicht angemeldet, melde dich an und klick den Link danach noch einmal. Hast du den Ordner verschoben, gilt der Link nicht mehr: Dann wählst du den Ordner in Claude im Reiter „Code“ selbst und schreibst den Satz.\n'
-    tail -n +2 "$datei"
-  } > "$neu" && cat "$neu" > "$datei"
-  rm -f "$neu"
+  # Das x hält die Zeilenenden am Schluss fest, $(...) schneidet sie sonst ab.
+  text="$(cat "$datei" && printf x)" || return 0
+  text="${text%x}"
+  case "$text" in *'claude://'*) return 0 ;; esac
+  for paar in "Claude öffnen|claude://" "Einrichten starten|$(claude_link "$1")"; do
+    aktion="**${paar%%|*}**"
+    link="${paar#*|}"
+    case "$text" in *"$aktion"*) ;; *) return 0 ;; esac
+    # Teilen statt ${text/alt/neu}: Dort hätte das & im Link in neueren
+    # Fassungen der bash eine eigene Bedeutung.
+    text="${text%%"$aktion"*}**[${paar%%|*}](${link})**${text#*"$aktion"}"
+  done
+  printf '%s' "$text" > "$datei"
 }
 
 app_da() { # $1 = Name der App
@@ -314,7 +314,7 @@ main() {
   sag "     „${SATZ}“ steht schon im Feld:"
   sag "       $(claude_link "$ZIEL")"
   if grep -q 'claude://' "${ZIEL}/Start hier.md" 2>/dev/null; then
-    sag "     Er steht auch oben in der Notiz „Start hier“, dort klickst du ihn nur an."
+    sag "     Er steht auch in der Notiz „Start hier“ bei Schritt 2, dort klickst du ihn nur an."
   fi
   sag "     Claude fragt, ob es dem Ordner vertrauen darf. Bestätige das und drück Enter."
   sag "  4. Ohne den Link: im Code-Tab den Ordner ${ZIEL} wählen und /start eingeben"

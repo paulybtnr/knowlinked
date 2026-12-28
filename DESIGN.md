@@ -152,6 +152,10 @@ Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine 
 
 Das Fenster (`install/windows-fenster.ps1`) folgt denselben Formen in Segoe UI: Knöpfe rund, der Hauptknopf 48 Punkte hoch in normaler Schriftgröße (17), Überschriften und Nummern halbfett statt fett, das Feld mit dem Ordner mit Radius 14. Bewusst anders als auf der Seite: Die Überschrift bleibt bei 28 Punkten, damit kein Titel neu umbricht, und der kleine Knopf „Ändern“ bleibt 44 Punkte hoch.
 
+## Bilder im Studien-Ordner
+
+Die Startseite `vault-vorlage/Start hier.md` zeigt je Schritt ein gezeichnetes Bild aus `vault-vorlage/Hilfe/Bilder/`: SVG, 640 mal 144, links ein Ding, rechts ein Ding, dazwischen eine Kante. Keine Bildschirmfotos, keine fremden Logos. Die Farben sind die der Website als feste Werte, weil ein Bild `stil.css` nicht sieht. Jedes Bild bringt seinen Grund mit (dunkel `--flaeche`, hell `--grund`) und bleibt so auf jedem Hintergrund lesbar; die helle Fassung kommt über `prefers-color-scheme`, in Obsidian folgt sie dem dort gewählten Design. Bernstein steht auch hier nur am Knoten, an dem Quelle oder Ordner verknüpft sind. Schrift im Bild ist so groß, dass sie im schmalen Fenster lesbar bleibt (mindestens 22 Einheiten).
+
 ## Rechtsseiten
 
 Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Lesetext: Kopf mit Wortmarke, eine Textspalte, Fuß. Kein Graph, kein Skript, keine Karte. Klasse `rechtsseite` am `body`, der Text steht in `.rechtstext`. `h1` nimmt dort `--groesse-titel`, die Abschnitte (`h2`) `--groesse-mittel`, damit lange Texte ruhig bleiben. Der Link der gerade offenen Seite im Fuß steht in Leise (`aria-current="page"`).
