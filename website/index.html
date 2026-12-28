@@ -58,7 +58,7 @@
       <li><a href="#start"><span>Start</span></a></li>
       <li><a href="#warum"><span>Warum</span></a></li>
       <li><a href="#ablegen"><span>Ablegen</span></a></li>
-      <li><a href="#einlesen"><span>Einlesen</span></a></li>
+      <li><a href="#was-geht"><span>Was geht</span></a></li>
       <li><a href="#fragen"><span>Fragen</span></a></li>
       <li><a href="#lernen"><span>Lernen</span></a></li>
       <li><a href="#brauchst"><span>Was du brauchst</span></a></li>
@@ -76,7 +76,7 @@
       <div class="inhalt">
         <div class="wort">
           <h1 id="start-titel">Deine Unterlagen antworten dir.</h1>
-          <p class="einstieg">Aus deinen Skripten und Folien wird ein Wiki, das du fragen kannst.</p>
+          <p class="einstieg">Frag deine Skripte und Folien, statt sie zu durchsuchen.</p>
           <p class="nur-offen"><a class="direkt" href="#einrichten">Direkt zum Einrichten</a></p>
           <p class="nur-bald">Bald verfügbar.</p>
         </div>
@@ -87,16 +87,17 @@
     <section id="warum" class="station" aria-labelledby="warum-titel">
       <div class="inhalt">
         <div class="wort">
-          <h2 id="warum-titel">Alles da. Nur nicht zu finden.</h2>
-          <p>Skripte, Folien, Altklausuren: Die Antwort steckt irgendwo in deinen Dateien.</p>
+          <h2 id="warum-titel">Dein persönlicher Uni-Assistent.</h2>
+          <p>Er kennt deine Skripte, Mitschriften und Abgabetermine und lernt mit jedem Skript dazu. Du fragst ihn, lernst mit ihm und arbeitest mit ihm an Hausarbeiten.</p>
         </div>
         <div class="zeigt">
-          <svg class="szene" viewBox="0 0 320 270" role="img" aria-label="Fünf Dateien liegen durcheinander.">
-            <g transform="translate(26 40) rotate(-9)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Skript (3)</text><path class="balken" d="M10 40h80M10 54h64"/></g>
-            <g transform="translate(176 16) rotate(8)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Folien</text><path class="balken" d="M10 40h80M10 54h64"/></g>
-            <g transform="translate(24 178) rotate(7)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Mitschrift</text><path class="balken" d="M10 40h80M10 54h64"/></g>
-            <g transform="translate(186 170) rotate(-10)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Skript neu</text><path class="balken" d="M10 40h80M10 54h64"/></g>
-            <g transform="translate(110 96) rotate(-3)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Altklausur</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+          <svg class="szene" viewBox="0 0 320 270" role="img" aria-label="Dein Studium in der Mitte, verbunden mit vier Beispielen. Fragen: Was heißt Reliabilität? Lernen: 3 von 4 richtig, Stichprobe üben. Abgaben: Hausarbeit, Gliederung steht. Fristen: 15.7. Hausarbeit, 22.7. Klausur.">
+            <path class="link" d="M160 135L70 48M160 135L250 48M160 135L70 222M160 135L250 222"/>
+            <g transform="translate(4 8)"><rect class="flaeche" width="132" height="76" rx="8"/><text x="12" y="24" font-size="14" font-weight="600">Fragen</text><text x="12" y="45" font-size="13">Was heißt</text><text x="12" y="62" font-size="13">Reliabilität?</text></g>
+            <g transform="translate(184 8)"><rect class="flaeche" width="132" height="76" rx="8"/><text x="12" y="24" font-size="14" font-weight="600">Lernen</text><text x="12" y="45" font-size="13">3 von 4 richtig</text><text x="12" y="62" font-size="13">Stichprobe üben</text></g>
+            <g transform="translate(4 186)"><rect class="flaeche" width="132" height="76" rx="8"/><text x="12" y="24" font-size="14" font-weight="600">Abgaben</text><text x="12" y="45" font-size="13">Hausarbeit:</text><text x="12" y="62" font-size="13">Gliederung steht</text></g>
+            <g transform="translate(184 186)"><rect class="flaeche" width="132" height="76" rx="8"/><text x="12" y="24" font-size="14" font-weight="600">Fristen</text><text x="12" y="45" font-size="13">15.7. Hausarbeit</text><text x="12" y="62" font-size="13">22.7. Klausur</text></g>
+            <circle class="link-knoten" cx="160" cy="135" r="13"/><text x="182" y="140" font-size="16" font-weight="600">Dein Studium</text>
           </svg>
         </div>
       </div>
@@ -119,20 +120,50 @@
           </svg>
         </div>
       </div>
-      <p class="weiter"><a class="knopf leer" href="#einlesen">Weiter: Einlesen</a></p>
+      <p class="weiter"><a class="knopf leer" href="#was-geht">Weiter: Was geht</a></p>
     </section>
 
-    <section id="einlesen" class="station mit-szene" aria-labelledby="einlesen-titel">
+    <!-- Was geht: erst der Nutzen, klein daneben der Befehl. Die Hausarbeit hat
+         keinen eigenen Befehl, dafür reicht ein normaler Satz; den Text
+         schreibt man selbst (Regeldatei der Vorlage, „Prüfungsleistungen“). -->
+    <section id="was-geht" class="station zuerst-wort" aria-labelledby="was-geht-titel">
       <div class="inhalt">
         <div class="wort">
-          <h2 id="einlesen-titel">Die KI macht ein Wiki daraus.</h2>
-          <p>Jeder wichtige Begriff bekommt eine Seite. Was zusammengehört, ist verlinkt.</p>
-          <p class="fussnote vf-mit">Ausgedachtes Beispiel, hier ohne KI.</p>
+          <h2 id="was-geht-titel">Und dann geht richtig was.</h2>
+          <p>Die KI liest deine Unterlagen einmal ein. Danach reicht ein kurzer Befehl oder ein normaler Satz.</p>
         </div>
         <div class="zeigt">
-          <div class="vf-szene vf-mit" id="vf-einlesen">
-            <svg class="vf-netz" id="vf-netz" viewBox="0 0 320 250" role="img" aria-label="Das Wiki als Netz aus verknüpften Seiten."></svg>
-          </div>
+          <ul class="geht">
+            <li>
+              <h3>Probeklausur wie die echte</h3>
+              <span class="geht-befehl">/klausur</span>
+              <p>Gebaut nach deinen Altklausuren</p>
+            </li>
+            <li>
+              <h3>Alle Skripte auf einmal fragen</h3>
+              <span class="geht-befehl">/frage</span>
+              <p>Antwort mit Seitenzahl</p>
+            </li>
+            <li>
+              <h3>Abfragen, bis es sitzt</h3>
+              <span class="geht-befehl">/lernen</span>
+              <p>Was du nicht kannst, kommt öfter dran</p>
+            </li>
+            <li>
+              <h3>Hausarbeit mit rotem Faden</h3>
+              <p>Gliedern und gegenlesen lassen</p>
+            </li>
+            <li>
+              <h3>Fristen aus dem Portal</h3>
+              <span class="geht-befehl">/stundenplan</span>
+              <p>Von der Uni-Seite, zum Abhaken</p>
+            </li>
+            <li>
+              <h3>Fertige PowerPoint</h3>
+              <span class="geht-befehl">/praesentation</span>
+              <p>Aus deinem Stoff, mit Quellen</p>
+            </li>
+          </ul>
         </div>
       </div>
       <p class="weiter"><a class="knopf leer" href="#fragen">Weiter: Fragen</a></p>

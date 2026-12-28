@@ -1,9 +1,8 @@
 /*
-  Die Szenen der Stationen „Einlesen“, „Fragen“ und „Lernen“ auf der
-  knowLinked-Seite. Je Station ein Eingabefeld, wie man es aus KI-Chats
-  kennt, darunter das Ergebnis. „Einlesen“ und „Lernen“ spielen einmal ab,
-  sobald sie zu sehen sind; bei „Fragen“ stellst du die Frage mit einem
-  Druck selbst.
+  Die Szenen der Stationen „Fragen“ und „Lernen“ auf der knowLinked-Seite.
+  Je Station ein Eingabefeld, wie man es aus KI-Chats kennt, darunter das
+  Ergebnis. „Lernen“ spielt einmal ab, sobald es zu sehen ist; bei „Fragen“
+  stellst du die Frage mit einem Druck selbst.
   Hier läuft keine KI, der Inhalt ist ausgedacht und steht unten in DATEN.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
 */
@@ -13,9 +12,8 @@
   /*
     Die Prüfung im Repo (.github/scripts/website-pruefen.py) liest den Block
     zwischen den beiden Marken als JSON. Sie gleicht Befehle und Namen von
-    Seiten mit vault-vorlage/ ab und rechnet das Netz nach. Deshalb steht
-    hier reines JSON: doppelte Anführungszeichen, kein Komma am Ende, keine
-    Kommentare.
+    Seiten mit vault-vorlage/ ab. Deshalb steht hier reines JSON: doppelte
+    Anführungszeichen, kein Komma am Ende, keine Kommentare.
 
     vorlauf:  so lange steht das Eingabefeld leer, mit blinkender
               Schreibmarke, bevor das Tippen beginnt.
@@ -25,19 +23,13 @@
               Alle drei in Millisekunden. Die Prüfung rechnet nach, dass das
               Ergebnis nach höchstens drei Sekunden kommt.
     schritte: ein Eintrag je Station, in der Reihenfolge des Pfads. "art" ist
-              der Name des Befehls, die Szene steht in #vf-einlesen,
-              #vf-frage und #vf-lernen.
+              der Name des Befehls, die Szene steht in #vf-frage und
+              #vf-lernen.
               frage:  "aussage" und ihr "beleg" in der Form, die der Befehl
                       vorschreibt (Seite; Quelle: Datei, Stelle).
               lernen: die erste "frage" der Runde und die "seite", aus der
                       sie kommt; dann das Ergebnis nach der Runde: "fragen",
                       davon "richtig", und die schwachen Themen mit Quote.
-    netz:     das Bild zu /einlesen. "knoten": "name" steht im Bild, "datei"
-              ist der ganze Name im Studien-Ordner, "art" ist quelle,
-              zusammenfassung, thema oder begriff. x, y und r sind Lage und
-              Radius des Punkts, "schild" ist die Grundlinie des Namens:
-              x, y und die Ausrichtung (start, middle, end).
-              "kanten": von, nach. Eine Linie wächst von „von“ aus.
   */
   /* DATEN-ANFANG */
   const DATEN = {
@@ -45,10 +37,6 @@
     "tippen": 36,
     "nachlauf": 350,
     "schritte": [
-      {
-        "art": "einlesen",
-        "befehl": "/einlesen Skript Entwicklungspsychologie.pdf"
-      },
       {
         "art": "frage",
         "befehl": "/frage Was steht bei mir zur Bindungstheorie?",
@@ -66,34 +54,15 @@
           {"seite": "Fremde-Situations-Test", "gefragt": 1, "richtig": 0}
         ]
       }
-    ],
-    "netz": {
-      "breite": 320,
-      "hoehe": 250,
-      "schrift": 12.5,
-      "knoten": {
-        "q": {"name": "Skript", "datei": "Skript Entwicklungspsychologie.pdf", "art": "quelle", "x": 24, "y": 128, "r": 6, "schild": [24, 113, "middle"]},
-        "z": {"name": "Zusammenfassung", "datei": "Zusammenfassung Skript Entwicklungspsychologie", "art": "zusammenfassung", "x": 150, "y": 128, "r": 6, "schild": [158, 151, "end"]},
-        "t1": {"name": "Bindungstheorie", "datei": "Bindungstheorie", "art": "thema", "x": 208, "y": 80, "r": 8, "schild": [218, 62, "end"]},
-        "t2": {"name": "Bindungstypen", "datei": "Bindungstypen", "art": "thema", "x": 216, "y": 178, "r": 8, "schild": [224, 202, "end"]},
-        "b1": {"name": "Bezugsperson", "datei": "Bezugsperson", "art": "begriff", "x": 284, "y": 48, "r": 5.5, "schild": [274, 33, "middle"]},
-        "b2": {"name": "Sichere Basis", "datei": "Sichere Basis", "art": "begriff", "x": 292, "y": 116, "r": 5.5, "schild": [318, 137, "end"]},
-        "b3": {"name": "Fremde-Situations-Test", "datei": "Fremde-Situations-Test", "art": "begriff", "x": 286, "y": 224, "r": 5.5, "schild": [318, 245, "end"]}
-      },
-      "kanten": [
-        ["q", "z"], ["z", "t1"], ["z", "t2"], ["t1", "t2"], ["t1", "b1"], ["t1", "b2"], ["t2", "b3"]
-      ]
-    }
+    ]
   };
   /* DATEN-ENDE */
 
   const orte = {
-    einlesen: document.getElementById('vf-einlesen'),
     frage: document.getElementById('vf-frage'),
     lernen: document.getElementById('vf-lernen')
   };
-  const netzBild = document.getElementById('vf-netz');
-  if (!orte.einlesen || !orte.frage || !orte.lernen || !netzBild) { return; }
+  if (!orte.frage || !orte.lernen) { return; }
 
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -104,8 +73,10 @@
     return knoten;
   }
 
+  // Den Namensraum gibt die erste Zeichnung der Seite vor
+  const SVG = document.querySelector('svg').namespaceURI;
   function svg(name, werte) {
-    const knoten = document.createElementNS(netzBild.namespaceURI, name);
+    const knoten = document.createElementNS(SVG, name);
     Object.keys(werte).forEach(function (k) { knoten.setAttribute(k, werte[k]); });
     return knoten;
   }
@@ -116,49 +87,6 @@
     tun();
     void knoten.offsetWidth;
     knoten.classList.remove('vf-sofort');
-  }
-
-  // Das Netz zu /einlesen zeichnen. Gibt eine Funktion zurück: Stand 0 zeigt
-  // nur die Quelle, Stand 1 alles. Die Wartezeiten stehen als Variable am
-  // Element, stil.css liest sie.
-  function netzBauen() {
-    const netz = DATEN.netz;
-    const teile = [];
-    const seiten = [];
-    let quelle = '';
-    netz.kanten.forEach(function (k, i) {
-      const a = netz.knoten[k[0]];
-      const b = netz.knoten[k[1]];
-      const linie = svg('path', { 'class': 'kante', d: 'M' + a.x + ' ' + a.y + 'L' + b.x + ' ' + b.y });
-      linie.style.setProperty('--vf-laenge', Math.hypot(b.x - a.x, b.y - a.y).toFixed(1));
-      linie.style.setProperty('--vf-warten', (i * 0.09).toFixed(2) + 's');
-      netzBild.appendChild(linie);
-      teile.push({ el: linie, ab: 1 });
-    });
-    Object.keys(netz.knoten).forEach(function (id) {
-      const k = netz.knoten[id];
-      const istQuelle = k.art === 'quelle';
-      // „ist-quelle“ und nicht „quelle“: so heißt in stil.css schon die Zeile
-      // mit dem Beleg.
-      const g = svg('g', { 'class': 'knoten' + (istQuelle ? ' ist-quelle' : '') });
-      g.appendChild(svg('circle', { cx: k.x, cy: k.y, r: k.r }));
-      const name = svg('text', { x: k.schild[0], y: k.schild[1], 'text-anchor': k.schild[2], 'font-size': netz.schrift });
-      name.textContent = k.name;
-      g.appendChild(name);
-      if (istQuelle) {
-        quelle = k.datei;
-      } else {
-        g.style.setProperty('--vf-warten', (0.15 + seiten.length * 0.09).toFixed(2) + 's');
-        seiten.push(k.datei);
-      }
-      netzBild.appendChild(g);
-      teile.push({ el: g, ab: istQuelle ? 0 : 1 });
-    });
-    netzBild.setAttribute('aria-label', 'Aus ' + quelle + ' sind ' + seiten.length +
-      ' verknüpfte Seiten entstanden: ' + seiten.join(', ') + '.');
-    return function (stand) {
-      teile.forEach(function (t) { t.el.classList.toggle('da', t.ab <= stand); });
-    };
   }
 
   // Ein gezeichnetes Zeichen für das Eingabefeld
@@ -199,16 +127,12 @@
     if (selbst) { root.appendChild(hinweis); }
 
     const rest = el('div', 'vf-rest');
-    let netzStand = null;
     const teil = function (knoten, warten) {
       knoten.classList.add('vf-teil');
       knoten.style.setProperty('--vf-warten', warten.toFixed(2) + 's');
       rest.appendChild(knoten);
     };
-    if (s.art === 'einlesen') {
-      netzStand = netzBauen();
-      rest.appendChild(netzBild);
-    } else if (s.art === 'frage') {
+    if (s.art === 'frage') {
       teil(el('p', 'vf-aussage', s.aussage), 0);
       teil(el('p', 'quelle', s.beleg), 0.3);
     } else {
@@ -241,7 +165,6 @@
     let uhr = 0;
     function zeig() {
       root.classList.add('an');
-      if (netzStand) { netzStand(1); }
     }
     // Was gerade läuft, abbrechen. Die Klassen am Bild: „tippt“ zeigt die
     // Schreibmarke, „wartet“ lässt sie blinken, „leer“ macht den Pfeil blass,
@@ -268,7 +191,6 @@
       // Das leere Feld steht sofort da, ohne Übergang vom Stand davor
       sofort(root, function () {
         root.classList.remove('an');
-        if (netzStand) { netzStand(0); }
         tipp.textContent = '';
         root.classList.add('tippt', 'wartet', 'leer');
       });

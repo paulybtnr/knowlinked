@@ -11,7 +11,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `pfad.js` | der Pfad: aktuelle Station, Einrasten, „Weiter“ und die Punkte, siehe „Der Pfad“ |
-| `vorfuehrung.js` | die Szenen der Stationen „Einlesen“, „Fragen“ und „Lernen“, siehe „Szenen“ |
+| `vorfuehrung.js` | die Szenen der Stationen „Fragen“ und „Lernen“, siehe „Szenen“ |
 | `ueben.js` | die Übung vor dem Einrichten, siehe „Übung“ |
 | `seite.js` | Umschalter zwischen Windows und Mac, Link an sich selbst schicken, Hinweis nach dem Laden der Datei, Kopier-Knopf |
 | `ablauf.js` | die Vorführung neben dem Knopf „Für Windows laden“ |
@@ -98,6 +98,7 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 ## Was bei Änderungen am Projekt mitzieht
 
 - **Neue Befehle:** Unter „Zum Nachlesen“, „Was schon geht“, wandert der Punkt von „Kommt noch“ (`#kommt-noch`, entfällt samt Überschrift, wenn nichts geplant ist) nach „Schon da“ und bekommt `data-befehl` mit dem Namen des Skills; darunter steht zu jedem Punkt eine Zeile. Die Prüfung im Repo vergleicht „Schon da“ mit den Befehlen in `vault-vorlage/.claude/skills/`.
+- **Geänderte oder entfernte Befehle:** Auch die Station „Was geht“ (`.geht`) nennt Befehle. Die Prüfung meldet jeden, den es in der Vorlage nicht gibt; ob der Satz darunter noch stimmt, liest ein Mensch nach.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Datei für Windows:** Knopf, Ziel-Adresse und Hinweis stehen zusammen im Block `#laden-windows` und lassen sich als Ganzes tauschen, falls später eine andere Datei geladen wird. Der Knopf zeigt auf die Adresse der Datei am neuesten Release. Sie muss wörtlich der in `install/README.md` gleichen, auch das vergleicht die Prüfung. Die Adresse gibt es erst, wenn eine Version veröffentlicht ist und `release-anhang.yml` die Datei angehängt hat.
 - **Schritte der Einrichtung:** Übung (`#ueb-feld`), Bilder der Einrichtung und die Station „Loslegen“ folgen `install/windows-fenster.ps1`, `install/mac.sh` und `install/README.md`. Knopf und Dateiname in der Übung vergleicht die Prüfung mit dem echten Knopf, alles andere zieht ein Mensch nach.
@@ -119,12 +120,11 @@ Sie gelten für alle Seiten in diesem Ordner.
 
 ## Szenen
 
-Drei Stationen zeigen je einen Befehl: „Einlesen“ (`/einlesen`), „Fragen“ (`/frage`) und „Lernen“ (`/lernen`). Oben steht der Befehl in einem Eingabefeld, darunter erscheint sein Ergebnis. „Einlesen“ und „Lernen“ spielen sich einmal ab, bei „Fragen“ drückt man auf die Frage. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote jeder Station sagt das. `vorfuehrung.js` lädt und speichert nichts.
+Zwei Stationen zeigen je einen Befehl: „Fragen“ (`/frage`) und „Lernen“ (`/lernen`). Oben steht der Befehl in einem Eingabefeld, darunter erscheint sein Ergebnis. „Lernen“ spielt sich einmal ab, bei „Fragen“ drückt man auf die Frage. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote jeder Station sagt das. `vorfuehrung.js` lädt und speichert nichts.
 
-- **Ohne JavaScript** steht bei „Fragen“ die Beispiel-Antwort, die zwei anderen Szenen fehlen. Was nur mit Skript gilt, trägt die Klasse `vf-mit`, was nur ohne gilt, `vf-ohne`.
-- **Der Inhalt** (Befehle, Aussage und Beleg, die Lernrunde, Knoten und Linien des Netzes) steht im Block `DATEN` am Anfang von `vorfuehrung.js`. Der Block ist reines JSON zwischen den Marken `DATEN-ANFANG` und `DATEN-ENDE`, weil die Prüfung ihn liest. Überschriften und Sätze stehen in `index.html`.
-- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`. Eine Zusammenfassung heißt „Zusammenfassung“ plus Name der Quelle ohne Endung, Seitennamen haben keine Umlaute, `/frage` belegt die Aussage in der Form „Seite; Quelle: Datei, Stelle“, `/lernen` fragt fünf Fragen je Runde und meldet danach, wie viele richtig waren und welches Thema schwach ist (unter 70 Prozent). Wer die Befehle ändert, zieht die Szenen nach.
-- **Das Netz** hat eine Lage für alle Breiten. Es zeigt nicht jeden Link, den `/einlesen` anlegt (die Zusammenfassung verlinkt auch die Begriffe, und jede Aussage verlinkt ihre Quelle), sondern nur so viele, dass das Bild ruhig bleibt; es zeigt aber keinen, den es nicht gäbe. Je Knoten stehen Lage und Radius des Punkts und die Grundlinie des Namens in den Daten. Wer einen Knoten verschiebt, lässt die Prüfung laufen; sie rechnet nach, dass keine Linie einen Namen kreuzt, kein Name auf einem anderen liegt, alles im Bild bleibt und jeder Name deutlich näher an seinem Punkt steht als an jedem anderen. Die Breite eines Namens schätzt sie dabei (0,6 der Schriftgröße je Zeichen).
+- **Ohne JavaScript** steht bei „Fragen“ die Beispiel-Antwort, die Szene bei „Lernen“ fehlt. Was nur mit Skript gilt, trägt die Klasse `vf-mit`, was nur ohne gilt, `vf-ohne`.
+- **Der Inhalt** (Befehle, Aussage und Beleg, die Lernrunde) steht im Block `DATEN` am Anfang von `vorfuehrung.js`. Der Block ist reines JSON zwischen den Marken `DATEN-ANFANG` und `DATEN-ENDE`, weil die Prüfung ihn liest. Überschriften und Sätze stehen in `index.html`.
+- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`. Seitennamen haben keine Umlaute, `/frage` belegt die Aussage in der Form „Seite; Quelle: Datei, Stelle“, `/lernen` fragt fünf Fragen je Runde und meldet danach, wie viele richtig waren und welches Thema schwach ist (unter 70 Prozent). Wer die Befehle ändert, zieht die Szenen nach.
 - **Das Eingabefeld:** Der Pfeil ist gezeichnet und trägt `aria-hidden`. Nur bei „Fragen“ ist das ganze Feld ein Knopf. Die Prüfung meldet, wenn das Skript einen weiteren Knopf oder ein Feld zum Tippen baut. Kein Zeichen, kein Name und keine Farbe eines Anbieters.
 - **Eintippen:** `vorlauf` (Feld leer, Schreibmarke blinkt), `tippen` (Zeit je Zeichen, im Mittel) und `nachlauf` (Pause vor dem Abschicken) stehen in den Daten, in Millisekunden. Die Prüfung rechnet nach, dass der längste Befehl nach höchstens drei Sekunden abgeschickt ist; unter 30 ms je Zeichen sieht man das Tippen nicht mehr. Bei „Bewegung reduzieren“ tippt nichts.
 
