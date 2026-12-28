@@ -22,8 +22,9 @@
   // Die Bildfolge nach dem Laden: Jedes Bild läuft einmal, wenn es ins Fenster
   // kommt. Nach dem Klick auf den Knopf läuft das erste noch einmal: Es zeigt
   // den Weg vom Knopf zur eben geladenen Datei. Auf kleinen Bildschirmen liegt
-  // es dann noch unter dem Rand, deshalb wartet es, bis es zu sehen ist. Bei „Bewegung reduzieren“ und
-  // ohne IntersectionObserver stehen alle Bilder fertig da.
+  // es dann noch unter dem Rand, deshalb wartet es, bis es zu sehen ist.
+  // Bei „Bewegung reduzieren“ und ohne IntersectionObserver stehen alle Bilder
+  // fertig da.
   const bilder = Array.prototype.slice.call(document.querySelectorAll('#bildfolge > li'));
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (bilder.length && !ruhig.matches && 'IntersectionObserver' in window) {
