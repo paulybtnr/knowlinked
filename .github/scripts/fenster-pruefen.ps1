@@ -42,6 +42,27 @@ function Lies-Ergebnis([string]$Datei) {
     return $werte
 }
 
+# Die Angabe in Prozent eines Schritts: Das Fenster meldet alle Werte, die es
+# gezeigt hat. Sie beginnt bei 0 und wird nie kleiner. 100 steht genau dann am
+# Ende, wenn der Schritt gut fertig wurde, sonst kommt 100 gar nicht vor.
+function Pruefe-Prozent($Werte, [int]$Nr, [bool]$Fertig) {
+    $text = [string]$Werte["prozent$Nr"]
+    if (-not $text) { Stopp "Schritt $Nr hat keine Angabe in Prozent gezeigt." }
+    $zahlen = @($text -split ',' | ForEach-Object { [int]$_ })
+    if ($zahlen[0] -ne 0) { Stopp "Die Angabe in Schritt $Nr beginnt nicht bei 0: $text" }
+    for ($i = 1; $i -lt $zahlen.Count; $i++) {
+        if ($zahlen[$i] -le $zahlen[$i - 1]) { Stopp "Die Angabe in Schritt $Nr steigt nicht: $text" }
+    }
+    if ($zahlen[-1] -gt 100) { Stopp "Die Angabe in Schritt $Nr geht ueber 100: $text" }
+    if (($zahlen[-1] -eq 100) -ne $Fertig) { Stopp "Schritt ${Nr}: 100 Prozent passt nicht zum Ende des Schritts: $text" }
+}
+
+# Hat die Angabe in diesem Bereich mindestens so viele verschiedene Werte gezeigt?
+function Erwarte-Werte($Werte, [int]$Nr, [int]$Von, [int]$Bis, [int]$Anzahl) {
+    $treffer = @([string]$Werte["prozent$Nr"] -split ',' | Where-Object { ([int]$_ -ge $Von) -and ([int]$_ -le $Bis) })
+    if ($treffer.Count -lt $Anzahl) { Stopp "Schritt ${Nr}: zwischen $Von und $Bis Prozent stehen $($treffer.Count) Werte, erwartet waren mindestens $Anzahl." }
+}
+
 # Startet das Fenster aus der Kopie und wartet, bis es sich geschlossen hat.
 function Starte-Fenster([string]$Name, [string]$Ziel, [string]$Probe = 'lauf', [string]$Skript = $fenster) {
     Write-Host "== $Name =="
@@ -131,6 +152,8 @@ if ($Teil -eq 'lauf') {
     # und ohne Klick wurde der Knopf nicht gedrueckt.
     Erwarte $w 'claude-bekannt' 'nein'
     Erwarte $w 'claude-weg' ''
+    Pruefe-Prozent $w 1 $true
+    Erwarte $w 'taetigkeit1' 'Vorbereiten,Kopieren'
     Erwarte-Gleich $ziel $vorlage (Join-Path $tmp 'fenster-ergebnis-lauf.txt')
     # Nach einem guten Ende bleibt kein Protokoll-Ordner liegen.
     $reste = @(Get-ChildItem -LiteralPath ([IO.Path]::GetTempPath()) -Directory -Filter 'knowlinked-fenster-*')
@@ -163,7 +186,16 @@ if ($Teil -eq 'lauf') {
     $w = Starte-Fenster 'abbruch' $halt 'abbruch'
     Erwarte $w 'zustand' 'angehalten'
     Erwarte $w 'knoten1' 'offen'
+    Erwarte $w 'prozent1' '0'
     if ((Test-Path -LiteralPath $halt) -and (Get-ChildItem -LiteralPath $halt -Force)) { Stopp 'Nach dem Abbruch liegt etwas im Ordner.' }
+
+    # Fehler: Die Vorlage fehlt. Die Angabe bleibt stehen und zeigt keine 100.
+    $env:KNOWLINKED_QUELLE = Join-Path $tmp 'gibt-es-nicht'
+    try { $w = Starte-Fenster 'fehler' (Join-Path $tmp 'Fenster Fehler') }
+    finally { $env:KNOWLINKED_QUELLE = '' }
+    Erwarte $w 'zustand' 'fehler'
+    Erwarte $w 'knoten1' 'hinweis'
+    Pruefe-Prozent $w 1 $false
 
     # Abbruch, waehrend die Vorlage kopiert wird: Das Kopieren laeuft zu Ende,
     # und das Fenster zeigt den Ordner als angelegt. Damit das Kopieren sicher
@@ -181,6 +213,7 @@ if ($Teil -eq 'lauf') {
     Erwarte $w 'zustand' 'angehalten'
     Erwarte $w 'knoten1' 'fertig'
     Erwarte $w 'knoten2' 'offen'
+    Pruefe-Prozent $w 1 $false
     Erwarte-Gleich $spaet (Join-Path $projekt 'vault-vorlage') (Join-Path $tmp 'fenster-ergebnis-abbruch-kopieren.txt')
 }
 elseif ($Teil -eq 'apps') {
@@ -189,7 +222,12 @@ elseif ($Teil -eq 'apps') {
     $attrappen = Join-Path $tmp 'fenster-attrappen'
     [void](New-Item -ItemType Directory -Path $attrappen -Force)
     $protokoll = Join-Path $attrappen 'obsidian-start.txt'
-    $winget = '@echo off', 'if "%1"=="list" exit /b %KNOWLINKED_TEST_WINGET_LIST%', 'if "%1"=="install" exit /b %KNOWLINKED_TEST_WINGET_INSTALL%', 'exit /b 0'
+    # Beim Installieren schreibt die Attrappe Zeilen wie winget und laesst sich
+    # dazwischen Zeit, damit die Angabe in Prozent etwas zu zeigen hat.
+    $warte = 'ping -n 5 127.0.0.1 >nul'
+    $winget = '@echo off', 'if "%1"=="list" exit /b %KNOWLINKED_TEST_WINGET_LIST%', 'if not "%1"=="install" exit /b 0',
+        'echo Downloading https://example.invalid/setup.exe', $warte, 'echo   24.0 MB / 48.0 MB', $warte,
+        'echo Successfully verified installer hash', $warte, 'exit /b %KNOWLINKED_TEST_WINGET_INSTALL%'
     [IO.File]::WriteAllLines((Join-Path $attrappen 'winget.cmd'), [string[]]$winget, [Text.Encoding]::ASCII)
     $obsidian = Join-Path $attrappen 'obsidian-attrappe.cmd'
     [IO.File]::WriteAllLines($obsidian, [string[]]@('@echo off', "echo gestartet %* >> `"$protokoll`""), [Text.Encoding]::ASCII)
@@ -210,6 +248,17 @@ elseif ($Teil -eq 'apps') {
     foreach ($nr in 1..4) { Erwarte $w "knoten$nr" 'fertig' }
     Erwarte $w 'oeffnen' 'geoeffnet'
     Erwarte $w 'json-angelegt' '1'
+    # Die Angabe steigt zwischen den Zwischenstaenden von selbst weiter: 10 beim
+    # Beginn des Ladens, 37 bei halber Datei, 65 beim Beginn der Installation.
+    foreach ($nr in 2, 3) {
+        Pruefe-Prozent $w $nr $true
+        Erwarte $w "taetigkeit$nr" 'Nachsehen,Laden,Installieren'
+        Erwarte-Werte $w $nr 11 36 2
+        Erwarte-Werte $w $nr 37 37 1
+        Erwarte-Werte $w $nr 38 64 2
+        Erwarte-Werte $w $nr 65 65 1
+        Erwarte-Werte $w $nr 66 99 2
+    }
     $inhalt = [IO.File]::ReadAllText($json)
     Write-Host "    obsidian.json: $inhalt"
     $bytes = [IO.File]::ReadAllBytes($json)
@@ -233,6 +282,10 @@ elseif ($Teil -eq 'apps') {
     Erwarte $w 'knoten2' 'fertig'
     Erwarte $w 'knoten3' 'fertig'
     Erwarte $w 'knoten4' 'hinweis'
+    foreach ($nr in 2, 3) {
+        Pruefe-Prozent $w $nr $true
+        Erwarte $w "taetigkeit$nr" 'Nachsehen'
+    }
     Erwarte $w 'oeffnen' 'klick'
     Erwarte $w 'json-angelegt' '0'
     if ((Get-FileHash -LiteralPath $json).Hash -ne $summe) { Stopp 'Das Fenster hat eine vorhandene obsidian.json veraendert.' }
@@ -343,6 +396,8 @@ elseif ($Teil -eq 'start') {
         $w = Lies-Ergebnis $ergebnis
         Erwarte $w 'zustand' 'abschluss'
         Erwarte $w 'fensterzustand' 'Normal'
+        Pruefe-Prozent $w 1 $true
+        Erwarte $w 'taetigkeit1' 'Vorbereiten,VorlageLaden,Kopieren'
         Erwarte-Gleich $ziel $vorlage $ergebnis
         if (Test-Path -LiteralPath $spur) { Stopp 'Die Startdatei hat eine fremde Datei neben sich gestartet.' }
 
