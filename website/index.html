@@ -37,6 +37,7 @@
   <script src="graph.js" defer></script>
   <script src="seite.js" defer></script>
   <script src="vorfuehrung.js" defer></script>
+  <script src="ablauf.js" defer></script>
 </head>
 <body>
   <canvas id="graph" class="graph" aria-hidden="true"></canvas>
@@ -270,95 +271,108 @@
 
             <p class="geladen" id="geladen" role="status" hidden>Die Datei ist geladen. Einmal reicht. Öffne sie jetzt in deinen Downloads.</p>
 
-            <!-- Die Bildfolge zeigt, was nach dem Klick auf dem Bildschirm
-                 steht. Die Bilder sind gezeichnet und für Screenreader nicht
-                 da: alles Nötige steht im Text darunter. Kein Zeichen und
-                 kein Name eines Browsers im Bild. seite.js lässt jedes Bild
-                 einmal laufen, ohne JavaScript und bei „Bewegung reduzieren“
-                 stehen sie still. -->
+            <!-- Die Vorführung zeigt wie ein kurzes Video, was nach dem Klick
+                 kommt. ablauf.js spielt sie ab; ohne JavaScript stehen die
+                 vier Bilder mit ihren Sätzen als Liste da. Die Bilder sind
+                 gezeichnet und für Screenreader nicht da, der Satz darunter
+                 sagt, was zu tun ist. Er steht wörtlich auch in ablauf.js.
+                 Kein Zeichen und kein Name eines Browsers im Bild. -->
             <div class="nachfragen">
-              <h3>So geht es nach dem Klick weiter</h3>
-              <p>Dein Laptop fragt dabei nach. Das ist normal.</p>
-              <ol class="schritte bildfolge" id="bildfolge">
+              <h3>So geht es</h3>
+              <ol class="ablauf-film" id="ablauf">
                 <li>
-                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
-                    <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
-                    <path class="linie" d="M1 26h238M1 56h238M12 26V14a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4v12"/>
-                    <path class="balken" d="M24 18h40"/>
-                    <rect class="linie" x="12" y="31" width="176" height="20" rx="10"/>
-                    <text class="leise" x="24" y="45" font-size="11.5">knowlinked.de</text>
-                    <g class="strich ladezeichen"><path d="M212 33v10M207.5 39l4.5 4.5 4.5-4.5M204 45v4h16v-4"/></g>
-                    <g class="taste"><rect x="12" y="136" width="132" height="28" rx="14"/><text x="78" y="154.5" font-size="12" font-weight="600" text-anchor="middle">Für Windows laden</text></g>
-                    <path class="weg" pathLength="1" d="M144 150h16a24 24 0 0 0 24-24v-14"/>
-                    <g class="fund">
-                      <rect class="gemeint" x="13" y="63" width="219" height="48" rx="8"/>
-                      <g class="blatt" transform="translate(24 71) scale(1)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
-                      <text x="58" y="84" font-size="12" font-weight="600">knowLinked-einrichten.cmd</text>
-                      <text class="leise" x="58" y="101" font-size="11.5">Geladen</text>
+                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                    <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
+                    <path class="linie" d="M12 46h296"/>
+                    <rect class="linie" x="24" y="20" width="236" height="18" rx="9"/>
+                    <path class="strich" d="M284 21v10M279.5 27l4.5 4.5 4.5-4.5M276 33v4h16v-4"/>
+                    <path class="balken" d="M34 74h20M34 92h16"/>
+                    <g class="taste" data-ziel><rect x="34" y="124" width="160" height="38" rx="19"/><text x="114" y="148" font-size="14.5" font-weight="600" text-anchor="middle">Für Windows laden</text></g>
+                    <g data-teil="datei">
+                      <rect class="gemeint" x="68" y="54" width="232" height="48" rx="8"/>
+                      <g class="blatt" transform="translate(78 63) scale(0.95)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                      <text x="107" y="83" font-size="13" font-weight="600">knowLinked-einrichten.cmd</text>
                     </g>
+                    <circle class="klick" r="7" opacity="0" transform="translate(176 152)"/>
+                    <path class="zeiger" transform="translate(176 152)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
                   </svg>
-                  <h4>Die Datei ist da</h4>
-                  <p>Chrome zeigt sie oben rechts an. Fragt dein Browser nach, bestätige das. In Firefox klickst du auf „OK“.</p>
+                  <p>Klicke auf „Für Windows laden“.</p>
                 </li>
                 <li>
-                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
-                    <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
-                    <path class="linie" d="M1 32h238"/>
-                    <text x="14" y="21" font-size="12.5" font-weight="600">Downloads</text>
-                    <rect class="gemeint" x="26" y="42" width="188" height="82" rx="8"/>
-                    <g class="blatt" transform="translate(105 51) scale(1.25)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
-                    <text x="120" y="114" font-size="12" font-weight="600" text-anchor="middle">knowLinked-einrichten.cmd</text>
-                    <path class="balken" d="M44 142h96M44 160h64"/>
-                    <path class="linie" d="M26 136h10v12H26zM26 154h10v12H26z"/>
-                    <circle class="klick" cx="136" cy="80" r="9"/>
-                    <text x="158" y="80" font-size="14" font-weight="600">2 ×</text>
-                    <path class="zeiger" d="M136 80v16l4.5-4 3 7 3.5-1.5-3-7h6z"/>
+                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                    <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
+                    <path class="linie" d="M12 46h296"/>
+                    <text x="26" y="35" font-size="14.5" font-weight="600">Downloads</text>
+                    <rect class="gemeint" data-teil="gewaehlt" x="58" y="62" width="204" height="104" rx="8"/>
+                    <g class="blatt" transform="translate(139 72) scale(1.75)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                    <text x="160" y="152" font-size="13" font-weight="600" text-anchor="middle">knowLinked-einrichten.cmd</text>
+                    <circle class="klick" r="12" transform="translate(166 96)"/>
+                    <path class="zeiger" transform="translate(166 96)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
                   </svg>
-                  <h4>Doppelt anklicken</h4>
-                  <p>Öffne deinen Ordner „Downloads“ und klicke die Datei doppelt an.</p>
+                  <p>Klicke die Datei in deinen Downloads doppelt an.</p>
                 </li>
                 <li>
-                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
-                    <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
-                    <path class="linie" d="M1 44h238"/>
-                    <text x="14" y="19" font-size="12.5" font-weight="600">Datei öffnen –</text>
-                    <text x="14" y="35" font-size="12.5" font-weight="600">Sicherheitswarnung</text>
-                    <text class="leise" x="14" y="64" font-size="11.5">Der Herausgeber konnte nicht</text>
-                    <text class="leise" x="14" y="79" font-size="11.5">verifiziert werden.</text>
-                    <g class="blatt" transform="translate(14 90) scale(0.8)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
-                    <text x="42" y="107" font-size="12" font-weight="600">knowLinked-einrichten.cmd</text>
-                    <rect class="linie" x="142" y="134" width="84" height="28" rx="4"/>
-                    <text class="leise" x="184" y="152.5" font-size="12" text-anchor="middle">Abbrechen</text>
-                    <g class="druck"><rect class="gemeint" x="48" y="134" width="84" height="28" rx="4"/>
-                    <text x="90" y="152.5" font-size="12" font-weight="600" text-anchor="middle">Ausführen</text></g>
-                    <path class="zeiger" d="M122 153v16l4.5-4 3 7 3.5-1.5-3-7h6z"/>
-                  </svg>
-                  <h4>Windows fragt nach</h4>
-                  <p>Klicke auf „Ausführen“. Kommt die Frage ein zweites Mal, klicke noch einmal.</p>
-                </li>
-                <li>
-                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
-                    <g class="auftritt">
-                      <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
-                      <path class="linie" d="M1 28h238M58 28v147M29 56v88"/>
-                      <text x="14" y="19" font-size="12" font-weight="600">knowLinked einrichten</text>
-                      <g class="stationen"><circle cx="29" cy="52" r="7"/><circle cx="29" cy="83" r="7"/><circle cx="29" cy="114" r="7"/><circle cx="29" cy="145" r="7"/></g>
-                      <path class="balken" d="M74 48h136M74 62h104"/>
-                      <text class="leise" x="74" y="90" font-size="11.5">Dein Studien-Ordner</text>
-                      <rect class="linie" x="74" y="98" width="150" height="26" rx="6"/>
-                      <path class="strich" d="M84 106h6l2 2h8v9H84z"/>
-                      <text x="108" y="115.5" font-size="12">Studium</text>
-                      <g class="taste"><rect x="74" y="135" width="116" height="28" rx="14"/><text x="132" y="153.5" font-size="12" font-weight="600" text-anchor="middle">Jetzt einrichten</text></g>
+                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                    <g data-teil="frage">
+                      <rect class="fenster" x="36" y="26" width="248" height="148" rx="8"/>
+                      <path class="linie" d="M36 58h248"/>
+                      <text x="50" y="47" font-size="14.5" font-weight="600">Sicherheitswarnung</text>
+                      <g class="blatt" transform="translate(50 72) scale(0.95)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                      <text x="82" y="92" font-size="13" font-weight="600">knowLinked-einrichten.cmd</text>
+                      <g data-ziel><rect class="gemeint" x="50" y="124" width="104" height="34" rx="4"/>
+                      <text x="102" y="146" font-size="14.5" font-weight="600" text-anchor="middle">Ausführen</text></g>
+                      <rect class="linie" x="166" y="124" width="104" height="34" rx="4"/>
+                      <text class="leise" x="218" y="146" font-size="14.5" text-anchor="middle">Abbrechen</text>
                     </g>
+                    <circle class="klick" r="12" transform="translate(138 150)"/>
+                    <path class="zeiger" transform="translate(138 150)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
                   </svg>
-                  <h4>Das Fenster geht auf</h4>
-                  <p>Kurz blitzt etwas Schwarzes auf, das ist normal. Im Fenster „knowLinked einrichten“ klickst du auf „Jetzt einrichten“.</p>
+                  <p>Windows fragt nach. Klicke auf „Ausführen“.</p>
+                </li>
+                <li>
+                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                    <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
+                    <path class="linie" d="M12 46h296M76 46v142M44 66v90"/>
+                    <text x="26" y="35" font-size="14.5" font-weight="600">knowLinked einrichten</text>
+                    <g class="stationen"><circle cx="44" cy="66" r="9"/><circle cx="44" cy="96" r="9"/><circle cx="44" cy="126" r="9"/><circle cx="44" cy="156" r="9"/></g>
+                    <g data-teil="haken1" opacity="0"><circle class="voll" cx="44" cy="66" r="9"/><path class="haken" d="M40 66l3 3 5.5-6"/></g><g data-teil="haken2" opacity="0"><circle class="voll" cx="44" cy="96" r="9"/><path class="haken" d="M40 96l3 3 5.5-6"/></g><g data-teil="haken3" opacity="0"><circle class="voll" cx="44" cy="126" r="9"/><path class="haken" d="M40 126l3 3 5.5-6"/></g><g data-teil="haken4" opacity="0"><circle class="voll" cx="44" cy="156" r="9"/><path class="haken" d="M40 156l3 3 5.5-6"/></g>
+                    <path class="balken" d="M98 74h160M98 92h112"/>
+                    <g class="taste" data-teil="knopf" data-ziel><rect x="96" y="112" width="152" height="38" rx="19"/><text x="172" y="136" font-size="14.5" font-weight="600" text-anchor="middle">Jetzt einrichten</text></g>
+                    <g data-teil="laeuft" opacity="0"><path class="balken schiene" d="M100 131h184"/><path class="balken fuellung" data-teil="balken" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" d="M100 131h184"/></g>
+                    <circle class="klick" r="12" transform="translate(230 140)"/>
+                    <path class="zeiger" transform="translate(230 140)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
+                  </svg>
+                  <p>Klicke auf „Jetzt einrichten“ und warte kurz.</p>
                 </li>
               </ol>
-              <p class="fussnote">Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+              <!-- tabindex steht ausdrücklich da, sonst erreicht Safari die
+                   Knöpfe mit der Tabulatortaste nicht -->
+              <div class="ablauf-steuer" id="ablauf-steuer" role="group" aria-label="Vorführung steuern" hidden>
+                <button type="button" class="vf-halt" id="ablauf-zurueck" aria-label="Schritt zurück" aria-controls="ablauf" tabindex="0">
+                  <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>
+                </button>
+                <button type="button" class="vf-halt" id="ablauf-halt" data-zeigt="start" aria-label="Abspielen" aria-controls="ablauf" tabindex="0">
+                  <svg class="vf-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+                  <svg class="vf-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
+                  <svg class="vf-neu" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 5.3 7h-1.9A3.7 3.7 0 1 1 8 4.3c1 0 1.9.4 2.6 1L8.8 7.2H14V2l-2.1 2.1A5.5 5.5 0 0 0 8 2.5z"/></svg>
+                </button>
+                <button type="button" class="vf-halt" id="ablauf-vor" aria-label="Schritt vor" aria-controls="ablauf" tabindex="0">
+                  <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5"/></svg>
+                </button>
+                <div class="ablauf-leiste" id="ablauf-leiste" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
             </div>
           </div>
 
+          <details class="mehr">
+            <summary>Sieht es bei dir anders aus?</summary>
+            <ul class="liste">
+              <li>Fragt dein Browser nach, bestätige das. In Firefox klickst du auf „OK“.</li>
+              <li>Kommt die Frage von Windows ein zweites Mal, klicke noch einmal auf „Ausführen“.</li>
+              <li>Kurz blitzt etwas Schwarzes auf. Das ist normal.</li>
+            </ul>
+            <p>Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+          </details>
           <details class="mehr">
             <summary>Windows lässt die Datei nicht zu?</summary>
             <p>Zeigt Windows eine Meldung ohne Knopf zum Fortfahren, geht die Einrichtung auf diesem Gerät noch nicht. Das liegt an einer Schutzfunktion neuer Geräte. Wir arbeiten an einer signierten Fassung.</p>

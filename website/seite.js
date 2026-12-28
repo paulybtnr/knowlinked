@@ -1,7 +1,7 @@
 /*
   Bedienung der knowLinked-Seite: Wahl zwischen Windows und Mac, der Hinweis
-  nach dem Klick auf den Knopf für Windows, die Bildfolge darunter und der
-  Kopier-Knopf. Ohne JavaScript stehen beide Wege untereinander, Windows zuerst.
+  nach dem Klick auf den Knopf für Windows und der Kopier-Knopf. Die Vorführung
+  darunter steuert ablauf.js. Ohne JavaScript stehen beide Wege untereinander, Windows zuerst.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
 */
 (function () {
@@ -17,36 +17,6 @@
   const geladen = document.getElementById('geladen');
   if (laden && geladen) {
     laden.addEventListener('click', function () { geladen.hidden = false; });
-  }
-
-  // Die Bildfolge nach dem Laden: Jedes Bild läuft einmal, wenn es ins Fenster
-  // kommt. Nach dem Klick auf den Knopf läuft das erste noch einmal: Es zeigt
-  // den Weg vom Knopf zur eben geladenen Datei. Auf kleinen Bildschirmen liegt
-  // es dann noch unter dem Rand, deshalb wartet es, bis es zu sehen ist.
-  // Bei „Bewegung reduzieren“ und ohne IntersectionObserver stehen alle Bilder
-  // fertig da.
-  const bilder = Array.prototype.slice.call(document.querySelectorAll('#bildfolge > li'));
-  const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (bilder.length && !ruhig.matches && 'IntersectionObserver' in window) {
-    const waechter = new IntersectionObserver(function (eintraege) {
-      eintraege.forEach(function (eintrag) {
-        if (!eintrag.isIntersecting) { return; }
-        waechter.unobserve(eintrag.target);
-        eintrag.target.parentNode.classList.replace('wartet', 'laeuft');
-      });
-    }, { threshold: 0.6 });
-    // Beobachtet wird die Zeichnung selbst, die Klassen trägt ihr Listenpunkt
-    const bereitstellen = function (punkt) {
-      const bild = punkt.querySelector('.bild');
-      punkt.classList.remove('laeuft');
-      punkt.classList.add('wartet');
-      waechter.unobserve(bild);
-      waechter.observe(bild);
-    };
-    bilder.forEach(bereitstellen);
-    if (laden) {
-      laden.addEventListener('click', function () { bereitstellen(bilder[0]); });
-    }
   }
 
   const reiter = Array.prototype.slice.call(wahl.querySelectorAll('[role="tab"]'));
