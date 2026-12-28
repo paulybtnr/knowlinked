@@ -383,7 +383,8 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
    Feld sieht aus wie die Eingabe eines KI-Chats: abgerundet, der Text in der
    Schrift der Seite, darunter links ein Plus und rechts ein runder Pfeil zum
    Senden. Plus und Pfeil sind nur gezeichnet, keine Knöpfe. Keine Marke und
-   keine Farbe eines Anbieters. */
+   keine Farbe eines Anbieters. Der Zeiger bleibt ein Pfeil: Ein Textcursor
+   über dem Befehl sähe aus, als könnte man hier tippen. */
 .vf-szene { display: flex; flex-direction: column; gap: var(--abstand-4); }
 .vf-eingabe {
   display: flex;
@@ -393,6 +394,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   background: var(--grund);
   border: 1px solid var(--linie);
   border-radius: var(--radius-gross);
+  cursor: default;
 }
 /* Der Befehl tippt sich über einem unsichtbaren Platzhalter in voller Länge,
    damit das Feld von Anfang an seine Größe hat. Er bricht zwischen Wörtern
