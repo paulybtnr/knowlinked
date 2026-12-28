@@ -1,6 +1,6 @@
 # knowLinked-Befehle
 
-Die Befehle für den Studien-Ordner. Sie sind Skills, also Anleitungen in Markdown, ohne Skripte, und brauchen unter Windows weder WSL noch Python. Der Studien-Ordner bringt sie mit, zu installieren ist nichts. Dieser Ordner enthält dieselben Skills zusätzlich als Plugin für Claude; das ist der zweite Weg, siehe [Als Plugin in Claude](#als-plugin-in-claude-zweiter-weg).
+Die Befehle für den Studien-Ordner. Sie sind Skills, also Anleitungen in Markdown, ohne Skripte, und brauchen unter Windows weder WSL noch Python. Der Studien-Ordner bringt sie mit, zu installieren ist nichts. Der Ordner `plugin/` enthält dieselben Skills zusätzlich als Plugin für Claude; das ist der zweite Weg, siehe [Als Plugin in Claude](#als-plugin-in-claude-zweiter-weg).
 
 | Befehl | Was er tut |
 |---|---|
