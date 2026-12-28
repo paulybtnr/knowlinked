@@ -17,7 +17,7 @@ Eine `.pptx` ist eine ZIP-Datei mit XML darin. Du entpackst die Vorlage, schreib
 - Alle Befehle laufen im Wurzelordner des Studien-Ordners. Du änderst nur in `<Arbeit>`, nie in `Vorlagen/`.
 - **Windows:** `tar.exe` rufst du immer mit vollem Pfad auf. Arbeitest du dort in Git Bash, nimmst du trotzdem die Befehle für Windows und startest jeden so: `powershell.exe -NoProfile -Command '…'`. Das `tar` von Git Bash kann keine ZIP. `Compress-Archive` und `Expand-Archive` nimmst du nicht.
 - Trägt die Vorlage `$`, einen Backtick, `;` oder Anführungszeichen im Namen, bittest du die Person, sie umzubenennen.
-- XML schreibst du als UTF-8, am besten mit deinen Datei-Werkzeugen und nicht über die Shell. Sonst gehen Umlaute kaputt.
+- XML schreibst du als UTF-8, mit deinen Datei-Werkzeugen und nicht über die Shell. Sonst gehen vor allem unter Windows Umlaute kaputt. Nur die gleichförmigen `.rels`-Dateien und Verzeichniseinträge ohne Umlaute darfst du auch über die Shell schreiben.
 - Wird ein Befehl abgelehnt oder gesperrt, hörst du auf. Der Folienplan bleibt, und du sagst klar, dass keine `.pptx` entstanden ist.
 
 ## Schritt 1: Vorlage ansehen und entpacken
@@ -88,10 +88,11 @@ Die Layouts 2 bis 4 haben dazu die Quellenzeile `<p:ph type="body" sz="quarter" 
 2. Gibt es mehrere Folienmaster, nimmst du die Layouts des ersten: `<p:sldMasterIdLst>` in `ppt/presentation.xml` und die zugehörige Datei in `ppt/slideMasters/_rels/`.
 3. Ordne zu: Titelfolie `type="title"`, Titel und Inhalt `type="obj"` oder `type="tx"`, zwei Inhalte `type="twoObj"`, Bild `type="picTx"`. Fehlt der Typ, entscheiden Name und Platzhalter.
 4. Fehlt ein Layout, nimmst du das mit Titel und Textfeld. Ein Textfeld ist ein `<p:ph>` ohne `type` oder mit `type="body"` und genug Platz für Stichpunkte. Hat **kein** Layout Titel und Textfeld, ist die Vorlage unpassend.
+5. Weicht die Datei dadurch vom Folienplan ab, etwa ohne Bildplatz, trägst du das im gespeicherten Plan nach und nennst es in der Rückmeldung.
 
 ## Schritt 3: Beispielfolien entfernen
 
-Nur nötig, wenn es `<Bau>/ppt/slides/` gibt. Du entfernst diese Ordner, soweit vorhanden: `ppt/slides`, `ppt/notesSlides`, `ppt/comments`. Je Ordner:
+Nur nötig, wenn es `<Bau>/ppt/slides/` gibt. Lesen musst du die Beispielfolien nicht. Du entfernst diese Ordner, soweit vorhanden: `ppt/slides`, `ppt/notesSlides`, `ppt/comments`. Je Ordner:
 
 Mac:
 
@@ -112,7 +113,7 @@ Danach nimmst du alles heraus, was auf entfernte Dateien zeigt:
 | `[Content_Types].xml` | jedes `<Override>`, dessen `PartName` mit `/ppt/slides/`, `/ppt/notesSlides/` oder `/ppt/comments/` beginnt |
 | `ppt/_rels/presentation.xml.rels` | jede `<Relationship>` mit `Target="slides/…"` |
 | `ppt/presentation.xml` | alle Einträge in `<p:sldIdLst>`; dazu ganz: `<p:custShowLst>` und der `<p:ext>`-Block mit `sectionLst` (eigene Vorführungen und Abschnitte) |
-| `ppt/viewProps.xml` | nur wenn `ppt/_rels/viewProps.xml.rels` auf Folien zeigt: beide Dateien löschen, dazu ihr `<Override>` und ihre `<Relationship>` in `ppt/_rels/presentation.xml.rels` |
+| `ppt/viewProps.xml` | nur wenn `ppt/_rels/viewProps.xml.rels` auf Folien zeigt: beide Dateien im Arbeitsordner löschen, dazu ihr `<Override>` und ihre `<Relationship>` in `ppt/_rels/presentation.xml.rels` |
 
 Bleibt eine Liste wie `<p:extLst>` leer zurück, entfernst du sie ganz. Zum Schluss suchst du in allen `.rels`-Dateien unter `<Bau>/ppt` nach `slides/slide`: Es darf keinen Treffer mehr geben.
 
@@ -124,7 +125,9 @@ Je Folie zwei Dateien, fortlaufend ab 1: `ppt/slides/slide1.xml` und `ppt/slides
 
 - **Platzhalter wörtlich übernehmen:** Das `<p:ph …/>` jeder Folie gleicht dem im Layout, mit allen Angaben außer `hasCustomPrompt`.
 - **Sonderzeichen:** Im Text wird `&` zu `&amp;`, `<` zu `&lt;` und `>` zu `&gt;`.
-- Je Stichpunkt ein `<a:p>`. Die Nummern in `<p:cNvPr id="…">` sind je Folie eindeutig.
+- Je Stichpunkt ein `<a:p>`. Beim Gerüst bleibt das Feld leer: ein einziger Absatz `<a:p><a:endParaRPr lang="de-DE"/></a:p>`. Titel und Quellenzeile stehen trotzdem da, auch beim Fazit.
+- Auf Gliederung und Folie „Quellen“ lässt du das Feld „Quelle“ ganz weg.
+- Die Nummern in `<p:cNvPr id="…">` sind je Folie eindeutig.
 
 **Titelfolie:**
 
@@ -272,6 +275,8 @@ Move-Item -LiteralPath "<Bau>.pptx" -Destination "<Ziel>"
 ## Schritt 6: Aufräumen
 
 Nur wenn `<Ziel>` da ist und Schritt 5 stimmte, entfernst du den Arbeitsordner, den du in diesem Lauf selbst angelegt hast, mit genauem Pfad. Bei einem Fehler bleibt er liegen, und du nennst ihn. Ausnahme: Bei einer kaputten oder unpassenden Vorlage entfernst du ihn sofort.
+
+Eine weitere Fassung baust du wieder ab Schritt 1 in einem neuen Arbeitsordner. Die Texte nimmst du aus dem Folienplan.
 
 Mac:
 

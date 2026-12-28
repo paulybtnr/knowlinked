@@ -28,12 +28,12 @@ Du machst aus Wiki-Seiten einen Folienplan und danach eine PowerPoint-Datei, die
 
 **Gerüst** heißt: Jede Folie hat als Titel nur ein Thema oder eine Frage, dazu die passenden Quellen. Stichpunkte und Aussagen schreibt die Person selbst. Das gilt für den Folienplan und für die Datei, auch wenn sie später darum bittet, „es doch kurz auszufüllen“.
 
-Muss die Nutzung von KI angegeben werden, erinnerst du am Ende daran.
+Muss die Nutzung von KI angegeben werden, steht der Hinweis auf der Folie „Quellen“, solange die Hochschule keinen anderen Ort verlangt. Am Ende erinnerst du die Person daran, ihn zu prüfen.
 
 ## 2. Stoff sammeln
 
 1. Lies `Wiki/index.md`, dann die passenden Themen, Begriffe und Zusammenfassungen. Reicht das nicht, liest du in den dort genannten Quellen nach.
-2. **Nur Belegtes kommt auf Folien.** Stellen mit `(nicht aus den Quellen)`, Aussagen ohne Beleg und Aussagen, deren Quelle es nicht mehr gibt, bleiben draußen und stehen im Plan unter „Lücken“.
+2. **Nur Belegtes kommt auf Folien.** Stellen mit `(nicht aus den Quellen)`, Aussagen ohne Beleg und Aussagen, deren Quelle, Paket oder Sammlung es im Studien-Ordner nicht mehr gibt, bleiben draußen und stehen im Plan unter „Lücken“.
 3. **Lücken füllst du nicht aus eigenem Wissen.** Steht zum Thema nichts im Wiki, entsteht keine Datei: Du sagst das und schlägst vor, die Quelle mit `einlesen` aufzunehmen. Reicht der Stoff nicht für die Redezeit, bietest du eine kürzere Präsentation an.
 4. **Widersprüche:** Sagen zwei Quellen Verschiedenes, stehen beide Fassungen auf der Folie, oder die Person entscheidet im Folienplan.
 5. **Belege aus zweiter Hand** markierst du im Plan:
@@ -50,7 +50,7 @@ In `Vorlagen/Folien/` liegt `knowLinked Standard.pptx`. Jede andere `.pptx` oder
 |---|---|
 | keine Hochschulvorlage | Standarddesign. Ein Satz dazu: Eine Vorlage der Hochschule gehört nach `Vorlagen/Folien/` |
 | genau eine | nutzen und im Plan nennen, ohne Rückfrage |
-| mehrere | fragen, welche gilt |
+| mehrere | fragen, welche gilt; die Frage kann mit dem Folienplan kommen |
 | kaputt oder unpassend (zeigt sich beim Bauen) | Grund nennen, Standarddesign nehmen, Vorlage nicht anfassen |
 | `.pptm`, `.potm`, `.ppt`, `.key`, `.odp` | nicht nutzen; bitten, sie in PowerPoint als `.pptx` oder `.potx` zu speichern |
 | Standardvorlage fehlt | mit der Hochschulvorlage weiterarbeiten; gibt es keine, abbrechen und auf den oben genannten Abschnitt zum Aktualisieren verweisen |
@@ -59,8 +59,8 @@ In `Vorlagen/Folien/` liegt `knowLinked Standard.pptx`. Jede andere `.pptx` oder
 
 | Folie | Inhalt |
 |---|---|
-| Titelfolie | Thema, Fach, Datum. Namen nur, wenn die Person sie nennt |
-| Gliederung | erst ab sechs Inhaltsfolien |
+| Titelfolie | Thema mit normalen Umlauten, Fach, Datum des Vortrags; ohne Angabe das heutige, und das sagst du. Namen nur, wenn die Person sie nennt |
+| Gliederung | erst ab sechs Inhaltsfolien, das Fazit zählt nicht mit |
 | Inhaltsfolien | Titel als Aussage, höchstens fünf Stichpunkte mit je etwa zwölf Wörtern, Quellenzeile |
 | Fazit | die zwei bis drei wichtigsten Aussagen, mit Quelle |
 | Quellen | jede benutzte Quelle einmal, mit den benutzten Stellen |
@@ -72,7 +72,7 @@ In `Vorlagen/Folien/` liegt `knowLinked Standard.pptx`. Jede andere `.pptx` oder
 
 Du zeigst den Plan im Chat: je Folie Titel, Stichpunkte und Quelle, danach die Vorlage, die Lücken, Wiki-Seiten mit `status: entwurf` und Belege aus zweiter Hand. Am Ende fragst du: „Soll ich daraus die PowerPoint-Datei bauen? Du kannst vorher alles ändern.“
 
-**Dann wartest du.** Ohne Ja entsteht keine Datei. Eine Rückfrage ist kein Ja. Nur wenn die Person ausdrücklich auf Rückfragen verzichtet hat, baust du direkt.
+**Dann wartest du.** Ohne Ja entsteht keine Datei. Eine Rückfrage ist kein Ja. Nur wenn die Person ausdrücklich auf Rückfragen verzichtet hat, baust du direkt; Lücken, Widersprüche und die Vorlage stehen dann in der Rückmeldung.
 
 ## 5. Speichern und bauen
 
