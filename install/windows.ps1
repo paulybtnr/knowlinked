@@ -293,7 +293,7 @@ function Start-KnowLinkedEinrichtung {
         Sag '  Diesen einen Klick kann das Skript dir nicht abnehmen.'
 
         Schritt 'Fertig. So geht es weiter'
-        Sag "  1. In Obsidian die Notiz 'Start hier' ${oe}ffnen. Sie f${ue}hrt dich durch die Schritte 2 und 3."
+        Sag "  1. In Obsidian die Notiz 'Start hier' ${oe}ffnen. Sie f${ue}hrt dich durch die ersten Schritte."
         Sag "  2. Claude ${oe}ffnen und anmelden."
         Sag "  3. Diesen Link ${oe}ffnen. Er zeigt Claude im Code-Tab mit deinem Ordner, der Satz"
         Sag "     '$satz' steht schon im Feld:"
