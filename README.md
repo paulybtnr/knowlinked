@@ -7,7 +7,7 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vault-Vorlage (`vault-vorlage/`), die acht Befehle (im Vault, zusätzlich als Plugin unter `plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete, alte Chats, Stundenplan) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
+> **Stand:** Die Vorlage (`vault-vorlage/`), die acht Befehle (im Studien-Ordner, zusätzlich als Plugin unter `plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete, alte Chats, Stundenplan) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
 
 ## Inhalt (Vorlage, Einrichtung und acht Befehle fertig, Rest geplant)
 
@@ -38,24 +38,24 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 
 ## Einrichten
 
-Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App und den Studien-Vault samt Befehlen in einem Durchgang ein. Wer lieber geführt wird, nimmt den Prompt für die KI. Beides steht in [install/README.md](install/README.md).
+Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App und den Studien-Ordner samt Befehlen in einem Durchgang ein. Wer lieber geführt wird, nimmt den Prompt für die KI. Beides steht in [install/README.md](install/README.md).
 
-## Vault-Vorlage von Hand ausprobieren
+## Vorlage von Hand ausprobieren
 
 1. Den Ordner `vault-vorlage/` an einen Ort deiner Wahl kopieren und umbenennen, zum Beispiel in `Studium`.
-2. In Obsidian „Ordner als Vault öffnen“ wählen und `Start hier.md` lesen.
+2. In Obsidian „Ordner als Vault öffnen“ wählen (Obsidian nennt deinen Studien-Ordner „Vault“) und `Start hier.md` lesen.
 3. Die KI in diesem Ordner starten. Claude liest `CLAUDE.md`, ChatGPT/Codex liest `AGENTS.md`. Beide Dateien haben denselben Inhalt.
 
 ## Befehle
 
 Acht Befehle gibt es schon: `start` (einrichten, auf Wunsch aus dem Hochschulportal), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete anderer merken, holen, einarbeiten, aktualisieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus) und `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
-- **Claude:** nichts zu installieren. Die Vorlage bringt die Skills unter `.claude/skills/` mit, Aufruf als `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, sobald Claude im Vault-Ordner läuft (Code-Tab der Claude-App oder Claude Code).
+- **Claude:** nichts zu installieren. Die Vorlage bringt die Skills unter `.claude/skills/` mit, Aufruf als `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, sobald Claude im Studien-Ordner läuft (Code-Tab der Claude-App oder Claude Code).
 - **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`.
 
 Die Skills liegen dafür dreimal im Repo (`plugin/skills/`, `vault-vorlage/.claude/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass die drei Ordner gleich sind.
 
-Der zweite Weg für Claude ist das Plugin aus `plugin/`. Damit gibt es die Befehle auch außerhalb eines Vault-Ordners, sie heißen dann `/uni:start`, `/uni:einlesen` und so weiter. Anleitung in [plugin/README.md](plugin/README.md).
+Der zweite Weg für Claude ist das Plugin aus `plugin/`. Damit gibt es die Befehle auch außerhalb eines Studien-Ordners, sie heißen dann `/uni:start`, `/uni:einlesen` und so weiter. Anleitung in [plugin/README.md](plugin/README.md).
 
 ## Zeichen und Wortmarke
 

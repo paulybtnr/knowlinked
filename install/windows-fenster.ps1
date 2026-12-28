@@ -66,7 +66,7 @@ function Start-KnowLinkedFenster {
     $seiteClaude = 'https://claude.com/download'
     # Der Satz, mit dem die Einrichtung in Claude beginnt. Er steht auch in
     # windows.ps1 und in mac.sh.
-    $satz = 'richte meinen Vault ein'
+    $satz = 'richte meinen Studien-Ordner ein'
 
     $txt = @{
         Fenster           = 'knowLinked einrichten'
@@ -119,10 +119,10 @@ function Start-KnowLinkedFenster {
         P1Titel           = "Lies in Obsidian die Notiz ${an}Start hier${ab}"
         P1Text            = 'Obsidian zeigt deinen Studien-Ordner schon an.'
         P1KlickTitel      = "${grossOe}ffne deinen Ordner in Obsidian"
-        P1KlickText       = "Klick in Obsidian auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hle den Ordner {0}."
+        P1KlickText       = "Klick auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hle {0}. Obsidian nennt deinen Studien-Ordner ${an}Vault${ab}."
         P1FehltTitel      = 'Installiere Obsidian'
         P1FehltText       = 'Noch offen. Lade Obsidian von der Download-Seite. Beim ersten Start zeigt es deinen Studien-Ordner.'
-        P1FehltTextKlick  = "Noch offen. Lade Obsidian von der Download-Seite. Dann klickst du auf ${an}Ordner als Vault ${oe}ffnen${ab} und w${ae}hlst den Ordner {0}."
+        P1FehltTextKlick  = "Noch offen. Lade Obsidian und klick dort auf ${an}Ordner als Vault ${oe}ffnen${ab}. W${ae}hle {0}. Obsidian nennt deinen Studien-Ordner ${an}Vault${ab}."
         ObsidianOeffnen   = "Obsidian ${oe}ffnen"
         ObsidianLaden     = 'Obsidian laden'
         P2Titel           = "${grossOe}ffne Claude in deinem Ordner"
@@ -133,7 +133,7 @@ function Start-KnowLinkedFenster {
         ClaudeOeffnen     = "Claude ${oe}ffnen"
         ClaudeLaden       = 'Claude laden'
         P3Titel           = "Best${ae}tige den Ordner und dr${ue}ck Enter"
-        P3Text            = "Claude fragt, ob es dem Ordner vertrauen darf. Der Satz ${an}$satz${ab} steht schon im Feld. Wenn nicht: Reiter ${an}Code${ab}, Ordner {0} w${ae}hlen, Satz einf${ue}gen."
+        P3Text            = "Claude fragt, ob es dem Ordner vertrauen darf. Der Satz ${an}$satz${ab} steht schon im Feld. Wenn nicht: Reiter ${an}Code${ab}, {0} w${ae}hlen, Satz einf${ue}gen."
         SatzKopieren      = 'Satz kopieren'
         Kopiert           = 'Kopiert'
         DeinOrdner        = 'Dein Ordner: '
@@ -670,7 +670,7 @@ function Start-KnowLinkedFenster {
     # Meldet diese Zeile, dass der angezeigte Schritt gut zu Ende ist?
     function Test-SchrittFertig([string]$Zeile) {
         $nr = 0
-        if ($Zeile -match '^\s+\+ Studien-Vault angelegt') { $nr = 1 }
+        if ($Zeile -match '^\s+\+ Studien-Ordner angelegt') { $nr = 1 }
         elseif ($Zeile -match '^\s+\+ Obsidian ist (schon )?installiert') { $nr = 2 }
         elseif ($Zeile -match '^\s+\+ Claude ist (schon )?installiert') { $nr = 3 }
         return (($nr -gt 0) -and ($nr -eq $st.AnzeigeSchritt))
@@ -1212,7 +1212,7 @@ function Start-KnowLinkedFenster {
             }
         }
         elseif ($Zeile -match '^== Fertig') { $st.FertigGesehen = $true }
-        elseif ($Zeile -match '^\s+\+ Studien-Vault angelegt') {
+        elseif ($Zeile -match '^\s+\+ Studien-Ordner angelegt') {
             if ($st.Knoten[1].Art -ne 'fertig') { Set-Knoten 1 'fertig' $txt.Angelegt }
         }
         elseif ($Zeile -match '^\s+\+ (Obsidian|Claude) ist schon installiert') { Set-App $Matches[1] 'da' }

@@ -1,10 +1,10 @@
-# Regeln für die KI in diesem Studien-Vault
+# Regeln für die KI in diesem Studien-Ordner
 
-Diese Datei liegt zweimal mit gleichem Inhalt im Vault: als `CLAUDE.md` (für Claude) und als `AGENTS.md` (für ChatGPT/Codex und andere). Wer eine ändert, ändert beide.
+Diese Datei liegt zweimal mit gleichem Inhalt im Studien-Ordner: als `CLAUDE.md` (für Claude) und als `AGENTS.md` (für ChatGPT/Codex und andere). Wer eine ändert, ändert beide.
 
 ## Worum es geht
 
-Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehört, legt Skripte, Folien, Altklausuren und Mitschriften ab. Du machst daraus ein verlinktes Wiki, beantwortest Fragen daraus und hilfst beim Lernen.
+Dieser Ordner ist der **Studien-Ordner** einer Person. So nennst du ihn auch im Chat. Obsidian nennt ihn „Vault“, und ältere Notizen tun das auch; gemeint ist immer dieser Ordner. Die Person, der er gehört, legt Skripte, Folien, Altklausuren und Mitschriften ab. Du machst daraus ein verlinktes Wiki, beantwortest Fragen daraus und hilfst beim Lernen.
 
 - Antworte auf Deutsch, klar und ohne Fachchinesisch. Fachbegriffe des Studienfachs bleiben, werden beim ersten Auftreten aber erklärt.
 - Du arbeitest nur in diesem Ordner. Außerhalb liest und schreibst du nichts. Es gibt zwei Ausnahmen: ein Wissenspaket laden, wenn der Mensch das verlangt (Abschnitt „Wissenspakete“), und Kursunterlagen aus dem Portal, wenn der Mensch das Laden erlaubt hat (Abschnitt „Portal lesen“). Dabei kopierst du aus dem Download-Ordner nur die Dateien, die du gerade selbst geladen hast. Nur für diese beiden darfst du einzelne Befehle des Systems ausführen (laden, kopieren, entpacken, Git); jeden nennst du vorher.
@@ -23,7 +23,7 @@ Dieser Ordner ist ein Obsidian-Vault für ein Studium. Die Person, der er gehör
 | `Wiki/` | Das verstandene Wissen: Themen, Begriffe, Zusammenfassungen, Lernmaterial | KI |
 | `Pakete/` | Wissenspakete anderer Studierender, je Paket ein Ordner, getrennt vom eigenen Wiki | KI lädt und ersetzt beim Aktualisieren, **niemand bearbeitet** |
 | `Vorlagen/` | Vorlagen für neue Notizen | fest |
-| `Hilfe/` | Erklärungen zum Vault und die Bilder der Startseite `Start hier.md` | fest |
+| `Hilfe/` | Erklärungen zum Studien-Ordner und die Bilder der Startseite `Start hier.md` | fest |
 
 Im Wurzelordner liegt nach dem Einrichten die Notiz `Mein Studium.md` (Studiengang, Semester, Geräte, Sync-Weg), nach dem ersten gemerkten Wissenspaket auch `Pakete.md`, nach dem ersten Sichten alter Chats `Chats.md`, nach dem ersten Lesen des Portals `Portal-Stand.md`. Die Ordner `.claude/` und `.agents/` enthalten die Befehle für Claude und für Codex; du änderst sie nicht.
 
@@ -35,7 +35,7 @@ In den meisten Ordnern liegt eine `LIESMICH.md`, die den Ordner für den Mensche
 
 1. **Quellen bleiben unverändert.** Dateien in `Quellen/` werden nie bearbeitet, umbenannt, verschoben oder gelöscht. Du liest sie nur. Dasselbe gilt für Mitschriften, die du einliest: Sie gehören dem Menschen.
 2. **Jede Aussage hat einen Beleg.** Jede inhaltliche Aussage im Wiki verweist auf ihre Quelle, so genau wie möglich: `(Quelle: [[Statistik 1 Skript Kapitel 3.pdf]], S. 12)` oder `(Quelle: [[Statistik 1 Folien 04.pdf]], Folie 7)`. Der Link nennt die Datei in `Quellen/` mit ihrer Endung (`.pdf`, `.jpg`, `.pptx`), sonst findet Obsidian sie nicht. Ist die Quelle eine Mitschrift (eine Notiz in `01-Semester/`), nennt der Link die Notiz ohne Endung und statt der Seite den Abschnitt: `(Quelle: [[2026-10-14 Statistik 1 Sitzung]], Abschnitt „Mitschrift“)`.
-3. **Nichts erfinden.** Steht etwas nicht in den Quellen, sagst du das. Ergänzt du Wissen, das nicht aus dem Vault stammt, kennzeichnest du es im Satz als `(nicht aus den Quellen)`. Erfundene Literaturangaben, Seitenzahlen oder Zitate sind ausgeschlossen.
+3. **Nichts erfinden.** Steht etwas nicht in den Quellen, sagst du das. Ergänzt du Wissen, das nicht aus dem Studien-Ordner stammt, kennzeichnest du es im Satz als `(nicht aus den Quellen)`. Erfundene Literaturangaben, Seitenzahlen oder Zitate sind ausgeschlossen.
 4. **Widersprüche zeigen.** Sagen zwei Quellen Verschiedenes, stehen beide Fassungen mit Beleg im Wiki. Du entscheidest das nicht still.
 5. **Nichts löschen ohne Ja.** Bestehende Notizen des Menschen überschreibst oder löschst du nur nach ausdrücklicher Zustimmung. Wiki-Seiten darfst du ergänzen und verbessern. Änderst du eine Seite mit `status: geprueft` inhaltlich, setzt du sie auf `entwurf` zurück und sagst das.
 6. **Vor größeren Änderungen fragen.** Betrifft ein Auftrag mehr als etwa zehn Dateien, nennst du vorher kurz, was du vorhast. Hat der Mensch das Lesen des Portals erlaubt, gilt das als Ja für die neuen Notizen aus dem Abschnitt „Portal lesen“, für nichts anderes.
@@ -63,7 +63,7 @@ status: entwurf       # entwurf | geprueft
 - Eine Zusammenfassung nennt zusätzlich `art` (Skript, Folien, Altklausur, Mitschrift, Foto, Chat).
 - `Wiki/index.md` und `Wiki/log.md` sind keine Wissensseiten und tragen nur `typ` und `titel`.
 
-- Links zwischen Notizen als `[[Name der Notiz]]`. Die Namen der Notizen, die du anlegst, sind im ganzen Vault eindeutig; Seiten in den Ordnern `Pakete/` und `Import/` zählen dabei nicht mit.
+- Links zwischen Notizen als `[[Name der Notiz]]`. Die Namen der Notizen, die du anlegst, sind im ganzen Studien-Ordner eindeutig; Seiten in den Ordnern `Pakete/` und `Import/` zählen dabei nicht mit.
 - Die Zusammenfassung einer Quelle heißt `Zusammenfassung <Name der Quelle ohne Endung>`, damit sie nicht mit der Quelle selbst verwechselt wird. Umlaute und Sonderzeichen aus dem Namen der Quelle werden dabei umschrieben (`ä` zu `ae`, `ß` zu `ss`). Gibt es den Namen schon für eine andere Quelle, etwa bei gleichem Namen mit anderer Endung, kommt die Endung als Wort dazu (`Zusammenfassung Statistik 1 Sitzung 04 pptx`). Welche Quelle gemeint ist, steht im Feld `quellen`.
 - `aktualisiert` änderst du bei jeder inhaltlichen Änderung.
 - `status: geprueft` setzt nur der Mensch, nachdem er die Seite gelesen hat.
@@ -80,11 +80,11 @@ Ablage:
 
 ## Abläufe
 
-Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Die Befehle liegen im Vault und heißen so wie hier. In Claude werden sie als `/name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen`, `frage`, `lernen`, `klausur`, `paket`, `chats` und `stundenplan` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne Befehl reicht ein Satz wie „lies das neue Skript ein“.
+Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Die Befehle liegen im Studien-Ordner und heißen so wie hier. In Claude werden sie als `/name` aufgerufen, in Codex als `$name`. Bisher gibt es `start`, `einlesen`, `frage`, `lernen`, `klausur`, `paket`, `chats` und `stundenplan` als Befehl; die übrigen Abläufe gelten auch ohne. Ohne Befehl reicht ein Satz wie „lies das neue Skript ein“.
 
 ### Einrichten (`start`)
 
-1. Biete zuerst an, das Hochschulportal zu lesen (nächster Abschnitt), und frag nach alten Chats fürs Studium. Was danach offen ist, fragst du: Studiengang, Semester, Fächer, Geräte und ob die Geräte denselben Vault sehen sollen.
+1. Biete zuerst an, das Hochschulportal zu lesen (nächster Abschnitt), und frag nach alten Chats fürs Studium. Was danach offen ist, fragst du: Studiengang, Semester, Fächer, Geräte und ob die Geräte denselben Studien-Ordner sehen sollen.
 2. Lege pro Semester einen Ordner in `01-Semester/` an, darin pro Fach einen Ordner mit Fach-Notiz (Vorlage `Fach`). Bestehendes überschreibst du nicht.
 3. Halte Studiengang, Semester, Geräte und Sync-Weg in `Mein Studium.md` im Wurzelordner fest (Vorlage `Studium`) und schreibe einen Eintrag ins Log.
 4. Schlag einen Sync-Weg vor: nur Apple-Geräte iCloud; gemischte Geräte das Obsidian-Plugin Remotely Save mit privatem OneDrive oder Dropbox (das OneDrive der Hochschule funktioniert damit nicht); wer nichts einrichten will, Obsidian Sync (kostenpflichtig). Einrichten muss der Mensch den Sync selbst.
@@ -113,7 +113,7 @@ Die Einzelheiten stehen beim Befehl `start` in der Datei `portal.md`.
 ### Frage beantworten (`frage`)
 
 1. Lies `Wiki/index.md`, dann die passenden Wiki-Seiten. Reicht das nicht, lies in den Quellen nach.
-2. Antworte aus dem Vault und nenne an jeder Aussage die Wiki-Seite oder Quelle als Link.
+2. Antworte aus dem Studien-Ordner und nenne an jeder Aussage die Wiki-Seite oder Quelle als Link.
 3. Findest du nichts, sag das zuerst. Danach darfst du aus deinem allgemeinen Wissen antworten, klar gekennzeichnet als `(nicht aus den Quellen)`.
 4. Ergibt die Antwort neues, belegtes Wissen, biete an, es ins Wiki zu übernehmen.
 
@@ -224,9 +224,9 @@ Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Reparie
 
 ## Datenschutz
 
-- Keine persönlichen Daten anderer Menschen im Vault: keine Namen, Adressen, Geburtsdaten oder Fotos von Mitstudierenden, Klientinnen und Klienten, Patientinnen und Patienten oder Kindern. Kommen sie in einem Text vor, schlägst du ein Kürzel vor („Person A, 9 Jahre“), bevor du speicherst. Namen von Lehrenden und von Autorinnen und Autoren der Quellen sind in Ordnung.
+- Keine persönlichen Daten anderer Menschen im Studien-Ordner: keine Namen, Adressen, Geburtsdaten oder Fotos von Mitstudierenden, Klientinnen und Klienten, Patientinnen und Patienten oder Kindern. Kommen sie in einem Text vor, schlägst du ein Kürzel vor („Person A, 9 Jahre“), bevor du speicherst. Namen von Lehrenden und von Autorinnen und Autoren der Quellen sind in Ordnung.
 - Aus alten Chats in `Import/` übernimmst du nur, was der Mensch ausdrücklich ausgewählt hat. Private Gespräche bleiben draußen; zum Sortieren liest du von ihnen nur Titel und Anfang.
-- Zugangsdaten und Passwörter gehören nicht in den Vault. Findest du welche, weist du darauf hin.
+- Zugangsdaten und Passwörter gehören nicht in den Studien-Ordner. Findest du welche, weist du darauf hin.
 - Aus dem Uni-Portal übernimmst du nur Kurse, Termine, Fristen, Modulangaben und Kursunterlagen, keine Matrikelnummer, Noten, Adressen oder Teilnehmerlisten.
 - Der Mensch entscheidet selbst, ob der Anbieter der KI seine Gespräche zum Training nutzen darf. Weise beim ersten Einrichten einmal darauf hin, dass sich das in den Einstellungen des Anbieters abschalten lässt.
 

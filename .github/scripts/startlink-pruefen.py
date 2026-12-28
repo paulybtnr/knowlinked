@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft den Link zu Claude in „Start hier.md“ eines frisch angelegten Vaults.
+"""Prüft den Link zu Claude in „Start hier.md“ eines frisch angelegten Studien-Ordners.
 
 Die Vorlage nennt zwei Aktionen fett gedruckt und ohne Link. Die Installer
 (install/mac.sh, install/windows.ps1) machen daraus nach dem Kopieren Links:
@@ -30,10 +30,11 @@ der im Link steht.
 import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote
 
-SATZ = "richte meinen Vault ein"
+SATZ = "richte meinen Studien-Ordner ein"
 ANFANG = "claude://code/new?folder="
 DATEI = "Start hier.md"
 
@@ -108,7 +109,9 @@ def main() -> None:
     for aktion in (OEFFNEN, STARTEN):
         if text.count(f"**{aktion}**") != 1:
             stopp(f"Die Vorlage {wahl.vorlage / DATEI} nennt „**{aktion}**“ nicht genau einmal; daraus machen die Installer den Link.")
-    if f">{SATZ}</text>" not in (wahl.vorlage / BILD).read_text(encoding="utf-8"):
+    # Der Satz darf im Bild auf mehrere Zeilen (tspan) verteilt sein.
+    bild = ET.parse(wahl.vorlage / BILD).getroot()
+    if SATZ not in [" ".join("".join(t.itertext()).split()) for t in bild.iter("{http://www.w3.org/2000/svg}text")]:
         stopp(f"{wahl.vorlage / BILD}: Im Bild steht nicht der Satz aus dem Link („{SATZ}“).")
     if wahl.nur_vorlage:
         print("In Ordnung: Die Vorlage enthält keinen Link, nennt beide Aktionen, und das Bild zeigt den Satz.")

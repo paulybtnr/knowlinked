@@ -1,11 +1,11 @@
 ---
 name: einlesen
-description: "Liest eine Quelle in das Wiki des Studien-Vaults ein: Aus Skript, Folien, PDF, Foto oder Mitschrift werden eine Zusammenfassung sowie Seiten zu Themen und Begriffen, jede Aussage mit Quellenangabe; das Original bleibt unverändert. Verwenden, wenn eine Datei oder Mitschrift ins Wiki soll, zum Beispiel bei „lies das neue Skript ein“, „nimm die Folien von heute auf“ oder „mach aus meiner Mitschrift Wiki-Seiten“."
+description: "Liest eine Quelle in das Wiki des Studien-Ordners ein: Aus Skript, Folien, PDF, Foto oder Mitschrift werden eine Zusammenfassung sowie Seiten zu Themen und Begriffen, jede Aussage mit Quellenangabe; das Original bleibt unverändert. Verwenden, wenn eine Datei oder Mitschrift ins Wiki soll, zum Beispiel bei „lies das neue Skript ein“, „nimm die Folien von heute auf“ oder „mach aus meiner Mitschrift Wiki-Seiten“."
 ---
 
 # Einlesen (`einlesen`)
 
-Du machst aus einer Quelle Wiki-Seiten. Es gelten die Regeln aus der Regeldatei im Wurzelordner des Vaults (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt): Aufbau der Wiki-Seiten, Belege, Namen, Index und Log. Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
+Du machst aus einer Quelle Wiki-Seiten. Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt): Aufbau der Wiki-Seiten, Belege, Namen, Index und Log. Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
 Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, kopieren). Du führst keine Skripte aus und installierst nichts. Kannst du eine Datei nur mit einem einzelnen Kopierbefehl des Systems kopieren, ist das in Ordnung; sonst legt die Person sie selbst nach `Quellen/`.
 
@@ -16,7 +16,7 @@ Die Quelle wird **nur gelesen**. Du bearbeitest, benennst, verschiebst und lösc
 ## 1. Die Quelle finden
 
 1. Hinter dem Befehl steht ein Dateiname, ein Pfad oder eine Beschreibung („das neue Statistik-Skript“). Ist nichts angegeben, zeigst du, welche Dateien in `Quellen/` noch keine Zusammenfassung haben (Abgleich mit dem Feld `quellen` der Seiten in `Wiki/Zusammenfassungen/`), und fragst, welche gemeint ist. Mehrere Quellen liest du nacheinander ein, jede vollständig.
-2. **Datei** (PDF, Folien, Foto, Scan, Textdatei, Altklausur): Sie muss in `Quellen/` liegen, am besten in einem Unterordner des Fachs. Liegt sie woanders im Vault, etwa in `00-Eingang/`, fragst du, ob du sie nach `Quellen/<Fach>/` kopieren sollst, und arbeitest erst nach dem Ja mit der Kopie. Sag danach dazu, dass die Person die Datei am alten Ort löschen kann, damit der Name im Vault eindeutig bleibt; du löschst sie nicht selbst. Dateien außerhalb des Vaults fasst du nicht an; die Person legt sie selbst hinein.
+2. **Datei** (PDF, Folien, Foto, Scan, Textdatei, Altklausur): Sie muss in `Quellen/` liegen, am besten in einem Unterordner des Fachs. Liegt sie woanders im Studien-Ordner, etwa in `00-Eingang/`, fragst du, ob du sie nach `Quellen/<Fach>/` kopieren sollst, und arbeitest erst nach dem Ja mit der Kopie. Sag danach dazu, dass die Person die Datei am alten Ort löschen kann, damit der Name im Studien-Ordner eindeutig bleibt; du löschst sie nicht selbst. Dateien außerhalb des Studien-Ordners fasst du nicht an; die Person legt sie selbst hinein.
 3. **Mitschrift** (eigene Markdown-Notiz in `01-Semester/<Semester>/<Fach>/`): Sie ist selbst die Quelle und bleibt, wo sie ist. Sie wird nicht nach `Quellen/` kopiert. Liegt eine Mitschrift als Markdown-Notiz noch woanders, etwa in `00-Eingang/`, kopierst du sie ebenfalls nicht nach `Quellen/`: Du schlägst vor, sie in den Ordner ihres Fachs zu verschieben, und liest sie nach dem Ja von dort ein. Ohne Ja liest du sie dort ein, wo sie liegt. Das Foto einer handschriftlichen Mitschrift ist dagegen eine Datei und gehört nach `Quellen/`.
 4. **Schon eingelesen?** Suche in `Wiki/Zusammenfassungen/` nach einer Seite, deren Feld `quellen` diese Quelle nennt. Gibt es sie, legst du keine zweite an, sondern sagst das und fragst, ob du die bestehende Seite ergänzen sollst.
 5. **Fach:** Ordne die Quelle einem Fach zu (Unterordner, Dateiname, Fach-Notizen in `01-Semester/`). Ist es nicht eindeutig, frag nach. Gibt es für das Fach noch keine Fach-Notiz, weise darauf hin, dass sie sich mit dem Befehl `start` anlegen lässt, und lies trotzdem ein.
@@ -52,7 +52,7 @@ Welche Quelle zu einer Zusammenfassung gehört, steht im Feld `quellen`, nicht i
 Jede inhaltliche Aussage im Wiki trägt ihren Beleg im Satz:
 
 - Datei in `Quellen/`: `(Quelle: [[Statistik 1 Skript Kapitel 3.pdf]], S. 12)` oder `(Quelle: [[Statistik 1 Folien 04.pdf]], Folie 7)`. Der Link nennt den Dateinamen **mit Endung**.
-- Mitschrift: `(Quelle: [[2026-10-14 Statistik 1 Sitzung]], Abschnitt „Mitschrift“)`. Der Link nennt die Notiz **ohne Endung**. Ist ihr Name im Vault nicht eindeutig, nimmst du den Pfad ab dem Vault-Ordner: `[[01-Semester/Semester 1/Statistik 1/2026-10-14 Sitzung]]`.
+- Mitschrift: `(Quelle: [[2026-10-14 Statistik 1 Sitzung]], Abschnitt „Mitschrift“)`. Der Link nennt die Notiz **ohne Endung**. Ist ihr Name im Studien-Ordner nicht eindeutig, nimmst du den Pfad ab dem Studien-Ordner: `[[01-Semester/Semester 1/Statistik 1/2026-10-14 Sitzung]]`.
 
 Ergänzt du etwas, das nicht in der Quelle steht, kennzeichnest du es im Satz als `(nicht aus den Quellen)`. Seitenzahlen, Zitate und Literaturangaben erfindest du nie.
 

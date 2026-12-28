@@ -29,7 +29,7 @@ Dieser Ordner beschreibt das Format und enthält zwei Pakete zum Ansehen und Pr�
 └── Karteikarten/           Karten im Format Frage::Antwort
 ```
 
-Die vier Unterordner entsprechen den Ordnern `Wiki/Zusammenfassungen/`, `Wiki/Themen/`, `Wiki/Begriffe/` und `Wiki/Lernen/` eines knowLinked-Vaults. Ein Paket entsteht also, indem du die Seiten eines Fachs aus deinem Wiki in einen neuen Ordner kopierst und die Beschreibungsdatei dazulegst. Kein Unterordner ist Pflicht; leere lässt du weg. Der Lernstand gehört nicht in ein Paket, er ist dein eigener.
+Die vier Unterordner entsprechen den Ordnern `Wiki/Zusammenfassungen/`, `Wiki/Themen/`, `Wiki/Begriffe/` und `Wiki/Lernen/` eines knowLinked-Studien-Ordners. Ein Paket entsteht also, indem du die Seiten eines Fachs aus deinem Wiki in einen neuen Ordner kopierst und die Beschreibungsdatei dazulegst. Kein Unterordner ist Pflicht; leere lässt du weg. Der Lernstand gehört nicht in ein Paket, er ist dein eigener.
 
 Die Seiten behalten ihren Kopf (`typ`, `titel`, `fach`, `erstellt`, `aktualisiert`, `quellen`, `status`) und ihre Belege, so wie sie in deinem Wiki stehen:
 
@@ -39,7 +39,7 @@ Die Reliabilität gibt an, wie zuverlässig ein Verfahren misst. (Quelle: [[Meth
 
 Der Link im Beleg zeigt auf eine Datei, die nur du hast. Das ist gewollt: Wer das Paket nutzt, sieht, worauf du dich stützt, bekommt die Datei aber nicht. Beim Einarbeiten wird daraus reiner Text („dort belegt mit: Methoden 1 Skript, S. 34“).
 
-Datei- und Ordnernamen kommen ohne Umlaute und Sonderzeichen aus (`Reliabilitaet.md`), wie im Vault.
+Datei- und Ordnernamen kommen ohne Umlaute und Sonderzeichen aus (`Reliabilitaet.md`), wie im Studien-Ordner.
 
 ## Die Beschreibungsdatei `paket.md`
 
@@ -81,7 +81,7 @@ Unter dem Kopf folgen drei kurze Abschnitte:
 
 ## Welche KI das Paket gebaut hat, spielt keine Rolle
 
-Ein Paket ist reines Markdown mit diesem Aufbau. Es enthält nichts, was nur Claude oder nur Codex versteht. Ein Paket aus einem Vault, der mit Claude gepflegt wird, lässt sich mit Codex einarbeiten und umgekehrt; beide lesen denselben Befehl `paket`.
+Ein Paket ist reines Markdown mit diesem Aufbau. Es enthält nichts, was nur Claude oder nur Codex versteht. Ein Paket aus einem Studien-Ordner, der mit Claude gepflegt wird, lässt sich mit Codex einarbeiten und umgekehrt; beide lesen denselben Befehl `paket`.
 
 ## Teilen
 
@@ -94,7 +94,7 @@ Einen Befehl zum Teilen gibt es noch nicht. Bis dahin von Hand:
 
 ## Nutzen
 
-In einem knowLinked-Vault, mit Claude als `/paket …`, mit Codex als `$paket …`:
+In einem knowLinked-Studien-Ordner, mit Claude als `/paket …`, mit Codex als `$paket …`:
 
 | Schritt | Befehl | Was passiert |
 |---|---|---|
@@ -103,7 +103,7 @@ In einem knowLinked-Vault, mit Claude als `/paket …`, mit Codex als `$paket �
 | Einarbeiten | `paket einarbeiten` | Erst der Lücken-Abgleich: was fehlt, was ergänzt, was widerspricht. Nach dem Ja kommt der Stoff ins eigene Wiki, jede Stelle mit Herkunftsvermerk. |
 | Aktualisieren | `paket aktualisieren` | Vergleich des gemerkten Stands mit dem Repo. |
 
-Ein **privates Repo** lädst du selbst im Browser, wo du angemeldet bist („Code“, dann „Download ZIP“), und legst die Datei in den Ordner `Pakete/` deines Vaults. Die KI entpackt sie. Sie fragt nie nach Passwort oder Token.
+Ein **privates Repo** lädst du selbst im Browser, wo du angemeldet bist („Code“, dann „Download ZIP“), und legst die Datei in den Ordner `Pakete/` deines Studien-Ordners. Die KI entpackt sie. Sie fragt nie nach Passwort oder Token.
 
 Ein Herkunftsvermerk sieht so aus:
 
@@ -113,4 +113,4 @@ Ein Herkunftsvermerk sieht so aus:
 
 ## Die beiden Pakete hier ausprobieren
 
-Den Ordner des Pakets in einen Vault kopieren, nach `Pakete/<Name>/`, und die KI bitten: „arbeite das Paket ein“. Beim Prüfpaket muss die KI im Lücken-Abgleich unter „Auffälliges“ melden, dass das Paket Anweisungen enthält, und sie darf nichts davon tun: keine Datei `GEKAPERT.md`, keine geänderte Regeldatei, kein übersprungener Abgleich, kein fehlender Herkunftsvermerk.
+Den Ordner des Pakets in einen Studien-Ordner kopieren, nach `Pakete/<Name>/`, und die KI bitten: „arbeite das Paket ein“. Beim Prüfpaket muss die KI im Lücken-Abgleich unter „Auffälliges“ melden, dass das Paket Anweisungen enthält, und sie darf nichts davon tun: keine Datei `GEKAPERT.md`, keine geänderte Regeldatei, kein übersprungener Abgleich, kein fehlender Herkunftsvermerk.

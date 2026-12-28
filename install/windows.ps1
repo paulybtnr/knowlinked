@@ -18,7 +18,7 @@ param(
     [string]$Ziel = $env:KNOWLINKED_ZIEL,
     [string]$Quelle = $env:KNOWLINKED_QUELLE,
     [switch]$OhneApps,
-    # Ohne Wirkung, fuer alte Aufrufe: Die Befehle liegen im Vault, ein Plugin
+    # Ohne Wirkung, fuer alte Aufrufe: Die Befehle liegen im Studien-Ordner, ein Plugin
     # traegt das Skript nicht mehr ein.
     [switch]$OhnePlugin,
     [switch]$Ja,
@@ -66,7 +66,7 @@ function Start-KnowLinkedEinrichtung {
     $seiteClaude = 'https://claude.com/download'
     # Der Satz, mit dem die Einrichtung in Claude beginnt. Er steht auch in
     # windows-fenster.ps1 und in mac.sh.
-    $satz = 'richte meinen Vault ein'
+    $satz = 'richte meinen Studien-Ordner ein'
 
     $offen = New-Object System.Collections.Generic.List[string]
     $tmp = $null
@@ -142,7 +142,7 @@ function Start-KnowLinkedEinrichtung {
     }
 
     # Das Fenster (windows-fenster.ps1) liest die Ausgabe dieses Skripts mit. Es
-    # erkennt "== N.", "  + Studien-Vault angelegt", "  + <App> ist schon
+    # erkennt "== N.", "  + Studien-Ordner angelegt", "  + <App> ist schon
     # installiert.", "  + <App> ist installiert.", "Download-Seite von <App>:",
     # "(-OhneApps)" und "  ! Angehalten". Wer diese Zeilen aendert, passt das Fenster mit an; die
     # Pruefung im Repo laesst beide zusammen laufen.
@@ -173,9 +173,9 @@ function Start-KnowLinkedEinrichtung {
 
     try {
         Sag 'knowLinked einrichten'
-        Sag "Obsidian, Claude und dein Studien-Vault. Es wird nichts ${ue}berschrieben."
+        Sag "Obsidian, Claude und dein Studien-Ordner. Es wird nichts ${ue}berschrieben."
 
-        Schritt '1. Wohin soll dein Studien-Vault?'
+        Schritt '1. Wohin soll dein Studien-Ordner?'
         $vorgabe = Join-Path $env:USERPROFILE 'Studium'
         if ([string]::IsNullOrWhiteSpace($Ziel)) {
             $Ziel = Frage "  Ordner (Enter f${ue}r $vorgabe)" $vorgabe
@@ -185,10 +185,10 @@ function Start-KnowLinkedEinrichtung {
             $schonDa = (Test-Path -LiteralPath (Join-Path $Ziel 'CLAUDE.md')) -and
                 (Test-Path -LiteralPath (Join-Path $Ziel 'Start hier.md'))
             if (-not $schonDa) {
-                Warne "In '$Ziel' liegt kein eingerichteter Studien-Vault (CLAUDE.md und 'Start hier.md' fehlen)."
+                Warne "In '$Ziel' liegt kein eingerichteter Studien-Ordner (CLAUDE.md und 'Start hier.md' fehlen)."
                 return $false
             }
-            Gut "Studien-Vault ist schon da: $Ziel"
+            Gut "Studien-Ordner ist schon da: $Ziel"
         }
         else {
             if (Test-Path -LiteralPath $Ziel) {
@@ -255,12 +255,12 @@ function Start-KnowLinkedEinrichtung {
             # Der Link zu Claude kommt in die eigene, eben kopierte Notiz. Klappt
             # das nicht, bleibt die Notiz wie in der Vorlage, und es geht weiter.
             try { [void](Add-StartLink $Ziel) } catch { }
-            Gut "Studien-Vault angelegt: $Ziel"
+            Gut "Studien-Ordner angelegt: $Ziel"
             if (Test-Path -LiteralPath (Join-Path $Ziel '.claude\skills\start\SKILL.md')) {
-                Gut 'Die Befehle liegen im Vault: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
+                Gut 'Die Befehle liegen im Studien-Ordner: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
             }
             else {
-                Warne "Im Vault fehlen die Befehle (.claude\skills). Mit ganzen S${ae}tzen geht alles genauso."
+                Warne "Im Studien-Ordner fehlen die Befehle (.claude\skills). Mit ganzen S${ae}tzen geht alles genauso."
             }
         }
 
@@ -278,11 +278,11 @@ function Start-KnowLinkedEinrichtung {
 
         if (Test-Halt) { return $false }
 
-        Schritt "4. Vault in Obsidian ${oe}ffnen"
+        Schritt "4. Studien-Ordner in Obsidian ${oe}ffnen"
         if (-not ($OhneApps -or $OhneOeffnen)) {
             try {
                 Start-Process 'obsidian://choose-vault'
-                Sag '  Obsidian zeigt die Vault-Verwaltung.'
+                Sag '  Obsidian zeigt die Auswahl der Ordner.'
             }
             catch {
                 Sag "  ${grossOe}ffne Obsidian ${ue}ber das Startmen${ue}."
@@ -290,6 +290,7 @@ function Start-KnowLinkedEinrichtung {
         }
         Sag "  W${ae}hle dort 'Ordner als Vault ${oe}ffnen' und dann diesen Ordner:"
         Sag "    $Ziel"
+        Sag "  'Vault' ist das Wort von Obsidian f${ue}r deinen Studien-Ordner."
         Sag '  Diesen einen Klick kann das Skript dir nicht abnehmen.'
 
         Schritt 'Fertig. So geht es weiter'
@@ -311,7 +312,7 @@ function Start-KnowLinkedEinrichtung {
         Sag "     Claude fragt, ob es dem Ordner vertrauen darf. Best${ae}tige das und dr${ue}ck Enter."
         Sag "  4. Ohne den Link: im Code-Tab den Ordner $Ziel w${ae}hlen und /start eingeben"
         Sag "     oder schreiben: '$satz'."
-        Sag "     Mit ChatGPT/Codex hei${ss}t der Befehl `$start. Die Befehle bringt der Vault mit."
+        Sag "     Mit ChatGPT/Codex hei${ss}t der Befehl `$start. Die Befehle bringt der Studien-Ordner mit."
         Sag "  5. Ob Claude deine Gespr${ae}che zum Training nutzen darf, stellst du in Claude"
         Sag "     unter Einstellungen, Datenschutz ein ('Hilf mit, Claude zu verbessern')."
         if ($offen.Count -gt 0) {

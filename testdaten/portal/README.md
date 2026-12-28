@@ -4,7 +4,7 @@ Alles hier ist **erfunden**: die Hochschule Musterstadt, Kurse, Lehrende, Termin
 
 ## Ausprobieren
 
-1. Die Vault-Vorlage in einen leeren Ordner kopieren.
+1. Die Vorlage in einen leeren Ordner kopieren.
 2. Das Portal starten, aus dem Ordner `testdaten/portal/` (braucht Python, nur zum Testen):
 
    ```bash

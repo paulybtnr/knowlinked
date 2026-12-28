@@ -5,8 +5,8 @@ Zwei Wege führen zum selben Ergebnis: ein Skript, das alles in einem Durchgang 
 Am Ende hast du:
 
 - **Obsidian** und die **Claude-App** auf dem Rechner (was schon da ist, bleibt, wie es ist),
-- deinen **Studien-Vault** als Ordner `Studium` in deinem Benutzerordner (oder dort, wo du ihn haben willst),
-- die **Befehle** `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats` und `/stundenplan`. Sie liegen im Vault selbst (Ordner `.claude/skills/`), Claude findet sie, sobald du den Vault-Ordner im Code-Tab wählst. Zu installieren ist dafür nichts.
+- deinen **Studien-Ordner**, er heißt `Studium` und liegt in deinem Benutzerordner (oder dort, wo du ihn haben willst),
+- die **Befehle** `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats` und `/stundenplan`. Sie liegen im Studien-Ordner selbst (Ordner `.claude/skills/`), Claude findet sie, sobald du den Studien-Ordner im Code-Tab wählst. Zu installieren ist dafür nichts.
 
 ## Windows: per Doppelklick
 
@@ -28,8 +28,8 @@ Das Fenster zeigt nur an und fragt nach dem Ordner. Die Arbeit macht dasselbe Sk
 
 - **Belegter Ordner:** Liegen im gewählten Ordner schon Dateien, schlägt das Fenster einen neuen Ordner daneben vor. Deine Dateien bleiben, wie sie sind.
 - **Abbrechen:** Der laufende Schritt läuft noch zu Ende, dann hält das Fenster an. Es löscht nichts. Mit „Weitermachen“ oder einem neuen Start geht es an derselben Stelle weiter. Ein Ordner, der schon eingerichtet ist, wird dabei erkannt und nicht noch einmal angelegt. Hängt ein Schritt und es geht gar nicht weiter, beendet ein zweiter Klick auf das X oben rechts den Lauf sofort.
-- **Öffnen in Obsidian:** Lief Obsidian auf deinem Rechner noch nie, trägt das Fenster deinen Studien-Ordner für Obsidian ein. Dafür legt es die Datei `obsidian.json` in deinem Benutzerprofil an (`%APPDATA%\obsidian`), aber nur, wenn es sie noch nicht gibt. Obsidian soll den Ordner dann beim ersten Start von selbst zeigen. Das ist kein Weg, den Obsidian beschreibt; ob er auf einem frischen Rechner hält, wird am Windows-Laptop noch geprüft. Gibt es die Datei schon, fasst das Fenster sie nicht an. Dann öffnet es die Vault-Verwaltung von Obsidian, und du wählst dort „Ordner als Vault öffnen“ und deinen Ordner.
-- **Claude öffnen:** Der Knopf auf der letzten Seite öffnet Claude über einen Link gleich im Reiter „Code“, mit deinem Studien-Ordner und dem Satz „richte meinen Vault ein“ im Feld. Claude fragt, ob es dem Ordner vertrauen darf; du bestätigst das und drückst Enter. Bist du noch nicht angemeldet, meldest du dich an und klickst den Knopf danach noch einmal. Kennt Windows den Link nicht, öffnet der Knopf Claude wie bisher. Dann wählst du den Ordner im Reiter „Code“ selbst und fügst den Satz mit „Satz kopieren“ ein.
+- **Öffnen in Obsidian:** Lief Obsidian auf deinem Rechner noch nie, trägt das Fenster deinen Studien-Ordner für Obsidian ein. Dafür legt es die Datei `obsidian.json` in deinem Benutzerprofil an (`%APPDATA%\obsidian`), aber nur, wenn es sie noch nicht gibt. Obsidian soll den Ordner dann beim ersten Start von selbst zeigen. Das ist kein Weg, den Obsidian beschreibt; ob er auf einem frischen Rechner hält, wird am Windows-Laptop noch geprüft. Gibt es die Datei schon, fasst das Fenster sie nicht an. Dann öffnet es in Obsidian die Auswahl der Ordner, und du wählst dort „Ordner als Vault öffnen“ und deinen Ordner. „Vault“ ist das Wort von Obsidian für deinen Studien-Ordner.
+- **Claude öffnen:** Der Knopf auf der letzten Seite öffnet Claude über einen Link gleich im Reiter „Code“, mit deinem Studien-Ordner und dem Satz „richte meinen Studien-Ordner ein“ im Feld. Claude fragt, ob es dem Ordner vertrauen darf; du bestätigst das und drückst Enter. Bist du noch nicht angemeldet, meldest du dich an und klickst den Knopf danach noch einmal. Kennt Windows den Link nicht, öffnet der Knopf Claude wie bisher. Dann wählst du den Ordner im Reiter „Code“ selbst und fügst den Satz mit „Satz kopieren“ ein.
 
 Die Datei zum Doppelklicken lädt das Fenster-Skript und `windows.ps1` von GitHub in einen Ordner bei den temporären Dateien und räumt ihn am Ende wieder weg. Liegt sie in einer Kopie des Projekts, nimmt sie die Skripte von dort und lädt nichts. Eine andere Datei, die zufällig neben ihr liegt, startet sie nicht. Das Protokoll eines Laufs liegt ebenfalls bei den temporären Dateien; nach einem guten Ende räumt das Fenster es weg, nach einem Fehler bleibt es für die Suche liegen („Protokoll zeigen“).
 
@@ -59,10 +59,10 @@ irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.
 
 ### Was das Skript tut
 
-1. Es fragt, wohin dein Studien-Vault soll (Enter übernimmt `Studium` im Benutzerordner).
+1. Es fragt, wohin dein Studien-Ordner soll (Enter übernimmt `Studium` im Benutzerordner).
 2. Es holt die Vorlage und kopiert sie dorthin. Gibt es den Ordner schon und ist er nicht leer, bricht es ab und ändert nichts. In der Notiz „Start hier“ des neuen Ordners macht es aus zwei Aktionen Links: Schritt 1 öffnet Claude zum Anmelden, Schritt 2 öffnet Claude gleich in diesem Ordner (siehe „Danach“).
 3. Es installiert Obsidian und die Claude-App, wenn sie fehlen: unter Windows mit `winget` (dabei werden die Lizenzbedingungen der Pakete angenommen), auf dem Mac mit Homebrew, falls Homebrew schon da ist. Sonst öffnet es die Download-Seiten und wartet auf dich. Ohne `winget` kann das Skript unter Windows nicht erkennen, was schon installiert ist; es öffnet dann die Seiten in jedem Fall.
-4. Es öffnet in Obsidian die Vault-Verwaltung. Dort wählst du „Ordner als Vault öffnen“ und deinen Ordner. Diesen Klick kann kein Skript übernehmen: Obsidian bietet keinen Weg an, einen neuen Ordner von außen als Vault anzumelden.
+4. Es öffnet in Obsidian die Auswahl der Ordner. Dort wählst du „Ordner als Vault öffnen“ und deinen Ordner. Diesen Klick kann kein Skript übernehmen: Obsidian bietet keinen Weg an, einen neuen Ordner von außen anzumelden.
 
 ### Was das Skript nicht tut
 
@@ -90,7 +90,7 @@ Das Skript nimmt dann die Vorlage aus der Kopie und lädt nichts herunter. Unter
 
 | Mac | Windows | Umgebungsvariable | Wirkung |
 |---|---|---|---|
-| `--ziel <Ordner>` | `-Ziel <Ordner>` | `KNOWLINKED_ZIEL` | Ordner für den Studien-Vault |
+| `--ziel <Ordner>` | `-Ziel <Ordner>` | `KNOWLINKED_ZIEL` | Wohin der Studien-Ordner kommt |
 | `--quelle <Ordner>` | `-Quelle <Ordner>` | `KNOWLINKED_QUELLE` | Kopie des Projekts statt Download |
 | `--ohne-apps` | `-OhneApps` | `KNOWLINKED_OHNE_APPS=1` | Obsidian und Claude nicht installieren und nicht öffnen |
 | `--ja` | `-Ja` | `KNOWLINKED_JA=1` | keine Rückfragen, Vorgaben gelten |
@@ -107,8 +107,8 @@ Der Prompt steht in [EINRICHTEN-MIT-KI.md](EINRICHTEN-MIT-KI.md). Du kopierst ih
 
 1. In Obsidian die Notiz „Start hier“ öffnen. Sie führt mit Bildern durch die ersten drei Schritte.
 2. Schritt 1 in „Start hier“: Claude öffnen und anmelden, nur beim ersten Mal.
-3. Schritt 2 in „Start hier“ (nach der Einrichtung per Skript oder Fenster): auf „Einrichten starten“ klicken. Obsidian fragt, ob es den Link öffnen darf. Danach öffnet sich Claude im Reiter „Code“ mit deinem Ordner und fragt, ob es ihm vertrauen darf. Bestätige das und drück Enter, der Satz „richte meinen Vault ein“ steht schon im Feld. Unter Windows macht der Knopf „Claude öffnen“ im Fenster dasselbe, und das Skript zeigt den Link am Ende auch im Terminal.
-4. Ohne den Link geht es wie bisher: im Code-Tab den Vault-Ordner wählen und `/start` eingeben oder schreiben: „richte meinen Vault ein“. In ChatGPT/Codex heißt der Befehl `$start`. Die Befehle bringt der Vault für beide mit.
+3. Schritt 2 in „Start hier“ (nach der Einrichtung per Skript oder Fenster): auf „Einrichten starten“ klicken. Obsidian fragt, ob es den Link öffnen darf. Danach öffnet sich Claude im Reiter „Code“ mit deinem Ordner und fragt, ob es ihm vertrauen darf. Bestätige das und drück Enter, der Satz „richte meinen Studien-Ordner ein“ steht schon im Feld. Unter Windows macht der Knopf „Claude öffnen“ im Fenster dasselbe, und das Skript zeigt den Link am Ende auch im Terminal.
+4. Ohne den Link geht es wie bisher: im Code-Tab den Studien-Ordner wählen und `/start` eingeben oder schreiben: „richte meinen Studien-Ordner ein“. In ChatGPT/Codex heißt der Befehl `$start`. Die Befehle bringt der Studien-Ordner für beide mit.
 5. In den Einstellungen deines KI-Anbieters festlegen, ob deine Gespräche zum Training genutzt werden dürfen.
 
 Der Link enthält den Pfad deines Ordners und gilt deshalb nur auf diesem Rechner. Verschiebst du den Ordner, nimmst du den Weg aus Punkt 4.
@@ -117,12 +117,12 @@ Der Link enthält den Pfad deines Ordners und gilt deshalb nur auf diesem Rechne
 
 ## Die Befehle als Plugin (zweiter Weg)
 
-Wer die Befehle auch außerhalb des Vault-Ordners haben will, kann sie zusätzlich als Plugin in Claude eintragen. Nötig ist das nicht. Wie es geht und was dann anders heißt, steht in [plugin/README.md](../plugin/README.md).
+Wer die Befehle auch außerhalb des Studien-Ordners haben will, kann sie zusätzlich als Plugin in Claude eintragen. Nötig ist das nicht. Wie es geht und was dann anders heißt, steht in [plugin/README.md](../plugin/README.md).
 
 ## Wieder entfernen
 
-- Den Vault-Ordner löschst du wie jeden anderen Ordner.
-- Die Befehle liegen im Vault-Ordner und verschwinden mit ihm.
+- Den Studien-Ordner löschst du wie jeden anderen Ordner.
+- Die Befehle liegen im Studien-Ordner und verschwinden mit ihm.
 - Obsidian und Claude deinstallierst du wie andere Programme.
 
 ## Für Mitwirkende

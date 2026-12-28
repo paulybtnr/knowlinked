@@ -8,7 +8,7 @@
 
 ## 2. Einrichten
 
-![Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Vault ein“ steht schon im Feld.](Hilfe/Bilder/schritt-2-einrichten.svg)
+![Claude öffnet deinen Studien-Ordner, der Satz „richte meinen Studien-Ordner ein“ steht schon im Feld.](Hilfe/Bilder/schritt-2-einrichten.svg)
 
 **Einrichten starten**: Bestätige in Claude den Ordner und drück Enter, der Satz steht schon im Feld.
 
@@ -16,7 +16,7 @@
 > - **Das Feld ist leer:** Claude war noch nicht angemeldet. Melde dich an und mach Schritt 2 danach noch einmal.
 > - **Obsidian fragt nach:** Klick auf „Link öffnen“. Danach fragt Claude, ob es diesem Ordner vertrauen darf.
 > - **Es öffnet sich gar nichts:** Starte Claude selbst, unter Windows über das Startmenü, auf dem Mac über „Programme“.
-> - **Kein Link da, oder du hast den Ordner verschoben:** Wähl in Claude im Reiter „Code“ deinen Studien-Ordner aus und schreib „richte meinen Vault ein“ oder `/start`. „Vault“ ist das Wort von Obsidian für diesen Ordner.
+> - **Kein Link da, oder du hast den Ordner verschoben:** Wähl in Claude im Reiter „Code“ deinen Studien-Ordner aus und schreib „richte meinen Studien-Ordner ein“ oder `/start`.
 > - **Du nutzt ChatGPT/Codex:** Öffne dort diesen Ordner und schreib `$start`.
 
 ## 3. Dein erstes Skript einlesen
