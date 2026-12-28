@@ -151,6 +151,16 @@ jobs:
             [void][System.Management.Automation.Language.Parser]::ParseFile($datei, [ref]$null, [ref]$fehler)
             if ($fehler.Count -gt 0) { Write-Host $name; $fehler | ForEach-Object { Write-Host $_ }; exit 1 }
           }
+      - name: Der PowerShell-Teil der Datei zum Zurücksetzen hat gültige Syntax
+        shell: pwsh
+        run: |
+          $text = [IO.File]::ReadAllText((Resolve-Path 'website/test/knowLinked-zuruecksetzen.cmd').Path)
+          $marke = '#PS-' + 'ANFANG'
+          $ab = $text.IndexOf($marke)
+          if ($ab -lt 0) { Write-Host 'Die Marke fehlt.'; exit 1 }
+          $fehler = $null
+          [void][System.Management.Automation.Language.Parser]::ParseInput($text.Substring($ab), [ref]$null, [ref]$fehler)
+          if ($fehler.Count -gt 0) { $fehler | ForEach-Object { Write-Host $_ }; exit 1 }
       - name: Die Prüfung für den Link zu Claude hat gültige Syntax
         run: python3 -m py_compile .github/scripts/startlink-pruefen.py
       - name: Die Windows-Dateien enthalten nur ASCII

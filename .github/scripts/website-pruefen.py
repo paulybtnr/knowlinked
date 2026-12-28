@@ -786,6 +786,15 @@ def main():
                 if masse != MASSE[datei.name]:
                     melde(f"{datei}: {masse[0]} x {masse[1]} px, erwartet {MASSE[datei.name][0]} x {MASSE[datei.name][1]} px")
             continue
+        if datei.suffix == ".cmd" and datei.parent == ORDNER / "test":
+            # Hilfsdatei für den Test unter Windows, auf keiner Seite verlinkt:
+            # nur ASCII, jede Zeile mit CRLF, sonst liest Windows sie nicht sicher.
+            roh = datei.read_bytes()
+            if any(b > 127 for b in roh):
+                melde(f"{datei}: nur ASCII erlaubt")
+            if roh.count(b"\n") != roh.count(b"\r\n") or not roh.endswith(b"\r\n"):
+                melde(f"{datei}: jede Zeile muss mit CRLF enden")
+            continue
         if datei.suffix not in (".html", ".css", ".js", ".svg", ".md", ".txt", ".json", ".webmanifest"):
             melde(f"{datei}: Dateiart nicht vorgesehen")
             continue

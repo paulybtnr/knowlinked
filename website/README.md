@@ -116,6 +116,10 @@ Der Abschnitt „So sieht es aus“ ist eine Bühne mit drei Schritten: „Einle
 - **Eintippen:** `vorlauf` (Feld leer, Schreibmarke blinkt), `tippen` (Zeit je Zeichen, im Mittel) und `nachlauf` (Pause vor dem Abschicken) stehen in den Daten, in Millisekunden. Wer einen Befehl verlängert oder das Tippen verlangsamt, lässt die Prüfung laufen: Der längste Befehl muss in der ersten Hälfte des Schritts fertig sein, und unter 30 ms je Zeichen sieht man das Tippen nicht mehr. Ein Schritt tippt sich beim ersten Zeigen und im Selbstlauf; wer zurückkommt, findet ihn fertig vor, ein zweiter Druck auf den gewählten Reiter spielt ihn neu ab.
 - **Selbstlauf:** Die Dauer je Schritt (`dauer`) steht in den Daten. Die Grenze, ab der es von selbst läuft (44 rem), steht in `stil.css` und in `vorfuehrung.js`; die Prüfung meldet, wenn sie auseinanderlaufen. Bei „Bewegung reduzieren“ läuft und tippt nichts.
 
+## Hilfsdatei für den Test
+
+`test/knowLinked-zuruecksetzen.cmd` setzt einen Windows-Rechner für einen frischen Test der Einrichtung zurück. Sie ist auf keiner Seite verlinkt. Die Datei fragt vor jedem Schritt: Studien-Ordner in den Papierkorb, Obsidian deinstallieren, Einstellungen von Obsidian in den Papierkorb, auf Wunsch die Claude-App entfernen. Chats, Konto und Daten von Claude fasst sie nicht an. Nur ASCII und CRLF; die Prüfung meldet beides.
+
 ## Prüfung
 
 ```bash
