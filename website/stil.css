@@ -679,7 +679,6 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
    Satz. Sie stehen neben Text, der dasselbe sagt (aria-hidden). */
 .sinnbild {
   display: block;
-  flex: none;
   width: var(--abstand-7);
   height: var(--abstand-7);
   fill: none;
