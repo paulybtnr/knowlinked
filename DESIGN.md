@@ -55,7 +55,7 @@ Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reit
 
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
-- **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge, in der Vorführung der Satz, die Aussage und der Name der Quelle im Netz:** halbfett (600).
+- **Knopf, Reiter, „Kopieren“, in der Bildfolge Titel, Dateiname und Knöpfe, in der Vorführung der Satz, die Aussage und der Name der Quelle im Netz:** halbfett (600).
 - **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
 - **Terminal und Code:** `--mono`, Monospace des Systems. Ausnahme: Der Befehl im Eingabefeld der Vorführung steht in der Schrift der Seite, weil man ihn in einen Chat tippt und nicht in ein Terminal.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
@@ -69,7 +69,7 @@ Schriftgröße, Abstand und Radius kommen nur aus diesen Variablen. Die Prüfung
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen, in der Vorführung die kleinen Zeilen und schmal der Befehl im Eingabefeld |
+| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, Text unter der Bildfolge, die Zeile im Terminal auf schmalen Bildschirmen, in der Vorführung die kleinen Zeilen und schmal der Befehl im Eingabefeld |
 | `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem, schmal der Untersatz der Vorführung, ab 44 rem der Befehl im Eingabefeld |
 | `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3`, in der Vorführung die Aussage, schmal der Satz, ab 44 rem der Untersatz |
 | `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2`, ab 44 rem der Satz der Vorführung |
@@ -95,7 +95,7 @@ Fließende Abstände entstehen aus zwei Stufen, etwa `clamp(var(--abstand-6), 6v
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, nachgezeichnete Dialoge |
+| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink |
 | `--radius-gross` | 1.25rem | Flächen: Feld der Vorführung und das Eingabefeld darin, Beispiel-Antwort, Terminal-Feld |
 | `--radius-rund` | 62rem | Knöpfe: der Knopf und „Kopieren“. Der Wert ist größer als jede Knopfhöhe, der Browser rundet deshalb auf die halbe Höhe |
 
@@ -119,7 +119,7 @@ Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem,
 - **Der erste Blick** (`.oben`) füllt das Fenster: Fensterhöhe minus `--kopf-hoehe`. Darin stehen nur die Überschrift, ein Satz und der Knopf „Jetzt einrichten“, ab 60 rem senkrecht mittig. Der Kopf darüber trägt die Wortmarke allein: keine Navigation, keine Zeile über der Überschrift, kein zweiter Link, kein Hinweis unter dem Knopf. Unter 60 rem beginnt die Überschrift 1.75 rem unter dem Band des Graphen (`--graph-band-unten` − `--abstand-5` Abstand zum Kopf, zusammen 13.25 rem von oben), dort ist der Schleier wieder dicht.
 - **Drei Schritte** stehen ab 44 rem nebeneinander als Knoten an einer Kante, darunter untereinander.
 - **Eine Karte, in der Vorführung:** Eine Fläche mit Rand ist allein das Feld der Vorführung „So sieht es aus“ nach den drei Schritten (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „In Arbeit oder geplant“ stehen ohne Kasten in zwei Spalten mit einer Linie dazwischen (schmal untereinander, die Linie quer). „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
-- **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder. Oben steht der Knopf „Für Windows laden“; wer im ersten Blick „Jetzt einrichten“ klickt, sieht ihn ohne Scrollen. Die Wahl des Geräts ist ein leiser Umschalter mit Unterstrich, kein Knopf. Gefüllt sind in diesem Abschnitt nur der Knopf und „Kopieren“.
+- **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder. Oben steht der Knopf „Für Windows laden“; wer im ersten Blick „Jetzt einrichten“ klickt, sieht ihn ohne Scrollen. Die Wahl des Geräts ist ein leiser Umschalter mit Unterstrich, kein Knopf. Gefüllt sind in diesem Abschnitt nur der Knopf und „Kopieren“ (und die gezeichneten Knöpfe in der Bildfolge). Code-Optik haben nur die zwei Zeilen zum Kopieren; was danach passiert, steht als Bild oder als Satz da, nicht als nachgestellte Ausgabe eines Terminals.
 - **Ein Knopf, eine Form:** rund, Fläche in Textfarbe, Schrift halbfett in normaler Größe. Beim Überfahren wechselt nur die Fläche auf `--knopf-ueber`. Bewusste Ausnahme ist der runde Knopf der Vorführung zum Anhalten und Abspielen: ein Kreis mit Rand und einem Zeichen, nicht gefüllt, weil er ein Bedienteil der Vorführung ist und keine Handlung der Seite.
 - Trefferflächen mindestens 44 px hoch, auch der Link um die Wortmarke (Bild 20 px, Innenabstand je 12 px).
 
@@ -139,6 +139,18 @@ Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine 
 - **Reihenfolge mit der Tastatur:** Feld, Reiter, runder Knopf, wie im Bild von oben nach unten. Der Knopf steht nicht vor dem Feld, weil der Lauf schon beim ersten Halt der Tastatur im Feld stoppt; niemand muss an ihm vorbei, um ihn anzuhalten. Das Feld ist ein `tabpanel` und selbst erreichbar. Der runde Knopf trägt ausdrücklich `tabindex="0"`, weil Safari mit der Tabulatortaste sonst nur Felder und Elemente mit `tabindex` erreicht. Solange es von selbst läuft, liest ein Screenreader die Wechsel nicht vor (`aria-live="off"`), danach schon (`polite`).
 - **Bewegung:** Altes geht schnell (0,25 s), Neues kommt etwas langsamer von unten (0,5 s), das Ergebnis gestaffelt, alles mit `--weich`. Bei „Bewegung reduzieren“ gibt es keinen Selbstlauf, kein Tippen und keine Schreibmarke, jeder Stand steht sofort da.
 - **Nur was es gibt:** Befehle, Namen von Seiten, die Form des Belegs und die Zahlen der Lernrunde folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
+
+## Bildfolge nach dem Laden
+
+Unter dem Knopf „Für Windows laden“ zeigen vier Bilder, was man danach vor sich hat: die geladene Datei im Browser, den Doppelklick im Ordner „Downloads“, die Nachfrage von Windows, das Fenster der Einrichtung.
+
+- **Form:** eine Liste in der Form der drei Schritte (`.schritte.bildfolge`), Knoten an einer Kante. Je Schritt ein Bild, eine `h4`, höchstens drei kurze Sätze. Schmal untereinander, ab 44 rem zwei nebeneinander, ab 68.75 rem alle vier in der Breite des Rahmens.
+- **Gezeichnet, nicht fotografiert:** inline SVG im Raster 240 mal 176, Farben aus den Variablen (`.bild` in `stil.css`), hell und dunkel. Fenster haben Fläche `--grund` und Rand `--linie`; Unwichtiges ist ein Balken in `--linie`. Kein Zeichen, keine Farbe und kein Name eines Browsers oder von Windows, außer in der Beschriftung unseres eigenen Knopfs; der Text darunter darf sie nennen. Der Akzent kommt nicht vor.
+- **Was gemeint ist,** trägt denselben kräftigen Rand (2 Einheiten in Textfarbe): die Datei, dann der Knopf „Ausführen“. Die Datei sieht in den ersten drei Bildern gleich aus und heißt wie die echte.
+- **Schrift im Bild:** 11.5 bis 14 Einheiten, als Attribut am Text. Sie gehört zum Bild und nicht zur Schrift-Skala. Breit sind das rund 12 px, schmal mehr.
+- **Bewegung:** Jedes Bild läuft einmal, wenn es ins Fenster kommt, zusammen gut vier Sekunden, ohne Schleife. Im ersten führt eine Linie vom gezeichneten Knopf zur geladenen Datei; nach einem Klick auf den echten Knopf läuft es noch einmal. Ohne JavaScript und bei „Bewegung reduzieren“ stehen alle Bilder fertig da und sagen dasselbe.
+- **Nur Zierde für Screenreader:** Die Bilder tragen `aria-hidden`, der Text darunter sagt alles Nötige. Die gezeichneten Knöpfe sind keine Bedienteile.
+- **Ehrlich bleiben:** Der Wortlaut im Bild folgt den echten Dialogen, gekürzt. Was ein Browser zeigt, steht nur so genau da, wie es geprüft ist.
 
 ## Zeichen und Wortmarke
 
@@ -169,7 +181,7 @@ Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Les
 
 Ruhig. Der Graph wächst und kommt zur Ruhe. Der Knopf wechselt beim Überfahren die Fläche auf `--knopf-ueber` und hebt sich nicht an. Weiches Scrollen zu Ankern. Bei „Bewegung reduzieren“ steht alles.
 
-Übergänge der Vorführung nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe. Die einzigen beiden Animationen mit `@keyframes` gehören zum Eingabefeld der Vorführung: die blinkende Schreibmarke (`vf-blinken`) und der einmal gedrückte Pfeil (`vf-druck`). Beide laufen nur beim Eintippen und nie bei „Bewegung reduzieren“.
+Übergänge der Vorführung nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe. Animationen mit `@keyframes` gibt es an zwei Stellen: im Eingabefeld der Vorführung die blinkende Schreibmarke (`vf-blinken`) und den einmal gedrückten Pfeil (`vf-druck`), beide nur beim Eintippen, und in der Bildfolge nach dem Laden (`bf-…`), je Bild einmal. Nichts davon läuft bei „Bewegung reduzieren“.
 
 ## Sprache
 

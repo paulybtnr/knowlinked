@@ -24,7 +24,6 @@
   --terminal-linie: #2c2e38;
   --terminal-text: #ece6da;
   --terminal-leise: #aaa597;
-  --terminal-gut: #9cc58a;
   --terminal-knopf: var(--terminal-text);
   --terminal-knopf-text: var(--terminal);
   /* Farben des Graphen, graph.js liest sie von hier */
@@ -774,49 +773,83 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 .wahl { margin-block: var(--abstand-5) var(--abstand-2); }
 .einrichten > .hinweis { max-width: 36rem; }
 
-/* Die Nachfragen von Browser und Windows, direkt unter dem Knopf: drei
-   kleine nachgezeichnete Dialoge, der Knopf zum Klicken hat den kräftigen
-   Rand. Es sind Bilder, keine Knöpfe: nichts davon ist gefüllt. */
+/* Nach dem Laden: vier gezeichnete Bilder, direkt unter dem Knopf. Die Liste
+   hat die Form der drei Schritte (.schritte), Knoten an einer Kante. Die
+   Bilder sind Zeichnungen, keine Bedienteile. Worum es geht, trägt den
+   kräftigen Rand (.gemeint); der Akzent kommt nicht vor. Maße im Bild sind
+   Einheiten des Bilds, die Schriftgröße steht als Attribut am Text. */
 .nachfragen { margin-top: var(--abstand-6); }
-.nachfragen-titel { font-weight: 600; margin-bottom: var(--abstand-4); }
-.dialoge {
-  list-style: none;
-  display: grid;
-  gap: var(--abstand-5);
-  margin: 0 0 var(--abstand-4);
-  padding: 0;
+.bildfolge { margin-block: var(--abstand-5); }
+.bildfolge h4 { margin-top: var(--abstand-3); }
+.bildfolge p { font-size: var(--groesse-klein); }
+.bild { display: block; width: 100%; height: auto; cursor: default; user-select: none; }
+.bild text { fill: var(--text); }
+.bild .leise { fill: var(--leise); }
+.bild .fenster { fill: var(--grund); stroke: var(--linie); }
+.bild .linie { fill: none; stroke: var(--linie); }
+.bild .balken { fill: none; stroke: var(--linie); stroke-width: 5; stroke-linecap: round; }
+.bild .gemeint { fill: var(--flaeche); stroke: var(--text); stroke-width: 2; }
+.bild .strich, .bild .weg, .bild .klick {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.dialoge p { margin: var(--abstand-3) 0 0; font-size: var(--groesse-klein); color: var(--leise); }
-.dialoge strong { color: var(--text); }
-.dialog {
-  display: grid;
-  gap: var(--abstand-2);
-  padding: var(--abstand-3);
-  border: 1px solid var(--linie);
-  border-radius: var(--radius-klein);
-  background: var(--grund);
-  font-size: var(--groesse-klein);
-  cursor: default;
-  user-select: none;
+.bild .blatt { fill: var(--grund); stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.bild .taste rect { fill: var(--text); }
+.bild .taste text { fill: var(--grund); }
+.bild .zeiger { fill: var(--text); stroke: var(--grund); stroke-width: 1.5; stroke-linejoin: round; }
+.bild .stationen { fill: var(--grund); stroke: var(--leise); stroke-width: 1.5; }
+.bild .taste, .bild .druck, .bild .fund, .bild .auftritt {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.dialog-titel { font-weight: 600; }
-.dialog-text { color: var(--leise); }
-.dialog-datei { justify-self: start; padding: var(--abstand-1) var(--abstand-2); border: 2px solid var(--text); border-radius: var(--radius-klein); font-family: var(--mono); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Jedes Bild läuft einmal, wenn es ins Fenster kommt, das erste noch einmal
+   nach dem Klick auf den Knopf (seite.js). .wartet hält den Anfang fest,
+   .laeuft spielt ab, danach steht das Bild wie ohne Bewegung. Im ersten Bild
+   führt der Weg vom Knopf zur geladenen Datei. */
+.wartet .weg, .wartet .fund, .wartet .klick { opacity: 0; }
+.wartet .auftritt { opacity: 0.2; }
+.laeuft { --bf-start: 0s; }
+.laeuft .taste { animation: bf-druck 0.35s var(--weich) var(--bf-start); }
+.laeuft .auftritt .taste { animation: none; }
+.laeuft .weg { stroke-dasharray: 1; animation: bf-weg 0.7s var(--weich) calc(var(--bf-start) + 0.3s) backwards; }
+.laeuft .fund { animation: bf-kommt 0.5s var(--weich) calc(var(--bf-start) + 0.9s) backwards; }
+.laeuft .ladezeichen { animation: bf-nickt 0.5s var(--weich) calc(var(--bf-start) + 0.9s); }
+.laeuft .klick { animation: bf-klick 0.35s var(--weich) calc(var(--bf-start) + 0.3s) 2 backwards; }
+.laeuft .druck { animation: bf-druck 0.35s var(--weich) calc(var(--bf-start) + 0.3s); }
+.laeuft .auftritt { animation: bf-auftritt 0.5s var(--weich) calc(var(--bf-start) + 0.2s) backwards; }
+@keyframes bf-druck { 40% { transform: scale(0.92); } }
+@keyframes bf-weg { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bf-kommt { from { opacity: 0; transform: translateY(8px); } }
+@keyframes bf-auftritt { from { opacity: 0.2; } }
+@keyframes bf-nickt { 40% { transform: translateY(3px); } }
+@keyframes bf-klick { from { opacity: 0; } 50% { opacity: 1; } }
+
+/* Ab 44 rem stehen je zwei Bilder nebeneinander, breit alle vier. Dann
+   laufen sie nacheinander los, in der Reihenfolge der Schritte. */
+@media (min-width: 44rem) {
+  .bildfolge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bildfolge .laeuft:nth-child(2n) { --bf-start: 1.6s; }
+}
+@media (min-width: 44rem) and (max-width: 68.74rem) {
+  .bildfolge li:nth-child(2n)::after { display: none; }
+}
+@media (min-width: 68.75rem) {
+  .bildfolge { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--abstand-5); }
+  .bildfolge li::after { right: calc(var(--abstand-3) - var(--abstand-5)); }
+  .bildfolge .laeuft:nth-child(3) { --bf-start: 2.6s; }
+  .bildfolge .laeuft:nth-child(4) { --bf-start: 3.4s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bild * { animation: none !important; }
+}
+
 /* erscheint nach dem Klick auf den Knopf */
 .geladen { font-weight: 600; }
 .geladen[hidden] { display: none; }
-.dialog-zeile { height: 0.5rem; width: 70%; border-radius: var(--radius-klein); background: var(--linie); }
-.dialog-knoepfe { display: flex; gap: var(--abstand-2); justify-content: flex-end; margin-top: var(--abstand-1); }
-.dialog-knopf {
-  padding: var(--abstand-1) var(--abstand-3);
-  border: 1px solid var(--linie);
-  border-radius: var(--radius-klein);
-  color: var(--leise);
-}
-.dialog-knopf.klick { border: 2px solid var(--text); color: var(--text); font-weight: 600; }
-@media (min-width: 44rem) {
-  .dialoge { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 .danach { margin-top: var(--abstand-7); }
 .danach .fussnote { margin-top: var(--abstand-5); }
@@ -856,7 +889,7 @@ h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--a
 .mit-js .nur-ohne-reiter { display: none; }
 .feld[hidden] { display: none; }
 .feld .fussnote { margin-bottom: var(--abstand-1); }
-/* Aufklappen: der zweite Weg und der Blick ins Terminal stehen eine Ebene tiefer */
+/* Aufklappen: der zweite Weg und der Ablauf auf dem Mac stehen eine Ebene tiefer */
 .mehr { margin-top: var(--abstand-4); border-top: 1px solid var(--linie); }
 .mehr:last-of-type { border-bottom: 1px solid var(--linie); }
 .mehr summary {
@@ -881,13 +914,13 @@ h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--a
    darunter die Zeile groß. Sie bricht nur an den Schrägstrichen (<wbr> in
    index.html), nie mitten im Wort; wird es noch enger, lässt sie sich
    seitlich schieben. */
-.terminal, .ablauf pre {
+.terminal {
   background: var(--terminal);
   color: var(--terminal-text);
   border: 1px solid var(--terminal-linie);
   border-radius: var(--radius-gross);
+  margin-block: var(--abstand-1) var(--abstand-3);
 }
-.terminal { margin-block: var(--abstand-1) var(--abstand-3); }
 .terminal-kopf {
   display: flex;
   align-items: center;
@@ -933,41 +966,18 @@ code { font-family: var(--mono); }
 .kopieren:focus-visible { outline-color: var(--terminal-knopf); }
 
 /* Breit nimmt die Wahl des Geräts die ganze Breite von Kopf und Inhalt
-   (66 rem): die drei Dialoge und die Zeile fürs Terminal haben Platz, der
-   Ausschnitt aus dem Terminal steht neben seiner Bildunterschrift. Der Text
+   (66 rem): die vier Bilder und die Zeile fürs Terminal haben Platz. Der Text
    bleibt in der Spalte. */
 @media (min-width: 68.75rem) {
   main > .einrichten { max-width: none; }
-  .einrichten > *, .feld > *, #laden-windows > * { max-width: var(--spalte); }
-  .einrichten > .wahl, .wahl > .feld, .feld > #laden-windows, .feld > .mehr, .feld > .terminal { max-width: none; }
+  .einrichten > *, .feld > *, #laden-windows > *, .nachfragen > *, .mehr > * { max-width: var(--spalte); }
+  .einrichten > .wahl, .wahl > .feld, .feld > #laden-windows, #laden-windows > .nachfragen, .nachfragen > .bildfolge, .feld > .mehr, .mehr > summary, .mehr > .terminal, .feld > .terminal { max-width: none; }
 }
 
-/* Ausschnitt dessen, was das Skript danach im Terminal zeigt */
-.ablauf { margin: var(--abstand-5) 0; }
-.ablauf[hidden] { display: none; }
-.ablauf pre {
-  margin: 0 0 var(--abstand-2);
-  padding: var(--abstand-4);
-  white-space: pre-wrap;
-  overflow-wrap: normal;
-  font-family: var(--mono);
-  font-size: var(--groesse-klein);
-  line-height: 1.55;
-  color: var(--terminal-leise);
-}
-.ablauf .titel-zeile { color: var(--terminal-text); }
-.ablauf .gut { color: var(--terminal-gut); }
-.ablauf figcaption { color: var(--leise); font-size: var(--groesse-klein); }
-@media (min-width: 68.75rem) {
-  .ablauf {
-    display: grid;
-    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    gap: var(--abstand-6);
-    align-items: start;
-  }
-  .ablauf pre { margin: 0; }
-  .ablauf figcaption { max-width: 22rem; padding-top: var(--abstand-4); }
-}
+/* Was das Skript auf dem Mac der Reihe nach tut, als Text */
+.ablauf { margin: 0; padding-left: var(--abstand-5); }
+.ablauf li { margin-bottom: var(--abstand-2); }
+.ablauf li::marker { color: var(--leise); }
 
 .meldung { min-height: 1.5rem; margin: 0; color: var(--leise); font-size: var(--groesse-klein); }
 

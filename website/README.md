@@ -10,7 +10,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `datenschutz.html` | Datenschutzerklärung, siehe „Impressum und Datenschutz“ |
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
-| `seite.js` | Umschalter zwischen Windows und Mac, Hinweis nach dem Laden der Datei, Kopier-Knopf |
+| `seite.js` | Umschalter zwischen Windows und Mac, Hinweis nach dem Laden der Datei, Ablauf der Bildfolge, Kopier-Knopf |
 | `vorfuehrung.js` | die Vorführung „So sieht es aus“: eine Bühne mit drei Schritten (Einlesen, Fragen, Lernen), siehe „Vorführung“ |
 | `favicon.svg` | Zeichen für den Browser-Tab: zwei Knoten an einer Kante auf dunkler Kachel mit runden Ecken |
 | `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
@@ -77,7 +77,7 @@ Die Texte sind keine Rechtsberatung; der Anbieter prüft sie bei jeder Änderung
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
 
 - `bald`: Das Projekt ist noch nicht öffentlich. Der große Knopf heißt „Bald verfügbar“. Die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
-- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“. Dort steht oben, im Reiter Windows, der Knopf „Für Windows laden“ mit der Datei zum Doppelklicken, darunter drei nachgezeichnete Nachfragen des Laptops, nach dem Klick der Hinweis „Die Datei ist geladen. Einmal reicht.“ und das Aufklappfeld „Windows lässt die Datei nicht zu?“ mit der Zeile für PowerShell. Der Reiter Mac zeigt die Zeile fürs Terminal. Je Reiter gibt es einen gekürzten Ausschnitt dessen, was das Skript danach zeigt: für den Mac nach `install/mac.sh`, für Windows nach `install/windows.ps1`. Ändert sich dort die Ausgabe, zieht der Ausschnitt nach.
+- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“. Dort steht oben, im Reiter Windows, der Knopf „Für Windows laden“ mit der Datei zum Doppelklicken, darunter die Bildfolge mit vier gezeichneten Bildern (siehe „Bildfolge“), nach dem Klick der Hinweis „Die Datei ist geladen. Einmal reicht.“ und das Aufklappfeld „Windows lässt die Datei nicht zu?“ mit der Zeile für PowerShell. Der Reiter Mac zeigt die Zeile fürs Terminal und in einem Aufklappfeld, was das Skript der Reihe nach tut, als Text nach `install/mac.sh`. Ändert sich dort der Ablauf, zieht der Text nach; dasselbe gilt für den Satz unter der PowerShell-Zeile und `install/windows.ps1`.
 
 Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
@@ -115,6 +115,14 @@ Der Abschnitt „So sieht es aus“ ist eine Bühne mit drei Schritten: „Einle
 - **Das Eingabefeld ist Zierde:** `vorfuehrung.js` baut es je Schritt. Plus und Pfeil sind gezeichnet, keine Knöpfe, und tragen `aria-hidden`; vorgelesen wird der Befehl aus dem Platzhalter. Die Prüfung meldet, wenn das Skript einen Knopf oder ein Feld zum Tippen baut. Kein Zeichen, kein Name und keine Farbe eines Anbieters.
 - **Eintippen:** `vorlauf` (Feld leer, Schreibmarke blinkt), `tippen` (Zeit je Zeichen, im Mittel) und `nachlauf` (Pause vor dem Abschicken) stehen in den Daten, in Millisekunden. Wer einen Befehl verlängert oder das Tippen verlangsamt, lässt die Prüfung laufen: Der längste Befehl muss in der ersten Hälfte des Schritts fertig sein, und unter 30 ms je Zeichen sieht man das Tippen nicht mehr. Ein Schritt tippt sich beim ersten Zeigen und im Selbstlauf; wer zurückkommt, findet ihn fertig vor, ein zweiter Druck auf den gewählten Reiter spielt ihn neu ab.
 - **Selbstlauf:** Die Dauer je Schritt (`dauer`) steht in den Daten. Die Grenze, ab der es von selbst läuft (44 rem), steht in `stil.css` und in `vorfuehrung.js`; die Prüfung meldet, wenn sie auseinanderlaufen. Bei „Bewegung reduzieren“ läuft und tippt nichts.
+
+## Bildfolge
+
+Unter dem Knopf „Für Windows laden“ stehen vier Bilder (`#bildfolge` in `index.html`): geladene Datei, Doppelklick, Nachfrage von Windows, Fenster der Einrichtung. Wie sie aussehen, steht in [DESIGN.md](../DESIGN.md).
+
+- **Was gleich bleiben muss:** der Name der Datei und die Beschriftung des Knopfs im ersten Bild. Die Prüfung vergleicht beides mit dem echten Knopf und meldet auch Namen von Anbietern im Bild und jede nachgestellte Ausgabe eines Terminals (`<pre>`).
+- **Was ein Mensch nachzieht:** das Fenster im vierten Bild, wenn sich `install/windows-fenster.ps1` sichtbar ändert, und den Text zu den Browsern, wenn ein weiterer am echten Gerät geprüft ist.
+- **Bewegung:** `seite.js` setzt je Bild die Klasse `laeuft`, `stil.css` macht den Rest.
 
 ## Hilfsdatei für den Test
 

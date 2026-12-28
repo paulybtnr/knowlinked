@@ -212,32 +212,89 @@
 
             <p class="geladen" id="geladen" role="status" hidden>Die Datei ist geladen. Einmal reicht. Öffne sie jetzt in deinen Downloads.</p>
 
+            <!-- Die Bildfolge zeigt, was nach dem Klick auf dem Bildschirm
+                 steht. Die Bilder sind gezeichnet und für Screenreader nicht
+                 da: alles Nötige steht im Text darunter. Kein Zeichen und
+                 kein Name eines Browsers im Bild. seite.js lässt jedes Bild
+                 einmal laufen, ohne JavaScript und bei „Bewegung reduzieren“
+                 stehen sie still. -->
             <div class="nachfragen">
-              <p class="nachfragen-titel">Danach fragt dein Laptop nach. Das ist normal.</p>
-              <ol class="dialoge">
+              <h3>So geht es nach dem Klick weiter</h3>
+              <p>Dein Laptop fragt dabei nach. Das ist normal.</p>
+              <ol class="schritte bildfolge" id="bildfolge">
                 <li>
-                  <div class="dialog" aria-hidden="true">
-                    <span class="dialog-titel">Downloads</span>
-                    <span class="dialog-datei klick">knowLinked-einrichten.cmd</span>
-                    <span class="dialog-zeile"></span>
-                  </div>
-                  <p><strong>Datei öffnen.</strong> Sie liegt in deinen Downloads. Klicke sie dort doppelt an.</p>
+                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
+                    <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
+                    <path class="linie" d="M1 26h238M1 56h238M12 26V14a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4v12"/>
+                    <path class="balken" d="M24 18h40"/>
+                    <rect class="linie" x="12" y="31" width="176" height="20" rx="10"/>
+                    <text class="leise" x="24" y="45" font-size="11.5">knowlinked.de</text>
+                    <g class="strich ladezeichen"><path d="M212 33v10M207.5 39l4.5 4.5 4.5-4.5M204 45v4h16v-4"/></g>
+                    <g class="taste"><rect x="12" y="136" width="132" height="28" rx="14"/><text x="78" y="154.5" font-size="12" font-weight="600" text-anchor="middle">Für Windows laden</text></g>
+                    <path class="weg" pathLength="1" d="M144 150h16a24 24 0 0 0 24-24v-14"/>
+                    <g class="fund">
+                      <rect class="gemeint" x="13" y="63" width="219" height="48" rx="8"/>
+                      <g class="blatt" transform="translate(24 71) scale(1)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                      <text x="58" y="84" font-size="12" font-weight="600">knowLinked-einrichten.cmd</text>
+                      <text class="leise" x="58" y="101" font-size="11.5">Geladen</text>
+                    </g>
+                  </svg>
+                  <h4>Die Datei ist da</h4>
+                  <p>Chrome zeigt sie oben rechts an. Fragt dein Browser nach, bestätige das. In Firefox klickst du auf „OK“.</p>
                 </li>
                 <li>
-                  <div class="dialog" aria-hidden="true">
-                    <span class="dialog-titel">Open Executable File?</span>
-                    <span class="dialog-zeile"></span>
-                    <span class="dialog-knoepfe"><span class="dialog-knopf klick">OK</span><span class="dialog-knopf">Cancel</span></span>
-                  </div>
-                  <p><strong>Der Browser fragt.</strong> In Firefox klickst du auf „OK“.</p>
+                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
+                    <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
+                    <path class="linie" d="M1 32h238"/>
+                    <text x="14" y="21" font-size="12.5" font-weight="600">Downloads</text>
+                    <rect class="gemeint" x="26" y="42" width="188" height="82" rx="8"/>
+                    <g class="blatt" transform="translate(105 51) scale(1.25)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                    <text x="120" y="114" font-size="12" font-weight="600" text-anchor="middle">knowLinked-einrichten.cmd</text>
+                    <path class="balken" d="M44 142h96M44 160h64"/>
+                    <path class="linie" d="M26 136h10v12H26zM26 154h10v12H26z"/>
+                    <circle class="klick" cx="136" cy="80" r="9"/>
+                    <text x="158" y="80" font-size="14" font-weight="600">2 ×</text>
+                    <path class="zeiger" d="M136 80v16l4.5-4 3 7 3.5-1.5-3-7h6z"/>
+                  </svg>
+                  <h4>Doppelt anklicken</h4>
+                  <p>Öffne deinen Ordner „Downloads“ und klicke die Datei doppelt an.</p>
                 </li>
                 <li>
-                  <div class="dialog" aria-hidden="true">
-                    <span class="dialog-titel">Datei öffnen – Sicherheitswarnung</span>
-                    <span class="dialog-text">Der Herausgeber konnte nicht verifiziert werden.</span>
-                    <span class="dialog-knoepfe"><span class="dialog-knopf klick">Ausführen</span><span class="dialog-knopf">Abbrechen</span></span>
-                  </div>
-                  <p><strong>Windows fragt.</strong> Klicke auf „Ausführen“. Kommt die Frage ein zweites Mal, klicke noch einmal. Dann öffnet sich das Fenster „knowLinked einrichten“.</p>
+                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
+                    <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
+                    <path class="linie" d="M1 44h238"/>
+                    <text x="14" y="19" font-size="12.5" font-weight="600">Datei öffnen –</text>
+                    <text x="14" y="35" font-size="12.5" font-weight="600">Sicherheitswarnung</text>
+                    <text class="leise" x="14" y="64" font-size="11.5">Der Herausgeber konnte nicht</text>
+                    <text class="leise" x="14" y="79" font-size="11.5">verifiziert werden.</text>
+                    <g class="blatt" transform="translate(14 90) scale(0.8)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                    <text x="42" y="107" font-size="12" font-weight="600">knowLinked-einrichten.cmd</text>
+                    <rect class="linie" x="142" y="134" width="84" height="28" rx="4"/>
+                    <text class="leise" x="184" y="152.5" font-size="12" text-anchor="middle">Abbrechen</text>
+                    <g class="druck"><rect class="gemeint" x="48" y="134" width="84" height="28" rx="4"/>
+                    <text x="90" y="152.5" font-size="12" font-weight="600" text-anchor="middle">Ausführen</text></g>
+                    <path class="zeiger" d="M122 153v16l4.5-4 3 7 3.5-1.5-3-7h6z"/>
+                  </svg>
+                  <h4>Windows fragt nach</h4>
+                  <p>Klicke auf „Ausführen“. Kommt die Frage ein zweites Mal, klicke noch einmal.</p>
+                </li>
+                <li>
+                  <svg class="bild" viewBox="0 0 240 176" aria-hidden="true">
+                    <g class="auftritt">
+                      <rect class="fenster" x="1" y="1" width="238" height="174" rx="8"/>
+                      <path class="linie" d="M1 28h238M58 28v147M29 56v88"/>
+                      <text x="14" y="19" font-size="12" font-weight="600">knowLinked einrichten</text>
+                      <g class="stationen"><circle cx="29" cy="52" r="7"/><circle cx="29" cy="83" r="7"/><circle cx="29" cy="114" r="7"/><circle cx="29" cy="145" r="7"/></g>
+                      <path class="balken" d="M74 48h136M74 62h104"/>
+                      <text class="leise" x="74" y="90" font-size="11.5">Dein Studien-Ordner</text>
+                      <rect class="linie" x="74" y="98" width="150" height="26" rx="6"/>
+                      <path class="strich" d="M84 106h6l2 2h8v9H84z"/>
+                      <text x="108" y="115.5" font-size="12">Studium</text>
+                      <g class="taste"><rect x="74" y="135" width="116" height="28" rx="14"/><text x="132" y="153.5" font-size="12" font-weight="600" text-anchor="middle">Jetzt einrichten</text></g>
+                    </g>
+                  </svg>
+                  <h4>Das Fenster geht auf</h4>
+                  <p>Kurz blitzt etwas Schwarzes auf, das ist normal. Dann klickst du auf „Jetzt einrichten“.</p>
                 </li>
               </ol>
               <p class="fussnote">Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
@@ -255,26 +312,7 @@
               </div>
               <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
             </div>
-          </details>
-          <details class="mehr">
-            <summary>Was die Zeile in PowerShell zeigt</summary>
-            <figure class="ablauf" id="ablauf-windows">
-            <pre><span class="leise">knowLinked einrichten</span>
-
-<span class="titel-zeile">== 1. Wohin soll dein Studien-Vault? ==</span>
-  Ordner (Enter für C:\Users\du\Studium):
-  <span class="gut">+</span> Ziel: C:\Users\du\Studium
-
-<span class="titel-zeile">== 2. Vorlage holen und kopieren ==</span>
-  <span class="gut">+</span> Studien-Vault angelegt: C:\Users\du\Studium
-
-<span class="titel-zeile">== 3. Obsidian und Claude ==</span>
-  <span class="gut">+</span> Obsidian ist installiert.
-
-<span class="titel-zeile">== 4. Vault in Obsidian öffnen ==</span>
-<span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
-            <figcaption>So läuft es in PowerShell ab, wenn du die Zeile nimmst, gekürzt. Das Fenster macht dasselbe und zeigt es in vier eigenen Schritten. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, installiert es die App mit winget. Geht das nicht, öffnet es die Download-Seite und wartet, bis du Enter drückst. Auf dem Mac sind es dieselben vier Schritte.</figcaption>
-          </figure>
+            <p>Die Zeile macht dasselbe wie das Fenster, in PowerShell statt mit Knöpfen: Sie fragt dich nach dem Ordner, legt deinen Studien-Ordner an, installiert Obsidian und Claude, wenn sie fehlen, und öffnet Obsidian. Klappt eine Installation nicht, öffnet sie die Download-Seite und wartet, bis du Enter drückst.</p>
           </details>
         </div>
 
@@ -290,23 +328,12 @@
           <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab.</p>
           <details class="mehr">
             <summary>Was dann im Terminal passiert</summary>
-            <figure class="ablauf" id="ablauf-mac">
-            <pre><span class="leise">knowLinked einrichten</span>
-
-<span class="titel-zeile">== 1. Wohin soll dein Studien-Vault? ==</span>
-  Ordner (Enter für ~/Studium):
-  <span class="gut">✓</span> Ziel: ~/Studium
-
-<span class="titel-zeile">== 2. Vorlage holen und kopieren ==</span>
-  <span class="gut">✓</span> Studien-Vault angelegt: ~/Studium
-
-<span class="titel-zeile">== 3. Obsidian und Claude ==</span>
-  <span class="gut">✓</span> Obsidian ist installiert.
-
-<span class="titel-zeile">== 4. Vault in Obsidian öffnen ==</span>
-<span class="titel-zeile">== Fertig. So geht es weiter ==</span></pre>
-            <figcaption>So läuft es danach im Terminal ab, gekürzt und auf dem Mac. Das Skript fragt dich nach dem Ordner. Fehlt Obsidian oder Claude, öffnet es die Download-Seite und wartet, bis du die App installiert hast. Unter Windows sind es dieselben vier Schritte.</figcaption>
-          </figure>
+            <ol class="ablauf">
+              <li>Die Einrichtung fragt, wohin dein Studien-Ordner soll. Mit Enter nimmst du den Vorschlag „Studium“ in deinem Benutzerordner.</li>
+              <li>Sie legt den Ordner an und kopiert die Vorlage hinein.</li>
+              <li>Fehlt Obsidian oder Claude, installiert sie die App oder öffnet die Download-Seite und wartet auf dich.</li>
+              <li>Sie öffnet Obsidian. Dort wählst du deinen Ordner aus.</li>
+            </ol>
           </details>
         </div>
         <p class="meldung" id="meldung" role="status"></p>

@@ -28,6 +28,10 @@ Namen, kein Name liegt auf einem anderen und jeder steht bei seinem Punkt
 (pruefe_vorfuehrung). Ob die Sätze inhaltlich stimmen, liest ein Mensch gegen
 die Befehle; das prüft hier nichts.
 
+Die Bildfolge nach dem Laden (#bildfolge) zeigt den echten Dateinamen und die
+echte Beschriftung des Knopfs, ohne Namen von Anbietern im Bild
+(pruefe_bildfolge).
+
 Aufruf aus dem Wurzelordner des Projekts: python3 .github/scripts/website-pruefen.py
 """
 import json
@@ -359,6 +363,39 @@ def pruefe_fusslinks(seiten):
         for ziel in RECHTSSEITEN:
             if ziel not in seite.fusslinks:
                 melde(f"{seite.name}: Link auf {ziel} fehlt im Fuß (<footer>, nicht in .nur-offen)")
+
+
+def pruefe_bildfolge():
+    """Die Bilder nach dem Laden zeigen die echte Datei und den echten Knopf."""
+    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
+    # Code-Optik haben nur die zwei Zeilen zum Kopieren
+    if len(re.findall(r"<pre\b", seite)) != 2:
+        melde("index.html: <pre> gehört nur um die zwei Zeilen zum Kopieren, keine nachgestellte Ausgabe eines Terminals")
+    liste = re.search(r'<ol class="[^"]*\bbildfolge\b[^"]*" id="bildfolge">(.*?)</ol>', seite, re.DOTALL)
+    if not liste:
+        melde("index.html: die Bildfolge nach dem Laden (#bildfolge) fehlt")
+        return
+    bilder = re.findall(r'<svg class="bild"([^>]*)>(.*?)</svg>', liste.group(1), re.DOTALL)
+    if len(bilder) != 4 or liste.group(1).count("<li>") != 4:
+        melde(f"index.html: die Bildfolge braucht vier Schritte mit je einem Bild, gefunden: {len(bilder)} Bilder")
+        return
+    for nummer, (attribute, inhalt) in enumerate(bilder, 1):
+        if 'aria-hidden="true"' not in attribute:
+            melde(f"index.html: Bild {nummer} der Bildfolge braucht aria-hidden, der Text darunter sagt alles Nötige")
+        worte = " ".join(re.findall(r"<text[^>]*>([^<]*)</text>", inhalt)).lower()
+        for marke in (*MARKEN, "chrome", "firefox", "edge", "microsoft"):
+            if marke in worte:
+                melde(f"index.html: Bild {nummer} der Bildfolge nennt „{marke}“, Namen gehören in den Text darunter")
+    knopf = re.search(r'<a class="knopf" href="[^"]*/([^"/]+\.cmd)">([^<]+)</a>', seite)
+    if not knopf:
+        melde("index.html: der Knopf mit der Datei zum Doppelklicken fehlt, die Bildfolge lässt sich nicht vergleichen")
+        return
+    datei, beschriftung = knopf.groups()
+    if f">{beschriftung}</text>" not in bilder[0][1]:
+        melde(f"index.html: Bild 1 der Bildfolge zeigt nicht den Knopf „{beschriftung}“")
+    for nummer in (1, 2, 3):
+        if f">{datei}</text>" not in bilder[nummer - 1][1]:
+            melde(f"index.html: Bild {nummer} der Bildfolge zeigt nicht die Datei {datei}")
 
 
 VORLAGE = Path("vault-vorlage")
@@ -753,6 +790,7 @@ def main():
         melde("stil.css: die Regel für den Schalter data-stand fehlt oder ist verändert")
     pruefe_skalen(stil)
     pruefe_vorfuehrung(stil)
+    pruefe_bildfolge()
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")
