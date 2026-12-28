@@ -308,7 +308,7 @@ main() {
   sag "  Diesen einen Klick kann das Skript dir nicht abnehmen."
 
   schritt "Fertig. So geht es weiter"
-  sag "  1. In Obsidian die Notiz „Start hier“ lesen."
+  sag "  1. In Obsidian die Notiz „Start hier“ öffnen. Sie führt dich durch die Schritte 2 und 3."
   sag "  2. Claude öffnen und anmelden."
   sag "  3. Diesen Link öffnen. Er zeigt Claude im Code-Tab mit deinem Ordner, der Satz"
   sag "     „${SATZ}“ steht schon im Feld:"

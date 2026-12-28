@@ -458,7 +458,7 @@ jobs:
           diff -r -x 'Start hier.md' vault-vorlage "$tmp/Studium-51"
           diff -r -x 'Start hier.md' vault-vorlage "$tmp/Studium-7"
           diff -r -x 'Start hier.md' --strip-trailing-cr vault-vorlage "$tmp/Studium-iex"
-      - name: "Link zu Claude in Start hier.md: Wortlaut und Kodierung (5.1, 7, irm | iex)"
+      - name: "Link zu Claude in Start hier.md: Stelle und Kodierung (5.1, 7, irm | iex)"
         shell: powershell
         run: |
           foreach ($name in 'Studium-51', 'Studium-7', 'Studium-iex') {

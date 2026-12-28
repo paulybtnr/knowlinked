@@ -5,7 +5,6 @@
     .flaeche { fill: #15161c; stroke: #b9b4a8 }
     .linie { stroke: #b9b4a8; fill: none }
     .text { fill: #e7e2d7 }
-    .gegen { fill: #15161c }
     .strich { stroke: #15161c; fill: none }
     .akzent { fill: #f0b860 }
     .schrift { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 27px; font-weight: 600 }
@@ -14,7 +13,6 @@
       .flaeche { fill: #f3ede2; stroke: #4f4b55 }
       .linie { stroke: #4f4b55 }
       .text { fill: #24232b }
-      .gegen { fill: #ece5d8 }
       .strich { stroke: #ece5d8 }
       .akzent { fill: #7a4208 }
     }

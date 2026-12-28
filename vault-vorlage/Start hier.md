@@ -27,6 +27,8 @@ Leg ein Skript in den Ordner `Quellen` und schreib in Claude: **„lies das neue
 
 ## So hängt alles zusammen
 
+Du legst deine Unterlagen ab, die KI baut daraus ein Wiki, und du fragst und lernst daraus.
+
 ```mermaid
 flowchart LR
     Q["Quellen<br>deine Skripte"] -->|einlesen| W["Wiki<br>mit Seitenangabe"]
