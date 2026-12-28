@@ -73,6 +73,9 @@
   --rahmen: 66rem;
   --knoten: 2.25rem;
   --punkt: 0.55rem;
+
+  /* Bewegung: die Kurve, mit der in der Vorführung etwas kommt und geht */
+  --weich: cubic-bezier(0.33, 0, 0.67, 1);
 }
 
 @media (prefers-color-scheme: light) {
@@ -314,285 +317,250 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   font-size: var(--groesse-klein);
 }
 
-/* Vorführung „Probier es aus“: Chat, Ordner und Netz zeigen denselben Stand.
-   vorfuehrung.js setzt .mit-vf ans Dokument; ohne JavaScript bleibt die
-   Beispiel-Antwort stehen (.vf-ohne), mit JavaScript alles mit .vf-mit. */
+/* Vorführung „So sieht es aus“: eine Bühne. Ein Feld zeigt je Schritt einen
+   Satz und ein Bild, vorfuehrung.js lässt die Schritte nacheinander laufen.
+   Es setzt .mit-vf ans Dokument; ohne JavaScript bleibt die Beispiel-Antwort
+   stehen (.vf-ohne), mit JavaScript alles mit .vf-mit. */
 :root:not(.mit-vf) .vf-mit,
 .mit-vf .vf-ohne { display: none; }
 .gespraech.vf-ohne { max-width: 30rem; margin-top: var(--abstand-5); }
 
-/* Schmal stehen zwei Felder untereinander, zusammen rund 680 px hoch (bei
-   375 px Breite), damit sie auf ein übliches Handy passen: oben Netz oder
-   Ordner (der Umschalter steht darüber), unten der Chat mit dem Knopf. Wer den Knopf sieht, hat so auch das Netz
-   im Blick und sieht, was der Klick bewirkt. Im Dokument steht der Chat
-   zuerst, wie ab 44 rem auch im Bild. Beide Felder sind fest hoch, damit
-   der Knopf an seiner Stelle bleibt. Die Felder zeigen viel auf wenig
-   Platz, ihr Text steht deshalb in der kleinen Stufe. */
-.vf {
-  display: grid;
-  gap: var(--abstand-3);
-  margin-top: var(--abstand-6);
-  font-size: var(--groesse-klein);
-}
+.mit-vf .vorfuehrung > h2 { margin-bottom: var(--abstand-5); }
+.vf { margin-bottom: var(--abstand-5); }
 .vf p { margin: 0; }
-.vf-chat, .vf-sicht {
-  min-width: 0;
-  padding: var(--abstand-3);
+
+/* Das Feld: schmal steht der Satz über dem Bild, ab 44 rem daneben. Schmal
+   ist der Rand links und rechts eine Stufe schmaler, damit das Netz so groß
+   wie möglich bleibt. */
+.vf-feld {
+  display: grid;
+  gap: var(--abstand-5);
+  padding: var(--abstand-5) var(--abstand-4);
   background: var(--flaeche);
   border: 1px solid var(--linie);
   border-radius: var(--radius-gross);
 }
-.vf-kopf {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--abstand-3);
-  padding-bottom: var(--abstand-2);
-  color: var(--leise);
+.vf-feld:focus-visible { border-radius: var(--radius-gross); }
+
+/* Die drei Sätze liegen in einer Rasterzelle übereinander, die drei Bilder
+   ebenso: Das Feld ist so hoch wie der höchste Satz und das höchste Bild,
+   beim Wechsel springt nichts. Altes geht schnell, Neues kommt etwas
+   langsamer von unten. */
+.vf-text, .vf-bild { display: grid; min-width: 0; }
+.vf-text { align-items: start; }
+.vf-satz, .vf-szene {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--abstand-5));
+  transition: opacity 0.25s var(--weich), transform 0.25s var(--weich), visibility 0s 0.25s;
+}
+.vf-satz.aktiv, .vf-szene.aktiv {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.5s var(--weich) 0.15s, transform 0.5s var(--weich) 0.15s, visibility 0s;
+}
+.vf-satz {
+  font-size: var(--groesse-mittel);
   font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.vf-zahl { color: var(--leise); font-weight: 400; white-space: nowrap; }
-
-/* Der Chat: neutral, ohne Marke. Was du schreibst, steht rechts in einer
-   Blase; die Antwort steht links. Der Verlauf rollt in seinem Feld. */
-.vf-chat { display: flex; flex-direction: column; height: 18rem; }
-.vf-chat .vf-kopf { display: none; }
-.vf-verlauf {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1 1 0;
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: var(--abstand-2);
-}
-.vf-verlauf > * { flex: none; animation: vf-rein 0.35s ease both; }
-.vf-verlauf p { margin-bottom: var(--abstand-3); }
-.vf-verlauf .du {
-  align-self: flex-end;
-  max-width: 92%;
+.vf-satz span {
+  display: block;
   margin-top: var(--abstand-2);
-  padding: var(--abstand-2) var(--abstand-4);
-  border: 1px solid var(--linie);
-  border-radius: var(--radius-klein);
-  background: var(--grund);
-  font-family: var(--mono);
+  color: var(--leise);
+  font-size: var(--groesse-normal);
   font-weight: 400;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
-.vf-verlauf .du:first-child { margin-top: 0; }
-.vf-verlauf .wartet, .vf-verlauf .pause { color: var(--leise); }
-.vf-verlauf .quelle { margin-top: calc(-1 * var(--abstand-2)); overflow-wrap: anywhere; }
 
-/* Die Eingabe: oben der nächste Befehl, darunter rechts der Knopf. Für den
-   Befehl sind immer zwei Zeilen frei; braucht er eine dritte, gibt der
-   Verlauf darüber nach. Der Knopf rührt sich nicht. */
-.vf-eingabe {
-  display: flex;
-  flex-direction: column;
-  gap: var(--abstand-1);
-  margin-top: var(--abstand-2);
-  padding: var(--abstand-2) var(--abstand-3) var(--abstand-3);
+/* Ein Bild: oben der Befehl, darunter das Ergebnis. Der Befehl ist ein
+   kleiner Kasten wie die nachgezeichneten Dialoge. Er tippt sich über einem
+   unsichtbaren Platzhalter in voller Länge, damit der Kasten von Anfang an
+   seine Größe hat. */
+.vf-szene { display: flex; flex-direction: column; gap: var(--abstand-4); }
+.vf-befehl {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: var(--abstand-2) var(--abstand-3);
+  background: var(--grund);
   border: 1px solid var(--linie);
   border-radius: var(--radius-klein);
-  background: var(--grund);
-}
-.vf-befehl {
-  min-height: 3em;
-  padding-top: var(--abstand-1);
+  font-family: var(--mono);
+  font-size: var(--groesse-klein);
   line-height: 1.5;
-  overflow-wrap: anywhere;
 }
-/* Der Knopf der Seite (.knopf), hier als <button>: Höhe, Schrift und Form
-   bleiben. Er ist so breit wie die längere seiner beiden Aufschriften,
-   „Noch einmal“, damit er beim Wechsel nicht wandert. */
-.vf-los {
-  align-self: flex-end;
-  justify-content: center;
-  min-width: 8.75em;
-  border: 0;
-  font-family: inherit;
-  cursor: pointer;
+.vf-platz { color: transparent; forced-color-adjust: none; user-select: none; }
+.vf-tipp { position: absolute; inset: var(--abstand-2) var(--abstand-3); }
+.vf-tipp::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--leise);
+  opacity: 0;
 }
-/* Während ein Befehl läuft, bleibt der Knopf im Fokus und nimmt nichts an.
-   Er zeigt das mit der Fläche fürs Überfahren, die Schrift bleibt lesbar. */
-.vf-los[aria-disabled="true"] { background: var(--knopf-ueber); cursor: default; }
+.vf-szene.tippt .vf-tipp::after { opacity: 1; }
 
-/* Das Feld mit Netz oder Ordner: oben Umschalter und Zahl der Seiten. Das
-   Netz gibt dem Feld die Höhe, der Ordner liegt darüber und rollt darin. */
-.vf-sicht { order: -1; }
-.vf-leiste {
+/* Das Ergebnis erscheint gestaffelt; --vf-warten setzt vorfuehrung.js. */
+.vf-rest { display: flex; flex-direction: column; gap: var(--abstand-3); min-width: 0; }
+.vf-teil {
+  opacity: 0;
+  transform: translateY(var(--abstand-3));
+  transition: opacity 0.3s var(--weich), transform 0.3s var(--weich);
+}
+.vf-szene.an .vf-teil {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--weich) var(--vf-warten, 0s), transform 0.6s var(--weich) var(--vf-warten, 0s);
+}
+.vf-aussage {
+  font-size: var(--groesse-mittel);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.vf-szene .quelle { overflow-wrap: anywhere; text-wrap: balance; }
+.vf-klein { color: var(--leise); font-size: var(--groesse-klein); }
+
+/* /lernen: nach der Frage das Ergebnis der Runde, ein Punkt je Frage */
+.vf-runde {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-2) var(--abstand-4);
+  margin-top: var(--abstand-3);
+  padding-top: var(--abstand-4);
+  border-top: 1px solid var(--linie);
+}
+.vf-runde .vf-klein { flex-basis: 100%; }
+.vf-punkte { display: flex; gap: var(--abstand-2); }
+.vf-punkt {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  transition: background-color 0.3s var(--weich);
+}
+.vf-szene.an .vf-punkt.voll {
+  background: var(--text);
+  transition-delay: calc(var(--vf-warten, 0s) + var(--vf-punkt, 0s));
+}
+
+/* /einlesen: das Wiki als Netz. Die Quelle ist ein Ring, Seiten sind Punkte.
+   vorfuehrung.js zeichnet es aus seinen Daten und setzt die Schriftgröße der
+   Namen als Attribut; sie gehört zum Bild und nicht zur Schrift-Skala.
+   Linien wachsen von der Quelle aus (--vf-laenge ist ihre Länge). */
+.vf-netz { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+.vf-netz .kante {
+  fill: none;
+  stroke: var(--leise);
+  stroke-opacity: 0.65;
+  stroke-width: 1.25;
+  stroke-dasharray: var(--vf-laenge);
+  stroke-dashoffset: var(--vf-laenge);
+  transition: stroke-dashoffset 0.25s var(--weich);
+}
+.vf-netz .kante.da {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s var(--weich) var(--vf-warten, 0s);
+}
+.vf-netz .knoten { opacity: 0; transition: opacity 0.25s var(--weich); }
+.vf-netz .knoten.da { opacity: 1; transition: opacity 0.45s var(--weich) var(--vf-warten, 0s); }
+.vf-netz .knoten circle {
+  fill: var(--text);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition: transform 0.25s var(--weich);
+}
+.vf-netz .knoten.da circle {
+  transform: none;
+  transition: transform 0.55s var(--weich) var(--vf-warten, 0s);
+}
+.vf-netz .knoten.ist-quelle circle { fill: var(--flaeche); stroke: var(--text); stroke-width: 2; }
+.vf-netz .knoten text { fill: var(--leise); }
+.vf-netz .knoten.ist-quelle text { font-weight: 600; }
+
+/* Unter dem Feld: links die Schritte als Reiter (Form siehe .reiter), rechts
+   der runde Knopf zum Anhalten und Abspielen. Der Strich unter dem gewählten
+   Reiter füllt sich, solange die Vorführung läuft (--vf-fort, 0 bis 1). */
+.vf-steuer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--abstand-4);
-  margin-bottom: var(--abstand-2);
-  border-bottom: 1px solid var(--linie);
+  margin-top: var(--abstand-4);
 }
-.vf-wahl { display: flex; gap: var(--abstand-5); font-size: var(--groesse-normal); }
-.vf-buehne { position: relative; }
-.vf-sicht .vf-kopf { display: none; }
-.vf-ordner {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  visibility: hidden;
-}
-.vf-netz { visibility: hidden; }
-.vf[data-sicht="ordner"] .vf-ordner,
-.vf[data-sicht="netz"] .vf-netz { visibility: visible; }
-
-/* Der Ordner als Baum: Ordner mit Kästchen, Datei und Seite mit Punkt wie
-   im Netz. --vf-zeilen ist die Zahl aller Zeilen; breit ist der Baum von
-   Anfang an so hoch wie am Ende, sonst wüchse das Feld mit jeder Seite. */
-.vf-baum {
-  --vf-zeilen: 25;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  line-height: 1.4;
-}
-/* Schmal bricht ein langer Name um, das Feld rollt ohnehin. Breit wird er
-   wie in der Dateiliste von Obsidian gekürzt, damit die Höhe feststeht. */
-.vf-baum li {
-  position: relative;
-  padding-left: var(--abstand-5);
-  overflow-wrap: anywhere;
-}
-.vf-baum .t1 { margin-left: var(--abstand-4); }
-.vf-baum .t2 { margin-left: var(--abstand-6); }
-.vf-baum .ordner { color: var(--leise); font-weight: 600; }
-.vf-baum li::before {
+.vf-reiter { display: inline-flex; gap: var(--abstand-5); border-bottom: 1px solid var(--linie); }
+.vf-reiter button { position: relative; }
+.vf-reiter button[aria-selected="true"] { color: var(--text); }
+.vf-reiter button::after {
   content: "";
   position: absolute;
-  left: var(--abstand-1);
-  top: 0.42em;
-  width: 0.7em;
-  height: 0.5em;
-  border: 2px solid var(--leise);
+  left: 0;
+  bottom: -2px;
+  width: calc(var(--vf-fort, 0) * 100%);
+  height: 2px;
+  background: var(--text);
 }
-.vf-baum .datei::before, .vf-baum .seite::before {
-  width: var(--punkt);
-  height: var(--punkt);
-  border-radius: 50%;
-}
-.vf-baum .seite::before { border-color: var(--text); background: var(--text); }
-.vf-baum li[data-ab] { display: none; }
-.vf-baum li.da { display: block; animation: vf-rein 0.45s ease both; }
-/* Was die Antwort genutzt hat, steht in der Farbe der Quelle */
-.vf-baum li.genutzt { color: var(--akzent); }
-.vf-baum li.genutzt::before { border-color: var(--akzent); }
-.vf-baum .seite.genutzt::before { background: var(--akzent); }
-
-/* Das Wiki als Netz: Quellen als Ringe, Seiten als Punkte. vorfuehrung.js
-   zeichnet es und setzt die Wartezeit, mit der Neues nacheinander erscheint. */
-.vf-bild { position: relative; }
-/* Das Bild wächst mit dem Feld, aber nur bis 22.5 rem: auf einem Tablet im
-   Hochformat wäre das Feld sonst höher als der Bildschirm. */
-.vf-graph { display: block; width: 100%; max-width: 22.5rem; height: auto; margin-inline: auto; }
-.vf-leer {
-  position: absolute;
-  inset: 0;
+/* Der runde Knopf ist kein Knopf der Seite (.knopf): nicht gefüllt, nur ein
+   Zeichen. Er steht auf dem Grund, damit der Graph nicht durchscheint. */
+.vf-halt {
   display: grid;
   place-items: center;
-  padding: var(--abstand-5);
-  color: var(--leise);
-  text-align: center;
-}
-.vf-leer[hidden] { display: none; }
-.vf-graph .kante {
-  stroke: var(--leise);
-  stroke-opacity: 0.65;
-  stroke-width: 1.25;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.5s ease var(--warten, 0ms), stroke 0.3s ease;
-}
-.vf-graph .kante.da { stroke-dashoffset: 0; }
-.vf-graph .kante.genutzt { stroke: var(--akzent); stroke-opacity: 1; stroke-width: 2; }
-.vf-graph .knoten circle {
-  fill: var(--text);
-  stroke: var(--text);
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0);
-  transition: transform 0.4s ease var(--warten, 0ms), fill 0.3s ease, stroke 0.3s ease;
-}
-.vf-graph .knoten.ist-quelle circle { fill: var(--flaeche); stroke: var(--leise); }
-.vf-graph .knoten.da circle { transform: scale(1); }
-.vf-graph .knoten.genutzt circle { fill: var(--akzent); stroke: var(--akzent); }
-.vf-graph .knoten.ist-quelle.genutzt circle { fill: var(--flaeche); }
-.vf-graph .knoten text {
-  fill: var(--leise);
-  opacity: 0;
-  transition: opacity 0.35s ease var(--warten, 0ms), fill 0.3s ease;
-}
-.vf-graph .knoten.da text { opacity: 1; }
-.vf-graph .knoten.genutzt text { fill: var(--akzent); }
-.vf-legende {
-  display: flex;
-  align-items: center;
-  gap: var(--abstand-2);
-  padding-top: var(--abstand-2);
-  color: var(--leise);
-}
-.vf-probe {
   flex: none;
-  width: var(--punkt);
-  height: var(--punkt);
-  border: 2px solid var(--leise);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--grund);
+  border: 2px solid var(--linie);
   border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
 }
-.vf-probe.seite-probe { margin-left: var(--abstand-3); border-color: var(--text); background: var(--text); }
+.vf-halt[hidden] { display: none; }
+.vf-halt:hover { border-color: var(--text); }
+.vf-halt:focus-visible { border-radius: 50%; }
+.vf-halt svg { display: none; width: 1rem; height: 1rem; fill: currentColor; }
+.vf-halt[data-zeigt="pause"] .vf-pause,
+.vf-halt[data-zeigt="start"] .vf-start,
+.vf-halt[data-zeigt="neu"] .vf-neu { display: block; }
 
-/* Unter den Feldern: der Vorteil in ein, zwei kurzen Sätzen. Schmal sind drei Zeilen
-   frei, ab 44 rem zwei, damit der Text darunter nicht springt. */
-.vf-fuss { margin-block: var(--abstand-4); }
-.vf-stand { min-height: 1.6em; margin-bottom: var(--abstand-1); color: var(--leise); font-size: var(--groesse-klein); font-weight: 600; }
-.vf-vorteil { min-height: 4.2em; margin: 0; font-size: var(--groesse-mittel); line-height: 1.4; }
-
-@keyframes vf-rein {
-  from { opacity: 0; transform: translateY(var(--abstand-2)); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Ab 44 rem stehen Chat und oberes Feld nebeneinander, der Chat links */
+/* Ab 44 rem stehen Satz und Bild nebeneinander, der Satz in der Größe einer
+   Überschrift. Ab dieser Breite läuft die Vorführung auch von selbst;
+   vorfuehrung.js nennt dieselbe Grenze. */
 @media (min-width: 44rem) {
-  .vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vf-sicht { order: 0; }
-  .vf-chat { height: auto; }
-  .vf-chat .vf-kopf { display: flex; }
-  .vf-vorteil { min-height: 2.8em; }
+  .vf-feld {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--abstand-6);
+    padding: var(--abstand-6);
+  }
+  .vf-text { align-items: center; }
+  .vf-satz { font-size: var(--groesse-titel); line-height: 1.12; letter-spacing: -0.025em; }
+  .vf-satz span { margin-top: var(--abstand-4); font-size: var(--groesse-mittel); line-height: 1.4; }
 }
-/* Breit nimmt die Vorführung die ganze Breite von Kopf und Inhalt (66 rem)
-   und zeigt alle drei Felder nebeneinander: Chat, Ordner, Netz. Der
-   Umschalter entfällt, das Netz ist hoch statt quer. */
+/* Breit nimmt die Vorführung die ganze Breite von Kopf und Inhalt (66 rem).
+   Überschrift und Fußnote bleiben in der Textspalte. */
 @media (min-width: 68.75rem) {
   main > .vorfuehrung { max-width: none; }
-  .vorfuehrung > h2, .vorfuehrung > .einstieg, .vorfuehrung > .fussnote, .vf-fuss { max-width: var(--spalte); }
-  .vf { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--abstand-4); }
-  .vf-sicht, .vf-buehne { display: contents; }
-  .vf-leiste { display: none; }
-  .vf-sicht .vf-kopf { display: flex; }
-  .vf-chat, .vf-ordner, .vf-netz { padding: var(--abstand-4); }
-  .vf-ordner, .vf-netz {
-    position: static;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: visible;
-    visibility: visible;
-    background: var(--flaeche);
-    border: 1px solid var(--linie);
-    border-radius: var(--radius-gross);
-  }
-  .vf-baum { min-height: calc(var(--vf-zeilen) * 1.4em); }
-  .vf-baum li { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .vf-bild { margin-block: auto; }
+  .vorfuehrung > h2, .vorfuehrung > .fussnote { max-width: var(--spalte); }
+  .vf-feld { gap: var(--abstand-7); padding: var(--abstand-7); }
 }
+/* Einen Stand ohne Übergang setzen (vorfuehrung.js), und „Bewegung
+   reduzieren“: Jeder Stand steht sofort da. */
+.vf-sofort, .vf-sofort * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .vf-verlauf > *, .vf-baum li.da { animation: none; }
-  .vf-graph .kante, .vf-graph .knoten circle, .vf-graph .knoten text { transition: none; }
+  .vf-feld * { transition: none !important; }
 }
 
 .gespraech {
@@ -812,14 +780,15 @@ h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--a
 
 /* Wahl des Geräts: ein leiser Umschalter mit Unterstrich, damit er nicht
    wie der Knopf aussieht. Gefüllt ist in diesem Abschnitt nur der Knopf.
-   Der Umschalter der Vorführung (.vf-wahl) hat dieselbe Form. */
+   Die Reiter der Vorführung (.vf-reiter) haben dieselbe Form; dort trägt
+   der Strich den Fortschritt und steht deshalb als eigenes Element da. */
 .mit-js .reiter {
   display: inline-flex;
   gap: var(--abstand-5);
   margin-bottom: var(--abstand-5);
   border-bottom: 1px solid var(--linie);
 }
-.reiter button, .vf-wahl button {
+.reiter button, .vf-reiter button {
   font: inherit;
   font-weight: 600;
   min-height: 2.75rem;
@@ -833,7 +802,7 @@ h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--a
   color: var(--leise);
   cursor: pointer;
 }
-.reiter button[aria-selected="true"], .vf-wahl button[aria-pressed="true"] {
+.reiter button[aria-selected="true"] {
   color: var(--text);
   border-bottom-color: var(--text);
 }

@@ -11,7 +11,7 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
 | `seite.js` | Umschalter zwischen Windows und Mac, Hinweis nach dem Laden der Datei, Kopier-Knopf |
-| `vorfuehrung.js` | die Vorführung „Probier es aus“: vier Befehle, Chat, Ordner und Netz, siehe „Vorführung“ |
+| `vorfuehrung.js` | die Vorführung „So sieht es aus“: eine Bühne mit drei Schritten (Einlesen, Fragen, Lernen), siehe „Vorführung“ |
 | `favicon.svg` | Zeichen für den Browser-Tab: zwei Knoten an einer Kante auf dunkler Kachel mit runden Ecken |
 | `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
 | `zeichen.svg` | dasselbe Zeichen ohne runde Ecken, Vorlage für `apple-touch-icon.png` |
@@ -97,7 +97,7 @@ Sie gelten für alle Seiten in diesem Ordner.
 
 - Nichts von fremden Servern: keine Schriften, Skripte, Bilder oder Zähler, und keine eigene Schriftdatei. Die Content-Security-Policy im Kopf jeder Seite erzwingt das im Browser.
 - Keine Cookies, kein Speicher im Browser, keine Formulare.
-- Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es. Setzt ein Skript einen Wert am Element, dann über `style.setProperty` (so macht es `vorfuehrung.js` mit der Wartezeit `--warten`); das lässt die Content-Security-Policy zu.
+- Kein `style`-Attribut und kein Skript im Dokument, sonst sperrt die Content-Security-Policy es. Setzt ein Skript einen Wert am Element, dann über `style.setProperty` (so macht es `vorfuehrung.js` mit der Wartezeit `--vf-warten`); das lässt die Content-Security-Policy zu.
 - Die Animation beachtet die Einstellung „Bewegung reduzieren“ und zeigt dann ein stehendes Bild ohne Mausreaktion.
 - Farben, Schriftgrößen, Abstände und Radien stehen als Variablen am Anfang von `stil.css`, beschrieben in [DESIGN.md](../DESIGN.md) im Wurzelordner. Andere Werte gibt es daneben nicht, die Prüfung meldet sie.
 - Der Akzent (Bernstein) steht nur für Quelle und Verknüpfung.
@@ -105,14 +105,14 @@ Sie gelten für alle Seiten in diesem Ordner.
 
 ## Vorführung
 
-Der Abschnitt „Probier es aus“ spielt einen festen Ablauf aus vier Befehlen ab (`/einlesen` für ein Skript, `/einlesen` für Folien, `/frage`, `/lernen`). Mit jedem Klick auf „Ausführen“ zeigen drei Felder denselben neuen Stand: der Chat, der Studien-Ordner und das Wiki als Netz. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote sagt das. `vorfuehrung.js` lädt und speichert nichts.
+Der Abschnitt „So sieht es aus“ ist eine Bühne mit drei Schritten: „Einlesen“ (`/einlesen`), „Fragen“ (`/frage`) und „Lernen“ (`/lernen`). Je Schritt steht links ein Satz, rechts tippt sich der Befehl, darunter erscheint sein Ergebnis. Ab 44 rem läuft das einmal von selbst durch, mit einem runden Knopf zum Anhalten; darunter wählt man die Schritte über die Reiter. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote sagt das. `vorfuehrung.js` lädt und speichert nichts.
 
 - **Ohne JavaScript** steht an derselben Stelle die Beispiel-Antwort, der Abschnitt heißt dann „So sieht eine Antwort aus“. Was nur mit Skript gilt, trägt die Klasse `vf-mit`, was nur ohne gilt, `vf-ohne`.
-- **Der Inhalt steht an zwei Stellen:** Befehle, Antworten, Knoten und Linien des Netzes im Block `DATEN` am Anfang von `vorfuehrung.js` (reines JSON), die Zeilen des Ordners in `index.html` (`#vf-baum`). `data-ab` nennt den Befehl, mit dem eine Seite entsteht, `data-nutzt` den, dessen Antwort sie nutzt.
-- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`, Ordner in `vault-vorlage/`. Eine Zusammenfassung heißt „Zusammenfassung“ plus Name der Quelle, Seitennamen haben keine Umlaute, `/frage` belegt jede Aussage mit Seite und Quelle, `/lernen` schreibt den Lernstand erst nach der Runde. Wer die Befehle ändert, zieht die Vorführung nach.
-- **Das Netz** hat zwei Lagen: `hoch` für breite Bildschirme, `quer` für schmale. Keine Linie kreuzt einen Namen. Wer einen Knoten verschiebt, lässt die Prüfung laufen; sie rechnet beide Lagen nach.
-- **Der Knopf bleibt an seiner Stelle:** Die Felder sind von Anfang an so hoch wie am Ende. `--vf-zeilen` in `stil.css` ist die Zahl der Zeilen im Ordner; kommt eine Zeile dazu, ändert sich diese Zahl mit.
-- **Schmal** zeigt ein Feld das Netz oder den Ordner, der Umschalter steht darüber. Die Grenze zu breit (68.75 rem) steht in `stil.css` und in `vorfuehrung.js`.
+- **Der Inhalt steht an zwei Stellen:** die drei Sätze und die Namen der Reiter in `index.html`, alles andere (Befehle, Aussage und Beleg, die Lernrunde, Knoten und Linien des Netzes) im Block `DATEN` am Anfang von `vorfuehrung.js`. Der Block ist reines JSON zwischen den Marken `DATEN-ANFANG` und `DATEN-ENDE`, weil die Prüfung ihn liest. Reihenfolge der Schritte, der Reiter und der Sätze ist dieselbe.
+- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`. Eine Zusammenfassung heißt „Zusammenfassung“ plus Name der Quelle ohne Endung, Seitennamen haben keine Umlaute, `/frage` belegt die Aussage in der Form „Seite; Quelle: Datei, Stelle“, `/lernen` fragt fünf Fragen je Runde und meldet danach, wie viele richtig waren und welches Thema schwach ist (unter 70 Prozent). Wer die Befehle ändert, zieht die Vorführung nach.
+- **Das Netz** hat eine Lage für alle Breiten. Je Knoten stehen Lage und Radius des Punkts und die Grundlinie des Namens in den Daten. Wer einen Knoten verschiebt, lässt die Prüfung laufen; sie rechnet nach, dass keine Linie einen Namen kreuzt, kein Name auf einem anderen liegt, alles im Bild bleibt und jeder Name deutlich näher an seinem Punkt steht als an jedem anderen. Die Breite eines Namens schätzt sie dabei (0,6 der Schriftgröße je Zeichen).
+- **Nichts springt:** Sätze und Bilder liegen je in einer Rasterzelle übereinander, das Feld ist so hoch wie das höchste. Der Befehl tippt sich über einem unsichtbaren Platzhalter in voller Länge.
+- **Selbstlauf:** Die Dauer je Schritt (`dauer`) und die Zeit je Zeichen (`tippen`) stehen in den Daten. Die Grenze, ab der es von selbst läuft (44 rem), steht in `stil.css` und in `vorfuehrung.js`; die Prüfung meldet, wenn sie auseinanderlaufen. Bei „Bewegung reduzieren“ läuft und tippt nichts.
 
 ## Prüfung
 

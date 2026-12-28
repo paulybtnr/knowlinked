@@ -82,83 +82,42 @@
       </ol>
     </section>
 
-    <!-- Vorführung: ein fester Ablauf aus vier Befehlen, den vorfuehrung.js
-         abspielt. Chat, Ordner und Netz zeigen denselben Stand. Hier läuft
-         keine KI. Ohne JavaScript steht an dieser Stelle die Beispiel-Antwort
-         (.vf-ohne). Schmal zeigt ein Feld Netz oder Ordner, der Umschalter
-         steht darüber; breit stehen alle drei nebeneinander.
-         Namen von Ordnern, Dateien und Seiten folgen vault-vorlage/ und den
-         Befehlen darin; die Prüfung im Repo gleicht sie ab. -->
+    <!-- Vorführung „Eine Bühne“: ein Feld, je Schritt ein Satz und ein Bild.
+         vorfuehrung.js baut die drei Bilder aus seinen Daten und lässt sie
+         nacheinander laufen, die Reiter darunter wählen einen Schritt. Hier
+         läuft keine KI. Ohne JavaScript steht an dieser Stelle die
+         Beispiel-Antwort (.vf-ohne). Befehle und Namen von Seiten folgen
+         vault-vorlage/; die Prüfung im Repo gleicht sie ab. -->
     <section id="vorfuehrung" class="vorfuehrung" aria-labelledby="vorfuehrung-titel">
-      <h2 id="vorfuehrung-titel"><span class="vf-mit">Probier es aus</span> <span class="vf-ohne">So sieht eine Antwort aus</span></h2>
-      <p class="einstieg vf-mit">Mit der Einrichtung lernt deine KI neue Befehle. Führe sie hier aus und sieh, was in deinem Studien-Ordner passiert.</p>
+      <h2 id="vorfuehrung-titel"><span class="vf-mit">So sieht es aus</span> <span class="vf-ohne">So sieht eine Antwort aus</span></h2>
 
-      <div class="vf vf-mit" id="vf" data-sicht="netz">
-        <div class="vf-chat" role="group" aria-labelledby="vf-chat-titel">
-          <p class="vf-kopf" id="vf-chat-titel">Chat mit deiner KI</p>
-          <div class="vf-verlauf" id="vf-verlauf" role="log" aria-label="Verlauf des Chats" tabindex="0"></div>
-          <div class="vf-eingabe">
-            <p class="vf-befehl" id="vf-befehl"></p>
-            <button type="button" class="knopf vf-los" id="vf-los" aria-describedby="vf-befehl">Ausführen</button>
+      <div class="vf vf-mit">
+        <div class="vf-feld" id="vf-feld" role="tabpanel" aria-labelledby="vf-reiter-1" tabindex="0">
+          <div class="vf-text">
+            <p class="vf-satz aktiv">Aus einem Skript werden verlinkte Seiten. <span>Du tippst nichts ab, und das Original bleibt, wie es ist.</span></p>
+            <p class="vf-satz">Die Antwort kommt aus deinem Stoff. <span>An jeder Aussage steht die Stelle zum Nachschlagen.</span></p>
+            <p class="vf-satz">Abgefragt wird, was bei dir steht. <span>Was noch nicht sitzt, kommt öfter dran.</span></p>
+          </div>
+          <div class="vf-bild" id="vf-bild">
+            <svg class="vf-netz" id="vf-netz" viewBox="0 0 320 250" role="img" aria-label="Das Wiki als Netz aus verknüpften Seiten."></svg>
           </div>
         </div>
 
-        <div class="vf-sicht">
-          <div class="vf-leiste">
-            <div class="vf-wahl" role="group" aria-label="Ansicht">
-              <button type="button" data-sicht="netz" aria-pressed="true">Wiki</button>
-              <button type="button" data-sicht="ordner" aria-pressed="false">Ordner</button>
-            </div>
-            <p class="vf-zahl">0 Seiten</p>
+        <div class="vf-steuer">
+          <div class="vf-reiter" id="vf-reiter" role="tablist" aria-label="Schritte der Vorführung">
+            <button type="button" role="tab" id="vf-reiter-1" aria-controls="vf-feld" aria-selected="true">Einlesen</button>
+            <button type="button" role="tab" id="vf-reiter-2" aria-controls="vf-feld" aria-selected="false" tabindex="-1">Fragen</button>
+            <button type="button" role="tab" id="vf-reiter-3" aria-controls="vf-feld" aria-selected="false" tabindex="-1">Lernen</button>
           </div>
-
-          <div class="vf-buehne">
-            <div class="vf-ordner" id="vf-ordner" role="group" aria-labelledby="vf-ordner-titel">
-              <p class="vf-kopf" id="vf-ordner-titel">Dein Studien-Ordner</p>
-              <ul class="vf-baum" id="vf-baum">
-                <li class="t0 ordner">00-Eingang</li>
-                <li class="t0 ordner">01-Semester</li>
-                <li class="t0 ordner">02-Arbeiten</li>
-                <li class="t0 ordner">03-Klausuren</li>
-                <li class="t0 ordner">Import</li>
-                <li class="t0 ordner">Pakete</li>
-                <li class="t0 ordner">Quellen</li>
-                <li class="t1 datei" data-nutzt="3">Folien Woche 3.pdf</li>
-                <li class="t1 datei" data-nutzt="3">Skript Entwicklungspsychologie.pdf</li>
-                <li class="t0 ordner">Vorlagen</li>
-                <li class="t0 ordner">Wiki</li>
-                <li class="t1 ordner">Begriffe</li>
-                <li class="t2 seite" data-ab="1">Bezugsperson</li>
-                <li class="t2 seite" data-ab="1">Fremde-Situations-Test</li>
-                <li class="t2 seite" data-ab="2">Inneres Arbeitsmodell</li>
-                <li class="t2 seite" data-ab="1">Sichere Basis</li>
-                <li class="t1 ordner">Lernen</li>
-                <li class="t2 seite" data-ab="4">Lernstand Entwicklungspsychologie</li>
-                <li class="t1 ordner">Themen</li>
-                <li class="t2 seite" data-ab="2">Bindung im Erwachsenenalter</li>
-                <li class="t2 seite" data-ab="1" data-nutzt="3">Bindungstheorie</li>
-                <li class="t2 seite" data-ab="1" data-nutzt="3">Bindungstypen</li>
-                <li class="t1 ordner">Zusammenfassungen</li>
-                <li class="t2 seite" data-ab="2">Zusammenfassung Folien Woche 3</li>
-                <li class="t2 seite" data-ab="1">Zusammenfassung Skript Entwicklungspsychologie</li>
-              </ul>
-            </div>
-
-            <div class="vf-netz" role="group" aria-labelledby="vf-netz-titel">
-              <p class="vf-kopf"><span id="vf-netz-titel">Dein Wiki</span> <span class="vf-zahl">0 Seiten</span></p>
-              <div class="vf-bild">
-                <svg class="vf-graph" id="vf-graph" viewBox="0 0 300 270" role="img" aria-labelledby="vf-graph-titel vf-graph-stand"><title id="vf-graph-titel">Die Seiten deines Wikis als Netz. Mit jedem Befehl kommen Seiten und Verknüpfungen dazu.</title><desc id="vf-graph-stand">Noch leer.</desc></svg>
-                <p class="vf-leer" id="vf-leer">Noch leer. Mit dem ersten Befehl entstehen die ersten Seiten.</p>
-              </div>
-              <p class="vf-legende"><span class="vf-probe"></span> Quelle <span class="vf-probe seite-probe"></span> Seite im Wiki</p>
-            </div>
-          </div>
+          <!-- tabindex steht hier ausdrücklich: Safari erreicht mit der
+               Tabulatortaste sonst nur Felder und Elemente mit tabindex,
+               und dieser Knopf hält eine Bewegung an. -->
+          <button type="button" class="vf-halt" id="vf-halt" data-zeigt="start" aria-label="Abspielen" tabindex="0" hidden>
+            <svg class="vf-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+            <svg class="vf-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
+            <svg class="vf-neu" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 5.3 7h-1.9A3.7 3.7 0 1 1 8 4.3c1 0 1.9.4 2.6 1L8.8 7.2H14V2l-2.1 2.1A5.5 5.5 0 0 0 8 2.5z"/></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="vf-fuss vf-mit">
-        <p class="vf-stand" id="vf-stand"></p>
-        <p class="vf-vorteil" id="vf-vorteil" role="status"></p>
       </div>
 
       <div class="gespraech vf-ohne">
@@ -173,7 +132,7 @@
           </ul>
         </div>
       </div>
-      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. <span class="vf-mit">Hier läuft keine KI, die Vorführung spielt einen festen Ablauf ab. Die echte KI kann sich irren.</span> <span class="vf-ohne">Die KI kann sich irren.</span> Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</p>
+      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. <span class="vf-mit">Hier läuft keine KI, die Vorführung spielt einen festen Ablauf ab. Die echte KI kann sich irren, deshalb steht an jeder Aussage die Quelle.</span> <span class="vf-ohne">Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</span></p>
     </section>
 
     <section aria-labelledby="stand-titel">

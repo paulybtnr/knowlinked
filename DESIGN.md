@@ -25,7 +25,7 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 | Variable | Dunkel | Hell | Rolle |
 |---|---|---|---|
 | `--grund` | `#15161c` | `#ece5d8` | Grund der Seite |
-| `--flaeche` | `#1f2129` | `#f3ede2` | Fläche der Karten: die Felder der Vorführung und die Beispiel-Antwort |
+| `--flaeche` | `#1f2129` | `#f3ede2` | Fläche der Karten: das Feld der Vorführung und die Beispiel-Antwort |
 | `--buehne` | `#1c1d24` | `#e3dbcc` | Grund des Abschnitts Einrichten |
 | `--linie` | `#3a3d49` | `#b9ae9a` | Linien, Kanten, Ränder der Knoten |
 | `--text` | `#e7e2d7` | `#24232b` | Text, Wortmarke, Nummern, Knopf, Fokusring |
@@ -44,8 +44,7 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 
 Bernstein heißt **Quelle und Verknüpfung**, wie der leuchtende Knoten im Graphen und der große Knoten in Zeichen und Wortmarke. Er steht nur an:
 
-- der Quellenangabe in der Beispiel-Antwort und dem Beleg unter einer Aussage im Chat der Vorführung (`.quelle`),
-- in der Vorführung den Seiten, Quellen und Verknüpfungen, auf die sich die Antwort stützt (`.genutzt` im Ordner und im Netz),
+- der Quellenangabe in der Beispiel-Antwort und dem Beleg unter der Aussage in der Vorführung (`.quelle`),
 - den verknüpften Seiten darunter (Knoten von `.verknuepft`),
 - Links (`a`), denn ein Link ist eine Verknüpfung,
 - im Graphen: dem Knoten, der aufleuchtet, und Begriffen als `[[Link]]`.
@@ -56,7 +55,7 @@ Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reit
 
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
-- **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge, in der Vorführung der Umschalter, die Köpfe der Felder und die Ordner im Baum:** halbfett (600).
+- **Knopf, Reiter, „Kopieren“, Titel der nachgezeichneten Dialoge, in der Vorführung der Satz, die Aussage und der Name der Quelle im Netz:** halbfett (600).
 - **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
 - **Terminal und Code:** `--mono`, Monospace des Systems.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
@@ -70,10 +69,10 @@ Schriftgröße, Abstand und Radius kommen nur aus diesen Variablen. Die Prüfung
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen, Text in den Feldern der Vorführung |
-| `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem |
-| `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3` |
-| `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2` |
+| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, nachgezeichnete Dialoge, Terminal-Ausschnitt, die Zeile im Terminal auf schmalen Bildschirmen, in der Vorführung der Befehl und die kleinen Zeilen |
+| `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem, schmal der Untersatz der Vorführung |
+| `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3`, in der Vorführung die Aussage, schmal der Satz, ab 44 rem der Untersatz |
+| `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2`, ab 44 rem der Satz der Vorführung |
 | `--groesse-gross` | 2.5 bis 4.25rem, fließend | `h1` |
 
 ### Abstand, eine Stufenfolge
@@ -96,11 +95,11 @@ Fließende Abstände entstehen aus zwei Stufen, etwa `clamp(var(--abstand-6), 6v
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, nachgezeichnete Dialoge |
-| `--radius-gross` | 1.25rem | Flächen: Felder der Vorführung, Beispiel-Antwort, Terminal-Feld |
+| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, nachgezeichnete Dialoge, der Befehl in der Vorführung |
+| `--radius-gross` | 1.25rem | Flächen: Feld der Vorführung, Beispiel-Antwort, Terminal-Feld |
 | `--radius-rund` | 62rem | Knöpfe: der Knopf und „Kopieren“. Der Wert ist größer als jede Knopfhöhe, der Browser rundet deshalb auf die halbe Höhe |
 
-Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius.
+Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius. Dasselbe gilt für die Punkte der Lernrunde und den runden Knopf der Vorführung.
 
 ### Maße
 
@@ -112,30 +111,32 @@ Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius.
 | `--knoten` | 2.25rem | Knoten an den Schritten |
 | `--punkt` | 0.55rem | kleine Knoten der verknüpften Seiten |
 
-Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px), die Reiter auch so breit. Der Umschalter der Vorführung hat die Maße der Reiter.
+Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px), die Reiter auch so breit. Die Reiter der Vorführung haben dieselben Maße, ihr runder Knopf misst 2.75 rem.
 
 ## Layout
 
 - Linksbündig. Ab 68.75 rem steht die Textspalte links im Rahmen, rechts davon der freie Graph.
 - **Der erste Blick** (`.oben`) füllt das Fenster: Fensterhöhe minus `--kopf-hoehe`. Darin stehen nur die Überschrift, ein Satz und der Knopf „Jetzt einrichten“, ab 60 rem senkrecht mittig. Der Kopf darüber trägt die Wortmarke allein: keine Navigation, keine Zeile über der Überschrift, kein zweiter Link, kein Hinweis unter dem Knopf. Unter 60 rem beginnt die Überschrift 1.75 rem unter dem Band des Graphen (`--graph-band-unten` − `--abstand-5` Abstand zum Kopf, zusammen 13.25 rem von oben), dort ist der Schleier wieder dicht.
 - **Drei Schritte** stehen ab 44 rem nebeneinander als Knoten an einer Kante, darunter untereinander.
-- **Karten nur in der Vorführung:** Flächen mit Rand sind allein die Felder der Vorführung „Probier es aus“ nach den drei Schritten (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „In Arbeit oder geplant“ stehen ohne Kasten in zwei Spalten mit einer Linie dazwischen (schmal untereinander, die Linie quer). „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
+- **Eine Karte, in der Vorführung:** Eine Fläche mit Rand ist allein das Feld der Vorführung „So sieht es aus“ nach den drei Schritten (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „In Arbeit oder geplant“ stehen ohne Kasten in zwei Spalten mit einer Linie dazwischen (schmal untereinander, die Linie quer). „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
 - **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder. Oben steht der Knopf „Für Windows laden“; wer im ersten Blick „Jetzt einrichten“ klickt, sieht ihn ohne Scrollen. Die Wahl des Geräts ist ein leiser Umschalter mit Unterstrich, kein Knopf. Gefüllt sind in diesem Abschnitt nur der Knopf und „Kopieren“.
-- **Ein Knopf, eine Form:** rund, Fläche in Textfarbe, Schrift halbfett in normaler Größe. Beim Überfahren wechselt nur die Fläche auf `--knopf-ueber`.
+- **Ein Knopf, eine Form:** rund, Fläche in Textfarbe, Schrift halbfett in normaler Größe. Beim Überfahren wechselt nur die Fläche auf `--knopf-ueber`. Bewusste Ausnahme ist der runde Knopf der Vorführung zum Anhalten und Abspielen: ein Kreis mit Rand und einem Zeichen, nicht gefüllt, weil er ein Bedienteil der Vorführung ist und keine Handlung der Seite.
 - Trefferflächen mindestens 44 px hoch, auch der Link um die Wortmarke (Bild 20 px, Innenabstand je 12 px).
 
 ## Vorführung
 
-Der Abschnitt „Probier es aus“ (`#vorfuehrung`, `vorfuehrung.js`) spielt vier Befehle ab. Drei Felder zeigen denselben Stand: der Chat mit dem nächsten Befehl und dem Knopf „Ausführen“, der Studien-Ordner als Baum, das Wiki als Netz. Unter den Feldern steht je Befehl der Vorteil in ein, zwei kurzen Sätzen in `--groesse-mittel`. Es ist ein Beispiel ohne KI, die Fußnote sagt das.
+Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine Bühne: ein Feld, darin ein Satz und ein Bild, darunter drei Reiter. Jeder Schritt zeigt einen Befehl und was er bringt: „Einlesen“, „Fragen“, „Lernen“. Es ist ein Beispiel ohne KI, die Fußnote sagt das.
 
-- **Breit (ab 68.75 rem)** stehen die drei Felder nebeneinander über die ganze Breite des Rahmens (`--rahmen`); Überschrift, Einstieg, Vorteil und Fußnote bleiben in der Textspalte. Das Netz ist hoch (320 mal 456 Einheiten).
-- **Schmal** stehen zwei Felder da: Netz oder Ordner mit einem Umschalter darüber („Wiki“, „Ordner“, in der Form der Reiter), dazu der Chat. Unter 44 rem liegt das Feld mit dem Netz oben und der Chat darunter, beide fest hoch, zusammen rund 680 px bei 375 px Breite: Auf einem üblichen Handy hat, wer den Knopf sieht, auch das Netz im Blick. Auf kleinen Handys und quer passt nicht beides ganz ins Bild. Im Dokument steht der Chat zuerst, die Tab-Reihenfolge ist dort deshalb Chat, dann Umschalter. Das Netz wächst mit dem Feld bis 22.5 rem Breite. Von 44 bis 68.75 rem stehen sie nebeneinander, der Chat links. Das Netz ist quer (300 mal 270 Einheiten).
-- **Nichts springt:** Die Felder sind von Anfang an so hoch wie am Ende. Der Verlauf rollt in seinem Feld, schmal auch der Ordner; breit hält `--vf-zeilen` (die Zahl der Zeilen im Baum) den Platz frei. Der Knopf bleibt beim Durchklicken an seiner Stelle und behält den Fokus (`aria-disabled` statt `disabled`).
-- **Chat ohne Marke:** kein Name und kein Zeichen eines Anbieters. Was man schreibt, steht rechts in einer Blase in `--mono`, die Antwort links, der Beleg darunter in Bernstein. Blase und Eingabe sind kleine Kästen auf `--grund` mit `--radius-klein`, wie die nachgezeichneten Dialoge. Der Text in den Feldern steht in `--groesse-klein`, damit drei Felder nebeneinander passen; Knopf und Umschalter behalten `--groesse-normal`. Während ein Befehl läuft, trägt der Knopf `--knopf-ueber`.
-- **Netz:** Quellen sind Ringe, Seiten Punkte, Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zur Fläche, weil sie den Inhalt tragen). Namen stehen in `--leise` mit 12.5 Einheiten des Bilds (bei 375 px Fensterbreite und breit rund 12.5 px, höchstens 15 px); die Größe gehört zum Bild und nicht zur Schrift-Skala. Lange Namen stehen im Netz gekürzt („Zusammenfassung Skript“), im Ordner ganz. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen. Was die Antwort nutzt, wird Bernstein: Punkt, Linie und Name im Netz, die Zeile im Ordner.
-- **Ordner:** ein Baum mit Einrückung, Ordner mit Kästchen, Datei mit Ring, Seite mit Punkt wie im Netz. Breit kürzt er lange Namen mit Auslassungspunkten wie die Dateiliste von Obsidian, damit seine Höhe feststeht; schmal brechen sie um.
-- **Bewegung:** Neues erscheint nacheinander. Bei „Bewegung reduzieren“ steht jeder Stand sofort da, ohne Wartezeit.
-- **Nur was es gibt:** Befehle, Ordner und Namen von Seiten folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
+- **Ein Feld, ein Gedanke:** Links steht der Satz des Schritts (halbfett, ab 44 rem in `--groesse-titel`) mit einem Untersatz in `--leise`. Rechts steht das Bild: oben der Befehl, darunter sein Ergebnis. Unter 44 rem steht der Satz über dem Bild, der Rand links und rechts ist dort eine Stufe schmaler (`--abstand-4`), damit das Netz so groß wie möglich bleibt. Ab 68.75 rem nimmt das Feld die ganze Breite des Rahmens (`--rahmen`); Überschrift und Fußnote bleiben in der Textspalte.
+- **Befehl:** ein kleiner Kasten auf `--grund` mit `--radius-klein` in `--mono`, wie die nachgezeichneten Dialoge. Er tippt sich Zeichen für Zeichen über einem unsichtbaren Platzhalter in voller Länge, der Kasten hat deshalb von Anfang an seine Größe.
+- **Einlesen** zeigt das Wiki als Netz, das von der Quelle aus wächst. **Fragen** zeigt eine Aussage (halbfett, `--groesse-mittel`) und darunter den Beleg in Bernstein, in der Form, die der Befehl vorschreibt. **Lernen** zeigt die erste Frage der Runde und unter einer Linie das Ergebnis „Nach der Runde“: ein Punkt je Frage (gefüllt heißt richtig, die Zahl steht daneben als Text), das schwache Thema mit Quote und der Satz, dass der Lernstand geschrieben ist. So meldet es der echte Befehl.
+- **Netz:** Die Quelle ist ein Ring, Seiten sind Punkte (Themen größer als Begriffe), Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zur Fläche, weil sie den Inhalt tragen). Es zeigt eine Quelle, eine Zusammenfassung, zwei Themen und drei Begriffe. Namen stehen in `--leise` mit 12.5 Einheiten des Bilds, der Name der Quelle halbfett; die Größe gehört zum Bild und nicht zur Schrift-Skala, `vorfuehrung.js` setzt sie als Attribut. Bei 375 px Fensterbreite sind das rund 11 px, bei 320 px rund 9 px, breit höchstens 19 px. Lange Namen stehen gekürzt („Zusammenfassung“, „Skript“), der ganze Name steht in den Daten und im Namen des Bilds für Screenreader. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen, und jeder Name steht deutlich näher an seinem Punkt als an jedem anderen.
+- **Nichts springt:** Die drei Sätze liegen in einer Rasterzelle übereinander, die drei Bilder ebenso. Das Feld ist immer so hoch wie der höchste Satz und das höchste Bild.
+- **Reiter und runder Knopf:** Unter dem Feld stehen links die Schritte in der Form der Reiter (`role="tablist"`, Pfeiltasten, Pos1 und Ende), rechts der runde Knopf. Der Strich unter dem gewählten Reiter füllt sich, solange die Vorführung läuft. Der Knopf ist ein Kreis von 2.75 rem mit Rand in `--linie` auf `--grund` und zeigt ein Zeichen: Anhalten, Abspielen oder Nochmal. Sein Name für Screenreader wechselt mit.
+- **Selbstlauf:** Ab 44 rem läuft die Vorführung einmal von selbst durch, sobald das Feld zur Hälfte im Fenster steht: 6,2 Sekunden je Schritt, nach dem dritten ist Schluss, ohne Schleife. Sie hält an, solange die Maus über dem Feld liegt, und sie stoppt, wenn jemand einen Reiter wählt oder mit der Tastatur ins Feld oder auf die Reiter kommt; weiter geht es dann nur über den runden Knopf. Unter 44 rem gibt es keinen Selbstlauf und keinen runden Knopf, dort wählt man die Schritte selbst.
+- **Reihenfolge mit der Tastatur:** Feld, Reiter, runder Knopf, wie im Bild von oben nach unten. Der Knopf steht nicht vor dem Feld, weil der Lauf schon beim ersten Halt der Tastatur im Feld stoppt; niemand muss an ihm vorbei, um ihn anzuhalten. Das Feld ist ein `tabpanel` und selbst erreichbar. Der runde Knopf trägt ausdrücklich `tabindex="0"`, weil Safari mit der Tabulatortaste sonst nur Felder und Elemente mit `tabindex` erreicht. Solange es von selbst läuft, liest ein Screenreader die Wechsel nicht vor (`aria-live="off"`), danach schon (`polite`).
+- **Bewegung:** Altes geht schnell (0,25 s), Neues kommt etwas langsamer von unten (0,5 s), das Ergebnis gestaffelt, alles mit `--weich`. Bei „Bewegung reduzieren“ gibt es keinen Selbstlauf und kein Tippen, jeder Stand steht sofort da.
+- **Nur was es gibt:** Befehle, Namen von Seiten, die Form des Belegs und die Zahlen der Lernrunde folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
 
 ## Zeichen und Wortmarke
 
@@ -166,6 +167,8 @@ Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Les
 
 Ruhig. Der Graph wächst und kommt zur Ruhe. Der Knopf wechselt beim Überfahren die Fläche auf `--knopf-ueber` und hebt sich nicht an. Weiches Scrollen zu Ankern. Bei „Bewegung reduzieren“ steht alles.
 
+Übergänge der Vorführung nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe.
+
 ## Sprache
 
 Deutsch, Du-Form, ganze Sätze, kein Werbedeutsch. Ehrlich darüber, was schon geht und was nicht. Knöpfe sagen, was passiert („Jetzt einrichten“).
@@ -179,7 +182,7 @@ Deutsch, Du-Form, ganze Sätze, kein Werbedeutsch. Ehrlich darüber, was schon g
 - feste Werte für Schriftgröße, Abstand oder Radius neben die Skalen stellen,
 - den Akzent für etwas anderes nutzen als Quelle und Verknüpfung,
 - Kästen um Inhalte ziehen, die keine Karte brauchen,
-- Großbuchstaben-Etiketten, Abzeichen in Pillenform (rund ist nur der Knopf), Pfeile an Knöpfen, Verläufe in Lila,
+- Großbuchstaben-Etiketten, Abzeichen in Pillenform (rund sind nur der Knopf und der kleine Knopf zum Anhalten in der Vorführung), Pfeile an Knöpfen, Verläufe in Lila,
 - mehr als einen gefüllten Knopf im ersten Blick, fremde Marken oder Logos zeigen,
 - Effekte aus Bibliotheken, Anheben beim Überfahren,
 - Text unter 4,5 zu 1 Kontrast.
