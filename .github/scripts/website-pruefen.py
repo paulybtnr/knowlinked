@@ -20,15 +20,19 @@ Impressum und Datenschutz (impressum.html, datenschutz.html) sind eigene
 Seiten mit denselben Regeln. Jede Seite verlinkt beide im Fuß, Links auf
 Seiten in website/ müssen auf eine Datei zeigen, die es gibt.
 
-Die Vorführung „So sieht es aus“ (vorfuehrung.js) zeigt nur, was die Vorlage
-wirklich tut: Die Befehle gibt es in vault-vorlage/, Namen von Seiten folgen
+Die Startseite ist ein Pfad aus Stationen: Reihenfolge, Punkte und „Weiter“
+gehören zusammen (pruefe_pfad). Die Übung (#ueben, ueben.js) zeigt dieselbe
+Datei und denselben Knopf wie die Einrichtung und lädt nichts (pruefe_uebung).
+
+Die Szenen der Stationen „Einlesen“, „Fragen“ und „Lernen“ (vorfuehrung.js)
+zeigen nur, was die Vorlage wirklich tut: Die Befehle gibt es in vault-vorlage/, Namen von Seiten folgen
 ihren Regeln, der Beleg von /frage und das Ergebnis von /lernen haben die
 Form, die die Befehle vorschreiben, und im Netz kreuzt keine Linie einen
 Namen, kein Name liegt auf einem anderen und jeder steht bei seinem Punkt
 (pruefe_vorfuehrung). Ob die Sätze inhaltlich stimmen, liest ein Mensch gegen
 die Befehle; das prüft hier nichts.
 
-Die Vorführung unter dem Knopf für Windows (#ablauf, ablauf.js) zeigt den
+Die Vorführung neben dem Knopf für Windows (#ablauf, ablauf.js) zeigt den
 echten Dateinamen und die echte Beschriftung des Knopfs, ohne Namen von
 Anbietern im Bild. Die Untertitel sind kurz, der Sprechtext passt in seine
 Zeit, Tondateien gibt es für alle Schritte oder für keinen, und jeder Klick trifft, was gemeint ist (pruefe_ablauf).
@@ -378,7 +382,7 @@ ABLAUF_HOECHSTENS = 30000
 
 
 def pruefe_ablauf():
-    """Die Vorführung unter dem Knopf zeigt die echte Datei und den echten Knopf, kurz und stimmig."""
+    """Die Vorführung neben dem Knopf zeigt die echte Datei und den echten Knopf, kurz und stimmig."""
     seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
     # Code-Optik haben nur die zwei Zeilen zum Kopieren
     if len(re.findall(r"<pre\b", seite)) != 2:
@@ -388,7 +392,7 @@ def pruefe_ablauf():
     block = re.search(r"/\* DATEN-ANFANG \*/\s*const DATEN = (\{.*\});\s*/\* DATEN-ENDE \*/", code, re.DOTALL)
     liste = re.search(r'<ol class="ablauf-film" id="ablauf">(.*?)</ol>', seite, re.DOTALL)
     if not block or not liste or '<script src="ablauf.js" defer></script>' not in seite:
-        melde("Vorführung unter dem Knopf: ablauf.js mit dem Block DATEN, sein <script> und die Liste #ablauf in index.html gehören zusammen")
+        melde("Vorführung neben dem Knopf: ablauf.js mit dem Block DATEN, sein <script> und die Liste #ablauf in index.html gehören zusammen")
         return
     try:
         daten = json.loads(block.group(1))
@@ -409,7 +413,7 @@ def pruefe_ablauf():
     schritte = daten["schritte"]
     striche = leiste.group(1).count("<span>") if leiste else 0
     if not len(schritte) == len(bilder) == liste.group(1).count("<li>") == striche:
-        melde(f"Vorführung unter dem Knopf: {len(schritte)} Schritte in ablauf.js, {len(bilder)} Bilder mit Satz "
+        melde(f"Vorführung neben dem Knopf: {len(schritte)} Schritte in ablauf.js, {len(bilder)} Bilder mit Satz "
               f"und {striche} Striche in index.html, die Zahlen müssen gleich sein")
         return
     if sum(s["dauer"] for s in schritte) > ABLAUF_HOECHSTENS:
@@ -427,7 +431,7 @@ def pruefe_ablauf():
         melde(f"website/: Tondateien und \"ton\" in ablauf.js passen nicht zusammen, gefunden: {', '.join(da) or 'keine'}")
 
     for nummer, (s, (attribute, inhalt, satz)) in enumerate(zip(schritte, bilder), 1):
-        wo = f"Vorführung unter dem Knopf, Schritt {nummer}"
+        wo = f"Vorführung neben dem Knopf, Schritt {nummer}"
         if 'aria-hidden="true"' not in attribute:
             melde(f"{wo}: das Bild braucht aria-hidden, der Satz darunter sagt alles Nötige")
         if satz != s["text"]:
@@ -467,10 +471,10 @@ def pruefe_ablauf():
         return
     datei, beschriftung = knopf.groups()
     if f">{beschriftung}</text>" not in bilder[0][1] or f"„{beschriftung}“" not in bilder[0][2]:
-        melde(f"Vorführung unter dem Knopf, Schritt 1: Bild und Satz nennen nicht den Knopf „{beschriftung}“")
+        melde(f"Vorführung neben dem Knopf, Schritt 1: Bild und Satz nennen nicht den Knopf „{beschriftung}“")
     for nummer in (1, 2, 3):
         if f">{datei}</text>" not in bilder[nummer - 1][1]:
-            melde(f"Vorführung unter dem Knopf, Schritt {nummer}: das Bild zeigt nicht die Datei {datei}")
+            melde(f"Vorführung neben dem Knopf, Schritt {nummer}: das Bild zeigt nicht die Datei {datei}")
 
 
 VORLAGE = Path("vault-vorlage")
@@ -495,21 +499,26 @@ FRAGEN_JE_RUNDE = 5
 SCHWACH_UNTER = 0.7
 
 
+# Stationen mit einer Szene aus vorfuehrung.js und das Element, in dem sie steht
+SZENEN = {"einlesen": "vf-einlesen", "fragen": "vf-frage", "lernen": "vf-lernen"}
+# So lange darf es dauern, bis ein getippter Befehl sein Ergebnis zeigt
+ERGEBNIS_NACH = 3000
+
+
 class Vorfuehrung(HTMLParser):
-    """Liest aus index.html, was die Vorführung zeigt: Abschnitte, Reiter, Sätze, Text."""
+    """Liest aus index.html, was die drei Szenen zeigen: Abschnitte, ids, Text, Fußnoten."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.abschnitte = []     # ids der <section> in ihrer Reihenfolge
         self.ids = {}            # id -> Attribute des Elements
-        self.reiter = []         # Reiter im Abschnitt: Attribute und Text
-        self.saetze = 0          # Zahl der Sätze (.vf-satz)
         self.offen = []          # Stapel: (Name, id, Klassen)
-        self.text = []           # Text im Abschnitt #vorfuehrung
-        self.fussnote = []
+        self.text = []           # Text in den Stationen der Szenen
+        self.fussnoten = {}      # id der Station -> Text ihrer Fußnote
 
     def im_abschnitt(self):
-        return any(i == "vorfuehrung" for _, i, _ in self.offen)
+        """Die id der Station mit einer Szene, in der wir gerade sind."""
+        return next((i for n, i, _ in self.offen if n == "section" and i in SZENEN), None)
 
     def handle_starttag(self, name, attribute):
         a = dict(attribute)
@@ -518,11 +527,6 @@ class Vorfuehrung(HTMLParser):
             self.ids[a["id"]] = a
         if name == "section":
             self.abschnitte.append(a.get("id"))
-        if self.im_abschnitt():
-            if a.get("role") == "tab":
-                self.reiter.append({"attribute": a, "text": ""})
-            if "vf-satz" in klassen:
-                self.saetze += 1
         if name not in OHNE_ENDE:
             self.offen.append((name, a.get("id"), klassen))
 
@@ -536,10 +540,9 @@ class Vorfuehrung(HTMLParser):
         if not self.im_abschnitt():
             return
         self.text.append(daten)
-        if self.reiter and self.offen[-1][0] == "button":
-            self.reiter[-1]["text"] += daten
         if any("fussnote" in ks for _, _, ks in self.offen):
-            self.fussnote.append(daten)
+            station = self.im_abschnitt()
+            self.fussnoten[station] = self.fussnoten.get(station, "") + daten
 
 
 def strecke_trifft_kasten(a, b, kasten, rand):
@@ -630,7 +633,87 @@ def pruefe_netz(netz):
                 melde(f"{wo}: die Linien {v}–{n} und {v2}–{n2} kreuzen sich")
 
 
-def pruefe_vorfuehrung(stil):
+# Die Stationen des Pfads in ihrer Reihenfolge. Auf #einrichten zeigt der Link,
+# den man sich vom Handy an den Laptop schickt; der Name bleibt.
+STATIONEN = ["start", "warum", "ablegen", "einlesen", "fragen", "lernen",
+             "brauchst", "ueben", "einrichten", "loslegen"]
+NACH_DEM_PFAD = "nachlesen"
+
+
+def pruefe_pfad(stil):
+    """Stationen, Punkte und „Weiter“ nennen dasselbe in derselben Reihenfolge."""
+    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
+    stationen = re.findall(r'<section id="([^"]+)" class="station\b', seite)
+    if stationen != STATIONEN:
+        melde(f"index.html: die Stationen sind {', '.join(stationen)}, vorgesehen sind {', '.join(STATIONEN)}")
+        return
+    if f'<section id="{NACH_DEM_PFAD}"' not in seite:
+        melde(f"index.html: der Abschnitt #{NACH_DEM_PFAD} nach dem Pfad fehlt")
+    pfad = re.search(r'<nav class="pfad" id="pfad" aria-label="[^"]+">(.*?)</nav>', seite, re.DOTALL)
+    punkte = re.findall(r'<a href="#([^"]+)"><span>([^<]+)</span></a>', pfad.group(1)) if pfad else []
+    if [p for p, _ in punkte] != STATIONEN:
+        melde("index.html: der Pfad (#pfad) hat nicht genau einen Punkt mit Namen je Station")
+        return
+    namen = dict(punkte) | {NACH_DEM_PFAD: "Nachlesen"}
+    folge = STATIONEN + [NACH_DEM_PFAD]
+    abschnitte = re.split(r'(?=<section id=")', seite)[1:]
+    for k, station in enumerate(STATIONEN):
+        weiter = re.findall(r'<p class="weiter"><a class="knopf leer" href="#([^"]+)">Weiter: ([^<]+)</a></p>', abschnitte[k])
+        if weiter != [(folge[k + 1], namen[folge[k + 1]])]:
+            melde(f"index.html: die Station #{station} braucht genau einen Knopf „Weiter: {namen[folge[k + 1]]}“ auf #{folge[k + 1]}")
+        if not re.search(rf'aria-labelledby="{station}-titel"', abschnitte[k]) or f'id="{station}-titel"' not in abschnitte[k]:
+            melde(f"index.html: die Station #{station} braucht eine Überschrift #{station}-titel und aria-labelledby")
+    code = (ORDNER / "pfad.js").read_text(encoding="utf-8")
+    # „Zurück“ verlässt die Seite, das Rad der Maus bleibt beim Browser
+    for wort in ("pushState", "passive: false", "'touchmove'"):
+        if wort in code:
+            melde(f"pfad.js: {wort} ist nicht vorgesehen, das Scrollen und der Verlauf gehören dem Browser")
+    if "prefers-reduced-motion: reduce" not in code:
+        melde("pfad.js: „Bewegung reduzieren“ wird nicht gelesen")
+    if not re.search(r"@media \(pointer: coarse\) \{\s*\.startseite\.rastet \{ scroll-snap-type: y mandatory; \}\s*\}", stil) \
+            or stil.count("scroll-snap-type") != 1:
+        melde("stil.css: eingerastet wird nur mit dem Finger und nur mit .rastet am Dokument")
+    # Am Handy steht die Übergabe an den Laptop, mit einem Weg zum Knopf
+    for kennung in ("link-schicken", "link-meldung", "doch-laptop"):
+        if f'id="{kennung}"' not in abschnitte[STATIONEN.index("einrichten")]:
+            melde(f"index.html: bei #einrichten fehlt #{kennung}")
+
+
+def pruefe_uebung():
+    """Die Übung zeigt dieselben Klicks wie die Einrichtung und lädt nichts."""
+    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
+    abschnitt = re.search(r'<section id="ueben".*?</section>', seite, re.DOTALL)
+    knopf = re.search(r'<a class="knopf" href="[^"]*/([^"/]+\.cmd)">([^<]+)</a>', seite)
+    if not abschnitt or not knopf:
+        melde("index.html: die Übung (#ueben) oder der echte Knopf für Windows fehlt")
+        return
+    text = abschnitt.group(0)
+    if "Nur eine Übung, hier wird nichts geladen." not in text:
+        melde("index.html: die Übung sagt nicht, dass sie eine ist und nichts lädt")
+    if [z for z in re.findall(r'href="([^"]*)"', text) if not z.startswith("#")]:
+        melde("index.html: in der Übung steht ein Link nach draußen")
+    staende = re.findall(r'<div class="ueb-stand" data-uebung="([^"]+)" data-satz="([^"]+)"[^>]*>(.*?)(?=<div class="ueb-stand"|\Z)', text, re.DOTALL)
+    for geraet in ("windows", "mac"):
+        reihe = [(satz, inhalt) for g, satz, inhalt in staende if g == geraet]
+        if len(reihe) != 5:
+            melde(f"index.html: die Übung für {geraet} hat {len(reihe)} Stände, es sind vier Schritte und der Schluss")
+            continue
+        for n, (satz, inhalt) in enumerate(reihe, 1):
+            richtig = inhalt.count("data-weiter")
+            if n < 5 and (richtig != 1 or not satz.startswith(f"Schritt {n} von 4: ")):
+                melde(f"index.html: Übung für {geraet}, Stand {n}: genau ein richtiger Knopf und ein Satz mit „Schritt {n} von 4“")
+            if n == 5 and richtig:
+                melde(f"index.html: Übung für {geraet}: am Schluss gibt es nichts mehr zu klicken")
+    windows = [inhalt for g, _, inhalt in staende if g == "windows"]
+    datei, beschriftung = knopf.groups()
+    for n, wort in enumerate((f">{beschriftung}</button>", f"{datei}</button>", ">Ausführen</button>", ">Jetzt einrichten</button>")):
+        if len(windows) == 5 and wort not in windows[n]:
+            melde(f"index.html: Übung für Windows, Schritt {n + 1}: der Knopf „{wort[1:-9] if wort[0] == '>' else datei}“ fehlt")
+    if any("<" + t in text for t in ("form", "input", "a class=\"knopf\" href=\"http")):
+        melde("index.html: die Übung hat ein Formular oder lädt etwas")
+
+
+def pruefe_vorfuehrung():
     """Die Vorführung zeigt nur, was die Vorlage wirklich tut."""
     skript = ORDNER / "vorfuehrung.js"
     if not skript.is_file():
@@ -650,19 +733,17 @@ def pruefe_vorfuehrung(stil):
     seite.feed((ORDNER / STARTSEITE).read_text(encoding="utf-8"))
     seite.close()
 
-    # Der Abschnitt steht nach den drei Schritten und vor der Einrichtung,
-    # der erste Blick der Seite bleibt, wie er ist.
-    lage = [seite.abschnitte.index(i) if i in seite.abschnitte else -1 for i in ("so-gehts", "vorfuehrung", "einrichten")]
-    if -1 in lage or lage != sorted(lage):
-        melde("index.html: die Abschnitte #so-gehts, #vorfuehrung und #einrichten gehören in dieser Reihenfolge auf die Seite")
     for kennung in re.findall(r"getElementById\('([^']+)'\)", code):
         if kennung not in seite.ids:
             melde(f"vorfuehrung.js sucht #{kennung}, das Element fehlt in index.html")
-    # Es ist ein Beispiel ohne KI, und das steht da
-    fussnote = " ".join("".join(seite.fussnote).split())
-    for satzteil in ("ausgedachtem Inhalt", "keine KI"):
-        if satzteil not in fussnote:
-            melde(f"index.html: die Fußnote der Vorführung muss „{satzteil}“ nennen")
+    # Es ist ein Beispiel ohne KI, und das steht an jeder Szene
+    for station, kennung in SZENEN.items():
+        if station not in seite.abschnitte or kennung not in seite.ids:
+            melde(f"index.html: die Station #{station} mit der Szene #{kennung} fehlt")
+        fussnote = " ".join(seite.fussnoten.get(station, "").split())
+        for satzteil in ("Ausgedachtes Beispiel", "ohne KI"):
+            if satzteil not in fussnote:
+                melde(f"index.html: die Fußnote der Station #{station} muss „{satzteil}“ nennen")
     # Die Vorführung bleibt neutral
     sichtbar = ("".join(seite.text) + block.group(1)).lower()
     for marke in MARKEN:
@@ -671,54 +752,31 @@ def pruefe_vorfuehrung(stil):
     # Kein Schalter über die Adresse, kein fremder Zustand
     if "location" in code or "URLSearchParams" in code:
         melde("vorfuehrung.js: die Adresse der Seite wird gelesen, die Vorführung hat keinen Schalter")
-    # Ab welcher Breite die Vorführung von selbst läuft, steht im Skript und im CSS
-    grenzen = re.findall(r"matchMedia\('\(min-width: ([0-9.]+rem)\)'\)", code)
-    if len(grenzen) != 1 or f"@media (min-width: {grenzen[0]})" not in stil:
-        melde("vorfuehrung.js: die Grenze in matchMedia('(min-width: …)') muss als @media in stil.css stehen")
-    # Was länger als fünf Sekunden von selbst läuft, braucht einen Knopf zum
-    # Anhalten, und bei „Bewegung reduzieren“ läuft nichts
-    if "vf-halt" not in seite.ids or seite.ids["vf-halt"].get("aria-label") is None:
-        melde("index.html: der Knopf zum Anhalten (#vf-halt) fehlt oder hat keinen Namen (aria-label)")
     if "prefers-reduced-motion: reduce" not in code:
         melde("vorfuehrung.js: „Bewegung reduzieren“ wird nicht gelesen")
-    # Das Eingabefeld sieht aus wie die Eingabe eines Chats, ist aber keine:
-    # Plus und Pfeil sind gezeichnet, keine Knöpfe, und für Screenreader
-    # nicht da. Sonst erwartet jemand, dass sie etwas tun.
-    if re.search(r"el\('(button|input|textarea)'", code):
-        melde("vorfuehrung.js: das Skript baut einen Knopf oder ein Feld zum Tippen, "
-              "im Eingabefeld der Vorführung ist alles nur gezeichnet")
-    if not re.search(r"el\('div', 'vf-zier'\);\s*zier\.setAttribute\('aria-hidden', 'true'\)", code):
-        melde("vorfuehrung.js: Plus und Pfeil im Eingabefeld (.vf-zier) sind Zierde und brauchen aria-hidden=\"true\"")
+    # Das Eingabefeld sieht aus wie die Eingabe eines Chats, tippen kann man
+    # darin nicht. Der Pfeil ist gezeichnet und für Screenreader nicht da.
+    # Der einzige Knopf ist das ganze Feld bei „Fragen“.
+    if re.search(r"el\('(input|textarea|button)'", code) or code.count("'button'") != 2:
+        melde("vorfuehrung.js: das Skript baut mehr als den einen Knopf bei „Fragen“ oder ein Feld zum Tippen")
+    if not re.search(r"el\('span', 'vf-zier'\);\s*zier\.setAttribute\('aria-hidden', 'true'\)", code):
+        melde("vorfuehrung.js: der Pfeil im Eingabefeld (.vf-zier) ist Zierde und braucht aria-hidden=\"true\"")
 
-    # Schritte, Reiter und Sätze gehören zusammen: je Schritt einer, und der
-    # erste Reiter ist gewählt
+    # Der Befehl tippt sich so langsam, dass man es als Tippen sieht, und das
+    # Ergebnis kommt bald. Nichts läuft länger als fünf Sekunden, deshalb
+    # braucht es keinen Knopf zum Anhalten.
     schritte = daten["schritte"]
-    if not (len(schritte) == len(seite.reiter) == seite.saetze == 3):
-        melde(f"Vorführung: {len(schritte)} Schritte in vorfuehrung.js, {len(seite.reiter)} Reiter und "
-              f"{seite.saetze} Sätze in index.html, es gehören je drei dazu")
-    gewaehlt = [r["attribute"].get("aria-selected") for r in seite.reiter]
-    if gewaehlt != ["true"] + ["false"] * (len(gewaehlt) - 1):
-        melde("index.html: bei den Reitern der Vorführung ist genau der erste gewählt (aria-selected)")
-    for r in seite.reiter:
-        feld = seite.ids.get(r["attribute"].get("aria-controls") or "")
-        if feld is None or feld.get("role") != "tabpanel":
-            melde(f"index.html: der Reiter „{r['text']}“ zeigt mit aria-controls auf kein Feld mit role=\"tabpanel\"")
-
-    # Der Befehl tippt sich so langsam, dass man es als Tippen sieht, und
-    # der längste ist fertig, bevor der halbe Schritt um ist: Die zweite
-    # Hälfte gehört dem Ergebnis.
-    zeiten = {k: daten.get(k) for k in ("dauer", "vorlauf", "tippen", "nachlauf")}
+    zeiten = {k: daten.get(k) for k in ("vorlauf", "tippen", "nachlauf")}
     if not all(isinstance(z, int) and not isinstance(z, bool) and z > 0 for z in zeiten.values()):
-        melde("vorfuehrung.js: \"dauer\", \"vorlauf\", \"tippen\" und \"nachlauf\" sind ganze Zahlen über null (Millisekunden)")
+        melde("vorfuehrung.js: \"vorlauf\", \"tippen\" und \"nachlauf\" sind ganze Zahlen über null (Millisekunden)")
     else:
         if zeiten["tippen"] < 30:
             melde(f"vorfuehrung.js: \"tippen\": {zeiten['tippen']} ist zu schnell, unter 30 Millisekunden je Zeichen "
                   "sieht man das Tippen nicht mehr")
         laengster = max(len(s.get("befehl", "")) for s in schritte)
         fertig = zeiten["vorlauf"] + laengster * zeiten["tippen"] + zeiten["nachlauf"]
-        if fertig * 2 > zeiten["dauer"]:
-            melde(f"vorfuehrung.js: der längste Befehl ist erst nach {fertig} ms getippt, das ist mehr als die "
-                  f"Hälfte des Schritts ({zeiten['dauer']} ms); fürs Ergebnis bleibt zu wenig Zeit")
+        if fertig > ERGEBNIS_NACH:
+            melde(f"vorfuehrung.js: der längste Befehl ist erst nach {fertig} ms getippt, höchstens {ERGEBNIS_NACH} ms vorgesehen")
 
     # Befehle: jeden gibt es in der Vorlage, jeder Schritt zeigt einen anderen
     befehle = sorted(d.name for d in (VORLAGE / ".claude" / "skills").iterdir() if (d / "SKILL.md").is_file())
@@ -827,7 +885,7 @@ def pruefe_vorfuehrung(stil):
 
 
 def pruefe_stand():
-    """„Schon da“ nennt jeden Befehl der Vorlage genau einmal, mit einer Zeile im Aufklappfeld."""
+    """„Schon da“ nennt jeden Befehl der Vorlage genau einmal, mit einer Zeile darunter."""
     seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
     listen = {}
     for kennung in ("schon-da", "kommt-noch"):
@@ -844,7 +902,7 @@ def pruefe_stand():
         melde("index.html: „Kommt noch“ nennt einen Befehl (data-befehl), fertige Befehle stehen in „Schon da“")
     for name in re.findall(r"<h4>([^<]*)</h4>", listen["schon-da"] + listen["kommt-noch"]):
         if not re.search(rf"<strong>{re.escape(name)}(, kommt noch)?:</strong>", seite):
-            melde(f"index.html: zu „{name}“ fehlt die Zeile im Aufklappfeld „Was die einzelnen Punkte tun“")
+            melde(f"index.html: zu „{name}“ fehlt die Zeile unter „Was die einzelnen Punkte tun“")
 
 
 def main():
@@ -886,7 +944,9 @@ def main():
         melde("stil.css: die Regel für den Schalter data-stand fehlt oder ist verändert")
     pruefe_skalen(stil)
     pruefe_stand()
-    pruefe_vorfuehrung(stil)
+    pruefe_vorfuehrung()
+    pruefe_pfad(stil)
+    pruefe_uebung()
     pruefe_ablauf()
     for zeile in zeilen:
         if zeile not in text:

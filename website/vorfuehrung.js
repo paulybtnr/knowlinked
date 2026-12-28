@@ -1,8 +1,9 @@
 /*
-  Vorführung „So sieht es aus“ auf der knowLinked-Seite: eine Bühne mit drei
-  Schritten. Je Schritt tippt sich ein Befehl in ein Eingabefeld, wie man es
-  aus KI-Chats kennt, darunter erscheint sein Ergebnis. Ab 44 rem laufen die Schritte einmal von selbst durch, mit einem
-  Knopf zum Anhalten; darunter wählt man sie über die Reiter.
+  Die Szenen der Stationen „Einlesen“, „Fragen“ und „Lernen“ auf der
+  knowLinked-Seite. Je Station ein Eingabefeld, wie man es aus KI-Chats
+  kennt, darunter das Ergebnis. „Einlesen“ und „Lernen“ spielen einmal ab,
+  sobald sie zu sehen sind; bei „Fragen“ stellst du die Frage mit einem
+  Druck selbst.
   Hier läuft keine KI, der Inhalt ist ausgedacht und steht unten in DATEN.
   Keine Cookies, kein Speicher im Browser, keine Netzwerkzugriffe.
 */
@@ -16,16 +17,16 @@
     hier reines JSON: doppelte Anführungszeichen, kein Komma am Ende, keine
     Kommentare.
 
-    dauer:    so lange steht ein Schritt im Selbstlauf, in Millisekunden.
     vorlauf:  so lange steht das Eingabefeld leer, mit blinkender
               Schreibmarke, bevor das Tippen beginnt.
     tippen:   Zeit je Zeichen des Befehls, im Mittel.
     nachlauf: Pause nach dem letzten Zeichen, dann ist der Befehl
               „abgeschickt“ und das Ergebnis erscheint.
-              Alle drei in Millisekunden. Die Prüfung rechnet nach, dass der
-              längste Befehl in der ersten Hälfte des Schritts fertig ist.
-    schritte: ein Eintrag je Reiter, in der Reihenfolge der Reiter und der
-              Sätze in index.html. "art" ist der Name des Befehls.
+              Alle drei in Millisekunden. Die Prüfung rechnet nach, dass das
+              Ergebnis nach höchstens drei Sekunden kommt.
+    schritte: ein Eintrag je Station, in der Reihenfolge des Pfads. "art" ist
+              der Name des Befehls, die Szene steht in #vf-einlesen,
+              #vf-frage und #vf-lernen.
               frage:  "aussage" und ihr "beleg" in der Form, die der Befehl
                       vorschreibt (Seite; Quelle: Datei, Stelle).
               lernen: die erste "frage" der Runde und die "seite", aus der
@@ -40,7 +41,6 @@
   */
   /* DATEN-ANFANG */
   const DATEN = {
-    "dauer": 6200,
     "vorlauf": 500,
     "tippen": 36,
     "nachlauf": 350,
@@ -87,21 +87,14 @@
   };
   /* DATEN-ENDE */
 
-  const feld = document.getElementById('vf-feld');
-  const bildfeld = document.getElementById('vf-bild');
+  const orte = {
+    einlesen: document.getElementById('vf-einlesen'),
+    frage: document.getElementById('vf-frage'),
+    lernen: document.getElementById('vf-lernen')
+  };
   const netzBild = document.getElementById('vf-netz');
-  const leiste = document.getElementById('vf-reiter');
-  const halt = document.getElementById('vf-halt');
-  if (!feld || !bildfeld || !netzBild || !leiste || !halt) { return; }
+  if (!orte.einlesen || !orte.frage || !orte.lernen || !netzBild) { return; }
 
-  const schritte = DATEN.schritte;
-  const saetze = Array.prototype.slice.call(feld.querySelectorAll('.vf-satz'));
-  const reiter = Array.prototype.slice.call(leiste.querySelectorAll('[role="tab"]'));
-  if (saetze.length !== schritte.length || reiter.length !== schritte.length) { return; }
-
-  // Von selbst läuft die Vorführung erst ab dieser Breite. Die Grenze ist
-  // dieselbe wie in stil.css.
-  const breit = window.matchMedia('(min-width: 44rem)');
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function el(name, klasse, text) {
@@ -180,25 +173,30 @@
   // Niemand tippt gleichmäßig: Die Zeit je Zeichen schwankt um ihr Mittel.
   const TAKT = [1, 0.8, 1.25, 0.9, 1.05];
 
-  // Das Bild eines Schritts: oben das Eingabefeld mit dem Befehl, darunter
-  // das Ergebnis. Das Feld sieht aus wie die Eingabe eines KI-Chats, ist aber
-  // keine: Plus und Pfeil sind nur gezeichnet, keine Knöpfe, und für
-  // Screenreader nicht da. Vorgelesen wird der Befehl aus dem Platzhalter.
+  // Eine Szene füllen: oben das Eingabefeld mit dem Befehl, darunter das
+  // Ergebnis. Das Feld sieht aus wie die Eingabe eines KI-Chats, tippen kann
+  // man darin nicht: Der Pfeil ist nur gezeichnet und für Screenreader nicht
+  // da. Vorgelesen wird der Befehl aus dem Platzhalter. Bei „Fragen“ ist das
+  // ganze Feld ein Knopf, er stellt die Frage.
   function szeneBauen(s) {
-    const root = el('div', 'vf-szene');
-    const eingabe = el('div', 'vf-eingabe');
-    const zeile = el('p', 'vf-befehl');
+    const root = orte[s.art];
+    const selbst = s.art === 'frage';
+    const eingabe = el(selbst ? 'button' : 'div', 'vf-eingabe');
+    if (selbst) { eingabe.type = 'button'; }
+    const zeile = el(selbst ? 'span' : 'p', 'vf-befehl');
     const tipp = el('span', 'vf-tipp');
     tipp.setAttribute('aria-hidden', 'true');
     zeile.appendChild(el('code', 'vf-platz', s.befehl));
     zeile.appendChild(tipp);
-    const zier = el('div', 'vf-zier');
+    const zier = el('span', 'vf-zier');
     zier.setAttribute('aria-hidden', 'true');
-    zier.appendChild(zeichen('vf-plus', 'M8 3v10M3 8h10'));
     zier.appendChild(zeichen('vf-senden', 'M8 13V3.5M3.5 8 8 3.5 12.5 8'));
     eingabe.appendChild(zeile);
     eingabe.appendChild(zier);
     root.appendChild(eingabe);
+
+    const hinweis = el('p', 'vf-klein', 'Drück auf die Frage.');
+    if (selbst) { root.appendChild(hinweis); }
 
     const rest = el('div', 'vf-rest');
     let netzStand = null;
@@ -238,11 +236,9 @@
       teil(runde, 0.8);
     }
     root.appendChild(rest);
-    bildfeld.appendChild(root);
 
     let lauf = 0;
     let uhr = 0;
-    let gespielt = false;
     function zeig() {
       root.classList.add('an');
       if (netzStand) { netzStand(1); }
@@ -267,7 +263,6 @@
     function spielen() {
       if (ruhig.matches) { fertig(); return; }
       stopp();
-      gespielt = true;
       const meins = lauf;
       let i = 0;
       // Das leere Feld steht sofort da, ohne Übergang vom Stand davor
@@ -297,196 +292,41 @@
       }
       uhr = window.setTimeout(tippen, DATEN.vorlauf);
     }
+    // Die Frage steht da, die Antwort kommt erst auf den Druck
+    function warten() {
+      stopp();
+      tipp.textContent = s.befehl;
+      sofort(root, function () { root.classList.remove('an'); });
+      rest.hidden = true;
+    }
+    function stellen() {
+      stopp();
+      hinweis.hidden = true;
+      rest.hidden = false;
+      if (ruhig.matches) { fertig(); return; }
+      sofort(root, function () { root.classList.remove('an'); });
+      root.classList.add('gesendet');
+      zeig();
+    }
+    if (selbst) {
+      // vorgelesen wird die Antwort, sobald sie kommt
+      rest.setAttribute('aria-live', 'polite');
+      eingabe.addEventListener('click', stellen);
+      warten();
+      return;
+    }
     fertig();
-    return {
-      root: root,
-      spielen: spielen,
-      fertig: fertig,
-      gespielt: function () { return gespielt; }
-    };
+    if (!('IntersectionObserver' in window)) { return; }
+    // Einmal abspielen, wenn die Szene zur Hälfte im Fenster ist. Wer
+    // zurückkommt, findet sie fertig vor.
+    const waechter = new window.IntersectionObserver(function (eintraege) {
+      if (!eintraege[eintraege.length - 1].isIntersecting) { return; }
+      waechter.disconnect();
+      spielen();
+    }, { threshold: 0.5 });
+    waechter.observe(root);
   }
 
   document.documentElement.classList.add('mit-vf');
-  const szenen = schritte.map(szeneBauen);
-
-  let schritt = 0;       // der gezeigte Schritt
-  let laeuft = false;    // der Selbstlauf
-  let zuEnde = false;    // er ist einmal durchgelaufen
-  let sichtbar = false;  // das Feld ist zur Hälfte im Fenster
-  let maus = false;      // die Maus liegt über dem Feld
-  let warDa = false;
-  let vergangen = 0;     // so lange steht der Schritt schon, in Millisekunden
-  let zuletzt = 0;
-  let bild = 0;
-
-  function selbstlauf() { return breit.matches && !ruhig.matches; }
-
-  // Der Strich unter dem gewählten Reiter: voll, oder so weit wie die Zeit
-  function strich() {
-    reiter.forEach(function (r, k) {
-      const anteil = k !== schritt ? 0 : (laeuft ? Math.min(1, vergangen / DATEN.dauer) : 1);
-      r.style.setProperty('--vf-fort', anteil.toFixed(3));
-    });
-  }
-
-  function knopf() {
-    const zeigt = laeuft ? 'pause' : (zuEnde ? 'neu' : 'start');
-    halt.hidden = !selbstlauf();
-    halt.setAttribute('data-zeigt', zeigt);
-    halt.setAttribute('aria-label', zeigt === 'pause' ? 'Anhalten' : (zeigt === 'neu' ? 'Nochmal abspielen' : 'Abspielen'));
-    // Solange es von selbst läuft, liest ein Screenreader die Wechsel nicht vor
-    feld.setAttribute('aria-live', laeuft ? 'off' : 'polite');
-  }
-
-  // Einen Schritt zeigen. wie: 'neu' spielt ihn ab, 'einmal' nur, wenn er
-  // noch nie getippt wurde (sonst steht er fertig da), false zeigt den
-  // fertigen Stand.
-  function zeigen(n, wie) {
-    schritt = n;
-    vergangen = 0;
-    reiter.forEach(function (r, k) {
-      r.setAttribute('aria-selected', k === n ? 'true' : 'false');
-      r.tabIndex = k === n ? 0 : -1;
-    });
-    szenen.forEach(function (s, k) { s.root.classList.toggle('aktiv', k === n); });
-    saetze.forEach(function (s, k) { s.classList.toggle('aktiv', k === n); });
-    feld.setAttribute('aria-labelledby', reiter[n].id);
-    if (wie === 'neu' || (wie === 'einmal' && !szenen[n].gespielt())) {
-      szenen[n].spielen();
-    } else {
-      szenen[n].fertig();
-    }
-    strich();
-  }
-
-  // Die Zeit läuft nur, solange das Feld zu sehen ist und die Maus nicht
-  // darüber liegt. Nach dem letzten Schritt ist Schluss, ohne Schleife.
-  function takt(jetzt) {
-    bild = 0;
-    if (!laeuft) { return; }
-    if (sichtbar && !maus) { vergangen += Math.min(100, jetzt - zuletzt); }
-    zuletzt = jetzt;
-    if (vergangen >= DATEN.dauer) {
-      if (schritt < schritte.length - 1) {
-        zeigen(schritt + 1, 'neu');
-      } else {
-        laeuft = false;
-        zuEnde = true;
-        strich();
-        knopf();
-        return;
-      }
-    }
-    strich();
-    bild = window.requestAnimationFrame(takt);
-  }
-
-  function starten() {
-    if (!selbstlauf()) { return; }
-    laeuft = true;
-    zuEnde = false;
-    zuletzt = window.performance.now();
-    if (!bild) { bild = window.requestAnimationFrame(takt); }
-    strich();
-    knopf();
-  }
-
-  function anhalten() {
-    laeuft = false;
-    strich();
-    knopf();
-  }
-
-  // Wer einen Schritt wählt, sieht ihn beim ersten Mal getippt. Wer zu einem
-  // Schritt zurückkommt, findet ihn fertig vor. Wer den gewählten Reiter noch
-  // einmal drückt, spielt den Schritt neu ab.
-  function waehlen(n) {
-    const nochmal = n === schritt && warDa;
-    warDa = true;        // wer selbst wählt, wird nicht mehr auf den Anfang gesetzt
-    zuEnde = false;
-    anhalten();
-    zeigen(n, nochmal ? 'neu' : 'einmal');
-  }
-
-  halt.addEventListener('click', function () {
-    if (laeuft) { anhalten(); return; }
-    if (zuEnde) { zeigen(0, 'neu'); }
-    starten();
-  });
-
-  reiter.forEach(function (r, k) {
-    r.addEventListener('click', function () { waehlen(k); });
-    r.addEventListener('keydown', function (ereignis) {
-      let ziel = -1;
-      if (ereignis.key === 'ArrowRight') { ziel = (k + 1) % reiter.length; }
-      if (ereignis.key === 'ArrowLeft') { ziel = (k - 1 + reiter.length) % reiter.length; }
-      if (ereignis.key === 'Home') { ziel = 0; }
-      if (ereignis.key === 'End') { ziel = reiter.length - 1; }
-      if (ziel === -1) { return; }
-      ereignis.preventDefault();
-      waehlen(ziel);
-      reiter[ziel].focus();
-    });
-  });
-
-  // Wer mit der Tastatur ins Feld oder auf die Reiter kommt, liest oder
-  // wählt: Der Selbstlauf hält an und läuft erst auf den runden Knopf weiter.
-  // Ein Mausklick setzt den Fokus auch, zählt hier aber nicht.
-  function mitTastatur(element) {
-    try { return element.matches(':focus-visible'); } catch (fehler) { return true; }
-  }
-  function tastaturFokus(ereignis) {
-    if (laeuft && mitTastatur(ereignis.target)) { anhalten(); }
-  }
-  // Steht der Fokus der Tastatur schon im Feld oder auf den Reitern? Wer mit
-  // der Tabulatortaste ankommt, ist oft dort, bevor das Feld als sichtbar gilt.
-  function tastaturDrin() {
-    const wo = document.activeElement;
-    return Boolean(wo) && (feld.contains(wo) || leiste.contains(wo)) && mitTastatur(wo);
-  }
-  feld.addEventListener('focusin', tastaturFokus);
-  leiste.addEventListener('focusin', tastaturFokus);
-
-  // Nur eine echte Maus hält die Zeit an, und erst, wenn sie sich über dem
-  // Feld bewegt. Ein Finger auf einem Tablet käme nie wieder „herunter“,
-  // dort gibt es den runden Knopf. Und wer scrollt, hat den Zeiger oft schon
-  // dort liegen, wo das Feld dann ankommt: Der Browser meldet das wie eine
-  // Bewegung, der Ort des Zeigers auf dem Bildschirm bleibt aber gleich.
-  let zeiger = null;
-  feld.addEventListener('pointermove', function (ereignis) {
-    if (ereignis.pointerType !== 'mouse') { return; }
-    if (zeiger && (zeiger[0] !== ereignis.screenX || zeiger[1] !== ereignis.screenY)) { maus = true; }
-    zeiger = [ereignis.screenX, ereignis.screenY];
-  });
-  feld.addEventListener('pointerleave', function () { maus = false; zeiger = null; });
-
-  function imFenster(da) {
-    sichtbar = da;
-    if (da && !warDa) {
-      warDa = true;
-      zeigen(0, 'neu');
-      if (!tastaturDrin()) { starten(); }
-    }
-  }
-  if ('IntersectionObserver' in window) {
-    // Zur Hälfte im Fenster, oder das Feld füllt das halbe Fenster (sehr
-    // schmale Fenster oder große Schrift: das Feld ist dann höher als das Fenster)
-    new window.IntersectionObserver(function (eintraege) {
-      const e = eintraege[eintraege.length - 1];
-      const fenster = e.rootBounds ? e.rootBounds.height : window.innerHeight;
-      imFenster(e.intersectionRatio >= 0.5 || e.intersectionRect.height >= fenster * 0.5);
-    }, { threshold: [0, 0.125, 0.25, 0.375, 0.5, 0.75, 1] }).observe(feld);
-  } else {
-    imFenster(true);
-  }
-
-  function umstellen() {
-    if (!selbstlauf() && laeuft) { anhalten(); }
-    knopf();
-  }
-  breit.addEventListener('change', umstellen);
-  ruhig.addEventListener('change', umstellen);
-
-  zeigen(0, false);
-  knopf();
+  DATEN.schritte.forEach(szeneBauen);
 }());

@@ -17,9 +17,8 @@
   --knopf-text: var(--grund);
   --knopf-ueber: #d5cfc2;
   --code: #111217;
-  /* Grund des Abschnitts Einrichten und das Terminal-Feld darin. Das Feld
-     bleibt in beiden Farbmodi dunkel, damit es wie ein Terminal aussieht. */
-  --buehne: #1c1d24;
+  /* Das Terminal-Feld bleibt in beiden Farbmodi dunkel, damit es wie ein
+     Terminal aussieht. */
   --terminal: #0f1014;
   --terminal-linie: #2c2e38;
   --terminal-text: #ece6da;
@@ -65,15 +64,16 @@
   --radius-rund: 62rem;
 
   /* Maße: Höhe des Kopfs (Wortmarke 1.25 rem, darüber und darunter je
-     1.5 rem, schmal je 1 rem; der erste Blick zieht sie von der Fensterhöhe
-     ab), Textspalte, Rahmen ab 68.75 rem, Knoten an den Schritten */
+     1.5 rem, schmal je 1 rem; jede Station hält sie oben frei), Textspalte, Rahmen ab 68.75 rem, Knoten an
+     den Schritten, Spalte des Pfads (schmal der Rand rechts, breit mit Namen) */
   --kopf-hoehe: 4.25rem;
   --spalte: 46rem;
   --rahmen: 66rem;
   --knoten: 2.25rem;
   --punkt: 0.55rem;
+  --pfad: 3.5rem;
 
-  /* Bewegung: die Kurve, mit der in der Vorführung etwas kommt und geht */
+  /* Bewegung: die Kurve, mit der etwas kommt und geht */
   --weich: cubic-bezier(0.33, 0, 0.67, 1);
 }
 
@@ -89,7 +89,6 @@
     --akzent: #7a4208;
     --knopf-ueber: #3d3c47;
     --code: #e2dacb;
-    --buehne: #e3dbcc;
     --terminal: #1f2027;
     --terminal-linie: #393b46;
     --graph-punkt: rgba(36, 35, 43, 0.6);
@@ -260,26 +259,6 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   .buehne { padding-top: calc(var(--graph-band-unten) - var(--abstand-5)); }
 }
 
-/* Erster Blick der Startseite: eine Aussage, ein Satz, ein Knopf. Er füllt
-   das Fenster, der Inhalt sitzt etwas über der Mitte. Alles Weitere kommt
-   erst beim Scrollen. */
-.oben {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - var(--kopf-hoehe));
-  min-height: calc(100svh - var(--kopf-hoehe));
-  padding-bottom: var(--abstand-9);
-}
-.oben > .buehne { padding-block: 0; }
-.oben h1 { max-width: 38rem; }
-.oben .einstieg { max-width: 30rem; }
-.oben .aktionen { margin-bottom: 0; }
-@media (max-width: 60rem) {
-  .oben { justify-content: flex-start; padding-bottom: var(--abstand-7); }
-  .oben > .buehne { padding-top: calc(var(--graph-band-unten) - var(--abstand-5)); }
-}
-
 .einstieg {
   font-size: var(--groesse-mittel);
   line-height: 1.4;
@@ -302,111 +281,392 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   min-height: 3rem;
   padding: var(--abstand-2) var(--abstand-5);
   border-radius: var(--radius-rund);
+  border: 0;
   background: var(--knopf);
   color: var(--knopf-text);
   font-size: var(--groesse-normal);
+  font-family: inherit;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 .knopf:hover { background: var(--knopf-ueber); }
+/* „Weiter“ und was sonst nur begleitet: dieselbe Form, nicht gefüllt */
+.knopf.leer { background: var(--grund); border: 1px solid var(--leise); color: var(--text); }
+.knopf.leer:hover { background: var(--flaeche); border-color: var(--text); }
+.knopf[hidden] { display: none; }
 
-.hinweis, .fussnote {
+.fussnote {
   color: var(--leise);
   font-size: var(--groesse-klein);
 }
 
-/* Vorführung „So sieht es aus“: eine Bühne. Ein Feld zeigt je Schritt einen
-   Satz und ein Bild, vorfuehrung.js lässt die Schritte nacheinander laufen.
-   Es setzt .mit-vf ans Dokument; ohne JavaScript bleibt die Beispiel-Antwort
-   stehen (.vf-ohne), mit JavaScript alles mit .vf-mit. */
-:root:not(.mit-vf) .vf-mit,
-.mit-vf .vf-ohne { display: none; }
-.gespraech.vf-ohne { max-width: 30rem; margin-top: var(--abstand-5); }
+/* Der geführte Pfad der Startseite: zehn Stationen untereinander. Jede füllt
+   das Fenster und trägt einen Gedanken: Worte, ein Bild, ein Knopf „Weiter“.
+   .startseite steht fest am Dokument, .rastet setzt pfad.js, solange jede
+   Station ins Fenster passt und niemand „Bewegung reduzieren“ eingestellt
+   hat. Nur dann rastet das Scrollen ein: mit dem Finger über scroll-snap,
+   mit Maus und Touchpad über pfad.js (scroll-snap zöge die Seite dort nach
+   einer kleinen Drehung am Rad immer wieder zurück). Ohne JavaScript ist es
+   eine ganz normale Seite. */
+.startseite { scroll-padding-top: 0; }
+@media (pointer: coarse) {
+  .startseite.rastet { scroll-snap-type: y mandatory; }
+}
+.startseite body { position: relative; }
 
-.mit-vf .vorfuehrung > h2 { margin-bottom: var(--abstand-5); }
-.vf { margin-bottom: var(--abstand-5); }
-.vf p { margin: 0; }
+/* Der Graph ist das Bild der ersten Station und rollt mit ihr weg. */
+.startseite .graph, .startseite .schleier {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+}
 
-/* Das Feld: schmal steht der Satz über dem Bild, ab 44 rem daneben. Schmal
-   ist der Rand links und rechts eine Stufe schmaler, damit das Netz so groß
-   wie möglich bleibt. */
-.vf-feld {
-  display: grid;
+/* Der Kopf bleibt oben stehen. Er läuft nach unten aus, damit er den Graphen
+   nicht hart abschneidet. */
+.startseite .kopf {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--kopf-hoehe);
+  padding-inline: max(var(--abstand-5), 50% - var(--rahmen) / 2);
+  background: linear-gradient(180deg, var(--grund) 70%, rgba(var(--grund-rgb), 0));
+}
+.startseite main, .startseite .fuss {
+  width: auto;
+  margin-inline: 0;
+  padding-inline: var(--abstand-5) var(--pfad);
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--kopf-hoehe) + var(--abstand-2)) var(--abstand-5);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.station > .inhalt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   gap: var(--abstand-5);
-  padding: var(--abstand-5) var(--abstand-4);
+  min-width: 0;
+}
+.wort, .zeigt { min-width: 0; }
+.wort { max-width: 36rem; }
+.wort > :last-child, .wort > :last-child > :last-child { margin-bottom: 0; }
+.wort p { text-wrap: pretty; }
+.wort > p { color: var(--leise); }
+.wort h1, .wort h2 { margin-bottom: var(--abstand-3); }
+.zeigt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-5); width: 100%; max-width: 30rem; }
+.station .weiter { margin: var(--abstand-4) 0 0; }
+
+/* Erste Station: die Überschrift steht unter dem Band des Graphen, breit
+   links neben ihm. */
+.wort > .einstieg { color: var(--text); margin-top: var(--abstand-4); max-width: 30rem; }
+.direkt { display: inline-block; padding-block: var(--abstand-2); }
+
+/* Der Pfad: eine Linie, ein Punkt je Station, in Textfarbe. Schmal steht er
+   rechts am Daumen und zeigt nur Punkte, die Namen liest ein Screenreader.
+   Gegangen heißt gefüllt, --pfad-fort (0 bis 1) füllt die Linie. */
+.pfad {
+  position: fixed;
+  z-index: 1;
+  right: var(--abstand-1);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.pfad ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.pfad ol::before, .pfad ol::after {
+  content: "";
+  position: absolute;
+  left: calc(1.375rem - 1px);
+  top: 1.375rem;
+  bottom: 1.375rem;
+  width: 2px;
+  background: var(--linie);
+}
+.pfad ol::after {
+  background: var(--text);
+  transform: scaleY(var(--pfad-fort, 0));
+  transform-origin: top;
+  transition: transform 0.3s var(--weich);
+}
+.pfad a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  color: var(--leise);
+  font-size: var(--groesse-klein);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pfad a::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline: var(--abstand-4);
+  background: var(--grund);
+  border: 2px solid var(--leise);
+  border-radius: 50%;
+  transition: background-color 0.3s var(--weich);
+}
+.pfad a.gegangen::before, .pfad a[aria-current]::before { background: var(--text); border-color: var(--text); }
+.pfad a[aria-current]::before { transform: scale(1.6); }
+.pfad a[aria-current], .pfad a:hover { color: var(--text); }
+.pfad span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Niedrige Fenster (Handy quer): der Pfad hätte keinen Platz, „Weiter“ reicht */
+@media (max-height: 30rem) {
+  .pfad { display: none; }
+}
+
+/* Schmal steht das Bild über den Worten. Wo das Bild eine Liste oder die
+   Übung ist, kommen erst die Worte (.zuerst-wort). */
+@media (max-width: 60rem) {
+  .station:not(.zuerst-wort) .zeigt { order: -1; }
+  .station:not(.zuerst-wort) #wahl .zeigt { order: 0; }
+  .szene { max-height: 42vh; max-height: 42svh; }
+  .station.erste > .inhalt { justify-content: flex-start; padding-top: calc(var(--graph-band-unten) - var(--kopf-hoehe) + var(--abstand-4)); }
+}
+/* Hohe schmale Fenster: der Graph bekommt mehr Raum */
+@media (max-width: 60rem) and (min-height: 47rem) {
+  .startseite { --graph-band-unten: 19rem; }
+}
+/* Kurze schmale Fenster: weniger Luft zwischen Bild und Worten */
+@media (max-width: 60rem) and (max-height: 46.99rem) {
+  .station > .inhalt { gap: var(--abstand-4); }
+  .station .weiter { margin-top: var(--abstand-2); }
+  .station { padding-bottom: var(--abstand-4); }
+  .station .braucht, .station .schritte { gap: var(--abstand-4); }
+  .station .vf-szene { gap: var(--abstand-3); }
+  .station .vf-netz { max-height: 30vh; max-height: 30svh; }
+  .am-handy .szene { max-height: 20vh; max-height: 20svh; }
+  .station .ueb-feld { min-height: 15.5rem; padding: var(--abstand-3); }
+  /* Das Ergebnis der Runde ist wichtiger als der getippte Befehl */
+  #vf-lernen .vf-eingabe { display: none; }
+}
+
+/* Ab 60 rem stehen Worte und Bild nebeneinander, links davor der Pfad mit
+   den Namen der Stationen. */
+@media (min-width: 60.01rem) {
+  :root { --pfad: 12rem; }
+  .startseite main, .startseite .fuss {
+    margin: 0;
+    padding-inline:
+      calc(max(var(--abstand-5), 50% - var(--rahmen) / 2) + var(--pfad))
+      max(var(--abstand-5), 50% - var(--rahmen) / 2);
+  }
+  .startseite main > section { max-width: none; }
+  .station > .inhalt {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--abstand-7);
+  }
+  .station.erste > .inhalt { grid-template-columns: minmax(0, 34rem); justify-content: start; }
+  .zeigt { max-width: none; }
+  .szene { max-height: 60vh; max-height: 60svh; }
+  .pfad { left: max(var(--abstand-3), 50% - var(--rahmen) / 2 - 1rem); right: auto; }
+  .pfad a { padding-right: var(--abstand-2); }
+  .pfad a::before { margin-right: var(--abstand-3); }
+  .pfad span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .nachlesen > *, .startseite .fuss > * { max-width: var(--spalte); }
+}
+
+/* Kurze breite Fenster (kleiner Laptop): der Film neben dem Knopf wird flacher */
+@media (min-width: 60.01rem) and (max-height: 43rem) {
+  #wahl .bild { max-height: 34vh; max-height: 34svh; }
+  #wahl .ablauf-film p, #wahl .ablauf-steuer, #wahl .hilfen { margin-top: var(--abstand-2); }
+}
+
+/* Die Bilder der Stationen: Zeichnungen aus Linien, in den Farben der Seite */
+.szene { display: block; width: 100%; height: auto; }
+.szene text { fill: var(--text); }
+.szene .flaeche { fill: var(--flaeche); stroke: var(--leise); stroke-width: 1.5; }
+.szene .balken { fill: none; stroke: var(--linie); stroke-width: 4; stroke-linecap: round; }
+.szene .ordner, .szene .geraet { fill: var(--flaeche); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.szene .strich { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+.szene .voll { fill: var(--text); }
+.szene .link { fill: none; stroke: var(--akzent); stroke-width: 3; stroke-linecap: round; }
+.szene .link-knoten { fill: var(--akzent); }
+
+/* Was du brauchst: je Punkt ein Sinnbild, ein Name, wenige Worte */
+.braucht { display: grid; gap: var(--abstand-5); margin: 0; padding: 0; list-style: none; }
+.braucht li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--abstand-4); align-content: center; }
+.braucht .sinnbild { grid-row: span 2; }
+.braucht h3 { align-self: end; margin: 0; font-size: var(--groesse-normal); }
+.braucht p { margin: 0; color: var(--leise); font-size: var(--groesse-klein); line-height: 1.4; }
+
+/* Üben: der Probelauf. Ein Feld, darin genau ein Stand. Er darf aussehen wie
+   ein Fenster, weil man hier die Klicks übt; darüber steht, dass nichts
+   geladen wird. Das Feld ist immer gleich hoch, beim Wechsel springt nichts. */
+.ueb-feld {
+  display: grid;
+  align-items: center;
+  min-height: 17rem;
+  padding: var(--abstand-4);
   background: var(--flaeche);
   border: 1px solid var(--linie);
   border-radius: var(--radius-gross);
 }
-.vf-feld:focus-visible { border-radius: var(--radius-gross); }
+.ueb-stand { text-align: center; }
+.ueb-stand:focus { outline: none; }
+.ueb-stand[hidden] { display: none; }
+.ueb-stand p { margin: 0 0 var(--abstand-3); }
+.ueb-stand > p { color: var(--leise); }
+.ueb-stand :last-child { margin-bottom: 0; }
+.ueb-fenster {
+  padding: var(--abstand-4);
+  background: var(--grund);
+  border: 1px solid var(--leise);
+  border-radius: var(--radius-klein);
+  text-align: left;
+  font-size: var(--groesse-klein);
+  line-height: 1.5;
+  animation: ueb-auf 0.3s var(--weich);
+}
+@keyframes ueb-auf { from { transform: translateY(var(--abstand-3)); } }
+.ueb-fenster ol { margin: 0; padding-left: var(--abstand-5); }
+.ueb-fenster .ueb-titel { font-size: var(--groesse-normal); font-weight: 600; }
+.ueb-knoepfe { display: flex; flex-wrap: wrap; gap: var(--abstand-3); }
+.ueb-stand > .ueb-knoepfe { justify-content: center; }
+.ueb-fenster .knopf { padding-inline: var(--abstand-4); }
+@media (max-width: 60rem) {
+  .ueb-fenster { padding: var(--abstand-3); }
+  .ueb-fenster .knopf { padding-inline: var(--abstand-3); }
+  .ueb-fenster .ueb-knoepfe { gap: var(--abstand-2); }
+}
+.ueb-datei {
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--grund);
+  border: 2px solid var(--text);
+  border-radius: var(--radius-klein);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ueb-datei .sinnbild { margin: 0 auto var(--abstand-2); }
+.ueb-lage { display: flex; align-items: center; gap: var(--abstand-4); min-height: 3.25rem; margin-top: var(--abstand-2); }
+.ueb-satz { flex: 1; margin: 0; font-weight: 600; line-height: 1.4; }
+#ueben .fussnote { margin-bottom: 0; }
 
-/* Die drei Sätze liegen in einer Rasterzelle übereinander, die drei Bilder
-   ebenso: Das Feld ist so hoch wie der höchste Satz und das höchste Bild,
-   beim Wechsel springt nichts. Altes geht schnell, Neues kommt etwas
-   langsamer von unten. */
-.vf-text, .vf-bild { display: grid; min-width: 0; }
-.vf-text { align-items: start; }
-.vf-satz, .vf-szene {
-  grid-area: 1 / 1;
-  min-width: 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(var(--abstand-5));
-  transition: opacity 0.25s var(--weich), transform 0.25s var(--weich), visibility 0s 0.25s;
+/* Einrichten: am Handy die Übergabe an den Laptop, sonst der Knopf. Es
+   entscheidet das Eingabegerät: Finger ohne Maus heißt Handy oder Tablet.
+   .doch-laptop setzt seite.js, wenn jemand das anders sieht. Ohne JavaScript
+   steht am Handy beides da. */
+.am-handy { display: none !important; }
+@media (hover: none) and (pointer: coarse) {
+  .startseite:not(.doch-laptop) .station > .am-handy { display: flex !important; }
+  .mit-js.startseite:not(.doch-laptop) .station > .am-laptop { display: none; }
 }
-.vf-satz.aktiv, .vf-szene.aktiv {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.5s var(--weich) 0.15s, transform 0.5s var(--weich) 0.15s, visibility 0s;
+@media (hover: none) and (pointer: coarse) and (min-width: 60.01rem) {
+  .startseite:not(.doch-laptop) .station > .am-handy { display: grid !important; }
 }
-.vf-satz {
+.textlink {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--akzent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.hilfen { margin-top: var(--abstand-4); }
+.mac-schritte {
+  display: grid;
+  gap: var(--abstand-3);
+  margin: 0 0 var(--abstand-4);
+  padding-left: var(--abstand-5);
   font-size: var(--groesse-mittel);
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.vf-satz span {
-  display: block;
-  margin-top: var(--abstand-2);
-  color: var(--leise);
-  font-size: var(--groesse-normal);
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
 }
 
-/* Ein Bild: oben das Eingabefeld mit dem Befehl, darunter das Ergebnis. Das
+/* Was noch nicht da ist, hält seinen Platz: Beim Druck auf die Frage springt
+   nichts. */
+.mit-vf #vf-frage { display: grid; }
+#vf-frage > .vf-klein, #vf-frage > .vf-rest { grid-area: 2 / 1; }
+.vf-rest[hidden] { display: flex; visibility: hidden; }
+
+/* Zum Nachlesen: was mehr Text braucht, zum Aufklappen */
+.nachlesen {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--kopf-hoehe) + var(--abstand-6)) var(--abstand-7);
+  scroll-snap-align: start;
+}
+.nachlesen > h2 { margin-bottom: var(--abstand-5); }
+.startseite .fuss { scroll-snap-align: end; }
+
+/* Die Szenen von „Einlesen“, „Fragen“ und „Lernen“. vorfuehrung.js setzt
+   .mit-vf ans Dokument; ohne JavaScript bleibt bei „Fragen“ die
+   Beispiel-Antwort stehen (.vf-ohne), mit JavaScript alles mit .vf-mit. */
+:root:not(.mit-vf) .vf-mit,
+.mit-vf .vf-ohne { display: none; }
+.vf-szene p { margin: 0; }
+
+/* Eine Szene: oben das Eingabefeld mit dem Befehl, darunter das Ergebnis. Das
    Feld sieht aus wie die Eingabe eines KI-Chats: abgerundet, der Text in der
-   Schrift der Seite, darunter links ein Plus und rechts ein runder Pfeil zum
-   Senden. Plus und Pfeil sind nur gezeichnet, keine Knöpfe. Keine Marke und
-   keine Farbe eines Anbieters. Der Zeiger bleibt ein Pfeil: Ein Textcursor
-   über dem Befehl sähe aus, als könnte man hier tippen. */
-.vf-szene { display: flex; flex-direction: column; gap: var(--abstand-4); }
+   Schrift der Seite, rechts ein runder Pfeil zum Senden. Der Pfeil ist nur
+   gezeichnet. Keine Marke und keine Farbe eines Anbieters. Der Zeiger bleibt
+   ein Pfeil: Ein Textcursor über dem Befehl sähe aus, als könnte man hier
+   tippen. Bei „Fragen“ ist das ganze Feld ein Knopf (.vf-stellen). */
+.vf-szene { display: flex; flex-direction: column; gap: var(--abstand-4); width: 100%; }
+.vf-szene.vf-mit { max-width: 30rem; }
 .vf-eingabe {
   display: flex;
-  flex-direction: column;
-  gap: var(--abstand-2);
+  align-items: center;
+  gap: var(--abstand-3);
   padding: var(--abstand-3);
-  background: var(--grund);
+  background: var(--flaeche);
   border: 1px solid var(--linie);
   border-radius: var(--radius-gross);
   cursor: default;
 }
+button.vf-eingabe {
+  width: 100%;
+  border-color: var(--leise);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+button.vf-eingabe:hover { border-color: var(--text); }
+button.vf-eingabe:focus-visible { border-radius: var(--radius-gross); }
 /* Der Befehl tippt sich über einem unsichtbaren Platzhalter in voller Länge,
    damit das Feld von Anfang an seine Größe hat. Er bricht zwischen Wörtern
    um; mitten im Wort nur, wenn ein Wort allein nicht in die Zeile passt
    (stark vergrößerte Schrift). */
 .vf-befehl {
   position: relative;
+  flex: 1;
+  min-width: 0;
   padding-inline: var(--abstand-1);
   font-size: var(--groesse-klein);
   line-height: 1.5;
   overflow-wrap: break-word;
 }
-.vf-platz { font-family: inherit; color: transparent; forced-color-adjust: none; user-select: none; }
+.vf-platz { font-family: inherit; font-size: inherit; color: transparent; forced-color-adjust: none; user-select: none; }
 .vf-tipp { position: absolute; inset: 0 var(--abstand-1); }
 /* Die Schreibmarke steht hinter dem letzten Zeichen und nimmt keinen Platz
    weg, sonst bräche der getippte Text anders um als der Platzhalter. Sie
@@ -423,7 +683,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 .vf-szene.tippt .vf-tipp::after { opacity: 1; }
 .vf-szene.wartet .vf-tipp::after { animation: vf-blinken 0.7s step-end infinite; }
 @keyframes vf-blinken { 50% { opacity: 0; } }
-.vf-zier { display: flex; align-items: center; justify-content: space-between; }
+.vf-zier { flex: none; }
 .vf-zier svg {
   display: block;
   width: 1rem;
@@ -434,7 +694,6 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.vf-plus { display: grid; align-items: center; height: 2rem; color: var(--leise); }
 /* Der Pfeil ist blass, solange das Feld leer ist, und wird einmal gedrückt,
    wenn der Befehl „abgeschickt“ wird. */
 .vf-senden {
@@ -473,7 +732,7 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 .vf-szene .quelle { overflow-wrap: anywhere; text-wrap: balance; }
 .vf-klein { color: var(--leise); font-size: var(--groesse-klein); }
 
-/* /lernen: nach der Frage das Ergebnis der Runde, ein Punkt je Frage */
+/* Lernen: nach der Frage das Ergebnis der Runde, ein Punkt je Frage */
 .vf-runde {
   display: flex;
   flex-wrap: wrap;
@@ -497,11 +756,11 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   transition-delay: calc(var(--vf-warten, 0s) + var(--vf-punkt, 0s));
 }
 
-/* /einlesen: das Wiki als Netz. Die Quelle ist ein Ring, Seiten sind Punkte.
+/* Einlesen: das Wiki als Netz. Die Quelle ist ein Ring, Seiten sind Punkte.
    vorfuehrung.js zeichnet es aus seinen Daten und setzt die Schriftgröße der
    Namen als Attribut; sie gehört zum Bild und nicht zur Schrift-Skala.
    Linien wachsen von der Quelle aus (--vf-laenge ist ihre Länge). */
-.vf-netz { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+.vf-netz { display: block; width: 100%; height: auto; max-height: 40vh; max-height: 40svh; overflow: visible; }
 .vf-netz .kante {
   fill: none;
   stroke: var(--leise);
@@ -528,34 +787,10 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   transform: none;
   transition: transform 0.55s var(--weich) var(--vf-warten, 0s);
 }
-.vf-netz .knoten.ist-quelle circle { fill: var(--flaeche); stroke: var(--text); stroke-width: 2; }
+.vf-netz .knoten.ist-quelle circle { fill: var(--grund); stroke: var(--text); stroke-width: 2; }
 .vf-netz .knoten text { fill: var(--leise); }
 .vf-netz .knoten.ist-quelle text { font-weight: 600; }
 
-/* Unter dem Feld: links die Schritte als Reiter (Form siehe .reiter), rechts
-   der runde Knopf zum Anhalten und Abspielen. Der Strich unter dem gewählten
-   Reiter füllt sich, solange die Vorführung läuft (--vf-fort, 0 bis 1). */
-.vf-steuer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--abstand-4);
-  margin-top: var(--abstand-4);
-}
-/* Bei stark vergrößerter Schrift brechen die Reiter um, statt aus der Seite
-   zu ragen. */
-.vf-reiter { display: inline-flex; flex-wrap: wrap; gap: 0 var(--abstand-5); min-width: 0; border-bottom: 1px solid var(--linie); }
-.vf-reiter button { position: relative; }
-.vf-reiter button[aria-selected="true"] { color: var(--text); }
-.vf-reiter button::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: calc(var(--vf-fort, 0) * 100%);
-  height: 2px;
-  background: var(--text);
-}
 /* Der runde Knopf ist kein Knopf der Seite (.knopf): nicht gefüllt, nur ein
    Zeichen. Er steht auf dem Grund, damit der Graph nicht durchscheint. */
 .vf-halt {
@@ -579,38 +814,19 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 .vf-halt[data-zeigt="start"] .vf-start,
 .vf-halt[data-zeigt="neu"] .vf-neu { display: block; }
 
-/* Ab 44 rem stehen Satz und Bild nebeneinander, der Satz in der Größe einer
-   Überschrift. Ab dieser Breite läuft die Vorführung auch von selbst;
-   vorfuehrung.js nennt dieselbe Grenze. */
 @media (min-width: 44rem) {
-  .vf-feld {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
-    gap: var(--abstand-6);
-    padding: var(--abstand-6);
-  }
-  .vf-text { align-items: center; }
-  .vf-satz { font-size: var(--groesse-titel); line-height: 1.12; letter-spacing: -0.025em; }
-  .vf-satz span { margin-top: var(--abstand-4); font-size: var(--groesse-mittel); line-height: 1.4; }
   .vf-befehl { font-size: var(--groesse-normal); }
-}
-/* Breit nimmt die Vorführung die ganze Breite von Kopf und Inhalt (66 rem).
-   Überschrift und Fußnote bleiben in der Textspalte. */
-@media (min-width: 68.75rem) {
-  main > .vorfuehrung { max-width: none; }
-  .vorfuehrung > h2, .vorfuehrung > .fussnote { max-width: var(--spalte); }
-  .vf-feld { gap: var(--abstand-7); padding: var(--abstand-7); }
 }
 /* Einen Stand ohne Übergang setzen (vorfuehrung.js), und „Bewegung
    reduzieren“: Jeder Stand steht sofort da. */
 .vf-sofort, .vf-sofort * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .vf-feld *, .vf-feld *::after { transition: none !important; animation: none !important; }
+  .vf-szene, .vf-szene *, .vf-szene *::after { transition: none !important; animation: none !important; }
 }
 
 .gespraech {
+  max-width: 30rem;
   padding: var(--abstand-5);
-  margin-bottom: var(--abstand-4);
   background: var(--flaeche);
   border: 1px solid var(--linie);
   border-radius: var(--radius-gross);
@@ -719,26 +935,19 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
 }
 .schritte p { margin: 0; color: var(--leise); }
 .schritte h3 { margin-bottom: var(--abstand-1); }
-/* Ab 44 rem stehen die drei Schritte nebeneinander: Knoten an einer Kante */
-@media (min-width: 44rem) {
-  .schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-6); margin-top: var(--abstand-6); }
-  .schritte li { padding-left: 0; padding-top: calc(var(--knoten) + var(--abstand-4)); }
-  .schritte li::before { top: 0; }
-  .schritte li::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--knoten) / 2 - 1px);
-    left: calc(var(--knoten) + var(--abstand-3));
-    right: calc(var(--abstand-3) - var(--abstand-6));
-    border-top: 2px solid var(--linie);
-  }
-  .schritte li:last-child::after { display: none; }
+/* Die drei Schritte untereinander als Knoten an einer Kante */
+.schritte li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--knoten) / 2 - 1px);
+  top: calc(var(--knoten) - var(--abstand-1));
+  bottom: calc(-1 * var(--abstand-5));
+  border-left: 2px solid var(--linie);
 }
 
 /* Was schon geht und was kommt: je Punkt ein Sinnbild, ein Name, wenige
    Worte. Schmal eine Zeile je Punkt, ab 44 rem vier nebeneinander. Was noch
    kommt, ist leiser und gestrichelt gezeichnet. */
-h2 + h3 { margin-top: var(--abstand-5); }
 .koennen {
   list-style: none;
   display: grid;
@@ -765,54 +974,14 @@ h2 + h3 { margin-top: var(--abstand-5); }
   .koennen h4 { margin-bottom: var(--abstand-1); }
 }
 
-/* Gut zu wissen: je Punkt ein Sinnbild, ein Name, ein Satz. Schmal steht das
-   Sinnbild links daneben, ab 44 rem darüber, dann in drei Spalten. */
-.drei { display: grid; gap: var(--abstand-5); }
-.drei p { margin: 0; }
-h2 + .drei { margin-top: var(--abstand-5); }
-.drei .sinnbild { float: left; }
-.drei h3, .drei p { margin-left: calc(var(--abstand-7) + var(--abstand-4)); }
-.drei + .mehr { margin-top: var(--abstand-6); }
-@media (min-width: 44rem) {
-  /* Die Zeichnung hat links Luft, so steht ihr Strich an der Textkante */
-  .drei .sinnbild { float: none; margin: 0 0 var(--abstand-3) calc(-1 * var(--abstand-1)); }
-  .drei h3, .drei p { margin-left: 0; }
-}
-
-@media (min-width: 44rem) {
-  .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-6); }
-}
-
 .liste {
   margin: 0 0 var(--abstand-5);
   padding-left: var(--abstand-5);
 }
 .liste li { margin-bottom: var(--abstand-2); }
-.drei h3 { font-size: var(--groesse-normal); letter-spacing: 0; }
-.drei p { color: var(--leise); }
 .liste li::marker { color: var(--leise); }
 
-/* Einrichten: die Aufgabe der Seite, auf eigenem Grund bis an die
-   Fensterränder. box-shadow zieht den Grund nach links und rechts,
-   clip-path schneidet ihn oben und unten an der Kante des Abschnitts ab;
-   die Seite wird dabei nicht breiter. */
-.einrichten {
-  margin-top: clamp(var(--abstand-4), 4vw, var(--abstand-6));
-  padding-block: clamp(var(--abstand-7), 8vw, var(--abstand-8));
-  background: var(--buehne);
-  box-shadow: 0 0 0 100vmax var(--buehne);
-  clip-path: inset(0 -100vmax);
-}
-.einrichten-einstieg {
-  font-size: var(--groesse-mittel);
-  line-height: 1.4;
-  max-width: 36rem;
-}
-
-.wahl { margin-block: var(--abstand-5) var(--abstand-2); }
-.einrichten > .hinweis { max-width: 36rem; }
-
-/* Die Vorführung unter dem Knopf: eine Bühne, die wie ein kurzes Video
+/* Die Vorführung neben dem Knopf: eine Bühne, die wie ein kurzes Video
    abläuft (ablauf.js). Je Schritt ein gezeichnetes Bild und darunter sein
    Satz. Ohne JavaScript stehen die Schritte als Liste untereinander, mit
    JavaScript (.mit-ablauf) liegen sie in einer Rasterzelle übereinander und
@@ -820,7 +989,6 @@ h2 + .drei { margin-top: var(--abstand-5); }
    Bedienteile. Was angeklickt wird, trägt den kräftigen Rand (.gemeint) oder
    die Fläche eines Knopfs (.taste); der Akzent kommt nicht vor. Maße im Bild
    sind Einheiten des Bilds, die Schriftgröße steht als Attribut am Text. */
-.nachfragen { margin-top: var(--abstand-6); }
 .ablauf-film { display: grid; gap: var(--abstand-5); margin: 0; padding: 0; list-style: none; }
 .ablauf-film p {
   margin: var(--abstand-4) 0 0;
@@ -903,23 +1071,21 @@ h2 + .drei { margin-top: var(--abstand-5); }
 .geladen { font-weight: 600; }
 .geladen[hidden] { display: none; }
 
-.danach { margin-top: var(--abstand-7); }
-.danach .fussnote { margin-top: var(--abstand-5); }
 h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--abstand-1); }
 
 .reiter { display: none; }
 
 /* Wahl des Geräts: ein leiser Umschalter mit Unterstrich, damit er nicht
-   wie der Knopf aussieht. Gefüllt ist in diesem Abschnitt nur der Knopf.
-   Die Reiter der Vorführung (.vf-reiter) haben dieselbe Form; dort trägt
-   der Strich den Fortschritt und steht deshalb als eigenes Element da. */
+   wie der Knopf aussieht.
+   Es gibt ihn zweimal, bei „Üben“ und bei „Einrichten“; seite.js hält beide
+   auf demselben Gerät. */
 .mit-js .reiter {
   display: inline-flex;
   gap: var(--abstand-5);
-  margin-bottom: var(--abstand-5);
+  margin-bottom: var(--abstand-4);
   border-bottom: 1px solid var(--linie);
 }
-.reiter button, .vf-reiter button {
+.reiter button {
   font: inherit;
   font-weight: 600;
   min-height: 2.75rem;
@@ -938,10 +1104,10 @@ h4 { font-size: var(--groesse-normal); line-height: 1.25; margin-bottom: var(--a
   border-bottom-color: var(--text);
 }
 
-.mit-js .nur-ohne-reiter { display: none; }
-.feld[hidden] { display: none; }
+.mit-js .nur-ohne-js, :root:not(.mit-js) .nur-js { display: none; }
+[data-nur][hidden] { display: none; }
 .feld .fussnote { margin-bottom: var(--abstand-1); }
-/* Aufklappen: der zweite Weg und der Ablauf auf dem Mac stehen eine Ebene tiefer */
+/* Aufklappen: was mehr Text braucht, steht eine Ebene tiefer */
 .mehr { margin-top: var(--abstand-4); border-top: 1px solid var(--linie); }
 .mehr:last-of-type { border-bottom: 1px solid var(--linie); }
 .mehr summary {
@@ -1017,15 +1183,6 @@ code { font-family: var(--mono); }
 }
 .kopieren:focus-visible { outline-color: var(--terminal-knopf); }
 
-/* Breit nimmt die Wahl des Geräts die ganze Breite von Kopf und Inhalt
-   (66 rem): die Zeile fürs Terminal hat Platz. Der Text
-   bleibt in der Spalte. */
-@media (min-width: 68.75rem) {
-  main > .einrichten { max-width: none; }
-  .einrichten > *, .feld > *, #laden-windows > *, .nachfragen > *, .mehr > * { max-width: var(--spalte); }
-  .einrichten > .wahl, .wahl > .feld, .feld > #laden-windows, .feld > .mehr, .mehr > summary, .mehr > .terminal, .feld > .terminal { max-width: none; }
-}
-
 /* Was das Skript auf dem Mac der Reihe nach tut, als Text */
 .ablauf { margin: 0; padding-left: var(--abstand-5); }
 .ablauf li { margin-bottom: var(--abstand-2); }
@@ -1078,5 +1235,6 @@ code { font-family: var(--mono); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .knopf { transition: none; }
+  .knopf, .pfad a::before, .pfad ol::after { transition: none; }
+  .ueb-fenster { animation: none; }
 }

@@ -1,6 +1,6 @@
 # Website
 
-Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, dazu eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
@@ -10,9 +10,11 @@ Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, sta
 | `datenschutz.html` | Datenschutzerklärung, siehe „Impressum und Datenschutz“ |
 | `stil.css` | Gestaltung, hell und dunkel nach Einstellung des Geräts |
 | `graph.js` | der Wissensgraph im Hintergrund (Canvas), mit den Begriffen aus der Sozialen Arbeit |
-| `seite.js` | Umschalter zwischen Windows und Mac, Hinweis nach dem Laden der Datei, Kopier-Knopf |
-| `ablauf.js` | die Vorführung unter dem Knopf „Für Windows laden“ |
-| `vorfuehrung.js` | die Vorführung „So sieht es aus“: eine Bühne mit drei Schritten (Einlesen, Fragen, Lernen), siehe „Vorführung“ |
+| `pfad.js` | der Pfad: aktuelle Station, Einrasten, „Weiter“ und die Punkte, siehe „Der Pfad“ |
+| `vorfuehrung.js` | die Szenen der Stationen „Einlesen“, „Fragen“ und „Lernen“, siehe „Szenen“ |
+| `ueben.js` | die Übung vor dem Einrichten, siehe „Übung“ |
+| `seite.js` | Umschalter zwischen Windows und Mac, Link an sich selbst schicken, Hinweis nach dem Laden der Datei, Kopier-Knopf |
+| `ablauf.js` | die Vorführung neben dem Knopf „Für Windows laden“ |
 | `favicon.svg` | Zeichen für den Browser-Tab: zwei Knoten an einer Kante auf dunkler Kachel mit runden Ecken |
 | `favicon.ico`, `apple-touch-icon.png` | 16 und 32 px für ältere Browser, 180 px für den Home-Bildschirm |
 | `zeichen.svg` | dasselbe Zeichen ohne runde Ecken, Vorlage für `apple-touch-icon.png` |
@@ -33,16 +35,27 @@ Dann im Browser `http://localhost:8808` öffnen. Ein Doppelklick auf `index.html
 
 Die Fehlerseite steht unter `http://localhost:8808/404.html`. Dieser kleine Server zeigt sie nicht von selbst bei einer falschen Adresse; das macht erst der Webserver aus `deploy/`.
 
+## Der Pfad
+
+Zehn Abschnitte mit der Klasse `station`, jeder so hoch wie das Fenster, danach `#nachlesen`. Wie eine Station aussieht, steht in [DESIGN.md](../DESIGN.md).
+
+- **Reihenfolge und Namen stehen dreimal da:** als Abschnitte, als Punkte in `#pfad` und in „Weiter: …“. Die Prüfung vergleicht sie; ihre Liste heißt `STATIONEN`.
+- **`#einrichten` bleibt so heißen.** Auf diese Adresse zeigt der Link, den man sich vom Handy schickt.
+- **Einrasten:** `pfad.js` setzt `.rastet` ans Dokument, wenn jede Station ins Fenster passt und „Bewegung reduzieren“ aus ist. Mit dem Finger rastet dann der Browser ein (`scroll-snap-type` in `stil.css`), mit Maus, Touchpad und Tastatur bringt `pfad.js` zur nächsten Station, sobald das Scrollen zu Ende ist. `scroll-snap` gilt dort bewusst nicht: Der Browser zöge die Seite nach einer kleinen Drehung am Rad wieder zurück.
+- **Wer eine Station ändert,** sieht sie bei 375 × 632 (Handy mit Adressleiste), 768 × 1024, 1280 × 632 und 1440 × 900 an. Passt sie nicht hinein, schaltet sich das Einrasten auf der ganzen Seite ab. Bei sehr kleinen Fenstern (unter 360 × 640) ist das so gewollt.
+- **Handy oder Laptop** entscheidet `stil.css` nach dem Eingabegerät, nicht nach der Breite. „Link an mich schicken“ öffnet das Teilen-Menü des Geräts oder kopiert den Link; die Seite selbst verschickt nichts.
+- **Klassen:** `nur-js` und `nur-ohne-js` für Teile, die nur mit oder nur ohne JavaScript da sind, `data-nur="windows"` und `"mac"` für Teile eines Geräts.
+
 ## Wissensgraph
 
-Der Hintergrund ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen Arbeit führen könnte. Jeder Punkt ist ein Begriff aus dem Studium. Die Begriffe stehen in Gruppen (Theorien, Methoden, Recht, Sozialwirtschaft, Psychologie und Pädagogik, Gesprächsführung, Gesellschaft, Arbeitsfelder, Studium) am Anfang von `graph.js`. Punkte einer Gruppe liegen beieinander und verbinden sich bevorzugt untereinander. Es sind nur Fachwörter, keine Namen, nichts, das nach einem echten Fall klingt.
+Der Graph ist das Bild der ersten Station und rollt mit ihr weg; auf der Fehlerseite steht er fest im Hintergrund. Er ist ein Wiki im Zeitraffer, wie es eine Studentin der Sozialen Arbeit führen könnte. Jeder Punkt ist ein Begriff aus dem Studium. Die Begriffe stehen in Gruppen (Theorien, Methoden, Recht, Sozialwirtschaft, Psychologie und Pädagogik, Gesprächsführung, Gesellschaft, Arbeitsfelder, Studium) am Anfang von `graph.js`. Punkte einer Gruppe liegen beieinander und verbinden sich bevorzugt untereinander. Es sind nur Fachwörter, keine Namen, nichts, das nach einem echten Fall klingt.
 
 - **Erstes Bild:** schon halb verbunden. Der Rest wächst in rund neun Sekunden dazu, danach steht das Bild.
 - **Mit Maus:** Die Maus schiebt Punkte in ihrer Nähe ein Stück mit, die Kanten folgen. Die nächsten Punkte am Zeiger zeigen ihren Begriff, als Wort oder als `[[Link]]`.
 - **Ohne Maus** (Handy, Tablet) und bei „Bewegung reduzieren“: Bis zu fünf Begriffe stehen von selbst, fest und ohne Bewegung.
 - **Zone ohne Schleier:** Ab 60 rem Breite liegt der Schleier nur über der Textspalte, links und rechts davon steht der Graph frei. Die halbe Breite des Schleiers steht als `--graph-frei` in `stil.css`, `graph.js` liest sie von dort. Ab 68.75 rem steht die Textspalte links in einem 66 rem breiten Rahmen, rechts hat der Graph den meisten Platz; wie weit die Mitte der Spalte links der Fenstermitte liegt, steht als `--graph-versatz`. Spalte und Rahmen stehen als `--spalte` und `--rahmen`. `graph.js` rechnet kein `calc()`, deshalb stehen `--graph-frei` und `--graph-versatz` als Zahlen da; wer Spalte oder Rahmen ändert, rechnet beide neu. Die Prüfung im Repo rechnet nach.
-- **Band auf Handy und Tablet:** Unter 60 rem liegt der Schleier über allem, nur zwischen Wortmarke und Überschrift bleibt ein Band frei (`--graph-band-oben` bis `--graph-band-unten`). Dort stehen die festen Begriffe. Die Überschrift beginnt 1.75 rem unter dem Band, kein Knoten berührt sie. Der Schleier läuft hier mit der Seite und schiebt sich beim Scrollen über das Band.
-- **Was den Graphen verdeckt:** Elemente mit `data-graph-deckt` liegen am Seitenanfang über der freien Zone, dorthin setzt `graph.js` keine festen Begriffe. Heute trägt kein Element diese Marke: Der Kopf zeigt nur die Wortmarke, die Vorführung steht weiter unten im eigenen Abschnitt.
+- **Band auf Handy und Tablet:** Unter 60 rem liegt der Schleier über allem, nur zwischen Wortmarke und Überschrift bleibt ein Band frei (`--graph-band-oben` bis `--graph-band-unten`, auf der Startseite in hohen Fenstern größer). Dort stehen die festen Begriffe. Die Überschrift beginnt unter dem Band, kein Knoten berührt sie. Der Schleier läuft hier mit der Seite und schiebt sich beim Scrollen über das Band.
+- **Was den Graphen verdeckt:** Elemente mit `data-graph-deckt` liegen am Seitenanfang über der freien Zone, dorthin setzt `graph.js` keine festen Begriffe. Heute trägt kein Element diese Marke: Die erste Station zeigt nur Worte.
 
 ## Schrift
 
@@ -77,17 +90,17 @@ Die Texte sind keine Rechtsberatung; der Anbieter prüft sie bei jeder Änderung
 
 Ganz oben in `index.html` steht am Element `<html>` der Schalter `data-stand`:
 
-- `bald`: Das Projekt ist noch nicht öffentlich. Der große Knopf heißt „Bald verfügbar“. Die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
-- `offen`: Der Knopf heißt „Jetzt einrichten“ und führt zum Abschnitt „Einrichten“. Dort steht oben, im Reiter Windows, der Knopf „Für Windows laden“ mit der Datei zum Doppelklicken, darunter die Vorführung in vier Schritten (siehe „Vorführung unter dem Download-Knopf“), nach dem Klick der Hinweis „Die Datei ist geladen. Einmal reicht.“, das Aufklappfeld „Sieht es bei dir anders aus?“ und das Aufklappfeld „Windows lässt die Datei nicht zu?“ mit der Zeile für PowerShell. Der Reiter Mac zeigt die Zeile fürs Terminal und in einem Aufklappfeld, was das Skript der Reihe nach tut, als Text nach `install/mac.sh`. Ändert sich dort der Ablauf, zieht der Text nach; dasselbe gilt für den Satz unter der PowerShell-Zeile und `install/windows.ps1`.
+- `bald`: Das Projekt ist noch nicht öffentlich. Auf der ersten Station steht „Bald verfügbar.“, bei „Einrichten“, dass es noch nicht so weit ist. Der Knopf, die Zeilen fürs Terminal und alle Links auf GitHub bleiben verborgen, denn sie funktionieren erst mit dem öffentlichen Projekt.
+- `offen`: Auf der ersten Station führt „Direkt zum Einrichten“ zur Station „Einrichten“. Dort steht am Laptop, im Reiter Windows, der Knopf „Für Windows laden“ mit der Datei zum Doppelklicken, daneben die Vorführung in vier Schritten (siehe „Vorführung neben dem Download-Knopf“), nach dem Klick der Hinweis „Die Datei ist geladen. Einmal reicht. …“, das Aufklappfeld „Sieht es bei dir anders aus?“ und das Aufklappfeld „Windows lässt die Datei nicht zu?“ mit der Zeile für PowerShell. Der Reiter Mac zeigt die Zeile fürs Terminal und in einem Aufklappfeld, was das Skript der Reihe nach tut, als Text nach `install/mac.sh`. Ändert sich dort der Ablauf, zieht der Text nach; dasselbe gilt für den Satz unter der PowerShell-Zeile und `install/windows.ps1`.
 
 Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
 ## Was bei Änderungen am Projekt mitzieht
 
-- **Neue Befehle:** Im Abschnitt „Was schon geht und was kommt“ wandert der Punkt von „Kommt noch“ nach „Schon da“ und bekommt `data-befehl` mit dem Namen des Skills; im Aufklappfeld darunter steht zu jedem Punkt eine Zeile. Die Prüfung im Repo vergleicht „Schon da“ mit den Befehlen in `vault-vorlage/.claude/skills/`.
+- **Neue Befehle:** Unter „Zum Nachlesen“, „Was schon geht und was noch kommt“, wandert der Punkt von „Kommt noch“ nach „Schon da“ und bekommt `data-befehl` mit dem Namen des Skills; darunter steht zu jedem Punkt eine Zeile. Die Prüfung im Repo vergleicht „Schon da“ mit den Befehlen in `vault-vorlage/.claude/skills/`.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Datei für Windows:** Knopf, Ziel-Adresse und Hinweis stehen zusammen im Block `#laden-windows` und lassen sich als Ganzes tauschen, falls später eine andere Datei geladen wird. Der Knopf zeigt auf die Adresse der Datei am neuesten Release. Sie muss wörtlich der in `install/README.md` gleichen, auch das vergleicht die Prüfung. Die Adresse gibt es erst, wenn eine Version veröffentlicht ist und `release-anhang.yml` die Datei angehängt hat.
-- **Schritte nach der Einrichtung:** Der Abschnitt „Danach“ folgt `install/README.md`.
+- **Schritte der Einrichtung:** Übung (`#ueb-feld`), Bilder der Einrichtung und die Station „Loslegen“ folgen `install/windows-fenster.ps1`, `install/mac.sh` und `install/README.md`. Knopf und Dateiname in der Übung vergleicht die Prüfung mit dem echten Knopf, alles andere zieht ein Mensch nach.
 - **Adresse der Seite:** Sie steht im Kopf von `index.html` als `<link rel="canonical">`. Ändert sich die Adresse, ändern sich diese Zeile, `HAUPTADRESSE` in `.github/scripts/website-pruefen.py` und die Vorgaben in `deploy/`.
 - **Neue Dateien:** Lädt `404.html` eine weitere Datei, liegt sie in diesem Ordner und wird mit Pfad ab der Wurzel eingebunden. Eine weitere HTML-Seite braucht eigene Regeln in `.github/scripts/website-pruefen.py`.
 - **Impressum und Datenschutz:** siehe den gleichnamigen Abschnitt. Jede Änderung, die etwas Neues lädt, speichert oder abschickt, zieht `datenschutz.html` im selben Pull Request nach.
@@ -104,20 +117,22 @@ Sie gelten für alle Seiten in diesem Ordner.
 - Der Akzent (Bernstein) steht nur für Quelle und Verknüpfung.
 - Kein reines Weiß. Wer Farben ändert, prüft den Kontrast (mindestens 4,5 zu 1 für Text).
 
-## Vorführung
+## Szenen
 
-Der Abschnitt „So sieht es aus“ ist eine Bühne mit drei Schritten: „Einlesen“ (`/einlesen`), „Fragen“ (`/frage`) und „Lernen“ (`/lernen`). Je Schritt steht links ein Satz, rechts tippt sich der Befehl in ein Eingabefeld, wie man es aus KI-Chats kennt, darunter erscheint sein Ergebnis. Ab 44 rem läuft das einmal von selbst durch, mit einem runden Knopf zum Anhalten; darunter wählt man die Schritte über die Reiter. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote sagt das. `vorfuehrung.js` lädt und speichert nichts.
+Drei Stationen zeigen je einen Befehl: „Einlesen“ (`/einlesen`), „Fragen“ (`/frage`) und „Lernen“ (`/lernen`). Oben steht der Befehl in einem Eingabefeld, darunter erscheint sein Ergebnis. „Einlesen“ und „Lernen“ spielen sich einmal ab, bei „Fragen“ drückt man auf die Frage. Hier läuft keine KI, der Inhalt ist ausgedacht, und die Fußnote jeder Station sagt das. `vorfuehrung.js` lädt und speichert nichts.
 
-- **Ohne JavaScript** steht an derselben Stelle die Beispiel-Antwort, der Abschnitt heißt dann „So sieht eine Antwort aus“. Was nur mit Skript gilt, trägt die Klasse `vf-mit`, was nur ohne gilt, `vf-ohne`.
-- **Der Inhalt steht an zwei Stellen:** die drei Sätze und die Namen der Reiter in `index.html`, alles andere (Befehle, Aussage und Beleg, die Lernrunde, Knoten und Linien des Netzes) im Block `DATEN` am Anfang von `vorfuehrung.js`. Der Block ist reines JSON zwischen den Marken `DATEN-ANFANG` und `DATEN-ENDE`, weil die Prüfung ihn liest. Reihenfolge der Schritte, der Reiter und der Sätze ist dieselbe.
-- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`. Eine Zusammenfassung heißt „Zusammenfassung“ plus Name der Quelle ohne Endung, Seitennamen haben keine Umlaute, `/frage` belegt die Aussage in der Form „Seite; Quelle: Datei, Stelle“, `/lernen` fragt fünf Fragen je Runde und meldet danach, wie viele richtig waren und welches Thema schwach ist (unter 70 Prozent). Wer die Befehle ändert, zieht die Vorführung nach.
+- **Ohne JavaScript** steht bei „Fragen“ die Beispiel-Antwort, die zwei anderen Szenen fehlen. Was nur mit Skript gilt, trägt die Klasse `vf-mit`, was nur ohne gilt, `vf-ohne`.
+- **Der Inhalt** (Befehle, Aussage und Beleg, die Lernrunde, Knoten und Linien des Netzes) steht im Block `DATEN` am Anfang von `vorfuehrung.js`. Der Block ist reines JSON zwischen den Marken `DATEN-ANFANG` und `DATEN-ENDE`, weil die Prüfung ihn liest. Überschriften und Sätze stehen in `index.html`.
+- **Nur was die Vorlage wirklich tut:** Befehle gibt es in `vault-vorlage/.claude/skills/`. Eine Zusammenfassung heißt „Zusammenfassung“ plus Name der Quelle ohne Endung, Seitennamen haben keine Umlaute, `/frage` belegt die Aussage in der Form „Seite; Quelle: Datei, Stelle“, `/lernen` fragt fünf Fragen je Runde und meldet danach, wie viele richtig waren und welches Thema schwach ist (unter 70 Prozent). Wer die Befehle ändert, zieht die Szenen nach.
 - **Das Netz** hat eine Lage für alle Breiten. Es zeigt nicht jeden Link, den `/einlesen` anlegt (die Zusammenfassung verlinkt auch die Begriffe, und jede Aussage verlinkt ihre Quelle), sondern nur so viele, dass das Bild ruhig bleibt; es zeigt aber keinen, den es nicht gäbe. Je Knoten stehen Lage und Radius des Punkts und die Grundlinie des Namens in den Daten. Wer einen Knoten verschiebt, lässt die Prüfung laufen; sie rechnet nach, dass keine Linie einen Namen kreuzt, kein Name auf einem anderen liegt, alles im Bild bleibt und jeder Name deutlich näher an seinem Punkt steht als an jedem anderen. Die Breite eines Namens schätzt sie dabei (0,6 der Schriftgröße je Zeichen).
-- **Nichts springt:** Sätze und Bilder liegen je in einer Rasterzelle übereinander, das Feld ist so hoch wie das höchste. Der Befehl tippt sich über einem unsichtbaren Platzhalter in voller Länge.
-- **Das Eingabefeld ist Zierde:** `vorfuehrung.js` baut es je Schritt. Plus und Pfeil sind gezeichnet, keine Knöpfe, und tragen `aria-hidden`; vorgelesen wird der Befehl aus dem Platzhalter. Die Prüfung meldet, wenn das Skript einen Knopf oder ein Feld zum Tippen baut. Kein Zeichen, kein Name und keine Farbe eines Anbieters.
-- **Eintippen:** `vorlauf` (Feld leer, Schreibmarke blinkt), `tippen` (Zeit je Zeichen, im Mittel) und `nachlauf` (Pause vor dem Abschicken) stehen in den Daten, in Millisekunden. Wer einen Befehl verlängert oder das Tippen verlangsamt, lässt die Prüfung laufen: Der längste Befehl muss in der ersten Hälfte des Schritts fertig sein, und unter 30 ms je Zeichen sieht man das Tippen nicht mehr. Ein Schritt tippt sich beim ersten Zeigen und im Selbstlauf; wer zurückkommt, findet ihn fertig vor, ein zweiter Druck auf den gewählten Reiter spielt ihn neu ab.
-- **Selbstlauf:** Die Dauer je Schritt (`dauer`) steht in den Daten. Die Grenze, ab der es von selbst läuft (44 rem), steht in `stil.css` und in `vorfuehrung.js`; die Prüfung meldet, wenn sie auseinanderlaufen. Bei „Bewegung reduzieren“ läuft und tippt nichts.
+- **Das Eingabefeld:** Der Pfeil ist gezeichnet und trägt `aria-hidden`. Nur bei „Fragen“ ist das ganze Feld ein Knopf. Die Prüfung meldet, wenn das Skript einen weiteren Knopf oder ein Feld zum Tippen baut. Kein Zeichen, kein Name und keine Farbe eines Anbieters.
+- **Eintippen:** `vorlauf` (Feld leer, Schreibmarke blinkt), `tippen` (Zeit je Zeichen, im Mittel) und `nachlauf` (Pause vor dem Abschicken) stehen in den Daten, in Millisekunden. Die Prüfung rechnet nach, dass der längste Befehl nach höchstens drei Sekunden abgeschickt ist; unter 30 ms je Zeichen sieht man das Tippen nicht mehr. Bei „Bewegung reduzieren“ tippt nichts.
 
-## Vorführung unter dem Download-Knopf
+## Übung
+
+Alle Stände stehen in `index.html` als `.ueb-stand` mit `data-uebung` (`windows` oder `mac`) und dem Satz darüber (`data-satz`), `ueben.js` zeigt immer genau einen. `data-weiter` trägt der richtige Knopf, `data-falsch` der falsche. Die Übung lädt nichts und hat keine Links. Die Prüfung verlangt je Gerät vier Schritte und einen Schluss und vergleicht Knopf und Dateiname mit der echten Einrichtung. Ohne JavaScript fehlt das Feld, ein Satz verweist auf die Bilder bei „Einrichten“.
+
+## Vorführung neben dem Download-Knopf
 
 Vier Schritte, je ein Bild und ein Satz (`#ablauf` in `index.html`), abgespielt von `ablauf.js`. Wie sie aussieht, steht in [DESIGN.md](../DESIGN.md).
 

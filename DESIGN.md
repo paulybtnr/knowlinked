@@ -11,12 +11,12 @@ Das Gestaltungssystem der Landingpage in `website/` und, soweit es Zeichen, Wort
 
 - **Was:** ein kostenloses, quelloffenes Setup aus Obsidian und KI fürs Studium. Aus Skripten, Folien und Altklausuren wird ein verlinktes Wiki, aus dem die KI mit Quelle antwortet.
 - **Für wen:** Studierende, zuerst der Sozialen Arbeit. Kein Technik-Publikum, das Terminal ist für viele neu.
-- **Die eine Aufgabe der Seite:** einrichten. Bis zum Start: verstehen, was kommt.
+- **Die eine Aufgabe der Seite:** einrichten. Der Weg dahin ist ein Pfad: Wer ihn geht, versteht Schritt für Schritt, was er tut und warum, übt die Klicks einmal und führt am Ende die Einrichtung aus.
 - **Welt des Themas:** Notizen, Quellen mit Seitenzahl, Begriffe, die miteinander verlinkt sind. Ein Wiki, das wächst.
 
 **These:** Die Seite sieht aus wie das Wiki, das sie verspricht: Begriffe als Knoten, Verknüpfungen als Kanten, und jede Aussage hat eine Quelle.
 
-**Signatur:** der Wissensgraph im Hintergrund mit Begriffen aus dem Studium (`website/graph.js`). Alles andere ordnet sich ihm unter und greift ihn auf: Die Schritte sind Knoten an einer Kante, die verknüpften Seiten unter der Beispiel-Antwort auch, und das Zeichen zeigt zwei verbundene Knoten.
+**Signatur:** der Wissensgraph der ersten Station mit Begriffen aus dem Studium (`website/graph.js`). Alles andere greift ihn auf: Der Pfad durch die Seite ist eine Kante mit einem Knoten je Station, die Schritte sind Knoten an einer Kante, die verknüpften Seiten unter der Beispiel-Antwort auch, und das Zeichen zeigt zwei verbundene Knoten.
 
 ## Farben
 
@@ -25,10 +25,9 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 | Variable | Dunkel | Hell | Rolle |
 |---|---|---|---|
 | `--grund` | `#15161c` | `#ece5d8` | Grund der Seite |
-| `--flaeche` | `#1f2129` | `#f3ede2` | Fläche der Karten: das Feld der Vorführung und die Beispiel-Antwort |
-| `--buehne` | `#1c1d24` | `#e3dbcc` | Grund des Abschnitts Einrichten |
+| `--flaeche` | `#1f2129` | `#f3ede2` | Flächen: das Eingabefeld der Szenen, das Feld der Übung, die Bilder der Einrichtung, die Beispiel-Antwort |
 | `--linie` | `#3a3d49` | `#b9ae9a` | Linien, Kanten, Ränder der Knoten |
-| `--text` | `#e7e2d7` | `#24232b` | Text, Wortmarke, Nummern, Knopf, Fokusring |
+| `--text` | `#e7e2d7` | `#24232b` | Text, Wortmarke, Nummern, Knopf, Pfad, Fokusring |
 | `--leise` | `#b9b4a8` | `#4f4b55` | Nebentext, Fußnoten, nicht gewählter Reiter, Listenpunkte |
 | `--akzent` | `#f0b860` | `#7a4208` | Quelle und Verknüpfung, siehe unten |
 | `--knopf`, `--knopf-text` | `--text` auf `--grund` | `--text` auf `--grund` | Knopf: Fläche in Textfarbe, Schrift in der Farbe des Grunds |
@@ -36,7 +35,7 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 | `--terminal-*` | dunkel | dunkel | Terminal-Feld, in beiden Modi dunkel wie ein echtes Terminal |
 | `--graph-*` | | | Farben und Zone des Graphen, `graph.js` liest sie |
 
-**Kontrast:** Text mindestens 4,5 zu 1 auf jedem Grund, auf dem er steht. Heute liegt der niedrigste Wert bei 5,85 zu 1 (Akzent auf der Bühne, hell). Wer eine Farbe ändert, rechnet alle Paare aus Text, Leise und Akzent gegen Grund, Fläche und Bühne nach. Die Knopfschrift steht auf `--knopf` bei 13,97 zu 1 (dunkel) und 12,42 zu 1 (hell), beim Überfahren auf `--knopf-ueber` bei 11,63 zu 1 (dunkel, `#15161c` auf `#d5cfc2`) und 8,66 zu 1 (hell, `#ece5d8` auf `#3d3c47`). Die überfahrene Fläche hebt sich vom Grund mit 11,63 und 8,66 zu 1 ab, von der Bühne mit 10,82 und 7,89 zu 1.
+**Kontrast:** Text mindestens 4,5 zu 1 auf jedem Grund, auf dem er steht. Heute liegt der niedrigste Wert bei 6,42 zu 1 (Akzent auf dem Grund, hell). Wer eine Farbe ändert, rechnet alle Paare aus Text, Leise und Akzent gegen Grund und Fläche nach. Die Knopfschrift steht auf `--knopf` bei 13,97 zu 1 (dunkel) und 12,42 zu 1 (hell), beim Überfahren auf `--knopf-ueber` bei 11,63 zu 1 (dunkel, `#15161c` auf `#d5cfc2`) und 8,66 zu 1 (hell, `#ece5d8` auf `#3d3c47`). Die überfahrene Fläche hebt sich vom Grund mit 11,63 und 8,66 zu 1 ab.
 
 **Keine zweite Farbe.** Die Gruppen des Graphen (Theorien, Methoden, Recht …) zeigen sich durch Nähe und Verbindungen, nicht durch Farbe. Eine zweite, leise Farbe gibt es bewusst nicht; käme eine dazu, gehört sie als Variable hierher und in die Tabelle.
 
@@ -44,20 +43,21 @@ Zwei Farbmodi nach Einstellung des Geräts, beide warm und ohne reines Weiß. Va
 
 Bernstein heißt **Quelle und Verknüpfung**, wie der leuchtende Knoten im Graphen und der große Knoten in Zeichen und Wortmarke. Er steht nur an:
 
-- der Quellenangabe in der Beispiel-Antwort und dem Beleg unter der Aussage in der Vorführung (`.quelle`),
+- der Quellenangabe in der Beispiel-Antwort und dem Beleg unter der Aussage bei „Fragen“ (`.quelle`),
 - den verknüpften Seiten darunter (Knoten von `.verknuepft`),
 - Links (`a`), denn ein Link ist eine Verknüpfung,
+- der Linie vom Handy zum Laptop im Bild der Übergabe, denn sie ist der Link, den man sich schickt,
 - im Graphen: dem Knoten, der aufleuchtet, und Begriffen als `[[Link]]`.
 
-Alles andere nimmt Text oder Leise: Wortmarke, Nummern der Schritte, Knopf, Reiter, Fokusring, Listenpunkte. Wer den Akzent an eine neue Stelle setzen will, fragt sich, ob dort eine Quelle oder eine Verknüpfung steht. Wenn nicht, gehört er nicht hin.
+Alles andere nimmt Text oder Leise: Wortmarke, der Pfad mit seinen Punkten, Nummern der Schritte, Knopf, Reiter, Fokusring, Listenpunkte. Wer den Akzent an eine neue Stelle setzen will, fragt sich, ob dort eine Quelle oder eine Verknüpfung steht. Wenn nicht, gehört er nicht hin.
 
 ## Schrift
 
 - **Eine Schrift für alles:** die Systemschrift des Geräts, Variable `--schrift`. Die Seite lädt keine Schriftdatei.
 - **Überschriften** (`h1` bis `h4`): dieselbe Schrift, halbfett (600), eng gesetzt (`letter-spacing` −0,015 bis −0,035 em). Fette Überschriften (700) gibt es nicht mehr.
-- **Knopf, Reiter, „Kopieren“, in der Vorführung unter dem Download-Knopf der Untertitel, Dateiname und Knöpfe, in der Vorführung der Satz, die Aussage und der Name der Quelle im Netz:** halbfett (600).
+- **Knopf, Reiter, „Kopieren“, die Namen am Pfad, der Satz der Übung, der Untertitel unter den Bildern der Einrichtung, die Aussage bei „Fragen“ und der Name der Quelle im Netz:** halbfett (600).
 - **Hervorhebung im Fließtext** (`strong`, die Vorgabe des Browsers) und die Sprecher-Marke der Beispiel-Antwort (`.wer`): fett (700).
-- **Terminal und Code:** `--mono`, Monospace des Systems. Ausnahme: Der Befehl im Eingabefeld der Vorführung steht in der Schrift der Seite, weil man ihn in einen Chat tippt und nicht in ein Terminal.
+- **Terminal und Code:** `--mono`, Monospace des Systems. Ausnahme: Der Befehl im Eingabefeld der Szenen steht in der Schrift der Seite, weil man ihn in einen Chat tippt und nicht in ein Terminal.
 - **Wortmarke:** ein Bild aus Pfaden (`wortmarke-hell.svg`, `wortmarke-dunkel.svg`), gezeichnet aus Familjen Grotesk. Sie braucht keine Schriftdatei.
 - **Link-Vorschau** (`link-vorschau.png`): Überschrift und Zeile stehen in Familjen Grotesk 700 wie die Wortmarke, damit im Bild keine Systemschrift des Rechners steckt, der es erzeugt hat.
 
@@ -69,10 +69,10 @@ Schriftgröße, Abstand und Radius kommen nur aus diesen Variablen. Die Prüfung
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, die Zeile im Terminal auf schmalen Bildschirmen, in der Vorführung die kleinen Zeilen und schmal der Befehl im Eingabefeld |
-| `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal ab 44 rem, schmal der Untersatz der Vorführung, ab 44 rem der Befehl im Eingabefeld |
-| `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3`, in der Vorführung die Aussage, schmal der Satz, ab 44 rem der Untersatz |
-| `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2`, ab 44 rem der Satz der Vorführung |
+| `--groesse-klein` | 0.9375rem (15 px) | Fußnoten, Quelle, Fuß, Namen am Pfad, Text im Fenster der Übung, die Zeile im Terminal und der Befehl im Eingabefeld auf schmalen Bildschirmen |
+| `--groesse-normal` | 1.0625rem (17 px) | Fließtext, Knopf, `h4`, die Zeile im Terminal und der Befehl im Eingabefeld ab 44 rem |
+| `--groesse-mittel` | 1.2 bis 1.4rem, fließend | Einstieg, `h3`, die Aussage bei „Fragen“, der Untertitel unter den Bildern der Einrichtung |
+| `--groesse-titel` | 1.9 bis 2.75rem, fließend | `h2` |
 | `--groesse-gross` | 2.5 bis 4.25rem, fließend | `h1` |
 
 ### Abstand, eine Stufenfolge
@@ -89,67 +89,101 @@ Schriftgröße, Abstand und Radius kommen nur aus diesen Variablen. Die Prüfung
 | `--abstand-8` | 4rem |
 | `--abstand-9` | 6rem |
 
-Fließende Abstände entstehen aus zwei Stufen, etwa `clamp(var(--abstand-6), 6vw, var(--abstand-8))` für Abschnitte. Linien und Fokusring bleiben in Pixeln (1, 2, 3 px).
+Fließende Abstände entstehen aus zwei Stufen, etwa `clamp(var(--abstand-6), 6vw, var(--abstand-8))`. Linien und Fokusring bleiben in Pixeln (1, 2, 3 px).
 
 ### Radius, drei Werte
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink |
-| `--radius-gross` | 1.25rem | Flächen: Feld der Vorführung und das Eingabefeld darin, Beispiel-Antwort, Terminal-Feld |
+| `--radius-klein` | 0.5rem | Kleines: Fokusring, Sprunglink, in der Übung das Fenster und die Datei |
+| `--radius-gross` | 1.25rem | Flächen: Eingabefeld der Szenen, Feld der Übung, Bilder der Einrichtung, Beispiel-Antwort, Terminal-Feld |
 | `--radius-rund` | 62rem | Knöpfe: der Knopf und „Kopieren“. Der Wert ist größer als jede Knopfhöhe, der Browser rundet deshalb auf die halbe Höhe |
 
-Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius. Dasselbe gilt für die Punkte der Lernrunde, den runden Knopf der Vorführung und den gezeichneten Pfeil in ihrem Eingabefeld.
+Knoten sind Kreise (`50 %`), das ist eine Form, kein Radius. Dasselbe gilt für die Punkte am Pfad und in der Lernrunde, die runden Knöpfe unter den Bildern der Einrichtung und den gezeichneten Pfeil im Eingabefeld.
 
 ### Maße
 
 | Variable | Wert | Wofür |
 |---|---|---|
-| `--kopf-hoehe` | 4.25rem, unter 60 rem 3.25rem | Höhe des Kopfs: Wortmarke 1.25 rem, darüber und darunter je 1.5 rem (schmal je 1 rem). Der erste Blick zieht sie von der Fensterhöhe ab |
+| `--kopf-hoehe` | 4.25rem, unter 60 rem 3.25rem | Höhe des Kopfs: Wortmarke 1.25 rem, darüber und darunter je 1.5 rem (schmal je 1 rem). Der Kopf steht fest, jede Station hält diese Höhe oben frei |
 | `--spalte` | 46rem | Textspalte |
 | `--rahmen` | 66rem | Rahmen für Kopf und Inhalt ab 68.75 rem |
 | `--knoten` | 2.25rem | Knoten an den Schritten |
+| `--pfad` | 3.5rem, ab 60 rem 12rem | Platz des Pfads: schmal der Rand rechts mit den Punkten, breit die Spalte links mit den Namen |
 | `--punkt` | 0.55rem | kleine Knoten der verknüpften Seiten |
 
-Weitere Breiten (Beispiel-Antwort 30 rem, Überschrift des ersten Blicks 38 rem, Einstieg 30 rem, Spalten im Abschnitt Einrichten) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter und „Kopieren“ mindestens 2.75 rem (44 px), die Reiter auch so breit. Die Reiter der Vorführung haben dieselben Maße, ihr runder Knopf misst 2.75 rem.
+Weitere Breiten (Worte einer Station 36 rem, Beispiel-Antwort und Szenen 30 rem) stehen beim Bauteil, weil sie nur dort gelten. Der Knopf ist mindestens 3 rem (48 px) hoch, Reiter, „Kopieren“, Links als Handlung und die Punkte am Pfad mindestens 2.75 rem (44 px), Reiter und Punkte auch so breit.
 
 ## Layout
 
-- Linksbündig. Ab 68.75 rem steht die Textspalte links im Rahmen, rechts davon der freie Graph.
-- **Der erste Blick** (`.oben`) füllt das Fenster: Fensterhöhe minus `--kopf-hoehe`. Darin stehen nur die Überschrift, ein Satz und der Knopf „Jetzt einrichten“, ab 60 rem senkrecht mittig. Der Kopf darüber trägt die Wortmarke allein: keine Navigation, keine Zeile über der Überschrift, kein zweiter Link, kein Hinweis unter dem Knopf. Unter 60 rem beginnt die Überschrift 1.75 rem unter dem Band des Graphen (`--graph-band-unten` − `--abstand-5` Abstand zum Kopf, zusammen 13.25 rem von oben), dort ist der Schleier wieder dicht.
-- **Drei Schritte** stehen ab 44 rem nebeneinander als Knoten an einer Kante, darunter untereinander.
-- **Karten nur als Bühne:** Eine Fläche mit Rand haben allein die zwei Vorführungen: das Feld von „So sieht es aus“ nach den drei Schritten und das Bild unter dem Download-Knopf (siehe unten). Ohne JavaScript steht dort die Beispiel-Antwort als einzige Karte, der Abschnitt heißt dann „So sieht eine Antwort aus“. „Schon da“ und „Kommt noch“ stehen ohne Kasten untereinander: je Punkt ein Sinnbild, ein Name und wenige Worte, ab 44 rem vier nebeneinander, schmal eine Zeile je Punkt. Was noch kommt, steht in Leise und ist gestrichelt gezeichnet; das Wort „Kommt noch“ sagt dasselbe. Die Einzelheiten liegen in einem Aufklappfeld darunter. „Gut zu wissen“ hat ab 44 rem drei Spalten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
-- **Einrichten** liegt als Bühne auf eigenem Grund bis an die Fensterränder. Oben steht der Knopf „Für Windows laden“; wer im ersten Blick „Jetzt einrichten“ klickt, sieht ihn ohne Scrollen. Die Wahl des Geräts ist ein leiser Umschalter mit Unterstrich, kein Knopf. Gefüllt sind in diesem Abschnitt nur der Knopf und „Kopieren“; die gezeichneten Knöpfe in der Vorführung darunter sind keine Bedienteile.
-- **Ein Knopf, eine Form:** rund, Fläche in Textfarbe, Schrift halbfett in normaler Größe. Beim Überfahren wechselt nur die Fläche auf `--knopf-ueber`. Bewusste Ausnahme sind die Bedienteile der zwei Vorführungen (Anhalten und Abspielen, zurück, vor, „Mit Ton“): rund, mit Rand und nicht gefüllt, weil sie die Vorführung steuern und keine Handlung der Seite sind.
+Die Startseite ist ein Pfad aus zehn Stationen, durch den man scrollt oder wischt: Start, Warum, Ablegen, Einlesen, Fragen, Lernen, Was du brauchst, Üben, Einrichten, Loslegen. Danach kommt „Zum Nachlesen“.
+
+### Eine Station
+
+- **Ein Gedanke, ein Fenster:** Jede Station füllt das Fenster und sagt eine Sache: eine Überschrift, ein bis zwei Sätze, ein Bild oder eine Handlung. Passt etwas nicht hinein, wird es kürzer oder steht unter „Zum Nachlesen“. Eine elfte Station gibt es nur, wenn dafür eine andere wegfällt.
+- **Aufbau:** unter 60 rem steht das Bild über den Worten; wo das Bild eine Liste oder die Übung ist, kommen erst die Worte (`.zuerst-wort`). Ab 60 rem stehen Worte links und Bild rechts. Linksbündig, senkrecht mittig, unten immer „Weiter“.
+- **„Weiter“ nennt das Ziel** („Weiter: Fragen“) und steht auf jeder Station an derselben Stelle. Der Name ist derselbe wie am Pfad.
+- **Erste Station:** nur Überschrift, ein Satz und der Link „Direkt zum Einrichten“ für alle, die schon überzeugt sind. Der Graph ist ihr Bild und rollt mit ihr weg; auf den anderen Stationen steht der Grund ruhig.
+- **Zum Nachlesen** (`#nachlesen`): was mehr Text braucht, in Aufklappfeldern: was schon geht und was noch kommt, wem das Wiki gehört, Tablet, Daten bei der KI, Regeln der Hochschule, Wege von Hand. Niemand muss dort hin, um einzurichten.
+
+### Der Pfad
+
+- **Eine Kante mit einem Knoten je Station** (`.pfad`), fest im Fenster, in Textfarbe: gegangen heißt gefüllt, die Station, auf der man ist, ist größer. Kein Bernstein, denn der Pfad ist keine Quelle und kein Link im Wiki.
+- **Unter 60 rem** steht er rechts und zeigt nur Punkte, die Namen liest ein Screenreader. **Ab 60 rem** steht er links mit den Namen. In Fenstern unter 30 rem Höhe (Handy quer) fehlt er, dort reicht „Weiter“.
+- **Er ist die Navigation.** Der Kopf bleibt oben stehen und trägt nur die Wortmarke, keine Links und keinen Knopf.
+
+### Scrollen
+
+- **Einrasten** hilft beim Ankommen und hält niemanden fest. Es gibt es nur, wenn jede Station ins Fenster passt und niemand „Bewegung reduzieren“ eingestellt hat (`pfad.js` misst das). Sonst scrollt die Seite wie jede andere.
+- **Mit dem Finger** rastet der Browser ein, ein Wischen ist eine Station. **Mit Maus, Touchpad und Tastatur** scrollt man frei; wer zwischen zwei Stationen stehen bleibt, wird in seine Richtung weitergebracht. Rad und Wischen fängt kein Skript ab.
+- **„Zurück“ verlässt die Seite.** „Weiter“ und die Punkte legen keinen Eintrag im Verlauf an.
+- **Nichts ist versteckt:** Ohne JavaScript stehen alle Stationen untereinander, die Szenen als Beispiel-Antwort, die Einrichtung für Windows und Mac beide.
+
+### Handy und Laptop
+
+Einrichten geht nur am Laptop. Wo nur ein Finger und keine Maus da ist (`(hover: none) and (pointer: coarse)`), zeigt „Einrichten“ deshalb statt des Knopfs die Übergabe: „Link an mich schicken“ öffnet das Teilen-Menü des Geräts oder kopiert den Link, er führt genau zu dieser Station. Darunter steht „Du sitzt am Laptop? Zum Knopf“, falls das Gerät falsch erkannt ist. Alles davor, auch die Übung, ist auf beiden gleich.
+
+### Flächen und Knöpfe
+
+- **Eine Fläche mit Rand** haben nur Dinge, die in echt eine sind: das Eingabefeld, das Feld der Übung mit dem Fenster darin, die Bilder der Einrichtung, Papier und Ordner in den Zeichnungen, ohne JavaScript die Beispiel-Antwort. Text steht nie in einem Kasten. Das Terminal-Feld ist kein Kasten, sondern ein Terminal.
+- **Ein Knopf, eine Form:** rund, Schrift halbfett in normaler Größe. **Gefüllt** (Fläche in Textfarbe) ist nur die Handlung der Station: der nächste Klick der Übung, „Für Windows laden“, „Link an mich schicken“. **Mit Rand** (`.knopf.leer`) ist, was nur begleitet: „Weiter“, „Nochmal“, „Abbrechen“ in der Übung. Je Station gibt es höchstens einen gefüllten Knopf, „Kopieren“ im Terminal-Feld zählt als der von Mac. Die gezeichneten Knöpfe in den Bildern der Einrichtung sind keine Bedienteile.
+- Beim Überfahren wechselt nur die Fläche, gefüllt auf `--knopf-ueber`, mit Rand auf `--flaeche`.
+- **Ausnahme:** Die Bedienteile unter den Bildern der Einrichtung (zurück, Abspielen, vor, „Mit Ton“) sind rund, mit Rand und nicht gefüllt.
+- Die Wahl zwischen Windows und Mac ist ein leiser Umschalter mit Unterstrich, kein Knopf. Übung und Einrichtung merken sich die Wahl gemeinsam.
 - Trefferflächen mindestens 44 px hoch, auch der Link um die Wortmarke (Bild 20 px, Innenabstand je 12 px).
 
-## Vorführung
+## Szenen: Einlesen, Fragen, Lernen
 
-Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine Bühne: ein Feld, darin ein Satz und ein Bild, darunter drei Reiter. Jeder Schritt zeigt einen Befehl und was er bringt: „Einlesen“, „Fragen“, „Lernen“. Es ist ein Beispiel ohne KI, die Fußnote sagt das.
+Drei Stationen zeigen je einen Befehl und was er bringt (`#vf-einlesen`, `#vf-frage`, `#vf-lernen`, `vorfuehrung.js`): oben das Eingabefeld, darunter das Ergebnis. Es sind ausgedachte Beispiele ohne KI, die Fußnote jeder Station sagt das.
 
-- **Ein Feld, ein Gedanke:** Links steht der Satz des Schritts (halbfett, ab 44 rem in `--groesse-titel`) mit einem Untersatz in `--leise`. Rechts steht das Bild: oben das Eingabefeld mit dem Befehl, darunter sein Ergebnis. Unter 44 rem steht der Satz über dem Bild, der Rand links und rechts ist dort eine Stufe schmaler (`--abstand-4`), damit das Netz so groß wie möglich bleibt. Ab 68.75 rem nimmt das Feld die ganze Breite des Rahmens (`--rahmen`); Überschrift und Fußnote bleiben in der Textspalte.
-- **Eingabefeld:** Der Befehl steht in einem Feld, wie man es aus KI-Chats kennt: Fläche `--grund`, Rand `--linie`, `--radius-gross`, so breit wie das Bild. Oben der Text in der Schrift der Seite (`--groesse-klein`, ab 44 rem `--groesse-normal`), darunter links ein Plus in `--leise` und rechts ein Kreis von 2 rem in Textfarbe mit einem Pfeil nach oben. Plus und Pfeil sind nur gezeichnet: keine Knöpfe, nicht in der Reihenfolge der Tastatur, für Screenreader nicht da (`aria-hidden`). Über dem Feld bleibt der Zeiger ein Pfeil (`cursor: default`), kein Textcursor. Wer sie bedienbar macht, verspricht einen Chat, den es hier nicht gibt. Das Feld erinnert an einen KI-Chat und baut keinen bestimmten nach: kein Zeichen, kein Name und keine Farbe eines Anbieters, der Pfeil steht in Textfarbe und nicht in Bernstein.
-- **Eintippen:** Wird ein Schritt abgespielt, steht das Feld eine halbe Sekunde leer, die Schreibmarke (ein Strich in Textfarbe) blinkt, der Pfeil ist blass. Dann tippt sich der Befehl Zeichen für Zeichen (im Mittel 36 ms je Zeichen, leicht ungleichmäßig), die Marke steht dabei. Nach dem letzten Zeichen folgt eine kurze Pause, der Pfeil wird einmal gedrückt, die Marke verschwindet, und das Ergebnis erscheint. Getippt wird über einem unsichtbaren Platzhalter in voller Länge, das Feld hat deshalb von Anfang an seine Größe. Der Befehl bricht zwischen Wörtern um, nicht mitten im Wort. Gemessen ist das am Mac ab 320 px bei normaler Schriftgröße; dort bleiben dem längsten Wort bei 320 px nur wenige Pixel, ab 360 px ist reichlich Platz. Passt ein Wort allein nicht in die Zeile (breitere Systemschrift bei 320 px, stark vergrößerte Schrift), bricht es, statt aus dem Feld zu ragen. Die Prüfung im Repo rechnet nach, dass der längste Befehl in der ersten Hälfte des Schritts fertig ist und dass das Tippen nicht schneller als 30 ms je Zeichen wird.
-- **Einmal:** Jeder Schritt tippt sich, wenn er zum ersten Mal gezeigt wird, und im Selbstlauf. Wer zu einem Schritt zurückkommt, findet den Befehl und das Ergebnis fertig vor. Neu getippt wird nur auf Wunsch: über „Nochmal abspielen“ oder mit einem zweiten Druck auf den gewählten Reiter. Wer mitten im Tippen anhält, hält die Zeit an; der Befehl tippt zu Ende und sein Ergebnis erscheint.
-- **Einlesen** zeigt das Wiki als Netz, das von der Quelle aus wächst. **Fragen** zeigt eine Aussage (halbfett, `--groesse-mittel`) und darunter den Beleg in Bernstein, in der Form, die der Befehl vorschreibt. **Lernen** zeigt die erste Frage der Runde und unter einer Linie das Ergebnis „Nach der Runde“: ein Punkt je Frage (gefüllt heißt richtig, die Zahl steht daneben als Text), das schwache Thema mit Quote und der Satz, dass der Lernstand geschrieben ist. So meldet es der echte Befehl.
-- **Netz:** Die Quelle ist ein Ring, Seiten sind Punkte (Themen größer als Begriffe), Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zur Fläche, weil sie den Inhalt tragen). Es zeigt eine Quelle, eine Zusammenfassung, zwei Themen und drei Begriffe. Namen stehen in `--leise` mit 12.5 Einheiten des Bilds, der Name der Quelle halbfett; die Größe gehört zum Bild und nicht zur Schrift-Skala, `vorfuehrung.js` setzt sie als Attribut. Bei 375 px Fensterbreite sind das rund 11 px, bei 320 px rund 9 px, breit höchstens 19 px. Lange Namen stehen gekürzt („Zusammenfassung“, „Skript“), der ganze Name steht in den Daten und im Namen des Bilds für Screenreader. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen, und jeder Name steht deutlich näher an seinem Punkt als an jedem anderen.
-- **Nichts springt:** Die drei Sätze liegen in einer Rasterzelle übereinander, die drei Bilder ebenso. Das Feld ist immer so hoch wie der höchste Satz und das höchste Bild.
-- **Reiter und runder Knopf:** Unter dem Feld stehen links die Schritte in der Form der Reiter (`role="tablist"`, Pfeiltasten, Pos1 und Ende), rechts der runde Knopf. Der Strich unter dem gewählten Reiter füllt sich, solange die Vorführung läuft. Der Knopf ist ein Kreis von 2.75 rem mit Rand in `--linie` auf `--grund` und zeigt ein Zeichen: Anhalten, Abspielen oder Nochmal. Sein Name für Screenreader wechselt mit.
-- **Selbstlauf:** Ab 44 rem läuft die Vorführung einmal von selbst durch, sobald das Feld zur Hälfte im Fenster steht: 6,2 Sekunden je Schritt, nach dem dritten ist Schluss, ohne Schleife. Sie hält an, solange sich die Maus über dem Feld bewegt hat und dort liegt (ein Zeiger, der beim Scrollen nur zufällig dort ruht, zählt nicht), und sie stoppt, wenn jemand einen Reiter wählt oder mit der Tastatur ins Feld oder auf die Reiter kommt; weiter geht es dann nur über den runden Knopf. Unter 44 rem gibt es keinen Selbstlauf und keinen runden Knopf, dort wählt man die Schritte selbst.
-- **Reihenfolge mit der Tastatur:** Feld, Reiter, runder Knopf, wie im Bild von oben nach unten. Der Knopf steht nicht vor dem Feld, weil der Lauf schon beim ersten Halt der Tastatur im Feld stoppt; niemand muss an ihm vorbei, um ihn anzuhalten. Das Feld ist ein `tabpanel` und selbst erreichbar. Der runde Knopf trägt ausdrücklich `tabindex="0"`, weil Safari mit der Tabulatortaste sonst nur Felder und Elemente mit `tabindex` erreicht. Solange es von selbst läuft, liest ein Screenreader die Wechsel nicht vor (`aria-live="off"`), danach schon (`polite`).
-- **Bewegung:** Altes geht schnell (0,25 s), Neues kommt etwas langsamer von unten (0,5 s), das Ergebnis gestaffelt, alles mit `--weich`. Bei „Bewegung reduzieren“ gibt es keinen Selbstlauf, kein Tippen und keine Schreibmarke, jeder Stand steht sofort da.
+- **Eingabefeld:** Der Befehl steht in einem Feld, wie man es aus KI-Chats kennt: Fläche `--flaeche`, Rand `--linie`, `--radius-gross`, rechts ein Kreis von 2 rem in Textfarbe mit einem Pfeil nach oben. Der Pfeil ist nur gezeichnet und für Screenreader nicht da (`aria-hidden`). Der Zeiger bleibt ein Pfeil, kein Textcursor; ein Feld zum Tippen verspräche einen Chat, den es hier nicht gibt. Das Feld baut keinen bestimmten Chat nach: kein Zeichen, kein Name und keine Farbe eines Anbieters.
+- **Einlesen und Lernen spielen sich einmal ab,** sobald die Szene zur Hälfte zu sehen ist: Der Befehl tippt sich, der Pfeil wird gedrückt, das Ergebnis erscheint gestaffelt. Es ist nach höchstens drei Sekunden da und bleibt stehen; eine Schleife gibt es nicht und deshalb auch keinen Knopf zum Anhalten.
+- **Bei „Fragen“ drückt man selbst:** Das ganze Eingabefeld ist ein Knopf, Rand `--leise`, darunter „Drück auf die Frage.“. Danach stehen Aussage (halbfett, `--groesse-mittel`) und Beleg in Bernstein da, in der Form, die der Befehl vorschreibt. Der Platz ist vorher schon frei, nichts springt.
+- **Lernen** zeigt die erste Frage der Runde und unter einer Linie das Ergebnis „Nach der Runde“: ein Punkt je Frage (gefüllt heißt richtig, die Zahl steht daneben als Text), das schwache Thema mit Quote und der Satz, dass der Lernstand geschrieben ist. In kurzen schmalen Fenstern (unter 47 rem Höhe) entfällt der Befehl, das Ergebnis ist wichtiger.
+- **Netz:** Die Quelle ist ein Ring, Seiten sind Punkte (Themen größer als Begriffe), Linien in `--leise` mit 65 Prozent Deckkraft (mindestens 3 zu 1 zum Grund, weil sie den Inhalt tragen). Es zeigt eine Quelle, eine Zusammenfassung, zwei Themen und drei Begriffe. Namen stehen in `--leise`, der Name der Quelle halbfett; ihre Größe gehört zum Bild und nicht zur Schrift-Skala, `vorfuehrung.js` setzt sie als Attribut. Lange Namen stehen gekürzt („Zusammenfassung“, „Skript“), der ganze Name steht in den Daten und im Namen des Bilds für Screenreader. Keine Linie kreuzt einen Namen, kein Name liegt auf einem anderen, und jeder Name steht deutlich näher an seinem Punkt als an jedem anderen.
+- **Bewegung reduzieren:** kein Tippen, keine Schreibmarke, jeder Stand steht sofort da.
 - **Nur was es gibt:** Befehle, Namen von Seiten, die Form des Belegs und die Zahlen der Lernrunde folgen `vault-vorlage/`. Die Prüfung im Repo gleicht sie ab und rechnet das Netz nach.
 
-## Vorführung unter dem Download-Knopf
+## Übung
 
-Unter „Für Windows laden“ zeigt eine Bühne (`#ablauf`, `ablauf.js`) wie ein kurzes Video, was zu tun ist: laden, doppelt anklicken, „Ausführen“, „Jetzt einrichten“. Zu sehen ist immer nur ein Schritt.
+Vor dem Einrichten klickt man die vier Schritte einmal trocken durch (`#ueben`, `ueben.js`), für Windows oder Mac. Wer danach das echte Fenster sieht, kennt es schon.
 
-- **Ein Bild, ein Satz:** oben das Bild in der Breite der Textspalte, darunter ein Untertitel (halbfett, `--groesse-mittel`) mit höchstens acht Wörtern. Er sagt, was man tut. Der etwas längere Text zum Vorlesen steht in `ablauf.js`. Mehr Text gibt es auf der Bühne nicht; im Bild steht nur, was man auf dem Bildschirm wiedererkennt (Knopf, Datei, Titel des Fensters). Ausnahmen und Gründe stehen im Aufklappfeld „Sieht es bei dir anders aus?“.
+- **Ein Feld, ein Stand:** Zu sehen ist immer nur der nächste Klick. Darüber steht der Satz mit „Schritt 2 von 4“, er wird auch vorgelesen. Das Feld ist immer gleich hoch.
+- **Es darf aussehen wie ein Fenster,** weil man hier Klicks übt: Fläche `--grund`, Rand `--leise`, `--radius-klein`. Kein Zeichen und keine Farbe von Windows oder einem Browser. Knopf, Datei und Titel heißen wie in echt.
+- **Ehrlich:** „Nur eine Übung, hier wird nichts geladen.“ steht immer dabei. Die Knöpfe laden und schicken nichts.
+- **Falsch gibt es nur einmal:** „Abbrechen“ in der Rückfrage von Windows. Dann steht da, was passiert und was richtig ist, sonst ändert sich nichts. Keine Punkte, kein Lob, keine Zeit.
+- **Der Schluss** zeigt, wie es in echt aussieht, wenn alles geklappt hat, und bietet „Nochmal“ an.
+
+## Vorführung neben dem Download-Knopf
+
+Neben „Für Windows laden“, schmal darunter, zeigt eine Bühne (`#ablauf`, `ablauf.js`) wie ein kurzes Video, was zu tun ist: laden, doppelt anklicken, „Ausführen“, „Jetzt einrichten“. Zu sehen ist immer nur ein Schritt.
+
+- **Ein Bild, ein Satz:** oben das Bild, darunter ein Untertitel (halbfett, `--groesse-mittel`) mit höchstens acht Wörtern. Er sagt, was man tut. Der etwas längere Text zum Vorlesen steht in `ablauf.js`. Mehr Text gibt es auf der Bühne nicht; im Bild steht nur, was man auf dem Bildschirm wiedererkennt (Knopf, Datei, Titel des Fensters). Ausnahmen und Gründe stehen im Aufklappfeld „Sieht es bei dir anders aus?“.
 - **Erst der Klick, dann die Folge:** Ein gezeichneter Zeiger fährt zum Ziel und klickt (ein Ring, der Knopf gibt kurz nach), danach sieht man, was passiert. Der Zeiger setzt im nächsten Schritt dort an, wo er war, oder kommt von unten rechts.
 - **Gezeichnet, nicht fotografiert:** inline SVG im Raster 320 mal 200 auf `--flaeche`, Rand `--linie`, `--radius-gross`. Fenster haben Fläche `--grund`; Unwichtiges ist ein Balken in `--linie`. Kein Zeichen, keine Farbe und kein Name eines Browsers oder von Windows, außer in der Beschriftung unseres eigenen Knopfs. Der Akzent kommt nicht vor.
 - **Was gemeint ist,** trägt einen kräftigen Rand (2 Einheiten in Textfarbe) oder die gefüllte Fläche eines Knopfs. Die Datei sieht überall gleich aus und heißt wie die echte.
 - **Schrift im Bild:** 13 oder 14.5 Einheiten, als Attribut am Text. Sie gehört zum Bild und nicht zur Schrift-Skala.
-- **Bedienung wie bei einem Video:** unter dem Satz drei runde Knöpfe in der Form des Knopfs der Vorführung (zurück, Abspielen oder Anhalten, vor), daneben ein Strich je Schritt, der sich füllt. Am Anfang und Ende ist der Knopf ohne Wirkung gestrichelt und in `--leise`.
+- **Bedienung wie bei einem Video:** unter dem Satz drei runde Knöpfe von 2.75 rem mit Rand in `--linie` (zurück, Abspielen oder Anhalten, vor), daneben ein Strich je Schritt, der sich füllt. Am Anfang und Ende ist der Knopf ohne Wirkung gestrichelt und in `--leise`.
 - **Ablauf:** startet einmal, wenn die Bühne zur Hälfte zu sehen ist, auf allen Breiten, rund 21 Sekunden, ohne Schleife. Außerhalb des Fensters steht die Zeit. Wer selbst auf Abspielen drückt, dem reicht ein Stück der Bühne. Wer den echten Knopf drückt, sieht ab dem zweiten Schritt weiter. Blättern in der Pause zeigt ein stehendes Bild kurz nach dem Klick, beim ersten Schritt mit der geladenen Datei.
 - **Bewegung reduzieren:** nichts läuft, der Knopf zum Abspielen fehlt, man blättert durch die stehenden Bilder. Ohne JavaScript stehen alle vier mit ihrem Satz untereinander.
 - **Ton:** vorbereitet, noch ohne Aufnahmen. Der Umschalter „Mit Ton“ steht dann in der Reihe der Knöpfe: runde Form, Fläche `--grund`, Rand `--linie`, eingeschaltet Rand in Textfarbe. Ton startet nie von allein.
@@ -191,20 +225,21 @@ Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Les
 
 - Jeder Punkt ist ein Begriff aus dem Studium, keine Namen, nichts, das nach einem echten Fall klingt. Die Liste steht am Anfang von `graph.js`.
 - **Zone ohne Schleier:** Der Schleier liegt nur über der Textspalte. `--graph-frei` ist seine halbe Breite, `--graph-versatz` der Abstand seiner Mitte zur Fenstermitte. `graph.js` liest beide als Zahl und rechnet kein `calc()`, deshalb stehen sie als feste Werte da: `--graph-frei` = `--spalte` / 2 + 3.5 rem, `--graph-versatz` ab 68.75 rem = (`--spalte` − `--rahmen`) / 2. Die Prüfung im Repo rechnet beides nach.
-- Unter 60 rem liegt der Schleier über allem, frei bleibt nur ein Band oben (`--graph-band-oben` bis `--graph-band-unten`).
+- Unter 60 rem liegt der Schleier über allem, frei bleibt nur ein Band oben (`--graph-band-oben` bis `--graph-band-unten`). Auf der Startseite reicht es in Fenstern ab 47 rem Höhe bis 19 rem.
+- Er gehört zur ersten Station der Startseite und rollt mit ihr weg; auf der Fehlerseite steht er fest.
 - Elemente mit `data-graph-deckt` liegen über der freien Zone; dorthin setzt `graph.js` keine festen Begriffe. Seit die Beispiel-Antwort im eigenen Abschnitt steht, trägt kein Element der Seite diese Marke.
 - **Bewegung:** Aufbau in rund neun Sekunden, dann steht das Bild. Die Maus schiebt Punkte ein Stück mit und zeigt ihre Begriffe. Ohne Maus stehen bis zu fünf Begriffe fest. Bei „Bewegung reduzieren“ steht alles still, ohne Mausreaktion.
 - Farben aus `--graph-punkt`, `--graph-kante`, `--graph-akzent`, `--graph-schrift`; Begriffe als `[[Link]]` in `--akzent`.
 
 ## Bewegung
 
-Ruhig. Der Graph wächst und kommt zur Ruhe. Der Knopf wechselt beim Überfahren die Fläche auf `--knopf-ueber` und hebt sich nicht an. Weiches Scrollen zu Ankern. Bei „Bewegung reduzieren“ steht alles.
+Ruhig. Der Graph wächst und kommt zur Ruhe. Der Knopf wechselt beim Überfahren die Fläche auf `--knopf-ueber` und hebt sich nicht an. Weiches Scrollen zu Ankern und zur nächsten Station. Bei „Bewegung reduzieren“ steht alles.
 
-Übergänge der Vorführung nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe. Animationen mit `@keyframes` gibt es nur im Eingabefeld der Vorführung: die blinkende Schreibmarke (`vf-blinken`) und den einmal gedrückten Pfeil (`vf-druck`), beide nur beim Eintippen. Die Vorführung unter dem Download-Knopf zeichnet `ablauf.js` Bild für Bild nach der Zeit, damit man sie anhalten kann. Nichts davon läuft bei „Bewegung reduzieren“.
+Übergänge der Szenen, der Übung und des Pfads nutzen eine Kurve, die Variable `--weich` (`cubic-bezier(0.33, 0, 0.67, 1)`): sanft an, sanft aus, ohne Nachfedern. Wer an anderer Stelle einen Übergang braucht, nimmt dieselbe. Animationen mit `@keyframes` gibt es nur im Eingabefeld der Szenen, die blinkende Schreibmarke (`vf-blinken`) und den einmal gedrückten Pfeil (`vf-druck`), beide nur beim Eintippen, und in der Übung, wo das nächste Fenster kurz von unten kommt (`ueb-auf`). Die Vorführung neben dem Download-Knopf zeichnet `ablauf.js` Bild für Bild nach der Zeit, damit man sie anhalten kann. Nichts davon läuft bei „Bewegung reduzieren“.
 
 ## Sprache
 
-Deutsch, Du-Form, ganze Sätze, kein Werbedeutsch. Ehrlich darüber, was schon geht und was nicht. Knöpfe sagen, was passiert („Jetzt einrichten“).
+Deutsch, Du-Form, ganze Sätze, kein Werbedeutsch. Ehrlich darüber, was schon geht und was nicht. Knöpfe sagen, was passiert („Für Windows laden“).
 
 ## Was die Seite nie tut
 
@@ -215,7 +250,8 @@ Deutsch, Du-Form, ganze Sätze, kein Werbedeutsch. Ehrlich darüber, was schon g
 - feste Werte für Schriftgröße, Abstand oder Radius neben die Skalen stellen,
 - den Akzent für etwas anderes nutzen als Quelle und Verknüpfung,
 - Kästen um Inhalte ziehen, die keine Karte brauchen,
-- Großbuchstaben-Etiketten, Abzeichen in Pillenform (rund sind nur der Knopf, der kleine Knopf zum Anhalten in der Vorführung und der gezeichnete Pfeil in ihrem Eingabefeld), Pfeile an Knöpfen (der Pfeil im Eingabefeld ist kein Knopf), Verläufe in Lila,
-- mehr als einen gefüllten Knopf im ersten Blick, fremde Marken oder Logos zeigen,
+- Großbuchstaben-Etiketten, Abzeichen in Pillenform (rund sind nur der Knopf, die Bedienteile unter den Bildern der Einrichtung und der gezeichnete Pfeil im Eingabefeld), Pfeile an Knöpfen (der Pfeil im Eingabefeld ist kein Knopf), Verläufe in Lila,
+- mehr als einen gefüllten Knopf je Station, fremde Marken oder Logos zeigen,
+- das Rad, das Wischen oder „Zurück“ abfangen,
 - Effekte aus Bibliotheken, Anheben beim Überfahren,
 - Text unter 4,5 zu 1 Kontrast.
