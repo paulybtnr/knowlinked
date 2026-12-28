@@ -5,3 +5,6 @@ vault-vorlage/.obsidian/workspace-mobile.json
 
 # Ziel des Deploys (Server, Ordner), nur lokal
 deploy/ziel.env
+
+# Nebenprodukte von Python
+__pycache__/

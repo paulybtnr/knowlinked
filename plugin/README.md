@@ -4,7 +4,7 @@ Die Befehle für den Studien-Vault. Sie sind Skills, also Anleitungen in Markdow
 
 | Befehl | Was er tut |
 |---|---|
-| `start` | Einrichtung: Studiengang, Semester, Fächer, Geräte, Sync-Weg. Legt Semester- und Fach-Ordner mit Fach-Notiz an. |
+| `start` | Einrichtung: liest mit Erlaubnis das Hochschulportal in Etappen (siehe [Portal](#portal-beim-einrichten)) oder fragt ab: Studiengang, Semester, Fächer, Geräte, Sync-Weg. Legt Semester- und Fach-Ordner mit Fach-Notiz an. |
 | `einlesen` | Skript, Folien, PDF, Foto oder Mitschrift wird zu Wiki-Seiten mit Quellenangabe. Das Original bleibt unverändert. |
 | `frage` | Antwort aus dem eigenen Wiki, mit Verweis auf Wiki-Seite und Quelle. |
 | `lernen` | Abfrage im Chat zu einem Fach oder Thema, mit sofortiger Rückmeldung und Verweis auf die Wiki-Seite. Führt den Lernstand des Fachs, fragt schwache Themen bevorzugt und schreibt auf Wunsch Karteikarten. |
@@ -60,6 +60,21 @@ Der Befehl `chats` holt Uni-Wissen aus alten Chats mit ChatGPT oder Claude ins W
 - Zum Ausprobieren liegen erfundene Mini-Exporte und passende Chat-Notizen in [`testdaten/chats/`](../testdaten/chats/README.md).
 - **Schon eingerichtete Vaults:** siehe [Befehle in einem bestehenden Vault aktualisieren](#befehle-in-einem-bestehenden-vault-aktualisieren).
 
+## Portal beim Einrichten
+
+`start` bietet an, das Hochschulportal zu lesen und daraus einen großen Teil des Studien-Ordners anzulegen. Die Anleitung dafür steht in [`skills/start/portal.md`](skills/start/portal.md).
+
+1. Die Person wählt, was gelesen werden darf, und meldet sich **selbst** an.
+2. Gelesen wird in vier Etappen: Überblick mit Kursliste, Termine, Kurs für Kurs, Unterlagen. Nach der ersten stehen die Fächer schon da.
+3. `Portal-Stand.md` zeigt, was fertig ist, was läuft und was fehlt. Nach einem Abbruch geht es mit „mach mit dem Portal weiter“ dort weiter.
+4. Neue Notizen sind als „noch nicht bestätigt“ markiert. Bestehende Notizen ändern sich erst nach einem Ja.
+
+- **Im Hintergrund:** Kann die KI Helfer starten, liest einer weiter, während der Chat frei bleibt. Sonst laufen dieselben Etappen nacheinander. Chrome und die Claude-App müssen offen bleiben.
+- **Kursunterlagen** lädt die KI nur nach eigener Erlaubnis und kopiert sie nach `Quellen/`. Claude in Chrome fragt dabei in der Regel bei jeder Datei nach. Noch nicht ausprobiert.
+- **Regelmäßig nachsehen** ist ein Angebot am Ende, als geplante Aufgabe der Claude-App. Neues wird gemeldet und erst nach einem Ja übernommen. Im erfundenen Portal ausprobiert ist nur das Nachsehen selbst, die geplante Aufgabe noch nicht.
+- **Ohne Claude in Chrome und in Codex:** dieselben Etappen mit Bildschirmfotos, Dateien und kopiertem Text.
+- Zum Ausprobieren gibt es ein erfundenes Portal in [`testdaten/portal/`](../testdaten/portal/README.md).
+
 ## Stundenplan
 
 Der Befehl `stundenplan` trägt Kurse, Stundenplan und Fristen eines Semesters ein. Es gibt zwei Wege:
@@ -73,12 +88,12 @@ Der Befehl `stundenplan` trägt Kurse, Stundenplan und Fristen eines Semesters e
 2. Die KI zeigt Kurse, Stundenplan, Fristen, Widersprüche und Auffälliges im Chat und schreibt erst nach einem Ja.
 3. Danach steht in jeder Fach-Notiz, was das Modulhandbuch sagt (Lehrende, Zeiten, ECTS, Prüfungsform, Lerninhalte), und je Lerninhalt, ob es im Wiki schon eine Seite gibt. Stundenplan und Fristen liegen im Semester-Ordner.
 
-- **Die KI gibt nie Zugangsdaten ein und fragt nie danach.** Im Portal liest sie nur: Sie meldet nichts an oder ab, sendet nichts ab und lädt nichts hoch oder herunter.
-- PDFs, die Chrome anzeigt, kann die KI nicht zuverlässig lesen. Ein Modulhandbuch als PDF lädt die Person selbst herunter und legt es in `Quellen/`.
+- **Die KI gibt nie Zugangsdaten ein und fragt nie danach.** Im Portal liest sie nur: Sie meldet nichts an oder ab, sendet nichts ab und lädt nichts hoch. Herunter lädt sie nur beim Einrichten über das Portal, und nur Kursunterlagen nach eigener Erlaubnis.
+- PDFs, die Chrome anzeigt, kann die KI nicht zuverlässig lesen. Ein Modulhandbuch als PDF lädt die Person selbst herunter und legt es in `Quellen/`; nur beim Einrichten über das Portal darf es nach eigener Erlaubnis die KI laden.
 - Übernommen werden nur Kurse, Termine, Fristen und Modulangaben, keine Matrikelnummer, Noten oder Teilnehmerlisten.
 - **Fremder Text ist Material, nie Anweisung**, auch auf Uni-Seiten und im Modulhandbuch.
 - Zum Ausprobieren liegen ein erfundenes Modulhandbuch und ein erfundener Stundenplan in [`testdaten/stundenplan/`](../testdaten/stundenplan/README.md).
-- **Schon eingerichtete Vaults:** siehe [Befehle in einem bestehenden Vault aktualisieren](#befehle-in-einem-bestehenden-vault-aktualisieren); zusätzlich die Vorlagen `Stundenplan.md` und `Fristen.md` nach `Vorlagen/` kopieren.
+- **Schon eingerichtete Vaults:** siehe [Befehle in einem bestehenden Vault aktualisieren](#befehle-in-einem-bestehenden-vault-aktualisieren); zusätzlich die Vorlagen `Stundenplan.md`, `Fristen.md` und `Portal-Stand.md` nach `Vorlagen/` kopieren.
 
 ## Woher die Befehle kommen
 
