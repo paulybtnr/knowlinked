@@ -137,31 +137,77 @@
 
     <section aria-labelledby="stand-titel">
       <h2 id="stand-titel">Was schon geht und was kommt</h2>
-      <p>knowLinked wächst Schritt für Schritt. Hier steht ehrlich, was du heute bekommst.</p>
       <!--
-        Stand der Befehle. Ist ein Befehl fertig, wandert sein Listenpunkt
-        von der zweiten in die erste Liste.
+        Stand der Befehle. „Schon da“ zeigt jeden Befehl aus
+        vault-vorlage/.claude/skills/ genau einmal (data-befehl), die Prüfung
+        im Repo vergleicht das. Ist ein Befehl fertig, wandert sein Punkt aus
+        der zweiten Liste in die erste. Genaueres steht im Aufklappfeld.
       -->
-      <div class="zwei">
-        <div>
-          <h3>Schon da</h3>
-          <ul class="liste da">
-            <li><strong>Einrichten:</strong> Studiengang, Semester und Fächer anlegen</li>
-            <li><strong>Einlesen:</strong> aus einer Quelle werden Wiki-Seiten mit Quellenangabe</li>
-            <li><strong>Fragen:</strong> Antworten aus dem eigenen Wiki</li>
-            <li><strong>Lernen:</strong> Abfrage im Chat und Probeklausur im Stil deiner Altklausuren</li>
-            <li><strong>Alte KI-Chats:</strong> Uni-Wissen aus früheren Chats ins Wiki holen</li>
-            <li><strong>Wissenspakete:</strong> Pakete anderer Studierender holen, mit deinem Wiki abgleichen und mit Herkunft einarbeiten</li>
-          </ul>
-        </div>
-        <div>
-          <h3>In Arbeit oder geplant</h3>
-          <ul class="liste kommt">
-            <li><strong>Präsentation:</strong> PowerPoint aus den Inhalten deines Wikis</li>
-            <li><strong>Stundenplan:</strong> Kurse und Termine aus der Uni-Seite lesen (dafür brauchst du Google Chrome am Laptop)</li>
-          </ul>
-        </div>
-      </div>
+      <h3>Schon da</h3>
+      <ul class="koennen" id="schon-da">
+        <li data-befehl="start">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V8.5A1.5 1.5 0 0 1 5.5 7H12l3 3.5h11.5A1.5 1.5 0 0 1 28 12v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 25z"/><path d="M16 14.5v8M12 18.5h8"/></svg>
+          <h4>Einrichten</h4>
+          <p>Studiengang und Fächer anlegen</p>
+        </li>
+        <li data-befehl="einlesen">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 27H6.5A1.5 1.5 0 0 1 5 25.5v-19A1.5 1.5 0 0 1 6.5 5H15l5 5v3"/><path d="M15 5v5h5M9 15h5M9 19.5h3"/><path d="M17.5 25l7-6"/><circle class="voll" cx="17.5" cy="25" r="2"/><circle class="voll" cx="24.5" cy="19" r="2.75"/></svg>
+          <h4>Einlesen</h4>
+          <p>Aus Quellen wird ein Wiki</p>
+        </li>
+        <li data-befehl="frage">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 6h19A1.5 1.5 0 0 1 27 7.5v13a1.5 1.5 0 0 1-1.5 1.5H14l-5.5 5v-5h-2A1.5 1.5 0 0 1 5 20.5v-13A1.5 1.5 0 0 1 6.5 6z"/><path d="M13.5 11.5a2.5 2.5 0 1 1 3.7 2.2c-.8.45-1.2.9-1.2 1.8"/><circle class="voll" cx="16" cy="18.5" r=".6"/></svg>
+          <h4>Fragen</h4>
+          <p>Antworten mit Quelle</p>
+        </li>
+        <li data-befehl="lernen">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="10.5" width="18" height="15" rx="1.5"/><path d="M9.5 7h16.5A1.5 1.5 0 0 1 27.5 8.5V20"/><path d="M9.5 18l3 3 5.5-6"/></svg>
+          <h4>Lernen</h4>
+          <p>Abfrage im Chat</p>
+        </li>
+        <li data-befehl="klausur">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 5H18l6 6v14.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 7 25.5v-19A1.5 1.5 0 0 1 8.5 5z"/><path d="M18 5v6h6"/><path d="M11 16l1.25 1.25L14.5 15M17 16.5h3.5M11 21.75L12.25 23l2.25-2.25M17 22h3.5"/></svg>
+          <h4>Probeklausur</h4>
+          <p>Im Stil deiner Altklausuren</p>
+        </li>
+        <li data-befehl="stundenplan">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="1.5"/><path d="M5 13h22M11 4.5V9M21 4.5V9"/><path d="M10 17.5h4M10 22h4M18 17.5h4"/></svg>
+          <h4>Stundenplan</h4>
+          <p>Kurse, Termine und Fristen</p>
+        </li>
+        <li data-befehl="chats">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v7a1.5 1.5 0 0 1-1.5 1.5H11l-4 3.5V15H5.5A1.5 1.5 0 0 1 4 13.5v-7A1.5 1.5 0 0 1 5.5 5z"/><path d="M23.5 11h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H25v4l-4.5-4h-7a1.5 1.5 0 0 1-1.5-1.5V19"/></svg>
+          <h4>Alte KI-Chats</h4>
+          <p>Uni-Wissen übernehmen</p>
+        </li>
+        <li data-befehl="paket">
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5L16 5l11 5.5v11L16 27 5 21.5z"/><path d="M5 10.5L16 16l11-5.5M16 16v11M10.5 7.75l11 5.5"/></svg>
+          <h4>Wissenspakete</h4>
+          <p>Notizen anderer nutzen</p>
+        </li>
+      </ul>
+      <h3>Kommt noch</h3>
+      <ul class="koennen kommt" id="kommt-noch">
+        <li>
+          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M6 6v14h20V6M16 20v3M11 27.5l5-4.5 5 4.5"/><path d="M11.5 16v-3M16 16v-6M20.5 16v-4"/></svg>
+          <h4>Präsentation</h4>
+          <p>PowerPoint aus deinem Wiki</p>
+        </li>
+      </ul>
+      <details class="mehr">
+        <summary>Was die einzelnen Punkte tun</summary>
+        <ul class="liste">
+          <li><strong>Einrichten:</strong> Studiengang, Semester und Fächer anlegen</li>
+          <li><strong>Einlesen:</strong> aus einer Quelle werden Wiki-Seiten mit Quellenangabe</li>
+          <li><strong>Fragen:</strong> Antworten aus dem eigenen Wiki, mit Quelle</li>
+          <li><strong>Lernen:</strong> Abfrage im Chat, was noch nicht sitzt, kommt öfter dran</li>
+          <li><strong>Probeklausur:</strong> Aufbau, Punkte und Zeit wie in deinen Altklausuren, mit Auswertung</li>
+          <li><strong>Stundenplan:</strong> Kurse, Termine und Fristen von der Uni-Seite lesen (dafür brauchst du Claude und Google Chrome am Laptop) oder aus Modulhandbuch und Bildschirmfoto</li>
+          <li><strong>Alte KI-Chats:</strong> Uni-Wissen aus früheren Chats ins Wiki holen</li>
+          <li><strong>Wissenspakete:</strong> Pakete anderer Studierender holen, mit deinem Wiki abgleichen und mit Herkunft einarbeiten</li>
+          <li><strong>Präsentation, kommt noch:</strong> PowerPoint aus den Inhalten deines Wikis</li>
+        </ul>
+      </details>
     </section>
 
     <section aria-labelledby="wissen-titel">
