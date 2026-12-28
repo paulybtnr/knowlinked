@@ -148,6 +148,16 @@ Der Abschnitt „So sieht es aus“ (`#vorfuehrung`, `vorfuehrung.js`) ist eine 
 - **Wo die Wortmarke allein steht:** im Kopf jeder Seite und in der Schiene des Einrichtungs-Fensters. Das Zeichen steht dort nicht daneben, die Wortmarke trägt die zwei Knoten schon in sich.
 - Die Prüfung im Repo (Schritt „Das Zeichen im Fenster gleicht der Marke der Website“) vergleicht Wortmarke und Icon des Fensters mit `wortmarke-*.svg` und `favicon.svg`. Wer das Zeichen ändert, ändert Website und Fenster zusammen.
 
+## Sinnbilder
+
+Wo ein Punkt schneller zu sehen als zu lesen ist, steht ein Sinnbild vor seinem Namen (`.sinnbild` in `stil.css`).
+
+- **Zeichnung:** eigene inline SVG im Raster 32 mal 32, nur Linien, 1.5 Einheiten breit, runde Enden und Ecken. Gefüllt sind nur Knoten (`.voll`); wo es um das Wiki geht, stehen zwei verbundene Knoten wie im Zeichen. Kein fremder Icon-Satz, keine Emojis, keine Marken.
+- **Farbe:** Textfarbe. Der Akzent bleibt Quelle und Verknüpfung.
+- **Größe:** 3 rem (`--abstand-7`), überall gleich. Kein Kreis und kein Kasten darum.
+- **Immer mit Text:** Der Name steht daneben oder darunter, das Bild trägt `aria-hidden`. Ein Sinnbild ist nie ein Knopf und nie die einzige Auskunft.
+- **Wenig Worte:** unter dem Namen höchstens ein kurzer Satz. Was mehr braucht, steht in einem Aufklappfeld (`.mehr`) unter den Punkten.
+
 ## Einrichtungs-Fenster
 
 Das Fenster (`install/windows-fenster.ps1`) folgt denselben Formen in Segoe UI: Knöpfe rund, der Hauptknopf 48 Punkte hoch in normaler Schriftgröße (17), Überschriften und Nummern halbfett statt fett, das Feld mit dem Ordner mit Radius 14. Bewusst anders als auf der Seite: Die Überschrift bleibt bei 28 Punkten, damit kein Titel neu umbricht, und der kleine Knopf „Ändern“ bleibt 44 Punkte hoch.
