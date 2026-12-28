@@ -102,7 +102,7 @@ function Start-KnowLinkedFenster {
         LaufText          = 'Das dauert ein bis zwei Minuten. Du musst gerade nichts tun.'
         # Was im laufenden Schritt gerade passiert. {0} ist Obsidian oder Claude.
         Taetigkeit        = @{
-            Vorbereiten   = 'Der Ordner wird vorbereitet'
+            Vorbereiten   = 'Dein Studien-Ordner wird vorbereitet'
             VorlageLaden  = 'Die Vorlage wird geladen'
             Kopieren      = 'Die Vorlage wird in deinen Studien-Ordner kopiert'
             Nachsehen     = "Es wird gepr${ue}ft, ob {0} schon da ist"
@@ -582,7 +582,7 @@ function Start-KnowLinkedFenster {
         if ($An -and (-not $Bilder) -and [Windows.SystemParameters]::ClientAreaAnimation) {
             $lauf = New-Object Windows.Media.Animation.DoubleAnimation
             $lauf.From = -180
-            $lauf.To = 528
+            $lauf.To = 464
             $lauf.Duration = New-Object Windows.Duration ([TimeSpan]::FromSeconds(1.6))
             $lauf.RepeatBehavior = [Windows.Media.Animation.RepeatBehavior]::Forever
             $weg.BeginAnimation($merkmal, $lauf)
@@ -649,8 +649,10 @@ function Start-KnowLinkedFenster {
     # Ein echter Zwischenstand: Liegt die Schaetzung noch darunter, springt sie
     # auf diesen Wert und zaehlt von dort weiter. $Stand liegt zwischen 0 und 90.
     function Set-Zwischenstand([string]$Name, [double]$Stand) {
-        if ($st.AbbruchGewuenscht -or (-not $schrittDauer.ContainsKey($st.AnzeigeSchritt))) { return }
+        if (-not $schrittDauer.ContainsKey($st.AnzeigeSchritt)) { return }
         if (@($st.TaetigkeitVerlauf[$st.AnzeigeSchritt])[-1] -ne $Name) { Set-Taetigkeit $Name }
+        # Nach "Abbrechen" steht nur die Zahl still, der Text bleibt richtig.
+        if ($st.AbbruchGewuenscht) { return }
         $soll = $schrittDauer[$st.AnzeigeSchritt] * $Stand / 90
         $ist = $st.Takt.Elapsed.TotalSeconds
         if (($ist + $st.Vorsprung) -lt $soll) { $st.Vorsprung = $soll - $ist }
@@ -1238,7 +1240,7 @@ function Start-KnowLinkedFenster {
                 if ($gesamt -gt 0) { Set-Zwischenstand 'Laden' (10 + 55 * [Math]::Min([double]1, $geladen / $gesamt)) }
             }
             # Die Pruefsumme stimmt, winget startet das Setup (englisch und deutsch).
-            elseif ($Zeile -match 'installer.?hash|package install|Paketinstallation') { Set-Zwischenstand 'Installieren' 65 }
+            elseif (($Zeile -match 'installer.?hash|package install|Paketinstallation') -and ($Zeile -notmatch 'not match|nicht')) { Set-Zwischenstand 'Installieren' 65 }
         }
     }
 
