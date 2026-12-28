@@ -50,7 +50,7 @@
       {
         "art": "lernen",
         "befehl": "/lernen Entwicklungspsychologie",
-        "frage": "Welche vier Bindungstypen unterscheidet deine Vorlesung?",
+        "frage": "Welche vier Bindungstypen unterscheidet dein Skript?",
         "seite": "Bindungstypen",
         "fragen": 5,
         "richtig": 4,
@@ -383,10 +383,18 @@
   feld.addEventListener('focusin', tastaturFokus);
   leiste.addEventListener('focusin', tastaturFokus);
 
-  // Nur eine echte Maus hält die Zeit an. Ein Finger auf einem Tablet käme
-  // nie wieder „herunter“, dort gibt es den runden Knopf.
-  feld.addEventListener('pointerenter', function (ereignis) { if (ereignis.pointerType === 'mouse') { maus = true; } });
-  feld.addEventListener('pointerleave', function () { maus = false; });
+  // Nur eine echte Maus hält die Zeit an, und erst, wenn sie sich über dem
+  // Feld bewegt. Ein Finger auf einem Tablet käme nie wieder „herunter“,
+  // dort gibt es den runden Knopf. Und wer scrollt, hat den Zeiger oft schon
+  // dort liegen, wo das Feld dann ankommt: Der Browser meldet das wie eine
+  // Bewegung, der Ort des Zeigers auf dem Bildschirm bleibt aber gleich.
+  let zeiger = null;
+  feld.addEventListener('pointermove', function (ereignis) {
+    if (ereignis.pointerType !== 'mouse') { return; }
+    if (zeiger && (zeiger[0] !== ereignis.screenX || zeiger[1] !== ereignis.screenY)) { maus = true; }
+    zeiger = [ereignis.screenX, ereignis.screenY];
+  });
+  feld.addEventListener('pointerleave', function () { maus = false; zeiger = null; });
 
   function imFenster(da) {
     sichtbar = da;

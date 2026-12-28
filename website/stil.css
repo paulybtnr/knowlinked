@@ -500,7 +500,9 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
   gap: var(--abstand-4);
   margin-top: var(--abstand-4);
 }
-.vf-reiter { display: inline-flex; gap: var(--abstand-5); border-bottom: 1px solid var(--linie); }
+/* Bei stark vergrößerter Schrift brechen die Reiter um, statt aus der Seite
+   zu ragen. */
+.vf-reiter { display: inline-flex; flex-wrap: wrap; gap: 0 var(--abstand-5); min-width: 0; border-bottom: 1px solid var(--linie); }
 .vf-reiter button { position: relative; }
 .vf-reiter button[aria-selected="true"] { color: var(--text); }
 .vf-reiter button::after {
