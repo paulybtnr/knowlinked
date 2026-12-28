@@ -842,7 +842,6 @@ h2 + .drei { margin-top: var(--abstand-5); }
 .vf-halt .ab-zeichen { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .vf-halt[aria-disabled="true"] { color: var(--leise); border-style: dashed; cursor: default; }
 .vf-halt[aria-disabled="true"]:hover { border-color: var(--linie); }
-/* Der Fortschritt: ein Strich je Schritt, --ab-fort (0 bis 1) füllt ihn */
 /* „Mit Ton“: ein Umschalter, nicht gefüllt. An ist er mit Rand in Textfarbe */
 .ablauf-ton {
   min-height: 2.75rem;
@@ -858,6 +857,7 @@ h2 + .drei { margin-top: var(--abstand-5); }
 }
 .ablauf-ton[hidden] { display: none; }
 .ablauf-ton:hover, .ablauf-ton[aria-pressed="true"] { border-color: var(--text); }
+/* Der Fortschritt: ein Strich je Schritt, --ab-fort (0 bis 1) füllt ihn */
 .ablauf-leiste { display: flex; flex: 1 0 5rem; gap: var(--abstand-2); margin-left: var(--abstand-3); }
 .ablauf-leiste span { flex: 1; height: var(--abstand-1); overflow: hidden; background: var(--linie); border-radius: var(--radius-rund); }
 .ablauf-leiste span::after { content: ""; display: block; width: calc(var(--ab-fort, 0) * 100%); height: 100%; background: var(--text); }

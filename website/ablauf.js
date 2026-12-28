@@ -55,7 +55,7 @@
         "sprechzeit": 6000,
         "ton": null,
         "dauer": 4200,
-        "stand": 2300,
+        "stand": 2470,
         "maus": [[0, 268, 170], [700, 268, 170], [1700, 166, 96]],
         "klicks": [2000, 2300],
         "teile": {"gewaehlt": [2000, null]},
@@ -67,7 +67,7 @@
         "sprechzeit": 5500,
         "ton": null,
         "dauer": 4800,
-        "stand": 2700,
+        "stand": 2870,
         "maus": [[0, 166, 96], [1300, 166, 96], [2300, 138, 150]],
         "klicks": [2700],
         "teile": {"frage": [300, 3500]},
@@ -75,11 +75,11 @@
       },
       {
         "text": "Klicke auf „Jetzt einrichten“ und warte kurz.",
-        "sprechtext": "Das Fenster von knowLinked geht auf. Klicke auf „Jetzt einrichten“. Es legt deinen Studien-Ordner an, das dauert ein paar Minuten.",
+        "sprechtext": "Das Fenster von knowLinked geht auf. Klicke auf „Jetzt einrichten“. Es legt deinen Studien-Ordner an und installiert, was noch fehlt. Das dauert ein paar Minuten.",
         "sprechzeit": 10000,
         "ton": null,
         "dauer": 7600,
-        "stand": 2300,
+        "stand": 2470,
         "maus": [[0, 138, 150], [1000, 138, 150], [2000, 230, 140], [3000, 230, 140], [3800, 268, 176]],
         "klicks": [2300],
         "teile": {
@@ -153,7 +153,7 @@
     klick.setAttribute('opacity', ring < 0 ? '0' : (1 - ring).toFixed(3));
     // Der Knopf unter dem Zeiger gibt beim Klick kurz nach
     const ziel = bild.querySelector('[data-ziel]');
-    if (ziel) { ziel.classList.toggle('gedrueckt', ring >= 0 && ring < 0.5); }
+    if (ziel) { ziel.classList.toggle('gedrueckt', ring >= 0 && ring < 0.4); }
     bild.querySelector('.zeiger').setAttribute('transform', stelle + (ring >= 0 && ring < 0.4 ? ' scale(0.88)' : ''));
   }
 
@@ -162,7 +162,9 @@
   let laeuft = false;
   let steht = false;     // gezeigt wird das stehende Bild, nicht eine Stelle im Lauf
   let zuEnde = false;
-  let sichtbar = false;  // die Bühne ist zur Hälfte im Fenster
+  let zuSehen = false;   // ein Stück der Bühne ist im Fenster
+  let halb = false;      // sie ist zur Hälfte im Fenster
+  let vonHand = false;   // jemand hat selbst auf Abspielen oder „Mit Ton“ gedrückt
   let warDa = false;
   let zuletzt = 0;
   let bild = 0;
@@ -177,7 +179,7 @@
   // Den Ton dem Bild nachführen: Er läuft nur, wenn auch das Bild läuft
   function tonFolgen() {
     if (!ton) { return; }
-    if (!mitTon || !laeuft || !sichtbar) { ton.pause(); return; }
+    if (!mitTon || !laeuft || !sichtbar()) { ton.pause(); return; }
     if (tonSchritt !== schritt) {
       tonSchritt = schritt;
       ton.src = schritte[schritt].ton;
@@ -194,6 +196,10 @@
     if (ton) { ton.pause(); }
     knoepfe();
   }
+
+  // Die Zeit läuft, wenn die Bühne zur Hälfte zu sehen ist. Wer selbst auf
+  // Abspielen drückt, sieht ihr zu, dann reicht ein Stück.
+  function sichtbar() { return !document.hidden && (halb || (vonHand && zuSehen)); }
 
   function strich() {
     striche.forEach(function (s, k) {
@@ -212,6 +218,7 @@
     // aria-disabled statt disabled: der Fokus der Tastatur bleibt am Knopf
     zurueck.setAttribute('aria-disabled', schritt === 0 ? 'true' : 'false');
     vor.setAttribute('aria-disabled', schritt === schritte.length - 1 ? 'true' : 'false');
+    steuer.setAttribute('aria-label', 'Vorführung steuern, Schritt ' + (schritt + 1) + ' von ' + schritte.length);
     // Solange es von selbst läuft, liest ein Screenreader die Wechsel nicht vor
     film.setAttribute('aria-live', laeuft ? 'off' : 'polite');
   }
@@ -232,11 +239,11 @@
   // Wie weit der Schritt ist. Solange eine Aufnahme spricht, gibt sie die
   // Stelle vor, sonst zählt die Uhr.
   function weiter(jetzt) {
-    if (mitTon && sichtbar && tonSchritt === schritt && !ton.ended) {
+    if (mitTon && sichtbar() && tonSchritt === schritt && !ton.ended) {
       zuletzt = jetzt;
       return Math.max(stelle, ton.currentTime * 1000);
     }
-    const dazu = sichtbar ? Math.min(100, Math.max(0, jetzt - zuletzt)) : 0;
+    const dazu = sichtbar() ? Math.min(100, Math.max(0, jetzt - zuletzt)) : 0;
     zuletzt = jetzt;
     return stelle + dazu;
   }
@@ -282,10 +289,13 @@
     if (ziel < 0 || ziel >= schritte.length) { return; }
     warDa = true;
     zeigen(ziel, !laeuft);
+    // Wer selbst blättert, bekommt den Satz auch im Lauf vorgelesen
+    film.setAttribute('aria-live', 'polite');
   }
 
   halt.addEventListener('click', function () {
     warDa = true;
+    vonHand = true;
     if (laeuft) { anhalten(); } else { starten(); }
   });
   // „Mit Ton“ spricht den Schritt von vorn. Der erste Druck spielt sofort,
@@ -294,9 +304,14 @@
     warDa = true;
     if (mitTon) { ohneTon(); return; }
     mitTon = true;
+    vonHand = true;
     if (!ton) {
       ton = new window.Audio();
       ton.addEventListener('error', ohneTon);
+      // Hält die Medientaste oder das System den Ton an, hält alles an
+      ton.addEventListener('pause', function () {
+        if (mitTon && laeuft && sichtbar() && ton.paused && !ton.ended && tonSchritt === schritt) { anhalten(); }
+      });
     }
     if (!zuEnde) { zeigen(schritt, false); }
     starten();
@@ -311,15 +326,19 @@
   if (laden) {
     laden.addEventListener('click', function () {
       warDa = true;
+      vonHand = false;
       zeigen(1, ruhig.matches);
       starten();
     });
   }
 
-  function imFenster(da) {
-    sichtbar = da;
+  document.addEventListener('visibilitychange', tonFolgen);
+
+  function imFenster(einStueck, zurHaelfte) {
+    zuSehen = einStueck;
+    halb = zurHaelfte;
     tonFolgen();
-    if (da && !warDa) {
+    if (halb && !warDa) {
       warDa = true;
       starten();
     }
@@ -339,9 +358,9 @@
     new window.IntersectionObserver(function (eintraege) {
       const e = eintraege[eintraege.length - 1];
       const fenster = e.rootBounds ? e.rootBounds.height : window.innerHeight;
-      imFenster(e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= fenster * 0.5));
+      imFenster(e.isIntersecting, e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= fenster * 0.5));
     }, { threshold: [0, 0.125, 0.25, 0.375, 0.5, 0.75, 1] }).observe(film);
   } else {
-    sichtbar = true;   // ohne Beobachter startet nichts von selbst, nur der Knopf
+    zuSehen = true;    // ohne Beobachter startet nichts von selbst, nur der Knopf
   }
 }());
