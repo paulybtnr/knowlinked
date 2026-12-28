@@ -361,27 +361,6 @@ def pruefe_fusslinks(seiten):
                 melde(f"{seite.name}: Link auf {ziel} fehlt im Fuß (<footer>, nicht in .nur-offen)")
 
 
-def pruefe_stand():
-    """„Schon da“ nennt jeden Befehl der Vorlage genau einmal, mit einer Zeile im Aufklappfeld."""
-    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
-    listen = {}
-    for kennung in ("schon-da", "kommt-noch"):
-        liste = re.search(rf'<ul class="koennen[^"]*" id="{kennung}">(.*?)</ul>', seite, re.DOTALL)
-        if not liste:
-            melde(f"index.html: die Liste #{kennung} fehlt")
-            return
-        listen[kennung] = liste.group(1)
-    da = sorted(re.findall(r'<li data-befehl="([^"]*)">', listen["schon-da"]))
-    gibt_es = sorted(p.parent.name for p in (VORLAGE / ".claude/skills").glob("*/SKILL.md"))
-    if da != gibt_es or listen["schon-da"].count("<li") != len(da):
-        melde(f"index.html: „Schon da“ nennt {', '.join(da)}, in der Vorlage gibt es {', '.join(gibt_es)}")
-    if "data-befehl" in listen["kommt-noch"]:
-        melde("index.html: „Kommt noch“ nennt einen Befehl (data-befehl), fertige Befehle stehen in „Schon da“")
-    for name in re.findall(r"<h4>([^<]*)</h4>", listen["schon-da"] + listen["kommt-noch"]):
-        if not re.search(rf"<strong>{re.escape(name)}(, kommt noch)?:</strong>", seite):
-            melde(f"index.html: zu „{name}“ fehlt die Zeile im Aufklappfeld „Was die einzelnen Punkte tun“")
-
-
 VORLAGE = Path("vault-vorlage")
 # Namen von Anbietern und ihren Produkten: die Vorführung bleibt neutral
 MARKEN = ("claude", "anthropic", "chatgpt", "openai", "codex", "gemini", "copilot", "mistral")
@@ -733,6 +712,27 @@ def pruefe_vorfuehrung(stil):
     if falsch != lernen["fragen"] - lernen["richtig"] or sum(t["gefragt"] for t in lernen["schwach"]) > lernen["fragen"]:
         melde(f"vorfuehrung.js: {lernen['richtig']} von {lernen['fragen']} richtig passt nicht zu den schwachen Themen "
               f"({falsch} falsche Antworten dort)")
+
+
+def pruefe_stand():
+    """„Schon da“ nennt jeden Befehl der Vorlage genau einmal, mit einer Zeile im Aufklappfeld."""
+    seite = (ORDNER / STARTSEITE).read_text(encoding="utf-8")
+    listen = {}
+    for kennung in ("schon-da", "kommt-noch"):
+        liste = re.search(rf'<ul class="koennen[^"]*" id="{kennung}">(.*?)</ul>', seite, re.DOTALL)
+        if not liste:
+            melde(f"index.html: die Liste #{kennung} fehlt")
+            return
+        listen[kennung] = liste.group(1)
+    da = sorted(re.findall(r'<li data-befehl="([^"]*)">', listen["schon-da"]))
+    gibt_es = sorted(p.parent.name for p in (VORLAGE / ".claude/skills").glob("*/SKILL.md"))
+    if da != gibt_es or listen["schon-da"].count("<li") != len(da):
+        melde(f"index.html: „Schon da“ nennt {', '.join(da)}, in der Vorlage gibt es {', '.join(gibt_es)}")
+    if "data-befehl" in listen["kommt-noch"]:
+        melde("index.html: „Kommt noch“ nennt einen Befehl (data-befehl), fertige Befehle stehen in „Schon da“")
+    for name in re.findall(r"<h4>([^<]*)</h4>", listen["schon-da"] + listen["kommt-noch"]):
+        if not re.search(rf"<strong>{re.escape(name)}(, kommt noch)?:</strong>", seite):
+            melde(f"index.html: zu „{name}“ fehlt die Zeile im Aufklappfeld „Was die einzelnen Punkte tun“")
 
 
 def main():
