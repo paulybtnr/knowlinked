@@ -17,7 +17,7 @@ from pathlib import Path
 
 ORTE = ["README.md", ".claude-plugin", "website", "install", "plugin", "vault-vorlage",
         "wissenspakete/README.md", "wissenspakete/beispiel-guetekriterien", "testdaten/chats/README.md",
-        "testdaten/portal/README.md", "testdaten/stundenplan/README.md"]
+        "testdaten/portal/README.md", "testdaten/sammlung/README.md", "testdaten/stundenplan/README.md"]
 ENDUNGEN = {".md", ".html", ".js", ".css", ".svg", ".json", ".sh", ".ps1", ".cmd", ".txt", ".webmanifest"}
 
 # Muster und die Dateien, in denen sie gelten (None: überall)

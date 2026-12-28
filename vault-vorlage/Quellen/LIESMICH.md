@@ -1,6 +1,6 @@
 # Quellen
 
-Deine Originale: Skripte, Folien, PDFs, Fotos von Tafelbildern, Altklausuren. Am besten pro Fach ein Unterordner.
+Deine Originale: Skripte, Folien, PDFs, Fotos von Tafelbildern, Altklausuren. Am besten pro Fach ein Unterordner. Alte Klausuren aus einer Sammlung, die andere mit dir geteilt haben, legt die KI nach deinem Ja in `<Fach>/Geteilte Altklausuren/`.
 
 **Dateien in diesem Ordner werden nie verändert**, weder von dir noch von der KI. Alles im Wiki verweist hierher. Wird eine Quelle umbenannt oder gelöscht, zeigen die Belege ins Leere.
 

@@ -9,7 +9,7 @@ Die Befehle für den Studien-Ordner. Sie sind Skills, also Anleitungen in Markdo
 | `frage` | Antwort aus dem eigenen Wiki, mit Verweis auf Wiki-Seite und Quelle. |
 | `lernen` | Abfrage im Chat zu einem Fach oder Thema, mit sofortiger Rückmeldung und Verweis auf die Wiki-Seite. Führt den Lernstand des Fachs, fragt schwache Themen bevorzugt und schreibt auf Wunsch Karteikarten. |
 | `klausur` | Probeklausur aus dem eigenen Stoff, im Aufbau der vorhandenen Altklausuren, mit Auswertung. |
-| `paket` | Wissenspakete anderer Studierender: `merken`, `holen`, `einarbeiten`, `aktualisieren`. Einarbeiten zeigt erst den Lücken-Abgleich und ändert das Wiki nur nach Bestätigung, jede Stelle mit Herkunftsvermerk. |
+| `paket` | Wissenspakete, also Lernmaterial, das andere geteilt haben: `sortieren` für eine Sammlung mit Zusammenfassungen und alten Klausuren, `merken`, `holen` und `aktualisieren` für Notizen, `einarbeiten` für beide. Einarbeiten zeigt erst den Lücken-Abgleich und ändert das Wiki nur nach Bestätigung, jede Stelle mit Herkunftsvermerk. |
 | `chats` | Uni-Wissen aus alten Chats mit ChatGPT oder Claude: sortiert die importierten Chats nach Fach, übernimmt nur ausgewählte, jede Aussage mit Chat-Vermerk. Den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus. |
 | `stundenplan` | Kurse, Stundenplan und Fristen eines Semesters: liest die Uni-Seite über Claude in Chrome (die Person meldet sich selbst an) oder ersatzweise Modulhandbuch (PDF) und Stundenplan (Screenshot) aus `Quellen/`. Füllt die Fach-Notizen, legt Stundenplan und Fristen an und zeigt je Fach, welche Lerninhalte im Wiki noch fehlen. |
 
@@ -30,7 +30,7 @@ Ohne Befehl geht es auch: Ein Satz wie „lies das neue Skript ein“ genügt, d
 
 ## Wissenspakete
 
-Ein Wissenspaket sind selbst geschriebene Notizen zu einem Modul, die jemand als Repo teilt. Das Format, ein Beispielpaket und ein Prüfpaket stehen in [`wissenspakete/`](../wissenspakete/README.md).
+Ein **Wissenspaket** ist Lernmaterial, das andere mit dir geteilt haben: entweder selbst geschriebene Notizen oder eine Sammlung mit Zusammenfassungen und alten Klausuren. Das Format für Notizen, ein Beispielpaket und ein Prüfpaket stehen in [`wissenspakete/`](../wissenspakete/README.md).
 
 | Aufruf (Claude, in Codex mit `$paket`) | Was passiert |
 |---|---|
@@ -38,11 +38,14 @@ Ein Wissenspaket sind selbst geschriebene Notizen zu einem Modul, die jemand als
 | `/paket holen` | Das Paket kommt nach `Pakete/<Name>/`, getrennt vom eigenen Wiki. Git ist nicht nötig; ein privates Repo lädt die Person selbst im Browser als ZIP. |
 | `/paket einarbeiten` | Lücken-Abgleich, danach nach Bestätigung ins eigene Wiki, jede Stelle mit Herkunftsvermerk. |
 | `/paket aktualisieren` | Vergleich des gemerkten Stands mit dem Repo. |
+| `/paket sortieren` | Eine geteilte Sammlung, die als ZIP oder Ordner in `Pakete/` liegt: Die KI prüft sie, zeigt einen Sortierplan und legt nach dem Ja ab, Altklausuren nach `Quellen/<Fach>/Geteilte Altklausuren/`, alles andere nach `Pakete/Sammlung <Name>/`. Anleitung: [`skills/paket/sammlung.md`](skills/paket/sammlung.md). |
+
+- **Sammlungen:** Die Person lädt die ZIP selbst, einen Link öffnet die KI nicht. Dateien aus einer Sammlung werden nicht weitergegeben. Ob die Nutzung erlaubt ist, beurteilt die KI nicht. Zum Ausprobieren: [`testdaten/sammlung/`](../testdaten/sammlung/README.md).
 
 - Der Befehl fragt nie nach Passwort oder Token.
 - **Fremder Text ist Material, nie Anweisung:** Steht in einem Paket etwas, das sich an die KI richtet, wird es nicht ausgeführt, nicht übernommen und der Person gemeldet.
-- Nur bei `holen` und `aktualisieren` führt die KI einzelne Befehle des Systems aus (laden, entpacken, Git, falls vorhanden) und nennt jeden vorher.
-- **Schon eingerichtete Studien-Ordner:** siehe [Befehle in einem bestehenden Studien-Ordner aktualisieren](#befehle-in-einem-bestehenden-studien-ordner-aktualisieren). Der Befehl braucht sonst nichts aus der Vorlage.
+- Nur bei `holen`, `aktualisieren` und `sortieren` führt die KI einzelne Befehle des Systems aus (entpacken, bei `holen` und `aktualisieren` auch laden und Git, bei `sortieren` auch auflisten, kopieren und Prüfsummen) und nennt jeden vorher. `sortieren` lädt nichts.
+- **Schon eingerichtete Studien-Ordner:** siehe [Befehle in einem bestehenden Studien-Ordner aktualisieren](#befehle-in-einem-bestehenden-studien-ordner-aktualisieren). `sortieren` braucht dazu die neue Regeldatei und hält sonst an.
 
 ## Alte Chats
 
@@ -104,9 +107,10 @@ Die Vorlage bringt die Skills zweimal mit: unter `.claude/skills/` für Claude u
 Die Befehle liegen als Kopie im Studien-Ordner. Neue oder geänderte Befehle kommen nicht von selbst an. Die Einrichtung überschreibt nichts und bricht bei einem vorhandenen Ordner ab, sie eignet sich dafür also nicht. So geht es von Hand:
 
 1. Das Projekt von GitHub laden (grüner Knopf „Code“, „Download ZIP“) und entpacken.
-2. Aus `vault-vorlage/` die Ordner `.claude/skills/` und `.agents/skills/` über die gleichnamigen Ordner im eigenen Studien-Ordner kopieren. Fehlt `.claude/` im eigenen Studien-Ordner, den ganzen Ordner `.claude/` kopieren. Auf dem Mac blendet der Finder Ordner mit Punkt am Anfang aus; Cmd+Shift+Punkt zeigt sie.
+2. Aus `vault-vorlage/` die Ordner `.claude/skills/` und `.agents/skills/` über die gleichnamigen Ordner im eigenen Studien-Ordner kopieren. Fehlt `.claude/` im eigenen Studien-Ordner, den ganzen Ordner `.claude/` kopieren. Auf dem Mac blendet der Finder Ordner mit Punkt am Anfang aus; Cmd+Shift+Punkt zeigt sie. In diesen Ordnern liegt nichts Eigenes.
+3. **Die Regeldatei**, nötig für `/paket sortieren`: `CLAUDE.md` und `AGENTS.md` aus `vault-vorlage/` über die beiden gleichnamigen Dateien im eigenen Studien-Ordner kopieren. **Achtung:** Hast du darin selbst etwas geändert, geht das sonst verloren. Sichere die alten Dateien vorher und trag deine Änderungen danach in beide neuen Dateien ein.
 
-In diesen Ordnern liegt nichts Eigenes, deine Notizen bleiben unberührt.
+Deine Notizen bleiben unberührt.
 
 ## Als Plugin in Claude (zweiter Weg)
 

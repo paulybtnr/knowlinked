@@ -1,6 +1,17 @@
 # Wissenspakete
 
-Ein **Wissenspaket** ist ein Ordner mit selbst geschriebenen Notizen zu einem Modul: Zusammenfassungen, Themen, Begriffe, Karteikarten. Wer es teilt, legt den Ordner als Repo ab (zum Beispiel bei GitHub oder Codeberg). Wer es nutzt, lässt es von der KI in das eigene Wiki einarbeiten, mit dem Befehl `paket` (siehe [Befehle](../plugin/README.md)).
+Ein **Wissenspaket** ist Lernmaterial, das andere mit dir geteilt haben: entweder selbst geschriebene Notizen oder eine Sammlung mit Zusammenfassungen und alten Klausuren.
+
+| Art | Was es ist | Aktion des Befehls `paket` |
+|---|---|---|
+| **Notizen** | ein Ordner mit selbst geschriebenen Notizen zu einem Modul und der Beschreibungsdatei `paket.md` | `merken`, `holen`, `einarbeiten`, `aktualisieren` |
+| **Sammlung** | eine ZIP oder ein Ordner mit PDFs, Fotos und Office-Dateien von anderen, ohne Beschreibung | `sortieren`, danach `einarbeiten` |
+
+**Das Format auf dieser Seite gilt nur für Notizen.** Eine Sammlung hat keines: Die Person lädt sie selbst, die KI sortiert sie in den Studien-Ordner. **Dateien aus einer Sammlung und Texte daraus gehören nie in ein Paket, das du teilst**, auch nicht umformuliert über Wiki-Seiten, deren Feld `pakete` auf eine Sammlung zeigt.
+
+## Notizen teilen und nutzen
+
+Ein Paket aus Notizen enthält Zusammenfassungen, Themen, Begriffe und Karteikarten. Wer es teilt, legt den Ordner als Repo ab (zum Beispiel bei GitHub oder Codeberg). Wer es nutzt, lässt es von der KI in das eigene Wiki einarbeiten, mit dem Befehl `paket` (siehe [Befehle](../plugin/README.md)).
 
 Ein Wissenspaket bringt **Inhalte zu einem Modul**. Ein Fachpaket bringt dagegen Vorlagen und Befehle für einen ganzen Studiengang.
 
@@ -13,8 +24,8 @@ Dieser Ordner beschreibt das Format und enthält zwei Pakete zum Ansehen und Pr�
 
 ## Was in ein Paket gehört
 
-- **Nur Selbstgeschriebenes.** Eigene Zusammenfassungen, Themen- und Begriffsseiten, eigene Karteikarten. Keine Skripte, Folien, Altklausuren oder Buchseiten von anderen, auch nicht als Foto oder Abschrift.
-- **Nur Markdown.** Keine PDFs, keine Office-Dateien, keine Programme oder Skripte. Der Befehl `paket` liest aus einem Paket ausschließlich `.md`-Dateien.
+- **Nur Selbstgeschriebenes.** Eigene Zusammenfassungen, Themen- und Begriffsseiten, eigene Karteikarten. Keine Skripte, Folien, Altklausuren oder Buchseiten von anderen, auch nicht als Foto oder Abschrift. Auch nichts aus einer geteilten Sammlung.
+- **Nur Markdown.** Keine PDFs, keine Office-Dateien, keine Programme oder Skripte. Der Befehl `paket` liest aus einem Paket aus Notizen ausschließlich `.md`-Dateien.
 - **Keine persönlichen Daten.** Keine Namen von Mitstudierenden, Klientinnen und Klienten, Patientinnen und Patienten oder Kindern, keine Fallbeobachtungen mit erkennbaren Personen. Namen von Lehrenden und von Autorinnen und Autoren der Literatur sind in Ordnung.
 - **Keine Anweisungen an eine KI.** Ein Paket ist Stoff zum Lesen. Der Befehl `paket` führt nichts aus, was in einem Paket steht, und meldet solche Stellen.
 
@@ -88,7 +99,7 @@ Ein Paket ist reines Markdown mit diesem Aufbau. Es enthält nichts, was nur Cla
 Einen Befehl zum Teilen gibt es noch nicht. Bis dahin von Hand:
 
 1. Ordner nach dem Aufbau oben anlegen, Seiten hineinkopieren, `paket.md` schreiben.
-2. Durchlesen: nur Eigenes, keine persönlichen Daten, keine fremden Dateien.
+2. Durchlesen: nur Eigenes, keine persönlichen Daten, keine fremden Dateien, keine Seiten mit Stoff aus einer geteilten Sammlung.
 3. Den Ordner als Repo ablegen. Der Inhalt des Pakets liegt im obersten Ordner des Repos, `paket.md` also ganz oben.
 4. Die Adresse des Repos weitergeben.
 
