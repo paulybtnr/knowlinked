@@ -253,11 +253,11 @@ elseif ($Teil -eq 'apps') {
     foreach ($nr in 2, 3) {
         Pruefe-Prozent $w $nr $true
         Erwarte $w "taetigkeit$nr" 'Nachsehen,Laden,Installieren'
-        Erwarte-Werte $w $nr 11 36 2
+        Erwarte-Werte $w $nr 11 36 1
         Erwarte-Werte $w $nr 37 37 1
-        Erwarte-Werte $w $nr 38 64 2
+        Erwarte-Werte $w $nr 38 64 1
         Erwarte-Werte $w $nr 65 65 1
-        Erwarte-Werte $w $nr 66 99 2
+        Erwarte-Werte $w $nr 66 99 1
     }
     $inhalt = [IO.File]::ReadAllText($json)
     Write-Host "    obsidian.json: $inhalt"
