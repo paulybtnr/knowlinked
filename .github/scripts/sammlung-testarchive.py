@@ -267,7 +267,8 @@ class Pruefung:
         except subprocess.TimeoutExpired:
             self.stimmt(False, f"{was} für {archiv}: hängt")
             return 1, ""
-        return e.returncode, e.stdout.decode("utf-8", "replace")
+        # PowerShell 7 färbt die Ausgabe
+        return e.returncode, re.sub(r"\x1b\[[0-9;]*m", "", e.stdout.decode("utf-8", "replace"))
 
     def stimmt(self, ok, text, mehr=""):
         print(("ok    " if ok else "FEHLER ") + text)

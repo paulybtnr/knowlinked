@@ -33,7 +33,7 @@ Hinter dem Befehl steht die Aktion: `merken`, `holen`, `einarbeiten`, `aktualisi
 
 Nur `sortieren` schreibt außerdem in `Quellen/`: Altklausuren kommen nach der Bestätigung in `Quellen/<Fach>/Geteilte Altklausuren/`.
 
-**Für `sortieren` liest du zuerst `sammlung.md`** und arbeitest danach. Dasselbe gilt für `einarbeiten`, wenn das Paket eine Sammlung ist. Schickt die Person nur einen Link zu einer Sammlung (zum Beispiel von einem Dienst zum Verschicken von Dateien), öffnest du ihn nicht; was du dann sagst, steht dort in Abschnitt 2.
+**Für `sortieren` liest du zuerst `sammlung.md`** und arbeitest danach. Vor jedem anderen Schritt, auch vor dem Auflisten, siehst du nach, ob die Regeldatei den Punkt „Geteilte Sammlungen“ kennt. Fehlt er, hörst du auf; was du dann sagst, steht am Anfang von `sammlung.md`. Dasselbe gilt für `einarbeiten`, wenn das Paket eine Sammlung ist. Schickt die Person nur einen Link zu einer Sammlung (zum Beispiel von einem Dienst zum Verschicken von Dateien), öffnest du ihn nicht; was du dann sagst, steht dort in Abschnitt 2.
 
 Jede Aktion tut nur das Ihre. `holen` arbeitet nicht von selbst ein, `einarbeiten` lädt nichts nach.
 
