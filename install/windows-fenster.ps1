@@ -100,6 +100,15 @@ function Start-KnowLinkedFenster {
         Vorzeile          = 'Schritt {0} von 4'
         LaufTitel         = @{ 1 = 'Dein Studien-Ordner wird angelegt'; 2 = 'Obsidian wird installiert'; 3 = 'Claude wird installiert'; 4 = "Dein Ordner wird in Obsidian ge${oe}ffnet" }
         LaufText          = 'Das dauert ein bis zwei Minuten. Du musst gerade nichts tun.'
+        # Was im laufenden Schritt gerade passiert. {0} ist Obsidian oder Claude.
+        Taetigkeit        = @{
+            Vorbereiten   = 'Dein Studien-Ordner wird vorbereitet'
+            VorlageLaden  = 'Die Vorlage wird geladen'
+            Kopieren      = 'Die Vorlage wird in deinen Studien-Ordner kopiert'
+            Nachsehen     = "Es wird gepr${ue}ft, ob {0} schon da ist"
+            Laden         = '{0} wird geladen'
+            Installieren  = '{0} ist geladen und wird eingerichtet'
+        }
         LaufHinweis       = "Fragt Windows, ob das Programm etwas ${ae}ndern darf, klick auf ${an}Ja${ab}."
         Abbrechen         = 'Abbrechen'
         WirdAngehalten    = 'Wird angehalten'
@@ -149,6 +158,13 @@ function Start-KnowLinkedFenster {
         Protokoll         = 'Protokoll zeigen'
         KeinFenster       = "Das Fenster lie${ss} sich nicht ${oe}ffnen."
     }
+
+    # Die Angabe in Prozent ist geschaetzt: So viele Sekunden braucht ein Schritt
+    # ungefaehr, bis die Anzeige bei 90 Prozent steht. Danach steigt sie immer
+    # langsamer, 100 Prozent zeigt sie erst, wenn der Schritt fertig ist. Echte
+    # Zwischenstaende aus der Ausgabe heben sie an (Set-Zwischenstand). Schritt 4
+    # ist sofort vorbei und bekommt keine Angabe.
+    $schrittDauer = @{ 1 = 20; 2 = 60; 3 = 90 }
 
     $farben = @{
         dunkel = @{ Grund = '#15161c'; Flaeche = '#1f2129'; Buehne = '#1c1d24'; Linie = '#3a3d49'; Text = '#e7e2d7'; Leise = '#b9b4a8'; Akzent = '#f0b860'; Glut = '#33e7e2d7'; MarkeAkzent = '#f0b860' }
@@ -374,12 +390,19 @@ function Start-KnowLinkedFenster {
           <TextBlock x:Name="TxtVorzeile" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{DynamicResource Leise}"/>
           <TextBlock x:Name="TxtLaufTitel" Style="{StaticResource Titel}"/>
           <TextBlock x:Name="TxtLaufText" Style="{StaticResource Fliess}" Margin="0,12,0,0"/>
-          <Border Margin="0,24,0,16" Height="4" CornerRadius="2" ClipToBounds="True" Background="{DynamicResource Linie}">
-            <Rectangle x:Name="BalkenStueck" Width="180" Height="4" RadiusX="2" RadiusY="2" HorizontalAlignment="Left" Fill="{DynamicResource Text}">
-              <Rectangle.RenderTransform><TranslateTransform X="116" Y="0"/></Rectangle.RenderTransform>
-            </Rectangle>
-          </Border>
-          <TextBlock x:Name="TxtLaufHinweis" Style="{StaticResource KleinLeise}"/>
+          <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/><ColumnDefinition Width="64"/>
+            </Grid.ColumnDefinitions>
+            <Border Height="4" VerticalAlignment="Center" CornerRadius="2" ClipToBounds="True" Background="{DynamicResource Linie}">
+              <Rectangle x:Name="BalkenStueck" Width="180" Height="4" RadiusX="2" RadiusY="2" HorizontalAlignment="Left" Fill="{DynamicResource Text}">
+                <Rectangle.RenderTransform><TranslateTransform X="116" Y="0"/></Rectangle.RenderTransform>
+              </Rectangle>
+            </Border>
+            <TextBlock x:Name="TxtProzent" Grid.Column="1" Style="{StaticResource Klein}" FontWeight="SemiBold" TextAlignment="Right"/>
+          </Grid>
+          <TextBlock x:Name="TxtTaetigkeit" Style="{StaticResource Klein}" Margin="0,8,0,0"/>
+          <TextBlock x:Name="TxtLaufHinweis" Style="{StaticResource KleinLeise}" Margin="0,16,0,0"/>
         </StackPanel>
       </DockPanel>
 
@@ -424,6 +447,12 @@ function Start-KnowLinkedFenster {
         Protokoll = ''; FehlerDatei = ''; HaltDatei = ''; LaufNr = 0
         Kind = $null; Strom = $null; Rest = ''; Uhr = $null; JsonAngelegt = $false
         Fehlertext = ''; Gemeldet = $false; Start = 'Normal'; ClaudeWeg = ''
+        # Fortschritt: der Schritt, zu dem die Angabe gehoert, ihr Stand, die Zeit
+        # seit Beginn und der Vorsprung in Sekunden durch echte Zwischenstaende.
+        AnzeigeSchritt = 0; Prozent = 0; Takt = (New-Object Diagnostics.Stopwatch); Vorsprung = 0.0
+        Zeilen = (New-Object 'System.Collections.Generic.Queue[string]')
+        # Nur fuer die Pruefung im Repo: alle gezeigten Werte je Schritt.
+        ProzentVerlauf = @{}; TaetigkeitVerlauf = @{}
     }
     $ui = @{}
     $win = $null
@@ -553,7 +582,7 @@ function Start-KnowLinkedFenster {
         if ($An -and (-not $Bilder) -and [Windows.SystemParameters]::ClientAreaAnimation) {
             $lauf = New-Object Windows.Media.Animation.DoubleAnimation
             $lauf.From = -180
-            $lauf.To = 528
+            $lauf.To = 464
             $lauf.Duration = New-Object Windows.Duration ([TimeSpan]::FromSeconds(1.6))
             $lauf.RepeatBehavior = [Windows.Media.Animation.RepeatBehavior]::Forever
             $weg.BeginAnimation($merkmal, $lauf)
@@ -562,6 +591,89 @@ function Start-KnowLinkedFenster {
             $weg.BeginAnimation($merkmal, $null)
             $weg.X = 116
         }
+    }
+
+    # ---- Fortschritt in Prozent -----------------------------------------
+
+    function Set-Prozent([int]$Wert) {
+        $st.Prozent = $Wert
+        $ui.TxtProzent.Text = [string]$Wert + [char]0xA0 + '%'
+        $st.ProzentVerlauf[$st.AnzeigeSchritt] += @($Wert)
+    }
+
+    function Set-Taetigkeit([string]$Name) {
+        $app = 'Obsidian'
+        if ($st.AnzeigeSchritt -eq 3) { $app = 'Claude' }
+        $ui.TxtTaetigkeit.Text = ($txt.Taetigkeit[$Name] -f $app)
+        $st.TaetigkeitVerlauf[$st.AnzeigeSchritt] += @($Name)
+    }
+
+    # Beginnt die Anzeige fuer einen Schritt. Meldet windows.ps1 denselben
+    # Schritt noch einmal, laeuft sie weiter und faengt nicht von vorn an.
+    function Start-Fortschritt([int]$Nr) {
+        if ($st.AnzeigeSchritt -eq $Nr) { return }
+        $st.AnzeigeSchritt = $Nr
+        $st.Prozent = 0
+        $st.Vorsprung = 0.0
+        $st.Takt.Restart()
+        $mitAngabe = $schrittDauer.ContainsKey($Nr)
+        # Hidden statt Collapsed: Der Balken behaelt seine Breite und Hoehe.
+        if ($mitAngabe) { $ui.TxtProzent.Visibility = [Windows.Visibility]::Visible }
+        else { $ui.TxtProzent.Visibility = [Windows.Visibility]::Hidden }
+        $ui.TxtTaetigkeit.Visibility = Sicht $mitAngabe
+        if (-not $mitAngabe) { return }
+        $st.ProzentVerlauf[$Nr] = @()
+        $st.TaetigkeitVerlauf[$Nr] = @()
+        Set-Prozent 0
+        if ($Nr -eq 1) { Set-Taetigkeit 'Vorbereiten' } else { Set-Taetigkeit 'Nachsehen' }
+    }
+
+    # Gleichmaessig bis 90, danach immer langsamer auf 99 zu, nie darueber.
+    function Get-Schaetzung([double]$Sekunden, [double]$Dauer) {
+        $anteil = $Sekunden / $Dauer
+        if ($anteil -le 1) { $wert = 90 * $anteil }
+        else { $wert = 90 + 9 * (1 - [Math]::Exp(1 - $anteil)) }
+        # Der kleine Zuschlag faengt Rundungsfehler ab (64,9999 ist 65).
+        return [int][Math]::Min([double]99, [Math]::Floor($wert + 0.0001))
+    }
+
+    # Nach "Abbrechen" bleibt die Zahl stehen, nach einem Fehler laeuft die Uhr
+    # nicht mehr. Kleiner wird die Zahl innerhalb eines Schritts nie.
+    function Update-Prozent {
+        if (($st.Zustand -ne 'laeuft') -or $st.AbbruchGewuenscht) { return }
+        if (-not $schrittDauer.ContainsKey($st.AnzeigeSchritt)) { return }
+        $wert = Get-Schaetzung ($st.Takt.Elapsed.TotalSeconds + $st.Vorsprung) $schrittDauer[$st.AnzeigeSchritt]
+        if ($wert -gt $st.Prozent) { Set-Prozent $wert }
+    }
+
+    # Ein echter Zwischenstand: Liegt die Schaetzung noch darunter, springt sie
+    # auf diesen Wert und zaehlt von dort weiter. $Stand liegt zwischen 0 und 90.
+    function Set-Zwischenstand([string]$Name, [double]$Stand) {
+        if (-not $schrittDauer.ContainsKey($st.AnzeigeSchritt)) { return }
+        if (@($st.TaetigkeitVerlauf[$st.AnzeigeSchritt])[-1] -ne $Name) { Set-Taetigkeit $Name }
+        # Nach "Abbrechen" steht nur die Zahl still, der Text bleibt richtig.
+        if ($st.AbbruchGewuenscht) { return }
+        $soll = $schrittDauer[$st.AnzeigeSchritt] * $Stand / 90
+        $ist = $st.Takt.Elapsed.TotalSeconds
+        if (($ist + $st.Vorsprung) -lt $soll) { $st.Vorsprung = $soll - $ist }
+        Update-Prozent
+    }
+
+    # Megabyte aus einer Angabe wie "12,5 MB" (Zahl und Einheit getrennt).
+    function ConvertTo-Megabyte([string]$Zahl, [string]$Einheit) {
+        $wert = [double]::Parse($Zahl.Replace(',', '.'), [Globalization.CultureInfo]::InvariantCulture)
+        if ($Einheit -eq 'KB') { return $wert / 1024 }
+        if ($Einheit -eq 'GB') { return $wert * 1024 }
+        return $wert
+    }
+
+    # Meldet diese Zeile, dass der angezeigte Schritt gut zu Ende ist?
+    function Test-SchrittFertig([string]$Zeile) {
+        $nr = 0
+        if ($Zeile -match '^\s+\+ Studien-Vault angelegt') { $nr = 1 }
+        elseif ($Zeile -match '^\s+\+ Obsidian ist (schon )?installiert') { $nr = 2 }
+        elseif ($Zeile -match '^\s+\+ Claude ist (schon )?installiert') { $nr = 3 }
+        return (($nr -gt 0) -and ($nr -eq $st.AnzeigeSchritt))
     }
 
     function Show-Seite([string]$Name, [string]$Hauptknopf) {
@@ -646,6 +758,7 @@ function Start-KnowLinkedFenster {
         if ($st.AbbruchGewuenscht) { $ui.TxtLaufHinweis.Text = $txt.HaltHinweis }
         elseif (($Nr -eq 2) -or ($Nr -eq 3)) { $ui.TxtLaufHinweis.Text = $txt.LaufHinweis }
         else { $ui.TxtLaufHinweis.Text = '' }
+        Start-Fortschritt $Nr
         Show-Seite 'SeiteLauf' ''
         Set-Balken $true
     }
@@ -772,6 +885,10 @@ function Start-KnowLinkedFenster {
         $zeilen.Add('fensterzustand=' + [string]$win.WindowState)
         $zeilen.Add('thema=' + $st.Thema)
         foreach ($nr in 1..4) { $zeilen.Add("knoten$nr=" + $st.Knoten[$nr].Art) }
+        foreach ($nr in 1..3) {
+            $zeilen.Add("prozent$nr=" + (@($st.ProzentVerlauf[$nr]) -join ','))
+            $zeilen.Add("taetigkeit$nr=" + (@($st.TaetigkeitVerlauf[$nr]) -join ','))
+        }
         $zeilen.Add('ziel=' + $st.Ziel)
         $zeilen.Add('vorschlag=' + $st.Vorschlag)
         $zeilen.Add('fehler=' + ($st.Fehlertext -replace '[\r\n]+', ' '))
@@ -1021,6 +1138,8 @@ function Start-KnowLinkedFenster {
         $st.Oeffnen = ''
         $st.Fehlertext = ''
         $st.Rest = ''
+        $st.Zeilen.Clear()
+        $st.AnzeigeSchritt = 0
         Reset-Knoten
         $ui.BtnAbbrechen.Content = $txt.Abbrechen
         $ui.BtnAbbrechen.IsEnabled = $true
@@ -1105,6 +1224,24 @@ function Start-KnowLinkedFenster {
             Set-Knoten 3 'offen' $txt.Uebersprungen
         }
         elseif ($Zeile -match '^\s+! Angehalten') { $st.Angehalten = $true }
+        # Ab hier nur Zwischenstaende fuer die Angabe in Prozent. Fehlt eine
+        # dieser Zeilen, zaehlt die Schaetzung ohne sie weiter.
+        elseif ($st.AnzeigeSchritt -eq 1) {
+            if ($Zeile -match '^\s+Vorlage wird von GitHub geladen') { Set-Zwischenstand 'VorlageLaden' 10 }
+            elseif ($Zeile -match '^\s+\+ Vorlage (geladen|aus der Kopie)') { Set-Zwischenstand 'Kopieren' 60 }
+        }
+        elseif (($st.AnzeigeSchritt -eq 2) -or ($st.AnzeigeSchritt -eq 3)) {
+            if ($Zeile -match '^\s+(Obsidian|Claude) wird mit winget installiert') { Set-Zwischenstand 'Laden' 10 }
+            # winget nennt beim Laden "12.0 MB / 48.0 MB".
+            elseif ($Zeile -match '(\d+(?:[.,]\d+)?) ([KMG]B) / (\d+(?:[.,]\d+)?) ([KMG]B)') {
+                $geladen = ConvertTo-Megabyte $Matches[1] $Matches[2]
+                $gesamt = ConvertTo-Megabyte $Matches[3] $Matches[4]
+                # [double]: Mit einer ganzen Zahl rundet Min den Anteil auf 0 oder 1.
+                if ($gesamt -gt 0) { Set-Zwischenstand 'Laden' (10 + 55 * [Math]::Min([double]1, $geladen / $gesamt)) }
+            }
+            # Die Pruefsumme stimmt, winget startet das Setup (englisch und deutsch).
+            elseif (($Zeile -match 'installer.?hash|package install|Paketinstallation') -and ($Zeile -notmatch 'not match|nicht')) { Set-Zwischenstand 'Installieren' 65 }
+        }
     }
 
     function Read-Protokoll {
@@ -1121,7 +1258,7 @@ function Start-KnowLinkedFenster {
         $teile = @($st.Rest -split '[\r\n]+')
         if ($teile.Count -le 1) { return }
         $st.Rest = $teile[-1]
-        foreach ($zeile in $teile[0..($teile.Count - 2)]) { Use-Zeile $zeile }
+        foreach ($zeile in $teile[0..($teile.Count - 2)]) { $st.Zeilen.Enqueue($zeile) }
     }
 
     function Close-Strom {
@@ -1166,11 +1303,25 @@ function Start-KnowLinkedFenster {
     }
 
     function Watch-Lauf {
+        # Erst nachsehen, dann lesen: Ist das Kind zu Ende, steht alles im Protokoll.
+        $beendet = $st.Kind -and $st.Kind.HasExited
         Read-Protokoll
-        if ($st.Kind -and $st.Kind.HasExited) {
+        if ($beendet -and $st.Rest) { $st.Zeilen.Enqueue($st.Rest); $st.Rest = '' }
+        while ($st.Zeilen.Count -gt 0) {
+            # Ist ein Schritt fertig, steht kurz "100 %" da, bevor der naechste
+            # beginnt. Die Zeile wartet so lange. Nach "Abbrechen" entfaellt das.
+            if ((-not $st.AbbruchGewuenscht) -and (Test-SchrittFertig $st.Zeilen.Peek())) {
+                if ($st.Prozent -lt 100) {
+                    Set-Prozent 100
+                    $st.Takt.Restart()
+                }
+                if ($st.Takt.ElapsedMilliseconds -lt 500) { return }
+            }
+            Use-Zeile $st.Zeilen.Dequeue()
+        }
+        Update-Prozent
+        if ($beendet) {
             $st.Uhr.Stop()
-            Read-Protokoll
-            if ($st.Rest) { Use-Zeile $st.Rest; $st.Rest = '' }
             Close-Strom
             Complete-Lauf
         }
@@ -1206,6 +1357,7 @@ function Start-KnowLinkedFenster {
         $st.Vorgabe = $st.Ziel
         $st.SchonDa = $false
         $st.AbbruchGewuenscht = $false
+        $st.AnzeigeSchritt = 0
         $st.JsonAngelegt = $true
         $st.Apps = @{ Obsidian = 'neu'; Claude = 'neu' }
         $st.Oeffnen = 'geoeffnet'
@@ -1215,6 +1367,7 @@ function Start-KnowLinkedFenster {
             'laeuft' {
                 Set-Knoten 1 'fertig' $txt.Angelegt
                 Show-Lauf 2
+                Set-Zwischenstand 'Laden' 47
             }
             'abschluss' {
                 Set-Knoten 1 'fertig' $txt.Angelegt
