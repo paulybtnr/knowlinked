@@ -120,7 +120,7 @@ function Start-KnowLinkedFenster {
         P2Text            = 'Beim ersten Mal meldest du dich an und klickst danach noch einmal hier.'
         P2FehltTitel      = 'Installiere Claude und melde dich an'
         P2FehltText       = "Noch offen. Lade Claude von der Download-Seite. Im Reiter ${an}Code${ab} w${ae}hlst du dann den Ordner {0}."
-        P2FehltTextLink   = "Noch offen. Lade Claude und melde dich an. Danach ${oe}ffnet der Link oben in ${an}Start hier${ab} Claude in deinem Ordner."
+        P2FehltTextLink   = "Noch offen. Lade Claude und melde dich an. Danach klickst du in ${an}Start hier${ab} auf ${an}Einrichten starten${ab}."
         ClaudeOeffnen     = "Claude ${oe}ffnen"
         ClaudeLaden       = 'Claude laden'
         P3Titel           = "Best${ae}tige den Ordner und dr${ue}ck Enter"

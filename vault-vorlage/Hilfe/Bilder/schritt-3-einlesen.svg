@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-label="Aus einem Skript werden verknüpfte Seiten in deinem Wiki.">
+  <title>Aus einem Skript werden verknüpfte Seiten in deinem Wiki.</title>
+  <style>
+    .kachel { fill: #1f2129; stroke: #3a3d49 }
+    .linie { stroke: #b9b4a8; fill: none }
+    .text { fill: #e7e2d7 }
+    .strich { stroke: #15161c; fill: none }
+    .akzent { fill: #f0b860 }
+    @media (prefers-color-scheme: light) {
+      .kachel { fill: #ece5d8; stroke: #b9ae9a }
+      .linie { stroke: #4f4b55 }
+      .text { fill: #24232b }
+      .strich { stroke: #ece5d8 }
+      .akzent { fill: #7a4208 }
+    }
+  </style>
+  <rect class="kachel" x="1" y="1" width="638" height="142" rx="20" stroke-width="1.5"/>
+  <path class="linie" d="M156 72L300 72M300 72L410 38M300 72L410 106M410 38L520 72M410 106L520 72" stroke-width="3" stroke-linecap="round"/>
+  <path class="text" d="M76 28a8 8 0 0 1 8-8h40l24 24v72a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8z"/>
+  <path class="strich" d="M92 62h40M92 78h40M92 94h26" stroke-width="4" stroke-linecap="round"/>
+  <circle class="akzent" cx="148" cy="72" r="10"/>
+  <circle class="text" cx="300" cy="72" r="15"/>
+  <circle class="text" cx="410" cy="38" r="11"/>
+  <circle class="text" cx="410" cy="106" r="11"/>
+  <circle class="text" cx="520" cy="72" r="15"/>
+</svg>

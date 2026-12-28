@@ -22,12 +22,40 @@ jobs:
       - name: JSON ist gültig
         run: |
           for f in vault-vorlage/.obsidian/*.json; do python3 -m json.tool "$f" > /dev/null; done
-      # Den Link zu Claude trägt erst der Installer ein, mit dem Pfad des
-      # angelegten Ordners. Die Vorlage bleibt ohne Link und ohne Pfad.
+      # Die Links zu Claude trägt erst der Installer ein, einen davon mit dem
+      # Pfad des angelegten Ordners. Die Vorlage bleibt ohne Link und ohne Pfad.
       - name: Die Vorlage enthält keinen Link zu Claude
         run: |
           if grep -rn 'claude://' vault-vorlage; then echo "In der Vorlage steht ein Link zu Claude."; exit 1; fi
           python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --nur-vorlage
+      - name: Startseite und Hilfe haben ihre Bilder und Notizen
+        run: |
+          python3 - <<'PRUEFUNG'
+          import re, sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          wurzel = Path('vault-vorlage')
+          namen = {d.stem for d in wurzel.rglob('*.md')}
+          genutzt = set()
+          for notiz in [wurzel / 'Start hier.md', *sorted((wurzel / 'Hilfe').glob('*.md'))]:
+              text = notiz.read_text(encoding='utf-8')
+              for alt, bild in re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', text):
+                  if not alt or not (wurzel / bild).is_file():
+                      sys.exit(f'{notiz}: Bild {bild} fehlt oder hat keinen Text für Screenreader.')
+                  genutzt.add(wurzel / bild)
+              for ziel in re.findall(r'\[\[([^\]|#]+)', text):
+                  if ziel not in namen:
+                      sys.exit(f'{notiz}: Die Notiz {ziel} gibt es nicht.')
+          bilder = {d for d in (wurzel / 'Hilfe/Bilder').rglob('*') if d.is_file()}
+          if not bilder or bilder != genutzt:
+              sys.exit(f'Bilder ohne Verwendung oder fremde Dateien: {sorted(map(str, bilder ^ genutzt))}')
+          for bild in bilder:
+              svg = bild.read_text(encoding='utf-8')
+              if bild.suffix != '.svg' or ET.fromstring(svg).tag != '{http://www.w3.org/2000/svg}svg':
+                  sys.exit(f'{bild}: kein SVG.')
+              if re.search(r'<script|<image|<foreignObject|href|url\(|@import|\son\w+=', svg):
+                  sys.exit(f'{bild}: Das Bild darf nichts nachladen und nichts ausführen.')
+          PRUEFUNG
   plugin:
     runs-on: ubuntu-latest
     steps:
@@ -310,8 +338,8 @@ jobs:
         run: |
           set -o pipefail
           bash install/mac.sh --ziel "$RUNNER_TEMP/Studium" --ohne-apps --ja | tee "$RUNNER_TEMP/ausgabe.txt"
-          # Der Ordner gleicht der Vorlage bis auf "Start hier.md": Dort steht
-          # zusätzlich der Abschnitt mit dem Link zu Claude.
+          # Der Ordner gleicht der Vorlage bis auf "Start hier.md": Dort sind
+          # zwei Aktionen Links zu Claude.
           diff -r -x 'Start hier.md' vault-vorlage "$RUNNER_TEMP/Studium"
           python3 .github/scripts/startlink-pruefen.py --vorlage vault-vorlage --vault "$RUNNER_TEMP/Studium" --ziel "$RUNNER_TEMP/Studium" --ausgabe "$RUNNER_TEMP/ausgabe.txt"
           test -s "$RUNNER_TEMP/Studium/.claude/skills/start/SKILL.md"
@@ -425,12 +453,12 @@ jobs:
         shell: bash
         run: |
           tmp="${RUNNER_TEMP//\\//}"
-          # Bis auf "Start hier.md": Dort steht zusätzlich der Abschnitt mit dem
-          # Link zu Claude, den prüft der nächste Schritt.
+          # Bis auf "Start hier.md": Dort sind zwei Aktionen Links zu Claude,
+          # die prüft der nächste Schritt.
           diff -r -x 'Start hier.md' vault-vorlage "$tmp/Studium-51"
           diff -r -x 'Start hier.md' vault-vorlage "$tmp/Studium-7"
           diff -r -x 'Start hier.md' --strip-trailing-cr vault-vorlage "$tmp/Studium-iex"
-      - name: "Link zu Claude in Start hier.md: Wortlaut und Kodierung (5.1, 7, irm | iex)"
+      - name: "Link zu Claude in Start hier.md: Stelle und Kodierung (5.1, 7, irm | iex)"
         shell: powershell
         run: |
           foreach ($name in 'Studium-51', 'Studium-7', 'Studium-iex') {

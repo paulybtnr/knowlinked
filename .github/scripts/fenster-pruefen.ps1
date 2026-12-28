@@ -82,10 +82,10 @@ function Liste([string]$Ordner, [switch]$OhneStart) {
     return @($zeilen | Sort-Object)
 }
 
-# Der angelegte Ordner gleicht der Vorlage bis auf "Start hier.md": Dort steht
-# zusaetzlich der Abschnitt mit dem Link zu Claude. Den prueft
-# startlink-pruefen.py (Wortlaut, Kodierung, Ordner und Satz im Link) und
-# vergleicht ihn mit dem Link, den das Fenster fuer seinen Knopf bildet.
+# Der angelegte Ordner gleicht der Vorlage bis auf "Start hier.md": Dort sind
+# zwei Aktionen Links zu Claude. Die prueft
+# startlink-pruefen.py (Stelle, Kodierung, Ordner und Satz im Link) und
+# vergleicht den zu Schritt 2 mit dem, den das Fenster fuer seinen Knopf bildet.
 function Erwarte-Gleich([string]$Ordner, [string]$Mit, [string]$Ergebnis = '') {
     $unterschied = Compare-Object (Liste $Mit -OhneStart) (Liste $Ordner -OhneStart)
     if ($unterschied) {

@@ -1,0 +1,18 @@
+# Was du der KI sagen kannst
+
+Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gibt es zusätzlich Befehle:
+
+| Aufgabe | Claude | ChatGPT/Codex |
+|---|---|---|
+| Studien-Ordner einrichten, Semester und Fächer anlegen | `/start` | `$start` |
+| Eine Quelle ins Wiki aufnehmen | `/einlesen` | `$einlesen` |
+| Eine Frage aus dem eigenen Wiki beantworten | `/frage` | `$frage` |
+| Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/lernen` | `$lernen` |
+| Probeklausur bauen und auswerten lassen | `/klausur` | `$klausur` |
+| Wissenspaket von jemand anderem merken, holen, einarbeiten, aktualisieren | `/paket` | `$paket` |
+| Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/chats` | `$chats` |
+| Kurse, Stundenplan und Fristen eintragen, sehen, was im Wiki fehlt | `/stundenplan` | `$stundenplan` |
+
+Die Befehle sind schon in diesem Ordner enthalten, für Claude und für ChatGPT/Codex. Du musst dafür nichts installieren. Tippe in Claude einen Schrägstrich, dann siehst du die Liste.
+
+Zurück zu [[Start hier]].
