@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Schalter für den Stand der Seite, an genau dieser Stelle:
-    data-stand="bald"   Das Projekt ist noch nicht öffentlich. Der Knopf heißt
-                        „Bald verfügbar“, die Zeilen fürs Terminal und alle
+    data-stand="bald"   Das Projekt ist noch nicht öffentlich. Statt der
+                        Einrichtung steht „Noch nicht veröffentlicht“, die Zeilen fürs Terminal und alle
                         Links auf GitHub bleiben verborgen.
     data-stand="offen"  Das Projekt ist öffentlich. Die Seite zeigt die Zeilen
                         fürs Terminal und die Links auf GitHub.
   Mehr dazu in README.md in diesem Ordner.
 -->
-<html lang="de" data-stand="offen">
+<html class="startseite" lang="de" data-stand="offen">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +37,9 @@
   <script src="graph.js" defer></script>
   <script src="seite.js" defer></script>
   <script src="vorfuehrung.js" defer></script>
+  <script src="ueben.js" defer></script>
   <script src="ablauf.js" defer></script>
+  <script src="pfad.js" defer></script>
 </head>
 <body>
   <canvas id="graph" class="graph" aria-hidden="true"></canvas>
@@ -46,155 +48,546 @@
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="kopf">
-    <a class="marke" href="#inhalt" aria-label="knowLinked, zum Seitenanfang"><picture><source srcset="wortmarke-hell.svg" media="(prefers-color-scheme: light)"><img src="wortmarke-dunkel.svg" width="181" height="20" alt="knowLinked"></picture></a>
+    <a class="marke" href="#start" aria-label="knowLinked, zum Seitenanfang"><picture><source srcset="wortmarke-hell.svg" media="(prefers-color-scheme: light)"><img src="wortmarke-dunkel.svg" width="181" height="20" alt="knowLinked"></picture></a>
   </header>
 
+  <!-- Der Pfad ist die Navigation: eine Linie, ein Punkt je Station. pfad.js
+       markiert, wo du bist. -->
+  <nav class="pfad" id="pfad" aria-label="Stationen">
+    <ol>
+      <li><a href="#start"><span>Start</span></a></li>
+      <li><a href="#warum"><span>Warum</span></a></li>
+      <li><a href="#ablegen"><span>Ablegen</span></a></li>
+      <li><a href="#einlesen"><span>Einlesen</span></a></li>
+      <li><a href="#fragen"><span>Fragen</span></a></li>
+      <li><a href="#lernen"><span>Lernen</span></a></li>
+      <li><a href="#brauchst"><span>Was du brauchst</span></a></li>
+      <li><a href="#ueben"><span>Üben</span></a></li>
+      <li><a href="#einrichten"><span>Einrichten</span></a></li>
+      <li><a href="#loslegen"><span>Loslegen</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- Ein Pfad aus zehn Stationen. Jede füllt das Fenster und trägt einen
+       Gedanken; am Ende stehen die Einrichtung und der erste Tag. Was mehr
+       Text braucht, steht unter „Zum Nachlesen“. -->
   <main id="inhalt">
-    <!-- Erster Blick: eine Aussage, ein Satz, ein Knopf. Er füllt das Fenster;
-         alles Weitere kommt erst beim Scrollen. Rechts bleibt der Graph frei. -->
-    <div class="oben">
-      <section class="buehne" aria-labelledby="titel">
-        <h1 id="titel">Deine Unterlagen antworten dir.</h1>
-        <p class="einstieg">Aus deinen Skripten und Folien wird ein Wiki, das du fragen kannst.</p>
-
-        <div class="aktionen">
-          <a class="knopf nur-offen" href="#einrichten">Jetzt einrichten</a>
-          <a class="knopf nur-bald" href="#einrichten">Bald verfügbar</a>
+    <section id="start" class="station erste" aria-labelledby="start-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h1 id="start-titel">Deine Unterlagen antworten dir.</h1>
+          <p class="einstieg">Aus deinen Skripten und Folien wird ein Wiki, das du fragen kannst.</p>
+          <p class="nur-offen"><a class="direkt" href="#einrichten">Direkt zum Einrichten</a></p>
+          <p class="nur-bald">Bald verfügbar.</p>
         </div>
-      </section>
-
-    </div>
-
-    <section id="so-gehts" aria-labelledby="so-gehts-titel">
-      <h2 id="so-gehts-titel">In drei Schritten</h2>
-      <ol class="schritte">
-        <li>
-          <h3>Ablegen</h3>
-          <p>Skripte, Folien und Altklausuren kommen in einen Ordner.</p>
-        </li>
-        <li>
-          <h3>Einlesen lassen</h3>
-          <p>Die KI macht daraus ein Wiki mit verlinkten Seiten.</p>
-        </li>
-        <li>
-          <h3>Fragen</h3>
-          <p>Die Antwort kommt aus deinem Stoff, mit Quelle.</p>
-        </li>
-      </ol>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#warum">Weiter: Warum</a></p>
     </section>
 
-    <!-- Vorführung „Eine Bühne“: ein Feld, je Schritt ein Satz und ein Bild.
-         vorfuehrung.js baut die drei Bilder aus seinen Daten und lässt sie
-         nacheinander laufen, die Reiter darunter wählen einen Schritt. Hier
-         läuft keine KI. Ohne JavaScript steht an dieser Stelle die
-         Beispiel-Antwort (.vf-ohne). Befehle und Namen von Seiten folgen
-         vault-vorlage/; die Prüfung im Repo gleicht sie ab. -->
-    <section id="vorfuehrung" class="vorfuehrung" aria-labelledby="vorfuehrung-titel">
-      <h2 id="vorfuehrung-titel"><span class="vf-mit">So sieht es aus</span> <span class="vf-ohne">So sieht eine Antwort aus</span></h2>
+    <section id="warum" class="station" aria-labelledby="warum-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="warum-titel">Alles da. Nur nicht zu finden.</h2>
+          <p>Skripte, Folien, Altklausuren: Die Antwort steckt irgendwo in deinen Dateien.</p>
+        </div>
+        <div class="zeigt">
+          <svg class="szene" viewBox="0 0 320 270" role="img" aria-label="Fünf Dateien liegen durcheinander.">
+            <g transform="translate(26 40) rotate(-9)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Skript (3)</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <g transform="translate(176 16) rotate(8)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Folien</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <g transform="translate(24 178) rotate(7)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Mitschrift</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <g transform="translate(186 170) rotate(-10)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Skript neu</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <g transform="translate(110 96) rotate(-3)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Altklausur</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+          </svg>
+        </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#ablegen">Weiter: Ablegen</a></p>
+    </section>
 
-      <div class="vf vf-mit">
-        <div class="vf-feld" id="vf-feld" role="tabpanel" aria-labelledby="vf-reiter-1" tabindex="0">
-          <div class="vf-text">
-            <p class="vf-satz aktiv">Aus einem Skript werden verlinkte Seiten. <span>Du tippst nichts ab, und das Original bleibt, wie es ist.</span></p>
-            <p class="vf-satz">Die Antwort kommt aus deinem Stoff. <span>An jeder Aussage steht die Stelle zum Nachschlagen.</span></p>
-            <p class="vf-satz">Abgefragt wird, was bei dir steht. <span>Was noch nicht sitzt, kommt öfter dran.</span></p>
-          </div>
-          <div class="vf-bild" id="vf-bild">
+    <section id="ablegen" class="station" aria-labelledby="ablegen-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="ablegen-titel">Du legst alles in einen Ordner.</h2>
+          <p>Mehr Vorarbeit ist es nicht. Deine Originale bleiben, wie sie sind.</p>
+        </div>
+        <div class="zeigt">
+          <svg class="szene" viewBox="0 0 320 270" role="img" aria-label="Skript, Folien und Altklausur kommen in den Ordner Studium.">
+            <g transform="translate(58 30) rotate(-5)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Skript</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <g transform="translate(160 18) rotate(5)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Folien</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <g transform="translate(108 58) rotate(0)"><rect class="flaeche" width="104" height="74" rx="8"/><text x="10" y="24" font-size="13" font-weight="600">Altklausur</text><path class="balken" d="M10 40h80M10 54h64"/></g>
+            <path class="ordner" d="M50 118a12 12 0 0 1 12-12h62l18 20h116a12 12 0 0 1 12 12v112a12 12 0 0 1-12 12H62a12 12 0 0 1-12-12z"/>
+            <text x="160" y="204" font-size="22" font-weight="600" text-anchor="middle">Studium</text>
+          </svg>
+        </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#einlesen">Weiter: Einlesen</a></p>
+    </section>
+
+    <section id="einlesen" class="station mit-szene" aria-labelledby="einlesen-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="einlesen-titel">Die KI macht ein Wiki daraus.</h2>
+          <p>Jeder wichtige Begriff bekommt eine Seite. Was zusammengehört, ist verlinkt.</p>
+          <p class="fussnote vf-mit">Ausgedachtes Beispiel, hier ohne KI.</p>
+        </div>
+        <div class="zeigt">
+          <div class="vf-szene vf-mit" id="vf-einlesen">
             <svg class="vf-netz" id="vf-netz" viewBox="0 0 320 250" role="img" aria-label="Das Wiki als Netz aus verknüpften Seiten."></svg>
           </div>
         </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#fragen">Weiter: Fragen</a></p>
+    </section>
 
-        <div class="vf-steuer">
-          <div class="vf-reiter" id="vf-reiter" role="tablist" aria-label="Schritte der Vorführung">
-            <button type="button" role="tab" id="vf-reiter-1" aria-controls="vf-feld" aria-selected="true">Einlesen</button>
-            <button type="button" role="tab" id="vf-reiter-2" aria-controls="vf-feld" aria-selected="false" tabindex="-1">Fragen</button>
-            <button type="button" role="tab" id="vf-reiter-3" aria-controls="vf-feld" aria-selected="false" tabindex="-1">Lernen</button>
+    <section id="fragen" class="station mit-szene" aria-labelledby="fragen-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="fragen-titel">Du fragst. Die Antwort zeigt ihre Quelle.</h2>
+          <p>Die KI kann sich irren. Deshalb steht an jeder Aussage die Stelle zum Nachschlagen.</p>
+          <p class="fussnote">Ausgedachtes Beispiel, hier ohne KI.</p>
+        </div>
+        <div class="zeigt">
+          <!-- vorfuehrung.js füllt die Szene: ein Druck auf die Frage zeigt die
+               Antwort. Ohne JavaScript steht hier die Beispiel-Antwort. -->
+          <div class="vf-szene vf-mit" id="vf-frage"></div>
+              <div class="gespraech vf-ohne">
+            <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
+            <div class="ki">
+              <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
+              <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
+              <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
+                <li>Bindungstypen</li>
+                <li>Fremde-Situations-Test</li>
+                <li>Altklausur, Aufgabe 3</li>
+              </ul>
+            </div>
           </div>
-          <!-- tabindex steht hier ausdrücklich: Safari erreicht mit der
-               Tabulatortaste sonst nur Felder und Elemente mit tabindex,
-               und dieser Knopf hält eine Bewegung an. -->
-          <button type="button" class="vf-halt" id="vf-halt" data-zeigt="start" aria-label="Abspielen" tabindex="0" hidden>
-            <svg class="vf-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-            <svg class="vf-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
-            <svg class="vf-neu" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 5.3 7h-1.9A3.7 3.7 0 1 1 8 4.3c1 0 1.9.4 2.6 1L8.8 7.2H14V2l-2.1 2.1A5.5 5.5 0 0 0 8 2.5z"/></svg>
-          </button>
         </div>
       </div>
+      <p class="weiter"><a class="knopf leer" href="#lernen">Weiter: Lernen</a></p>
+    </section>
 
-      <div class="gespraech vf-ohne">
-        <p class="du"><span class="wer">Du</span> Was steht bei mir zur Bindungstheorie?</p>
-        <div class="ki">
-          <p><span class="wer">KI</span> In deinem Skript beschreibt Bowlby Bindung als angeborenes Bedürfnis nach Nähe zu einer Bezugsperson. Die Vorlesung unterscheidet vier Bindungstypen.</p>
-          <p class="quelle">Quelle: Skript Entwicklungspsychologie, Seite 14</p>
-          <ul class="verknuepft" aria-label="Verknüpfte Seiten im Wiki">
-            <li>Bindungstypen</li>
-            <li>Fremde-Situations-Test</li>
-            <li>Altklausur, Aufgabe 3</li>
+    <section id="lernen" class="station mit-szene" aria-labelledby="lernen-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="lernen-titel">Dann fragt die KI dich.</h2>
+          <p>Abgefragt wird, was bei dir steht. Was noch nicht sitzt, kommt öfter dran.</p>
+          <p class="fussnote vf-mit">Ausgedachtes Beispiel, hier ohne KI.</p>
+        </div>
+        <div class="zeigt">
+          <div class="vf-szene vf-mit" id="vf-lernen"></div>
+        </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#brauchst">Weiter: Was du brauchst</a></p>
+    </section>
+
+    <section id="brauchst" class="station zuerst-wort" aria-labelledby="brauchst-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="brauchst-titel">Das brauchst du dafür.</h2>
+          <p>Obsidian ist kostenlos, die Einrichtung hilft dir beim Installieren.</p>
+        </div>
+        <div class="zeigt">
+          <ul class="braucht">
+            <li>
+              <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="7" width="20" height="13" rx="1.5"/><path d="M3 24.5h26"/></svg>
+              <h3>Einen Laptop</h3>
+              <p>Windows oder macOS</p>
+            </li>
+            <li>
+              <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 6h19A1.5 1.5 0 0 1 27 7.5v13a1.5 1.5 0 0 1-1.5 1.5H14l-5.5 5v-5h-2A1.5 1.5 0 0 1 5 20.5v-13A1.5 1.5 0 0 1 6.5 6z"/></svg>
+              <h3>Ein KI-Abo</h3>
+              <p>Claude Pro oder ChatGPT Plus, rund 20&nbsp;€ im Monat</p>
+            </li>
+            <li>
+              <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9.5V16l4.5 3"/></svg>
+              <h3>Eine Viertelstunde</h3>
+              <p>Einmal einrichten, dann läuft es</p>
+            </li>
+            <li>
+              <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24" rx="2"/><path d="M14.5 24.5h3"/></svg>
+              <h3>Tablet, wenn du eins hast</h3>
+              <p>Dort liest du dein Wiki</p>
+            </li>
           </ul>
         </div>
       </div>
-      <p class="fussnote">Beispiel mit ausgedachtem Inhalt. <span class="vf-mit">Hier läuft keine KI, die Vorführung spielt einen festen Ablauf ab. Die echte KI kann sich irren, deshalb steht an jeder Aussage die Quelle.</span> <span class="vf-ohne">Die KI kann sich irren. Deshalb steht an jeder Aussage die Quelle, damit du nachschlagen kannst.</span></p>
+      <p class="weiter"><a class="knopf leer" href="#ueben">Weiter: Üben</a></p>
     </section>
 
-    <section aria-labelledby="stand-titel">
-      <h2 id="stand-titel">Was schon geht und was kommt</h2>
-      <!--
-        Stand der Befehle. „Schon da“ zeigt jeden Befehl aus
-        vault-vorlage/.claude/skills/ genau einmal (data-befehl), die Prüfung
-        im Repo vergleicht das. Was noch kommt, steht in einer zweiten Liste
-        #kommt-noch; ohne solche Punkte entfällt sie. Genaueres steht im
-        Aufklappfeld.
-      -->
-      <h3>Schon da</h3>
-      <ul class="koennen" id="schon-da">
-        <li data-befehl="start">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V8.5A1.5 1.5 0 0 1 5.5 7H12l3 3.5h11.5A1.5 1.5 0 0 1 28 12v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 25z"/><path d="M16 14.5v8M12 18.5h8"/></svg>
-          <h4>Einrichten</h4>
-          <p>Studiengang und Fächer anlegen</p>
-        </li>
-        <li data-befehl="einlesen">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 27H6.5A1.5 1.5 0 0 1 5 25.5v-19A1.5 1.5 0 0 1 6.5 5H15l5 5v3"/><path d="M15 5v5h5M9 15h5M9 19.5h3"/><path d="M17.5 25l7-6"/><circle class="voll" cx="17.5" cy="25" r="2"/><circle class="voll" cx="24.5" cy="19" r="2.75"/></svg>
-          <h4>Einlesen</h4>
-          <p>Aus Quellen wird ein Wiki</p>
-        </li>
-        <li data-befehl="frage">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 6h19A1.5 1.5 0 0 1 27 7.5v13a1.5 1.5 0 0 1-1.5 1.5H14l-5.5 5v-5h-2A1.5 1.5 0 0 1 5 20.5v-13A1.5 1.5 0 0 1 6.5 6z"/><path d="M13.5 11.5a2.5 2.5 0 1 1 3.7 2.2c-.8.45-1.2.9-1.2 1.8"/><path d="M16 18.75v.01"/></svg>
-          <h4>Fragen</h4>
-          <p>Antworten mit Quelle</p>
-        </li>
-        <li data-befehl="lernen">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="10.5" width="18" height="15" rx="1.5"/><path d="M9.5 7h16.5A1.5 1.5 0 0 1 27.5 8.5V20"/><path d="M9.5 18l3 3 5.5-6"/></svg>
-          <h4>Lernen</h4>
-          <p>Abfrage im Chat</p>
-        </li>
-        <li data-befehl="klausur">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 5H18l6 6v14.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 7 25.5v-19A1.5 1.5 0 0 1 8.5 5z"/><path d="M18 5v6h6"/><path d="M11 16l1.25 1.25L14.5 15M17 16.5h3.5M11 21.75L12.25 23l2.25-2.25M17 22h3.5"/></svg>
-          <h4>Probeklausur</h4>
-          <p>Im Stil deiner Altklausuren</p>
-        </li>
-        <li data-befehl="stundenplan">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="1.5"/><path d="M5 13h22M11 4.5V9M21 4.5V9"/><path d="M10 17.5h4M10 22h4M18 17.5h4"/></svg>
-          <h4>Stundenplan</h4>
-          <p>Kurse, Termine und Fristen</p>
-        </li>
-        <li data-befehl="chats">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v7a1.5 1.5 0 0 1-1.5 1.5H11l-4 3.5V15H5.5A1.5 1.5 0 0 1 4 13.5v-7A1.5 1.5 0 0 1 5.5 5z"/><path d="M23.5 11h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H25v4l-4.5-4h-7a1.5 1.5 0 0 1-1.5-1.5V19"/></svg>
-          <h4>Alte KI-Chats</h4>
-          <p>Uni-Wissen übernehmen</p>
-        </li>
-        <li data-befehl="paket">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5L16 5l11 5.5v11L16 27 5 21.5z"/><path d="M5 10.5L16 16l11-5.5M16 16v11M10.5 7.75l11 5.5"/></svg>
-          <h4>Wissenspakete</h4>
-          <p>Notizen anderer nutzen</p>
-        </li>
-        <li data-befehl="praesentation">
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M6 6v14h20V6M16 20v3M11 27.5l5-4.5 5 4.5"/><path d="M11.5 16v-3M16 16v-6M20.5 16v-4"/></svg>
-          <h4>Präsentation</h4>
-          <p>PowerPoint aus deinem Wiki</p>
-        </li>
-      </ul>
+    <section id="ueben" class="station zuerst-wort" aria-labelledby="ueben-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="ueben-titel">Üb die vier Klicks einmal trocken.</h2>
+          <div class="nur-js">
+            <div class="reiter" role="tablist" aria-label="Dein Laptop">
+              <button type="button" role="tab" id="ueb-windows" data-system="windows" aria-controls="ueb-feld" aria-selected="true">Windows</button>
+              <button type="button" role="tab" id="ueb-mac" data-system="mac" aria-controls="ueb-feld" aria-selected="false" tabindex="-1">Mac</button>
+            </div>
+            <p class="fussnote">Nur eine Übung, hier wird nichts geladen.</p>
+            <div class="ueb-lage"><p class="ueb-satz" id="ueb-satz" role="status">Schritt 1 von 4: Lade die Datei.</p><button type="button" class="knopf leer" id="ueb-nochmal" hidden>Nochmal</button></div>
+          </div>
+          <p class="nur-ohne-js">Die vier Klicks siehst du gleich bei „Einrichten“ als Bilder.</p>
+        </div>
+        <!-- Der Probelauf: ueben.js zeigt immer genau einen Stand. Er sieht aus wie
+             ein Fenster, lädt aber nichts. Ohne JavaScript ist er nicht da. -->
+        <div class="zeigt nur-js">
+          <div class="ueb-feld" id="ueb-feld" role="tabpanel" aria-labelledby="ueb-windows">
+            <div class="ueb-stand" data-uebung="windows" data-satz="Schritt 1 von 4: Lade die Datei." tabindex="-1">
+              <p>Diese Seite an deinem Laptop:</p>
+              <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Für Windows laden</button></p>
+            </div>
+            <div class="ueb-stand" data-uebung="windows" data-satz="Schritt 2 von 4: Klick sie doppelt an. Hier reicht einmal." tabindex="-1" hidden>
+              <p>Dein Ordner „Downloads“:</p>
+              <button type="button" class="ueb-datei" data-weiter><svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 4H18l6 6v16.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 7 26.5v-21A1.5 1.5 0 0 1 8.5 4z"/><path d="M18 4v6h6M11.5 16h8M11.5 21h8"/></svg>knowLinked-einrichten.cmd</button>
+            </div>
+            <div class="ueb-stand" data-uebung="windows" data-satz="Schritt 3 von 4: Windows fragt nach. „Ausführen“ ist richtig." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">Sicherheitswarnung</p>
+                <p>knowLinked-einrichten.cmd<br>Windows fragt nach, das ist normal.</p>
+                <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Ausführen</button> <button type="button" class="knopf leer" data-falsch>Abbrechen</button></p>
+              </div>
+            </div>
+            <div class="ueb-stand" data-uebung="windows" data-satz="Schritt 4 von 4: Lass einrichten." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">knowLinked einrichten</p>
+                <p>Hier entsteht dein Studien-Ordner: „Studium“ in deinem Benutzerordner.</p>
+                <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Jetzt einrichten</button></p>
+              </div>
+            </div>
+            <div class="ueb-stand" data-uebung="windows" data-satz="Geschafft. In echt geht es genauso." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">Fertig. So geht es weiter</p>
+                <ol><li>Lies in Obsidian die Notiz „Start hier“</li><li>Öffne Claude in deinem Ordner</li><li>Bestätige den Ordner und drück Enter</li></ol>
+              </div>
+            </div>
+            <div class="ueb-stand" data-uebung="mac" data-satz="Schritt 1 von 4: Öffne das Terminal." tabindex="-1" hidden>
+              <p>Drück am Mac Cmd und Leertaste und tipp „Terminal“ ein:</p>
+              <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Terminal öffnen</button></p>
+            </div>
+            <div class="ueb-stand" data-uebung="mac" data-satz="Schritt 2 von 4: Füg die Zeile ein." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">Terminal</p>
+                <p>Die Zeile kopierst du nachher auf dieser Seite.</p>
+                <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Zeile einfügen</button></p>
+              </div>
+            </div>
+            <div class="ueb-stand" data-uebung="mac" data-satz="Schritt 3 von 4: Drück Enter." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">Terminal</p>
+                <p>Die Zeile steht da. Sie holt die Einrichtung.</p>
+                <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Enter drücken</button></p>
+              </div>
+            </div>
+            <div class="ueb-stand" data-uebung="mac" data-satz="Schritt 4 von 4: Nimm den Vorschlag." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">Terminal</p>
+                <p>Wohin soll dein Studien-Ordner? Der Vorschlag „Studium“ passt meistens.</p>
+                <p class="ueb-knoepfe"><button type="button" class="knopf" data-weiter>Enter drücken</button></p>
+              </div>
+            </div>
+            <div class="ueb-stand" data-uebung="mac" data-satz="Geschafft. In echt geht es genauso." tabindex="-1" hidden>
+              <div class="ueb-fenster">
+                <p class="ueb-titel">Obsidian geht auf</p>
+                <p>Dort wählst du deinen Ordner „Studium“ aus und liest die Notiz „Start hier“.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#einrichten">Weiter: Einrichten</a></p>
+    </section>
+
+    <!-- Einrichten: die eine Aufgabe der Seite. Der Link vom Handy führt genau
+         hierher (#einrichten). Am Handy steht statt des Knopfs die Übergabe an
+         den Laptop (.am-handy, stil.css entscheidet nach dem Eingabegerät).
+         Ziel und Hinweis des Knopfs für Windows stehen zusammen in einem Block
+         (#laden-windows) und lassen sich als Ganzes tauschen, falls später
+         eine andere Datei die .cmd ablöst. -->
+    <section id="einrichten" class="station" aria-labelledby="einrichten-titel">
+      <div class="inhalt am-laptop" id="wahl">
+        <div class="wort">
+          <h2 id="einrichten-titel">Jetzt in echt.</h2>
+          <div class="nur-bald">
+            <h3>Noch nicht veröffentlicht</h3>
+            <p>knowLinked ist fast fertig. Zum Start steht hier der Knopf, mit dem du die Einrichtung lädst.</p>
+          </div>
+          <div class="nur-offen">
+            <div class="reiter" role="tablist" aria-label="Dein Laptop">
+              <button type="button" role="tab" id="reiter-windows" data-system="windows" aria-controls="feld-windows film-windows" aria-selected="true">Windows</button>
+              <button type="button" role="tab" id="reiter-mac" data-system="mac" aria-controls="feld-mac film-mac" aria-selected="false" tabindex="-1">Mac</button>
+            </div>
+
+            <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows" data-nur="windows">
+              <p><span class="nur-ohne-js"><strong>Windows:</strong> </span>Es sind dieselben vier Klicks wie eben. Rund eine Viertelstunde, dann liegt dein Studien-Ordner auf deinem Laptop.</p>
+              <div id="laden-windows">
+                <p><a class="knopf" href="https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd">Für Windows laden</a></p>
+                <p class="geladen" id="geladen" role="status" hidden>Die Datei ist geladen. Einmal reicht. Öffne sie jetzt in deinen Downloads.</p>
+              </div>
+            </div>
+
+            <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac" data-nur="mac">
+              <p><span class="nur-ohne-js"><strong>Mac:</strong> </span>Es sind dieselben vier Schritte wie eben. Rund eine Viertelstunde, dann liegt dein Studien-Ordner auf deinem Laptop.</p>
+                  <div class="terminal">
+                <div class="terminal-kopf">
+                  <span class="terminal-name">Terminal</span>
+                  <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
+                </div>
+                <pre><code id="zeile-mac">curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>mac.sh | bash</code></pre>
+              </div>
+            </div>
+            <p class="meldung" id="meldung" role="status"></p>
+          </div>
+        </div>
+
+        <div class="zeigt nur-offen">
+          <!-- Die Vorführung zeigt wie ein kurzes Video, was nach dem Klick
+               kommt. ablauf.js spielt sie ab; ohne JavaScript stehen die
+               vier Bilder mit ihren Sätzen als Liste da. Die Bilder sind
+               gezeichnet und für Screenreader nicht da, der Satz darunter
+               sagt, was zu tun ist. Er steht wörtlich auch in ablauf.js, der
+               Sprechtext nur dort. Kein Zeichen und kein Name eines Browsers
+               im Bild. -->
+          <div id="film-windows" data-nur="windows">
+            <ol class="ablauf-film" id="ablauf">
+            <li>
+              <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
+                <path class="linie" d="M12 46h296"/>
+                <rect class="linie" x="24" y="20" width="236" height="18" rx="9"/>
+                <path class="strich" d="M284 21v10M279.5 27l4.5 4.5 4.5-4.5M276 33v4h16v-4"/>
+                <path class="balken" d="M34 74h20M34 92h16"/>
+                <g class="taste" data-ziel><rect x="34" y="124" width="160" height="38" rx="19"/><text x="114" y="148" font-size="14.5" font-weight="600" text-anchor="middle">Für Windows laden</text></g>
+                <g data-teil="datei">
+                  <rect class="gemeint" x="68" y="54" width="232" height="48" rx="8"/>
+                  <g class="blatt" transform="translate(78 63) scale(0.95)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                  <text x="107" y="83" font-size="13" font-weight="600">knowLinked-einrichten.cmd</text>
+                </g>
+                <circle class="klick" r="7" opacity="0" transform="translate(176 152)"/>
+                <path class="zeiger" transform="translate(176 152)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
+              </svg>
+              <p>Klicke auf „Für Windows laden“.</p>
+            </li>
+            <li>
+              <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
+                <path class="linie" d="M12 46h296"/>
+                <text x="26" y="35" font-size="14.5" font-weight="600">Downloads</text>
+                <rect class="gemeint" data-teil="gewaehlt" x="58" y="62" width="204" height="104" rx="8"/>
+                <g class="blatt" transform="translate(139 72) scale(1.75)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                <text x="160" y="152" font-size="13" font-weight="600" text-anchor="middle">knowLinked-einrichten.cmd</text>
+                <circle class="klick" r="10.8" opacity="0.575" transform="translate(166 96)"/>
+                <path class="zeiger" transform="translate(166 96)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
+              </svg>
+              <p>Klicke die Datei in deinen Downloads doppelt an.</p>
+            </li>
+            <li>
+              <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                <g data-teil="frage">
+                  <rect class="fenster" x="36" y="26" width="248" height="148" rx="8"/>
+                  <path class="linie" d="M36 58h248"/>
+                  <text x="50" y="47" font-size="14.5" font-weight="600">Sicherheitswarnung</text>
+                  <g class="blatt" transform="translate(50 72) scale(0.95)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
+                  <text x="82" y="92" font-size="13" font-weight="600">knowLinked-einrichten.cmd</text>
+                  <g data-ziel><rect class="gemeint" x="50" y="124" width="104" height="34" rx="4"/>
+                  <text x="102" y="146" font-size="14.5" font-weight="600" text-anchor="middle">Ausführen</text></g>
+                  <rect class="linie" x="166" y="124" width="104" height="34" rx="4"/>
+                  <text class="leise" x="218" y="146" font-size="14.5" text-anchor="middle">Abbrechen</text>
+                </g>
+                <circle class="klick" r="10.8" opacity="0.575" transform="translate(138 150)"/>
+                <path class="zeiger" transform="translate(138 150)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
+              </svg>
+              <p>Windows fragt nach. Klicke auf „Ausführen“.</p>
+            </li>
+            <li>
+              <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
+                <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
+                <path class="linie" d="M12 46h296M76 46v142M44 66v90"/>
+                <text x="26" y="35" font-size="14.5" font-weight="600">knowLinked einrichten</text>
+                <g class="stationen"><circle cx="44" cy="66" r="9"/><circle cx="44" cy="96" r="9"/><circle cx="44" cy="126" r="9"/><circle cx="44" cy="156" r="9"/></g>
+                <g data-teil="haken1" opacity="0"><circle class="voll" cx="44" cy="66" r="9"/><path class="haken" d="M40 66l3 3 5.5-6"/></g><g data-teil="haken2" opacity="0"><circle class="voll" cx="44" cy="96" r="9"/><path class="haken" d="M40 96l3 3 5.5-6"/></g><g data-teil="haken3" opacity="0"><circle class="voll" cx="44" cy="126" r="9"/><path class="haken" d="M40 126l3 3 5.5-6"/></g><g data-teil="haken4" opacity="0"><circle class="voll" cx="44" cy="156" r="9"/><path class="haken" d="M40 156l3 3 5.5-6"/></g>
+                <path class="balken" d="M98 74h160M98 92h112"/>
+                <g class="taste" data-teil="knopf" data-ziel><rect x="96" y="112" width="152" height="38" rx="19"/><text x="172" y="136" font-size="14.5" font-weight="600" text-anchor="middle">Jetzt einrichten</text></g>
+                <g data-teil="laeuft" opacity="0"><path class="balken schiene" d="M100 131h184"/><path class="balken fuellung" data-teil="balken" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" d="M100 131h184"/></g>
+                <circle class="klick" r="10.8" opacity="0.575" transform="translate(230 140)"/>
+                <path class="zeiger" transform="translate(230 140)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
+              </svg>
+              <p>Klicke auf „Jetzt einrichten“ und warte kurz.</p>
+            </li>
+          </ol>
+            <!-- tabindex steht ausdrücklich da, sonst erreicht Safari die
+                 Knöpfe mit der Tabulatortaste nicht -->
+            <div class="ablauf-steuer" id="ablauf-steuer" role="group" aria-label="Vorführung steuern" hidden>
+              <button type="button" class="vf-halt" id="ablauf-zurueck" aria-label="Schritt zurück" aria-controls="ablauf" tabindex="0">
+                <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>
+              </button>
+              <button type="button" class="vf-halt" id="ablauf-halt" data-zeigt="start" aria-label="Abspielen" aria-controls="ablauf" tabindex="0">
+                <svg class="vf-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+                <svg class="vf-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
+                <svg class="vf-neu" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 5.3 7h-1.9A3.7 3.7 0 1 1 8 4.3c1 0 1.9.4 2.6 1L8.8 7.2H14V2l-2.1 2.1A5.5 5.5 0 0 0 8 2.5z"/></svg>
+              </button>
+              <button type="button" class="vf-halt" id="ablauf-vor" aria-label="Schritt vor" aria-controls="ablauf" tabindex="0">
+                <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5"/></svg>
+              </button>
+              <div class="ablauf-leiste" id="ablauf-leiste" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <!-- erscheint erst, wenn in ablauf.js alle Schritte eine Aufnahme haben -->
+              <button type="button" class="ablauf-ton" id="ablauf-ton" aria-pressed="false" tabindex="0" hidden>Mit Ton</button>
+            </div>
+            <div class="hilfen">
+                  <details class="mehr">
+                <summary>Sieht es bei dir anders aus?</summary>
+                <ul class="liste">
+                  <li>Chrome zeigt die geladene Datei oben rechts an.</li>
+                  <li>Fragt dein Browser nach, bestätige das. In Firefox klickst du auf „OK“.</li>
+                  <li>Kommt die Frage von Windows ein zweites Mal, klicke noch einmal auf „Ausführen“.</li>
+                  <li>Kurz blitzt etwas Schwarzes auf. Das ist normal.</li>
+                  <li>Fragt Windows, ob das Programm etwas ändern darf, klicke auf „Ja“.</li>
+                </ul>
+                <p>Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
+              </details>
+                  <details class="mehr">
+                <summary>Windows lässt die Datei nicht zu?</summary>
+                <p>Zeigt Windows eine Meldung ohne Knopf zum Fortfahren, geht die Einrichtung auf diesem Gerät noch nicht. Das liegt an einer Schutzfunktion neuer Geräte. Wir arbeiten an einer signierten Fassung.</p>
+                <p>Kommst du aus einem anderen Grund nicht weiter, kannst du es mit einer Zeile versuchen: „PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter drücken.</p>
+                <div class="terminal">
+                  <div class="terminal-kopf">
+                    <span class="terminal-name">PowerShell</span>
+                    <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
+                  </div>
+                  <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
+                </div>
+                <p>Die Zeile richtet dasselbe ein, nur ohne Fenster: Sie fragt dich nach dem Ordner, legt deinen Studien-Ordner an, installiert Obsidian und Claude mit winget, wenn sie fehlen, und öffnet Obsidian. Dort wählst du deinen Ordner aus. Klappt eine Installation nicht, öffnet sie die Download-Seite und wartet, bis du Enter drückst.</p>
+              </details>
+            </div>
+          </div>
+
+          <div id="film-mac" data-nur="mac">
+            <ol class="mac-schritte">
+              <li>Programm „Terminal“ öffnen</li>
+              <li>Zeile einfügen</li>
+              <li>Enter drücken</li>
+              <li>Vorschlag „Studium“ mit Enter nehmen</li>
+            </ol>
+            <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab.</p>
+            <div class="hilfen">
+                  <details class="mehr">
+                <summary>Was dann im Terminal passiert</summary>
+                <ol class="ablauf">
+                  <li>Die Einrichtung fragt, wohin dein Studien-Ordner soll. Mit Enter nimmst du den Vorschlag „Studium“ in deinem Benutzerordner.</li>
+                  <li>Sie legt den Ordner an und kopiert die Vorlage hinein.</li>
+                  <li>Fehlt Obsidian oder Claude, installiert sie die App oder öffnet die Download-Seite und wartet auf dich.</li>
+                  <li>Sie öffnet Obsidian. Dort wählst du deinen Ordner aus.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inhalt am-handy">
+        <div class="wort">
+          <h2>Jetzt in echt, am Laptop.</h2>
+          <p>Die Einrichtung läuft nur auf Windows oder Mac. Schick dir den Link, er öffnet dort genau diesen Schritt.</p>
+          <p class="nur-js"><button type="button" class="knopf" id="link-schicken">Link an mich schicken</button></p>
+          <p class="meldung" id="link-meldung" role="status"></p>
+          <p class="nur-js"><button type="button" class="textlink" id="doch-laptop">Du sitzt am Laptop? Zum Knopf</button></p>
+        </div>
+        <div class="zeigt">
+            <svg class="szene" viewBox="0 0 320 250" role="img" aria-label="Der Link geht vom Handy an den Laptop.">
+              <rect class="geraet" x="22" y="102" width="62" height="116" rx="12"/><path class="strich" d="M44 204h18"/>
+              <rect class="geraet" x="150" y="78" width="142" height="98" rx="10"/><path class="voll" d="M134 196h174l-10 14H144z"/>
+              <path class="link" d="M53 148C90 50 160 50 221 128"/><circle class="voll" cx="53" cy="148" r="8"/><circle class="link-knoten" cx="221" cy="128" r="11"/>
+            </svg>
+        </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#loslegen">Weiter: Loslegen</a></p>
+    </section>
+
+    <section id="loslegen" class="station zuerst-wort" aria-labelledby="loslegen-titel">
+      <div class="inhalt">
+        <div class="wort">
+          <h2 id="loslegen-titel">Drei Schritte, und es läuft.</h2>
+          <p data-nur="windows">Das Fenster der Einrichtung zeigt sie dir, jeden mit einem Knopf. Danach legst du ab und fragst.</p>
+          <p data-nur="mac"><span class="nur-ohne-js"><strong>Mac:</strong> </span>Nach der Einrichtung geht Obsidian auf. Dort wählst du deinen Ordner aus, und die Notiz führt dich weiter.</p>
+        </div>
+        <div class="zeigt">
+          <ol class="schritte">
+            <li>
+              <h3>„Start hier“ lesen</h3>
+              <p>Die Notiz liegt in Obsidian, in deinem Studien-Ordner.</p>
+            </li>
+            <li>
+              <h3>Claude öffnen</h3>
+              <p>Anmelden und den Ordner bestätigen.</p>
+            </li>
+            <li>
+              <h3>Enter drücken</h3>
+              <p>Im Feld steht: „richte meinen Studien-Ordner ein“.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <p class="weiter"><a class="knopf leer" href="#nachlesen">Weiter: Nachlesen</a></p>
+    </section>
+
+    <section id="nachlesen" class="nachlesen" aria-labelledby="nachlesen-titel">
+      <h2 id="nachlesen-titel">Zum Nachlesen</h2>
       <details class="mehr">
-        <summary>Was die einzelnen Punkte tun</summary>
+        <summary>Was schon geht</summary>
+        <!--
+          Stand der Befehle. „Schon da“ zeigt jeden Befehl aus
+          vault-vorlage/.claude/skills/ genau einmal (data-befehl), die Prüfung
+          im Repo vergleicht das. Was noch kommt, steht in einer zweiten Liste
+          #kommt-noch; ohne solche Punkte entfällt sie.
+        -->
+        <h3>Schon da</h3>
+        <ul class="koennen" id="schon-da">
+          <li data-befehl="start">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V8.5A1.5 1.5 0 0 1 5.5 7H12l3 3.5h11.5A1.5 1.5 0 0 1 28 12v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 25z"/><path d="M16 14.5v8M12 18.5h8"/></svg>
+            <h4>Einrichten</h4>
+            <p>Studiengang und Fächer anlegen</p>
+          </li>
+          <li data-befehl="einlesen">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 27H6.5A1.5 1.5 0 0 1 5 25.5v-19A1.5 1.5 0 0 1 6.5 5H15l5 5v3"/><path d="M15 5v5h5M9 15h5M9 19.5h3"/><path d="M17.5 25l7-6"/><circle class="voll" cx="17.5" cy="25" r="2"/><circle class="voll" cx="24.5" cy="19" r="2.75"/></svg>
+            <h4>Einlesen</h4>
+            <p>Aus Quellen wird ein Wiki</p>
+          </li>
+          <li data-befehl="frage">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 6h19A1.5 1.5 0 0 1 27 7.5v13a1.5 1.5 0 0 1-1.5 1.5H14l-5.5 5v-5h-2A1.5 1.5 0 0 1 5 20.5v-13A1.5 1.5 0 0 1 6.5 6z"/><path d="M13.5 11.5a2.5 2.5 0 1 1 3.7 2.2c-.8.45-1.2.9-1.2 1.8"/><path d="M16 18.75v.01"/></svg>
+            <h4>Fragen</h4>
+            <p>Antworten mit Quelle</p>
+          </li>
+          <li data-befehl="lernen">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="10.5" width="18" height="15" rx="1.5"/><path d="M9.5 7h16.5A1.5 1.5 0 0 1 27.5 8.5V20"/><path d="M9.5 18l3 3 5.5-6"/></svg>
+            <h4>Lernen</h4>
+            <p>Abfrage im Chat</p>
+          </li>
+          <li data-befehl="klausur">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 5H18l6 6v14.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 7 25.5v-19A1.5 1.5 0 0 1 8.5 5z"/><path d="M18 5v6h6"/><path d="M11 16l1.25 1.25L14.5 15M17 16.5h3.5M11 21.75L12.25 23l2.25-2.25M17 22h3.5"/></svg>
+            <h4>Probeklausur</h4>
+            <p>Im Stil deiner Altklausuren</p>
+          </li>
+          <li data-befehl="stundenplan">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="1.5"/><path d="M5 13h22M11 4.5V9M21 4.5V9"/><path d="M10 17.5h4M10 22h4M18 17.5h4"/></svg>
+            <h4>Stundenplan</h4>
+            <p>Kurse, Termine und Fristen</p>
+          </li>
+          <li data-befehl="chats">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v7a1.5 1.5 0 0 1-1.5 1.5H11l-4 3.5V15H5.5A1.5 1.5 0 0 1 4 13.5v-7A1.5 1.5 0 0 1 5.5 5z"/><path d="M23.5 11h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H25v4l-4.5-4h-7a1.5 1.5 0 0 1-1.5-1.5V19"/></svg>
+            <h4>Alte KI-Chats</h4>
+            <p>Uni-Wissen übernehmen</p>
+          </li>
+          <li data-befehl="paket">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5L16 5l11 5.5v11L16 27 5 21.5z"/><path d="M5 10.5L16 16l11-5.5M16 16v11M10.5 7.75l11 5.5"/></svg>
+            <h4>Wissenspakete</h4>
+            <p>Notizen anderer nutzen</p>
+          </li>
+          <li data-befehl="praesentation">
+            <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M6 6v14h20V6M16 20v3M11 27.5l5-4.5 5 4.5"/><path d="M11.5 16v-3M16 16v-6M20.5 16v-4"/></svg>
+            <h4>Präsentation</h4>
+            <p>PowerPoint aus deinem Wiki</p>
+          </li>
+        </ul>
+        <h3>Was die einzelnen Punkte tun</h3>
         <ul class="liste">
           <li><strong>Einrichten:</strong> Studiengang, Semester und Fächer anlegen</li>
           <li><strong>Einlesen:</strong> aus einer Quelle werden Wiki-Seiten mit Quellenangabe</li>
@@ -207,214 +600,24 @@
           <li><strong>Präsentation:</strong> PowerPoint aus den Inhalten deines Wikis</li>
         </ul>
       </details>
-    </section>
-
-    <section aria-labelledby="wissen-titel">
-      <h2 id="wissen-titel">Gut zu wissen</h2>
-      <!-- Je Punkt ein Sinnbild und ein Satz, Genaueres im Aufklappfeld -->
-      <div class="drei">
-        <div>
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V8.5A1.5 1.5 0 0 1 5.5 7H12l3 3.5h11.5A1.5 1.5 0 0 1 28 12v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 25z"/><path d="M12.5 21.5l7-5"/><circle class="voll" cx="12.5" cy="21.5" r="2"/><circle class="voll" cx="19.5" cy="16.5" r="2.75"/></svg>
-          <h3>Dein Wiki gehört dir</h3>
-          <p>Textdateien auf deinem Gerät, auch ohne KI lesbar.</p>
-        </div>
-        <div>
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 21H5.5V8.5A1.5 1.5 0 0 1 7 7h16a1.5 1.5 0 0 1 1.5 1.5V10"/><path d="M2.5 25H18"/><rect x="19.5" y="13" width="9.5" height="13.5" rx="1.5"/><path d="M23.5 23.5h1.5"/></svg>
-          <h3>Laptop und Tablet</h3>
-          <p>Am Laptop arbeitest du mit der KI, am Tablet liest du.</p>
-        </div>
-        <div>
-          <svg class="sinnbild" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12.5L16 5.5l12 7z"/><path d="M8 16v7M13.333 16v7M18.667 16v7M24 16v7M4.5 26.5h23"/></svg>
-          <h3>Regeln deiner Hochschule</h3>
-          <p>Schau vor Hausarbeit und Referat nach, was mit KI erlaubt ist.</p>
-        </div>
-      </div>
+      <details class="mehr">
+        <summary>Dein Wiki gehört dir</summary>
+        <p>Es sind Textdateien auf deinem Gerät, auch ohne KI lesbar.</p>
+      </details>
+      <details class="mehr">
+        <summary>Laptop und Tablet</summary>
+        <p>Am Laptop arbeitest du mit der KI, am Tablet liest du. Du liest das Wiki dort in Obsidian. Wie deine Geräte denselben Ordner sehen, schlägt dir die Einrichtung vor.</p>
+      </details>
       <details class="mehr">
         <summary>Was passiert mit meinen Daten bei der KI?</summary>
         <p>Die KI aus deinem Abo liest in deinem Wiki, wenn du mit ihr arbeitest. Ob deine Gespräche zum Training genutzt werden dürfen, legst du bei deinem Anbieter fest.</p>
       </details>
       <details class="mehr">
-        <summary>Wie kommt das Wiki aufs Tablet?</summary>
-        <p>Du liest es dort in Obsidian. Wie deine Geräte denselben Ordner sehen, schlägt dir die Einrichtung vor.</p>
+        <summary>Regeln deiner Hochschule</summary>
+        <p>Schau vor Hausarbeit und Referat nach, was mit KI erlaubt ist.</p>
       </details>
-    </section>
-
-    <!-- Einrichten: die eine Aufgabe der Seite, auf eigenem Grund über die
-         ganze Breite. Oben steht sofort die Aktion: wer oben auf „Jetzt
-         einrichten“ klickt, sieht den Knopf ohne Scrollen. Die Wahl des
-         Geräts ist ein leiser Umschalter, kein Knopf. Ziel und Hinweis des
-         Knopfs für Windows stehen zusammen in einem Block (#laden-windows)
-         und lassen sich als Ganzes tauschen, falls später eine andere Datei
-         die .cmd ablöst. -->
-    <section id="einrichten" class="einrichten" aria-labelledby="einrichten-titel">
-      <h2 id="einrichten-titel">Einrichten</h2>
-      <p class="einrichten-einstieg">Einmal einrichten, dann liegt dein Studien-Ordner auf deinem Laptop. Das dauert rund eine Viertelstunde.</p>
-      <p class="hinweis">Du brauchst einen Laptop mit Windows oder macOS und ein KI-Abo für rund 20&nbsp;€ im Monat: Claude Pro oder ChatGPT Plus. Obsidian ist kostenlos, die Einrichtung hilft dir beim Installieren.</p>
-
-      <div class="nur-bald">
-        <h3>Noch nicht veröffentlicht</h3>
-        <p>knowLinked ist fast fertig. Zum Start steht hier der Knopf, mit dem du die Einrichtung lädst.</p>
-      </div>
-
-      <div class="wahl nur-offen" id="wahl">
-        <div class="reiter" role="tablist" aria-label="Dein Gerät">
-          <button type="button" role="tab" id="reiter-windows" aria-controls="feld-windows" aria-selected="true">Windows</button>
-          <button type="button" role="tab" id="reiter-mac" aria-controls="feld-mac" aria-selected="false">Mac</button>
-        </div>
-
-        <div class="feld" role="tabpanel" id="feld-windows" aria-labelledby="reiter-windows">
-          <div id="laden-windows">
-            <p><span class="nur-ohne-reiter"><strong>Windows:</strong> </span>Lade die Datei und klicke sie doppelt an. Ein Fenster führt dich dann durch die Einrichtung.</p>
-            <p><a class="knopf" href="https://github.com/paulybtnr/knowlinked/releases/latest/download/knowLinked-einrichten.cmd">Für Windows laden</a></p>
-
-            <p class="geladen" id="geladen" role="status" hidden>Die Datei ist geladen. Einmal reicht. Öffne sie jetzt in deinen Downloads.</p>
-
-            <!-- Die Vorführung zeigt wie ein kurzes Video, was nach dem Klick
-                 kommt. ablauf.js spielt sie ab; ohne JavaScript stehen die
-                 vier Bilder mit ihren Sätzen als Liste da. Die Bilder sind
-                 gezeichnet und für Screenreader nicht da, der Satz darunter
-                 sagt, was zu tun ist. Er steht wörtlich auch in ablauf.js, der Sprechtext nur dort.
-                 Kein Zeichen und kein Name eines Browsers im Bild. -->
-            <div class="nachfragen">
-              <h3>So geht es</h3>
-              <ol class="ablauf-film" id="ablauf">
-                <li>
-                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
-                    <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
-                    <path class="linie" d="M12 46h296"/>
-                    <rect class="linie" x="24" y="20" width="236" height="18" rx="9"/>
-                    <path class="strich" d="M284 21v10M279.5 27l4.5 4.5 4.5-4.5M276 33v4h16v-4"/>
-                    <path class="balken" d="M34 74h20M34 92h16"/>
-                    <g class="taste" data-ziel><rect x="34" y="124" width="160" height="38" rx="19"/><text x="114" y="148" font-size="14.5" font-weight="600" text-anchor="middle">Für Windows laden</text></g>
-                    <g data-teil="datei">
-                      <rect class="gemeint" x="68" y="54" width="232" height="48" rx="8"/>
-                      <g class="blatt" transform="translate(78 63) scale(0.95)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
-                      <text x="107" y="83" font-size="13" font-weight="600">knowLinked-einrichten.cmd</text>
-                    </g>
-                    <circle class="klick" r="7" opacity="0" transform="translate(176 152)"/>
-                    <path class="zeiger" transform="translate(176 152)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
-                  </svg>
-                  <p>Klicke auf „Für Windows laden“.</p>
-                </li>
-                <li>
-                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
-                    <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
-                    <path class="linie" d="M12 46h296"/>
-                    <text x="26" y="35" font-size="14.5" font-weight="600">Downloads</text>
-                    <rect class="gemeint" data-teil="gewaehlt" x="58" y="62" width="204" height="104" rx="8"/>
-                    <g class="blatt" transform="translate(139 72) scale(1.75)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
-                    <text x="160" y="152" font-size="13" font-weight="600" text-anchor="middle">knowLinked-einrichten.cmd</text>
-                    <circle class="klick" r="10.8" opacity="0.575" transform="translate(166 96)"/>
-                    <path class="zeiger" transform="translate(166 96)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
-                  </svg>
-                  <p>Klicke die Datei in deinen Downloads doppelt an.</p>
-                </li>
-                <li>
-                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
-                    <g data-teil="frage">
-                      <rect class="fenster" x="36" y="26" width="248" height="148" rx="8"/>
-                      <path class="linie" d="M36 58h248"/>
-                      <text x="50" y="47" font-size="14.5" font-weight="600">Sicherheitswarnung</text>
-                      <g class="blatt" transform="translate(50 72) scale(0.95)"><path d="M2 0h14l8 8v22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/><path d="M16 0v8h8M6 16h12M6 22h8"/></g>
-                      <text x="82" y="92" font-size="13" font-weight="600">knowLinked-einrichten.cmd</text>
-                      <g data-ziel><rect class="gemeint" x="50" y="124" width="104" height="34" rx="4"/>
-                      <text x="102" y="146" font-size="14.5" font-weight="600" text-anchor="middle">Ausführen</text></g>
-                      <rect class="linie" x="166" y="124" width="104" height="34" rx="4"/>
-                      <text class="leise" x="218" y="146" font-size="14.5" text-anchor="middle">Abbrechen</text>
-                    </g>
-                    <circle class="klick" r="10.8" opacity="0.575" transform="translate(138 150)"/>
-                    <path class="zeiger" transform="translate(138 150)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
-                  </svg>
-                  <p>Windows fragt nach. Klicke auf „Ausführen“.</p>
-                </li>
-                <li>
-                  <svg class="bild" viewBox="0 0 320 200" aria-hidden="true">
-                    <rect class="fenster" x="12" y="12" width="296" height="176" rx="8"/>
-                    <path class="linie" d="M12 46h296M76 46v142M44 66v90"/>
-                    <text x="26" y="35" font-size="14.5" font-weight="600">knowLinked einrichten</text>
-                    <g class="stationen"><circle cx="44" cy="66" r="9"/><circle cx="44" cy="96" r="9"/><circle cx="44" cy="126" r="9"/><circle cx="44" cy="156" r="9"/></g>
-                    <g data-teil="haken1" opacity="0"><circle class="voll" cx="44" cy="66" r="9"/><path class="haken" d="M40 66l3 3 5.5-6"/></g><g data-teil="haken2" opacity="0"><circle class="voll" cx="44" cy="96" r="9"/><path class="haken" d="M40 96l3 3 5.5-6"/></g><g data-teil="haken3" opacity="0"><circle class="voll" cx="44" cy="126" r="9"/><path class="haken" d="M40 126l3 3 5.5-6"/></g><g data-teil="haken4" opacity="0"><circle class="voll" cx="44" cy="156" r="9"/><path class="haken" d="M40 156l3 3 5.5-6"/></g>
-                    <path class="balken" d="M98 74h160M98 92h112"/>
-                    <g class="taste" data-teil="knopf" data-ziel><rect x="96" y="112" width="152" height="38" rx="19"/><text x="172" y="136" font-size="14.5" font-weight="600" text-anchor="middle">Jetzt einrichten</text></g>
-                    <g data-teil="laeuft" opacity="0"><path class="balken schiene" d="M100 131h184"/><path class="balken fuellung" data-teil="balken" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" d="M100 131h184"/></g>
-                    <circle class="klick" r="10.8" opacity="0.575" transform="translate(230 140)"/>
-                    <path class="zeiger" transform="translate(230 140)" d="M0 0v22l6-5.5 4 9.5 5-2-4-9.5h8.5z"/>
-                  </svg>
-                  <p>Klicke auf „Jetzt einrichten“ und warte kurz.</p>
-                </li>
-              </ol>
-              <!-- tabindex steht ausdrücklich da, sonst erreicht Safari die
-                   Knöpfe mit der Tabulatortaste nicht -->
-              <div class="ablauf-steuer" id="ablauf-steuer" role="group" aria-label="Vorführung steuern" hidden>
-                <button type="button" class="vf-halt" id="ablauf-zurueck" aria-label="Schritt zurück" aria-controls="ablauf" tabindex="0">
-                  <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>
-                </button>
-                <button type="button" class="vf-halt" id="ablauf-halt" data-zeigt="start" aria-label="Abspielen" aria-controls="ablauf" tabindex="0">
-                  <svg class="vf-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-                  <svg class="vf-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
-                  <svg class="vf-neu" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 5.3 7h-1.9A3.7 3.7 0 1 1 8 4.3c1 0 1.9.4 2.6 1L8.8 7.2H14V2l-2.1 2.1A5.5 5.5 0 0 0 8 2.5z"/></svg>
-                </button>
-                <button type="button" class="vf-halt" id="ablauf-vor" aria-label="Schritt vor" aria-controls="ablauf" tabindex="0">
-                  <svg class="ab-zeichen" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5"/></svg>
-                </button>
-                <div class="ablauf-leiste" id="ablauf-leiste" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-                <!-- erscheint erst, wenn in ablauf.js alle Schritte eine Aufnahme haben -->
-                <button type="button" class="ablauf-ton" id="ablauf-ton" aria-pressed="false" tabindex="0" hidden>Mit Ton</button>
-              </div>
-            </div>
-          </div>
-
-          <details class="mehr">
-            <summary>Sieht es bei dir anders aus?</summary>
-            <ul class="liste">
-              <li>Chrome zeigt die geladene Datei oben rechts an.</li>
-              <li>Fragt dein Browser nach, bestätige das. In Firefox klickst du auf „OK“.</li>
-              <li>Kommt die Frage von Windows ein zweites Mal, klicke noch einmal auf „Ausführen“.</li>
-              <li>Kurz blitzt etwas Schwarzes auf. Das ist normal.</li>
-              <li>Fragt Windows, ob das Programm etwas ändern darf, klicke auf „Ja“.</li>
-            </ul>
-            <p>Windows fragt nach, weil die Datei keine Unterschrift eines Herstellers trägt. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab. Du kannst sie vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/knowLinked-einrichten.cmd">knowLinked-einrichten.cmd</a> und <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/windows.ps1">windows.ps1 auf GitHub</a>.</p>
-          </details>
-          <details class="mehr">
-            <summary>Windows lässt die Datei nicht zu?</summary>
-            <p>Zeigt Windows eine Meldung ohne Knopf zum Fortfahren, geht die Einrichtung auf diesem Gerät noch nicht. Das liegt an einer Schutzfunktion neuer Geräte. Wir arbeiten an einer signierten Fassung.</p>
-            <p>Kommst du aus einem anderen Grund nicht weiter, kannst du es mit einer Zeile versuchen: „PowerShell“ über das Startmenü öffnen, Zeile einfügen, Enter drücken.</p>
-            <div class="terminal">
-              <div class="terminal-kopf">
-                <span class="terminal-name">PowerShell</span>
-                <button type="button" class="kopieren" data-kopiert="zeile-windows" hidden>Kopieren</button>
-              </div>
-              <pre><code id="zeile-windows">irm https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>windows.ps1 | iex</code></pre>
-            </div>
-            <p>Die Zeile richtet dasselbe ein, nur ohne Fenster: Sie fragt dich nach dem Ordner, legt deinen Studien-Ordner an, installiert Obsidian und Claude mit winget, wenn sie fehlen, und öffnet Obsidian. Dort wählst du deinen Ordner aus. Klappt eine Installation nicht, öffnet sie die Download-Seite und wartet, bis du Enter drückst.</p>
-          </details>
-        </div>
-
-        <div class="feld" role="tabpanel" id="feld-mac" aria-labelledby="reiter-mac">
-          <p><span class="nur-ohne-reiter"><strong>Mac:</strong> </span>Programm „Terminal“ öffnen, Zeile einfügen, Enter drücken.</p>
-          <div class="terminal">
-            <div class="terminal-kopf">
-              <span class="terminal-name">Terminal</span>
-              <button type="button" class="kopieren" data-kopiert="zeile-mac" hidden>Kopieren</button>
-            </div>
-            <pre><code id="zeile-mac">curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>paulybtnr/<wbr>knowlinked/<wbr>main/<wbr>install/<wbr>mac.sh | bash</code></pre>
-          </div>
-          <p class="fussnote">Du kannst das Skript vorher lesen: <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/mac.sh">mac.sh auf GitHub</a>. Die Einrichtung überschreibt und löscht nichts und fragt kein Passwort ab.</p>
-          <details class="mehr">
-            <summary>Was dann im Terminal passiert</summary>
-            <ol class="ablauf">
-              <li>Die Einrichtung fragt, wohin dein Studien-Ordner soll. Mit Enter nimmst du den Vorschlag „Studium“ in deinem Benutzerordner.</li>
-              <li>Sie legt den Ordner an und kopiert die Vorlage hinein.</li>
-              <li>Fehlt Obsidian oder Claude, installiert sie die App oder öffnet die Download-Seite und wartet auf dich.</li>
-              <li>Sie öffnet Obsidian. Dort wählst du deinen Ordner aus.</li>
-            </ol>
-          </details>
-        </div>
-        <p class="meldung" id="meldung" role="status"></p>
-      </div>
-
-      <div class="danach nur-offen">
-        <h3>Danach</h3>
+      <details class="mehr nur-offen">
+        <summary>Nach der Einrichtung von Hand starten, und mit ChatGPT</summary>
         <ol class="schritte">
           <li>
             <h4>Obsidian öffnen</h4>
@@ -430,7 +633,7 @@
           </li>
         </ol>
         <p class="fussnote">Mit ChatGPT arbeitest du in Codex, das du selbst installierst. Die Befehle bringt dein Studien-Ordner schon mit, der erste heißt dort <code>$start</code>. Mehr steht in der <a href="https://github.com/paulybtnr/knowlinked/blob/main/install/README.md">ausführlichen Anleitung</a>.</p>
-      </div>
+      </details>
     </section>
   </main>
 
