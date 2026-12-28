@@ -124,7 +124,7 @@ Die Startseite ist ein Pfad aus zehn Stationen, durch den man scrollt oder wisch
 - **Aufbau:** unter 60 rem steht das Bild über den Worten; wo das Bild eine Liste oder die Übung ist, kommen erst die Worte (`.zuerst-wort`). Ab 60 rem stehen Worte links und Bild rechts. Linksbündig, senkrecht mittig, unten immer „Weiter“.
 - **„Weiter“ nennt das Ziel** („Weiter: Fragen“) und steht auf jeder Station an derselben Stelle. Der Name ist derselbe wie am Pfad.
 - **Erste Station:** nur Überschrift, ein Satz und der Link „Direkt zum Einrichten“ für alle, die schon überzeugt sind. Der Graph ist ihr Bild und rollt mit ihr weg; auf den anderen Stationen steht der Grund ruhig.
-- **Zum Nachlesen** (`#nachlesen`): was mehr Text braucht, in Aufklappfeldern: was schon geht und was noch kommt, wem das Wiki gehört, Tablet, Daten bei der KI, Regeln der Hochschule, Wege von Hand. Niemand muss dort hin, um einzurichten.
+- **Zum Nachlesen** (`#nachlesen`): was mehr Text braucht, in Aufklappfeldern: was schon geht, wem das Wiki gehört, Tablet, Daten bei der KI, Regeln der Hochschule, Wege von Hand. Niemand muss dort hin, um einzurichten.
 
 ### Der Pfad
 

@@ -10,6 +10,7 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 | Eine Frage aus dem eigenen Wiki beantworten | `/frage` | `$frage` |
 | Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/lernen` | `$lernen` |
 | Probeklausur bauen und auswerten lassen | `/klausur` | `$klausur` |
+| PowerPoint-Präsentation aus dem eigenen Wiki bauen lassen | `/praesentation` | `$praesentation` |
 | Geteilte Sammlung mit Zusammenfassungen und alten Klausuren sortieren | `/paket sortieren` | `$paket sortieren` |
 | Wissenspaket aus Notizen von jemand anderem merken, holen, einarbeiten, aktualisieren | `/paket` | `$paket` |
 | Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen | `/chats` | `$chats` |

@@ -285,7 +285,7 @@ main() {
   start_link_eintragen "$ZIEL" || true
   ok "Studien-Ordner angelegt: ${ZIEL}"
   if [ -f "${ZIEL}/.claude/skills/start/SKILL.md" ]; then
-    ok "Die Befehle liegen im Studien-Ordner: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan."
+    ok "Die Befehle liegen im Studien-Ordner: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats, /stundenplan und /praesentation."
   else
     warn "Im Studien-Ordner fehlen die Befehle (.claude/skills). Mit ganzen Sätzen geht alles genauso."
   fi

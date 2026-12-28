@@ -7,9 +7,9 @@
 
 Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende: Skripte, Folien, Altklausuren und alte KI-Chats werden zu einem verlinkten Wiki, aus dem die KI abfragt, Probeklausuren baut, Präsentationen erstellt und den Stundenplan kennt.
 
-> **Stand:** Die Vorlage (`vault-vorlage/`), die acht Befehle (im Studien-Ordner, zusätzlich als Plugin unter `plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete (Lernmaterial, das andere geteilt haben), alte Chats, Stundenplan) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
+> **Stand:** Die Vorlage (`vault-vorlage/`), die neun Befehle (im Studien-Ordner, zusätzlich als Plugin unter `plugin/`: einrichten, einlesen, fragen, lernen, Probeklausur, Wissenspakete (Lernmaterial, das andere geteilt haben), alte Chats, Stundenplan, Präsentation) und die Einrichtung für Windows und Mac (`install/`) liegen vor, dazu die Landingpage (`website/`). Ihre Adresse ist [knowlinked.de](https://knowlinked.de); bis zum Start steht sie dort hinter einem Kennwort. Weitere Befehle folgen.
 
-## Inhalt (Vorlage, Einrichtung und acht Befehle fertig, Rest geplant)
+## Inhalt (Vorlage, Einrichtung und neun Befehle fertig, Rest geplant)
 
 | Ordner | Inhalt |
 |---|---|
@@ -18,7 +18,7 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 | `install/` | Einrichtung für Windows und Mac: als Skript oder als geführter Prompt |
 | `fachpakete/` | Zusätzliche Vorlagen und Befehle pro Studiengang |
 | `wissenspakete/` | Wissenspakete: Format für geteilte Notizen zu einem Modul, mit Beispielpaket, siehe [wissenspakete/README.md](wissenspakete/README.md) |
-| `testdaten/` | Erfundene Unterlagen zum Ausprobieren: Mini-Exporte von ChatGPT und Claude für `chats` ([testdaten/chats/README.md](testdaten/chats/README.md)), Modulhandbuch und Stundenplan für `stundenplan` ([testdaten/stundenplan/README.md](testdaten/stundenplan/README.md)), ein erfundenes Hochschulportal für `start` ([testdaten/portal/README.md](testdaten/portal/README.md)), eine erfundene Sammlung für `paket sortieren` ([testdaten/sammlung/README.md](testdaten/sammlung/README.md)) |
+| `testdaten/` | Erfundene Unterlagen zum Ausprobieren: Mini-Exporte von ChatGPT und Claude für `chats` ([testdaten/chats/README.md](testdaten/chats/README.md)), Modulhandbuch und Stundenplan für `stundenplan` ([testdaten/stundenplan/README.md](testdaten/stundenplan/README.md)), ein erfundenes Hochschulportal für `start` ([testdaten/portal/README.md](testdaten/portal/README.md)), eine erfundene Sammlung für `paket sortieren` ([testdaten/sammlung/README.md](testdaten/sammlung/README.md)), Wiki-Seiten und Hochschulvorlagen für `praesentation` ([testdaten/praesentation/README.md](testdaten/praesentation/README.md)) |
 | `website/` | Landingpage unter `knowlinked.de`: eine statische Seite ohne Build-Schritt, siehe [website/README.md](website/README.md) |
 | `deploy/` | Veröffentlichen der Landingpage als Container, siehe [deploy/README.md](deploy/README.md) |
 
@@ -48,12 +48,12 @@ Ein Skript für Windows und eines für den Mac richten Obsidian, die Claude-App 
 
 ## Befehle
 
-Acht Befehle gibt es schon: `start` (einrichten, auf Wunsch aus dem Hochschulportal), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete, also Lernmaterial, das andere geteilt haben: Notizen merken, holen, einarbeiten und aktualisieren, eine Sammlung mit Zusammenfassungen und alten Klausuren mit `paket sortieren` einsortieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus) und `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
+Neun Befehle gibt es schon: `start` (einrichten, auf Wunsch aus dem Hochschulportal), `einlesen` (Quelle ins Wiki), `frage` (Antwort aus dem eigenen Wiki), `lernen` (Abfrage mit Lernstand und Karteikarten), `klausur` (Probeklausur im Stil der Altklausuren, mit Auswertung), `paket` (Wissenspakete, also Lernmaterial, das andere geteilt haben: Notizen merken, holen, einarbeiten und aktualisieren, eine Sammlung mit Zusammenfassungen und alten Klausuren mit `paket sortieren` einsortieren), `chats` (Uni-Wissen aus alten Chats mit ChatGPT oder Claude übernehmen; den Export packt das Obsidian-Plugin Nexus AI Chat Importer aus), `stundenplan` (Kurse, Stundenplan und Fristen von der Uni-Seite über Claude in Chrome oder aus Modulhandbuch und Screenshot, mit Lücken je Fach) und `praesentation` (PowerPoint-Datei aus dem eigenen Wiki, erst als Folienplan, mit Quelle je Folie). Sie sind Skills, also Anleitungen in Markdown, ohne Skripte.
 
-- **Claude:** nichts zu installieren. Die Vorlage bringt die Skills unter `.claude/skills/` mit, Aufruf als `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, sobald Claude im Studien-Ordner läuft (Code-Tab der Claude-App oder Claude Code).
-- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`.
+- **Claude:** nichts zu installieren. Die Vorlage bringt die Skills unter `.claude/skills/` mit, Aufruf als `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan`, `/praesentation`, sobald Claude im Studien-Ordner läuft (Code-Tab der Claude-App oder Claude Code).
+- **ChatGPT/Codex:** nichts zu installieren. Die Vorlage bringt dieselben Skills unter `.agents/skills/` mit, Aufruf als `$start`, `$einlesen`, `$frage`, `$lernen`, `$klausur`, `$paket`, `$chats`, `$stundenplan`, `$praesentation`.
 
-Schon eingerichtete Studien-Ordner bekommen neue Befehle nicht von selbst, auch `paket sortieren` nicht. Der Weg von Hand steht in [plugin/README.md](plugin/README.md#befehle-in-einem-bestehenden-studien-ordner-aktualisieren).
+Schon eingerichtete Studien-Ordner bekommen neue Befehle nicht von selbst, auch `paket sortieren` und `praesentation` nicht. Der Weg von Hand steht in [plugin/README.md](plugin/README.md#befehle-in-einem-bestehenden-studien-ordner-aktualisieren).
 
 Die Skills liegen für beide KIs dreimal im Repo (`plugin/skills/`, `vault-vorlage/.claude/skills/` und `vault-vorlage/.agents/skills/`); eine Prüfung stellt sicher, dass die drei Ordner gleich sind.
 

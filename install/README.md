@@ -6,7 +6,7 @@ Am Ende hast du:
 
 - **Obsidian** und die **Claude-App** auf dem Rechner (was schon da ist, bleibt, wie es ist),
 - deinen **Studien-Ordner**, er heißt `Studium` und liegt in deinem Benutzerordner (oder dort, wo du ihn haben willst),
-- die **Befehle** `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats` und `/stundenplan`. Sie liegen im Studien-Ordner selbst (Ordner `.claude/skills/`), Claude findet sie, sobald du den Studien-Ordner im Code-Tab wählst. Zu installieren ist dafür nichts.
+- die **Befehle** `/start`, `/einlesen`, `/frage`, `/lernen`, `/klausur`, `/paket`, `/chats`, `/stundenplan` und `/praesentation`. Sie liegen im Studien-Ordner selbst (Ordner `.claude/skills/`), Claude findet sie, sobald du den Studien-Ordner im Code-Tab wählst. Zu installieren ist dafür nichts.
 
 ## Windows: per Doppelklick
 

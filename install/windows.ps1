@@ -257,7 +257,7 @@ function Start-KnowLinkedEinrichtung {
             try { [void](Add-StartLink $Ziel) } catch { }
             Gut "Studien-Ordner angelegt: $Ziel"
             if (Test-Path -LiteralPath (Join-Path $Ziel '.claude\skills\start\SKILL.md')) {
-                Gut 'Die Befehle liegen im Studien-Ordner: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats und /stundenplan.'
+                Gut 'Die Befehle liegen im Studien-Ordner: /start, /einlesen, /frage, /lernen, /klausur, /paket, /chats, /stundenplan und /praesentation.'
             }
             else {
                 Warne "Im Studien-Ordner fehlen die Befehle (.claude\skills). Mit ganzen S${ae}tzen geht alles genauso."
