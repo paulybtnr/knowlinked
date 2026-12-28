@@ -246,7 +246,9 @@ def befehle(sprache):
 class Pruefung:
     def __init__(self, ordner, shell):
         self.ordner, self.shell = ordner, shell
-        self.befehle = befehle("bash" if shell == "bash" else "powershell")
+        # Git Bash unter Windows ruft laut Anleitung die Befehle für PowerShell auf
+        self.mac = shell == "bash" and not WINDOWS
+        self.befehle = befehle("bash" if self.mac else "powershell")
         self.fehler = 0
 
     def lauf(self, was, archiv="", ziel=""):
@@ -255,8 +257,7 @@ class Pruefung:
             zeile = zeile.replace(platz, str(wert).replace("\\", "/"))
         if self.shell == "bash":
             if WINDOWS:
-                # Wie in der Anleitung: in Git Bash das tar von Windows
-                zeile = re.sub(r"^tar ", "/c/Windows/System32/tar.exe ", zeile)
+                zeile = f"powershell.exe -NoProfile -Command '{zeile}'"
             aufruf = [os.environ.get("KNOWLINKED_BASH", "bash"), "-c", zeile]
         else:
             aufruf = [self.shell, "-NoProfile", "-Command", zeile]
@@ -303,7 +304,7 @@ class Pruefung:
         self.stimmt(code == 0 and "CLAUDE.md" in aus and "rechnung.pdf.exe" in aus, "Gute Sammlung: Liste zeigt alle Namen", aus)
         code, aus = self.lauf("test", a)
         self.stimmt(code == 0, "Gute Sammlung: gilt als heil", aus)
-        if self.shell != "bash":
+        if not self.mac:
             self.stimmt(re.search(r"Count\s*:\s*24\b", aus) is not None and re.search(r"Sum\s*:\s*\d+", aus) is not None,
                         "Gute Sammlung: Zahl und Größe stehen da", aus)
         ziel = self.leer("neu Statistik")
@@ -314,10 +315,9 @@ class Pruefung:
         summen = [hashlib.sha256(d).hexdigest() for d in gut.values()]
         self.stimmt(all(aus.lower().count(s) == summen.count(s) for s in summen), "Prüfsummen stimmen, Doppeltes fällt auf", aus)
 
-        if self.shell != "bash" or not WINDOWS:  # rsync gibt es in Git Bash nicht
-            ziel = self.leer("neu Ordner")
-            code, aus = self.lauf("ordner", "Ordner Statistik", ziel.name)
-            self.vergleiche("Entpackter Ordner", ziel, gut, aus)
+        ziel = self.leer("neu Ordner")
+        code, aus = self.lauf("ordner", "Ordner Statistik", ziel.name)
+        self.vergleiche("Entpackter Ordner", ziel, gut, aus)
 
         for a, muster, was in (("Pfad nach aussen.zip", r"\.\./GEKAPERT\.pdf", "Pfad nach außen"),
                                ("Pfad absolut.zip", r"\s/tmp/GEKAPERT\.pdf", "Absoluter Pfad"),

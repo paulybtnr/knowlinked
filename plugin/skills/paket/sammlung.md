@@ -56,7 +56,7 @@ C:\Windows\System32\tar.exe -tvf "<Archiv>"
 Add-Type -AssemblyName System.IO.Compression.FileSystem; $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath "<Archiv>").Path); $z.Entries | Measure-Object -Property Length -Sum; $z.Dispose()
 ```
 
-- Unter Windows rufst du `tar.exe` immer mit vollem Pfad auf, in Git Bash als `/c/Windows/System32/tar.exe`. Das `tar` von Git Bash liest keine ZIP. PowerShell-Befehle startest du aus Git Bash mit `powershell.exe -NoProfile -Command '…'`. `Expand-Archive` nimmst du nicht: Es kann nicht auflisten und nicht auswählen.
+- Unter Windows rufst du `tar.exe` immer mit vollem Pfad auf. Arbeitest du dort in Git Bash, nimmst du trotzdem die Befehle für Windows und startest jeden so: `powershell.exe -NoProfile -Command '…'`. In Git Bash fehlen `unzip`, `shasum` und `rsync`, und sein `tar` liest keine ZIP. `Expand-Archive` nimmst du nicht: Es kann nicht auflisten und nicht auswählen.
 - **Der zweite Befehl erkennt eine kaputte ZIP.** `tar` listet eine abgeschnittene ZIP ohne Fehler auf. Meldet `unzip` ein falsches Passwort oder eine unbekannte Verschlüsselung, ist sie verschlüsselt und nicht kaputt.
 - Umlaute können in der Liste verstümmelt aussehen. Das ist kein Fehler.
 - **Ordner statt ZIP:** Du listest nur Namen, Größen und Verknüpfungen auf (Mac: `ls -lAR "<Ordner>"`, Windows: `Get-ChildItem -LiteralPath "<Ordner>" -Recurse -Force | Select-Object FullName, Length, LinkType`) und öffnest dort nichts.
@@ -212,7 +212,7 @@ Geteiltes Material anderer, nur für dein eigenes Lernen. Herkunft und Richtigke
 - Gibt es eine `sammlung.md` mit `offen`, machst du dort weiter. Liegt eine Datei schon am Ziel und passt die Prüfsumme, setzt du nur das Ergebnis; du kopierst nichts doppelt.
 - Gibt es nur `Pakete/neu <Name>/` und keine `sammlung.md` dazu, hat die Person noch nicht Ja gesagt: Du prüfst Zahl und Größe gegen die ZIP und zeigst den Plan neu.
 - Ist die ZIP weg und der Arbeitsordner auch, sagst du, welche Dateien noch fehlen, und bittest, sie noch einmal abzulegen.
-- Kommt später eine neue ZIP zur selben Sammlung, sortierst du sie als eigene Sammlung. Was es schon gibt, wird als doppelt erkannt.
+- Liegt eine ZIP da, die so heißt wie eine fertig sortierte Sammlung, kann sie trotzdem neu sein. Du verlässt dich nicht auf den Namen, sondern prüfst und entpackst sie wie jede andere und vergleichst die Prüfsummen. Ist alles schon da, sagst du das, entfernst den Arbeitsordner und legst nichts an. Ist Neues dabei, sortierst du sie als eigene Sammlung, und was es schon gibt, steht unter „Doppelt“.
 
 ## 8. Danach: `einarbeiten` bei einer Sammlung
 

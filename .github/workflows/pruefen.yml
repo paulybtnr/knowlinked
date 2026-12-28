@@ -167,7 +167,7 @@ jobs:
         run: |
           python .github\scripts\sammlung-testarchive.py pruefen "$env:RUNNER_TEMP\sammlung-7" --shell pwsh
           exit $LASTEXITCODE
-      - name: Befehle aus sammlung.md (Git Bash mit dem tar von Windows)
+      - name: Befehle aus sammlung.md (aus Git Bash über PowerShell)
         shell: powershell
         run: |
           $env:KNOWLINKED_BASH = 'C:\Program Files\Git\bin\bash.exe'
