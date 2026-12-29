@@ -88,7 +88,7 @@ function Start-KnowLinkedFenster {
         OrdnerHinweis     = "Passt meistens so. Du findest ihn sp${ae}ter im Explorer in deinem Benutzerordner."
         OrdnerHinweisFrei = "Du findest ihn sp${ae}ter im Explorer an dieser Stelle."
         Start             = 'Jetzt einrichten'
-        StartHinweis      = 'Dauert ein paar Minuten und braucht Internet. Mit dem Klick nimmst du die Nutzungsbedingungen von Obsidian und Claude an.'
+        StartHinweis      = 'Dauert ein paar Minuten und braucht Internet. Soll Claude dein Uni-Portal lesen, brauchst du Google Chrome. Mit dem Klick nimmst du die Nutzungsbedingungen von Obsidian und Claude an.'
         Dialog            = "W${ae}hle den Ordner f${ue}r dein Studium. Du kannst auch einen neuen Ordner anlegen."
 
         BelegtTitel       = 'In diesem Ordner liegen schon Dateien.'

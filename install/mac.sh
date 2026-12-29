@@ -210,8 +210,8 @@ vorlage_finden() { # setzt VORLAGE
   sag "  Vorlage wird von GitHub geladen ..."
   if ! curl -fsSL "$ARCHIV_URL" -o "${TMP}/knowlinked.tar.gz"; then
     warn "Der Download von ${ARCHIV_URL} hat nicht geklappt."
-    warn "Prüfe die Internetverbindung. Solange das Projekt noch nicht öffentlich ist,"
-    warn "geht nur der Start aus einer Kopie: bash install/mac.sh"
+    warn "Prüfe die Internetverbindung und versuch es noch einmal."
+    warn "Aus einer Kopie des Projekts geht es auch: bash install/mac.sh"
     return 1
   fi
   tar -xzf "${TMP}/knowlinked.tar.gz" -C "$TMP"
@@ -323,6 +323,8 @@ main() {
   sag "     Mit ChatGPT/Codex heißt der Befehl \$start. Die Befehle bringt der Studien-Ordner mit."
   sag "  5. Ob Claude deine Gespräche zum Training nutzen darf, stellst du in Claude"
   sag "     unter Einstellungen, Datenschutz ein („Hilf mit, Claude zu verbessern“)."
+  sag "  6. Soll Claude dein Uni-Portal lesen, brauchst du Google Chrome. Die Anleitung:"
+  sag "     https://knowlinked.de/portal.html"
   if [ -n "$OFFEN" ]; then
     printf '\nNoch offen:\n%s' "$OFFEN"
   fi
