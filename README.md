@@ -34,7 +34,7 @@ Ein kostenloses, quelloffenes Setup aus **Obsidian** und **KI** für Studierende
 
 - Obsidian (kostenlos)
 - Ein KI-Abo, mit dem die KI im eigenen Ordner lesen und schreiben kann (z. B. Claude Pro)
-- Windows oder macOS für die KI-Arbeit; Tablets zum Lesen, Mitschreiben und Lernen
+- Windows oder macOS für die KI-Arbeit; zum Lesen und Mittippen kannst du ein Tablet dazunehmen (ausprobiert mit Android)
 
 ## Einrichten
 

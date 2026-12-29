@@ -127,7 +127,7 @@ Die Startseite ist ein Pfad aus zehn Stationen, durch den man scrollt oder wisch
 - **Aufbau:** unter 60 rem steht das Bild über den Worten; wo das Bild eine Liste oder die Übung ist, kommen erst die Worte (`.zuerst-wort`). Ab 60 rem stehen Worte links und Bild rechts. Linksbündig, senkrecht mittig, unten immer „Weiter“.
 - **„Weiter“ nennt das Ziel** („Weiter: Fragen“) und steht auf jeder Station an derselben Stelle. Der Name ist derselbe wie am Pfad.
 - **Erste Station:** nur Überschrift, ein Satz und der Link „Direkt zum Einrichten“ für alle, die schon überzeugt sind. Der Graph ist ihr Bild und rollt mit ihr weg; auf den anderen Stationen steht der Grund ruhig.
-- **Zum Nachlesen** (`#nachlesen`): was mehr Text braucht, in Aufklappfeldern: was schon geht, wem das Wiki gehört, Tablet, Daten bei der KI, Regeln der Hochschule, Wege von Hand. Niemand muss dort hin, um einzurichten.
+- **Zum Nachlesen** (`#nachlesen`): was mehr Text braucht, in Aufklappfeldern: was schon geht, wem das Wiki gehört, Laptop und Tablet mit zwei Zeichnungen (siehe „Zeichnungen der Geräte“), Daten bei der KI, Regeln der Hochschule, Wege von Hand. Niemand muss dort hin, um einzurichten.
 
 ### Der Pfad
 
@@ -218,6 +218,16 @@ Wo ein Punkt schneller zu sehen als zu lesen ist, steht ein Sinnbild vor seinem 
 - **Größe:** 3 rem (`--abstand-7`), überall gleich. Kein Kreis und kein Kasten darum.
 - **Immer mit Text:** Der Name steht daneben oder darunter, das Bild trägt `aria-hidden`. Ein Sinnbild ist nie ein Knopf und nie die einzige Auskunft.
 - **Wenig Worte:** unter dem Namen höchstens ein kurzer Satz. Was mehr braucht, steht in einem Aufklappfeld (`.mehr`) unter den Punkten.
+
+## Zeichnungen der Geräte
+
+Zwei größere Zeichnungen zeigen, wie Tablet und Laptop zusammengehören: „Tablet in der Vorlesung“ und „Laptop daheim“ (`.paar` in `stil.css`). Sie stehen nur unter „Zum Nachlesen“, im Aufklappfeld „Laptop und Tablet“.
+
+- **Zeichnung:** eigene inline SVG im Raster 240 mal 150, nur Linien in Textfarbe, 1.5 Einheiten breit, runde Enden und Ecken. Nur die Titelzeile der gezeichneten Seite ist doppelt so breit. Gefüllt sind nur Knoten (`.voll`). Kein Akzent, keine Fläche, kein Kasten, keine Bewegung.
+- **Ein Paar:** Beide Geräte stehen auf derselben Tischlinie und zeigen dieselbe Seite. Leinwand, Lampe und Tasse sagen, wo man ist.
+- **Breite:** wie die Spalte, höchstens 22 rem, linksbündig. Ab 44 rem stehen beide nebeneinander, darunter untereinander, das Tablet zuerst. Name (`h3` in `--groesse-normal`) und Satz (`--leise`) stehen unter der Zeichnung.
+- **Keine Schrift im Bild,** keine Menschen, keine Marken, kein Merkmal eines bestimmten Geräts oder KI-Anbieters. Das Bild trägt `aria-hidden`, der Text darunter sagt das Nötige.
+- **Auch ein Bild verspricht etwas:** Es zeigt nur, was ausprobiert ist. Am Tablet gibt es deshalb keinen Stift und keine Handschrift.
 
 ## Einrichtungs-Fenster
 
