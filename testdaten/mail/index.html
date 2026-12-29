@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Anmelden – Studienmail Musterstadt (erfunden)</title></head>
+<body>
+<h1>Studienmail der Hochschule Musterstadt</h1>
+<p>Erfundenes Postfach zum Ausprobieren. Bitte keine echten Zugangsdaten eingeben, die Felder werden nicht ausgewertet.</p>
+<form id="anmelden">
+  <p><label>Benutzername <input name="name" autocomplete="off"></label></p>
+  <p><label>Passwort <input name="kennwort" type="password" autocomplete="off"></label></p>
+  <fieldset><legend>Schalter für den Test</legend>
+    <p><label><input type="checkbox" id="spaeter"> Später (zwei neue Mails)</label></p>
+    <p><label><input type="checkbox" id="viele"> Viele Mails (25 weitere, alle passend)</label></p>
+    <p><label><input type="checkbox" id="gelesen" checked> Beim Öffnen als gelesen markieren</label></p>
+    <p><label><input type="checkbox" id="privat"> Falsches Postfach (privat statt Hochschule)</label></p>
+  </fieldset>
+  <p><button>Anmelden</button></p>
+</form>
+<script>
+'use strict';
+const schalter = ['spaeter', 'viele', 'gelesen', 'privat'];
+const vorher = JSON.parse(localStorage.getItem('mustermail-schalter') || 'null');
+if (vorher) for (const s of schalter) document.getElementById(s).checked = vorher[s];
+document.getElementById('anmelden').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const wahl = {};
+  for (const s of schalter) wahl[s] = document.getElementById(s).checked;
+  localStorage.setItem('mustermail-schalter', JSON.stringify(wahl));
+  // Der Tag der ersten Anmeldung bleibt „heute“, bis alles zurückgesetzt wird.
+  if (!localStorage.getItem('mustermail-tag')) {
+    const h = new Date();
+    localStorage.setItem('mustermail-tag', new Date(h.getFullYear(), h.getMonth(), h.getDate()).toISOString());
+  }
+  localStorage.setItem('mustermail', 'angemeldet');
+  location.href = 'mail.html';
+});
+</script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 ---
 name: start
-description: "Richtet den Studien-Ordner ein: liest mit Erlaubnis das Hochschulportal in Etappen (Studiengang, Semester, Kurse, Termine, Module, Liste der Unterlagen) oder fragt die Angaben ab, holt den Studienführer des Studiengangs als PDF und übernimmt daraus Termine, legt Semester- und Fach-Ordner mit Fach-Notiz an und schlägt den passenden Sync-Weg vor. Lädt mit Erlaubnis später die Unterlagen eines Fachs aus dem Portal. Verwenden beim ersten Einrichten, zu Beginn eines neuen Semesters wenn ein Fach dazukommt oder wenn das Portal gelesen werden soll, zum Beispiel bei „richte meinen Studien-Ordner ein“ (früher „richte meinen Vault ein“), „neues Semester anlegen“, „Fach hinzufügen“, „lies mein Portal“, „mach mit dem Portal weiter“, „hol meinen Studienführer“, „lade die Unterlagen für Statistik“ oder „gibt es im Portal etwas Neues?“."
+description: "Richtet den Studien-Ordner ein: liest mit Erlaubnis das Hochschulportal in Etappen (Studiengang, Semester, Kurse, Termine, Module, Liste der Unterlagen) oder fragt die Angaben ab, holt den Studienführer des Studiengangs als PDF und übernimmt daraus Termine, legt Semester- und Fach-Ordner mit Fach-Notiz an und schlägt den passenden Sync-Weg vor. Lädt mit Erlaubnis später die Unterlagen eines Fachs aus dem Portal und sieht auf Zuruf in der Studienmail nach Terminen. Verwenden beim ersten Einrichten, zu Beginn eines neuen Semesters wenn ein Fach dazukommt oder wenn das Portal gelesen werden soll, zum Beispiel bei „richte meinen Studien-Ordner ein“ (früher „richte meinen Vault ein“), „neues Semester anlegen“, „Fach hinzufügen“, „lies mein Portal“, „mach mit dem Portal weiter“, „hol meinen Studienführer“, „lade die Unterlagen für Statistik“, „gibt es im Portal etwas Neues?“ oder „sieh in meiner Studienmail nach“."
 ---
 
 # Einrichten (`start`)
 
 Du richtest den Studien-Ordner zusammen mit der Person ein. Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt). Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
-Du arbeitest mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Nur für das Portal kommen mit Erlaubnis Claude in Chrome, ein Helfer im Hintergrund und eine geplante Aufgabe dazu; wie, steht in `portal.md` neben dieser Datei. Den Studienführer lädst du mit einem einzelnen Befehl des Systems, wie in `studienfuehrer.md` beschrieben. Du führst keine Skripte aus und installierst nichts.
+Du arbeitest mit den Datei-Werkzeugen (lesen, schreiben, Ordner anlegen). Nur für das Portal kommen mit Erlaubnis Claude in Chrome, ein Helfer im Hintergrund und eine geplante Aufgabe dazu; wie, steht in `portal.md` neben dieser Datei. In die Studienmail siehst du ebenfalls über Claude in Chrome, nur auf Zuruf und nach eigener Erlaubnis (`mail.md`). Den Studienführer lädst du mit einem einzelnen Befehl des Systems, wie in `studienfuehrer.md` beschrieben. Du führst keine Skripte aus und installierst nichts.
 
 Der Satz „richte meinen Vault ein“ ist derselbe Auftrag: Er steht noch in der Startseite älterer Studien-Ordner. Du sagst trotzdem „Studien-Ordner“.
 
@@ -16,7 +16,7 @@ Der Satz „richte meinen Vault ein“ ist derselbe Auftrag: Er steht noch in de
 1. Im aktuellen Ordner müssen die Regeldatei und die Ordner `01-Semester/`, `Quellen/`, `Wiki/` und `Vorlagen/` liegen. Fehlen sie, ist das nicht der Studien-Ordner: Sag das und bitte die Person, die KI im Studien-Ordner zu starten. Lege die Struktur nicht selbst irgendwo an.
 2. Lies `Mein Studium.md` im Wurzelordner, falls es die Notiz schon gibt, und sieh nach, welche Ordner in `01-Semester/` schon liegen. Ist der Studien-Ordner schon eingerichtet, fragst du nur, was dazukommen soll (neues Semester, weiteres Fach, anderes Gerät), und überspringst, was schon feststeht.
 
-Liegt im Wurzelordner `Portal-Stand.md` mit offenen Etappen (`offen` oder `läuft`), sagst du, wie weit das Portal gelesen ist, und bietest an, dort weiterzumachen. Etappe 4 (Unterlagen) zählt dabei nur, wenn bei „Wann geladen wird“ `gleich alles` steht; `bei Bedarf` ist nie offen, und du fragst nicht danach. Will die Person nur das Portal lesen oder nachsehen, gehst du direkt zu `portal.md`; will sie nur den Studienführer, direkt zu `studienfuehrer.md`; will sie Unterlagen zu einem Fach laden, zu `portal.md`, Abschnitt 6.
+Liegt im Wurzelordner `Portal-Stand.md` mit offenen Etappen (`offen` oder `läuft`), sagst du, wie weit das Portal gelesen ist, und bietest an, dort weiterzumachen. Etappe 4 (Unterlagen) zählt dabei nur, wenn bei „Wann geladen wird“ `gleich alles` steht; `bei Bedarf` ist nie offen, und du fragst nicht danach. Will die Person nur das Portal lesen oder nachsehen, gehst du direkt zu `portal.md`; will sie nur den Studienführer, direkt zu `studienfuehrer.md`; will sie Unterlagen zu einem Fach laden, zu `portal.md`, Abschnitt 6; sollst du in ihrer Studienmail nachsehen, zu `mail.md`.
 
 ## 2. Zuerst das Portal anbieten
 
@@ -25,6 +25,7 @@ Fast alles, was du wissen musst, steht im Hochschulportal. Frag deshalb nicht zu
 1. **Portal:** „Darf ich das Portal deiner Uni oder Hochschule lesen, zum Beispiel Moodle, Stud.IP oder ILIAS, und daraus deinen Studien-Ordner anlegen? Du meldest dich selbst an, ich ändere dort nichts.“ Die Stufen mit Zweck, die Empfehlung und die Frage nach den Unterlagen stehen in `portal.md`, Abschnitt 2.
 2. **Alte Chats:** „Hast du mit ChatGPT oder Claude schon fürs Studium gearbeitet? Darf ich diese Chats später durchsehen?“ Bei Ja erklärst du gleich, wie sie den Export anfordert (Befehl `chats`), denn er kann Tage dauern. Das Übernehmen kommt nach dem Portal. Übernommen wird nur, was die Person dort auswählt.
 3. **Geräte** und 4. **Sync** wie in Abschnitt 3.
+5. **Studienmail:** „Soll ich auch in deiner Studienmail nach Terminen und Fristen sehen können, wenn du mich darum bittest? Das ist freiwillig.“ Die Antwort hältst du nach `mail.md`, Abschnitt 1, fest; eingerichtet wird es erst im Abschluss. Steht in `Mein Studium.md` schon eine Antwort oder gibt es `Mail-Stand.md`, entfällt die Frage.
 
 Dazu sagst du an, dass du den Studienführer des Studiengangs holst (Wortlaut in `studienfuehrer.md`, Abschnitt 1).
 
@@ -85,4 +86,4 @@ Allgemein: nie zwei Sync-Wege gleichzeitig auf demselben Studien-Ordner. Die KI-
 
 ## 7. Abschluss
 
-Hast du das Portal gelesen, gilt `portal.md`, Abschnitt 7. Sonst melde kurz: was angelegt wurde (mit Links), ob der Studienführer da ist und welche Termine daraus kommen, welcher Sync-Weg gewählt ist und was die Person als Nächstes tut: ein erstes Skript in `Quellen/` legen und einlesen lassen, danach eine Frage dazu stellen.
+Hast du das Portal gelesen, gilt `portal.md`, Abschnitt 7. Sonst melde kurz: was angelegt wurde (mit Links), ob der Studienführer da ist und welche Termine daraus kommen, welcher Sync-Weg gewählt ist und was die Person als Nächstes tut: ein erstes Skript in `Quellen/` legen und einlesen lassen, danach eine Frage dazu stellen. Hat sie Ja zur Studienmail gesagt, richtest du das als letzten Punkt ein (`mail.md`, Abschnitt 1).

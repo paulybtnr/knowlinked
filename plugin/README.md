@@ -4,7 +4,7 @@ Die Befehle für den Studien-Ordner. Sie sind Skills, also Anleitungen in Markdo
 
 | Befehl | Was er tut |
 |---|---|
-| `start` | Einrichtung: liest mit Erlaubnis das Hochschulportal in Etappen (siehe [Portal](#portal-beim-einrichten)) oder fragt ab: Studiengang, Semester, Fächer, Geräte, Sync-Weg. Holt den Studienführer des Studiengangs (siehe [Studienführer](#studienführer)). Legt Semester- und Fach-Ordner mit Fach-Notiz an. |
+| `start` | Einrichtung: liest mit Erlaubnis das Hochschulportal in Etappen (siehe [Portal](#portal-beim-einrichten)) oder fragt ab: Studiengang, Semester, Fächer, Geräte, Sync-Weg. Holt den Studienführer des Studiengangs (siehe [Studienführer](#studienführer)). Legt Semester- und Fach-Ordner mit Fach-Notiz an. Sieht auf Zuruf in der Studienmail nach Terminen (siehe [Studienmail](#studienmail)). |
 | `einlesen` | Skript, Folien, PDF, Foto oder Mitschrift wird zu Wiki-Seiten mit Quellenangabe. Das Original bleibt unverändert. |
 | `frage` | Antwort aus dem eigenen Wiki, mit Verweis auf Wiki-Seite und Quelle. |
 | `lernen` | Abfrage im Chat zu einem Fach oder Thema, mit sofortiger Rückmeldung und Verweis auf die Wiki-Seite. Führt den Lernstand des Fachs, fragt schwache Themen bevorzugt und schreibt auf Wunsch Karteikarten. |
@@ -88,6 +88,20 @@ Stehen Studiengang und Hochschule fest, holt `start` den passenden Studienführe
 - Klappt das Laden nicht, nennt die KI die Adresse, und die Person legt die Datei selbst ab.
 - Zum Ausprobieren gibt es einen erfundenen Studienführer in [`testdaten/portal/`](../testdaten/portal/README.md).
 
+## Studienmail
+
+Auf „sieh in meiner Studienmail nach“ sucht `start` in Outlook im Browser nach Terminen, Fristen und Veranstaltungen, über Claude in Chrome. Die Anleitung steht in [`skills/start/mail.md`](skills/start/mail.md).
+
+1. Die Person erlaubt es einmal, freiwillig, und meldet sich **selbst** an. Nachgesehen wird nur, wenn sie es sagt.
+2. Die KI sieht zuerst nur Absender und Betreff an und öffnet dann höchstens zehn Mails mit Studienbezug.
+3. Funde stehen als Entwurf in `Mail-Stand.md` und kommen erst nach einem Ja in Fristen, Stundenplan und Fach-Notizen.
+
+- **Nur lesen:** Die KI sendet, löscht und verschiebt nichts und öffnet keine Links und Anhänge. Das sind Regeln in der Anleitung, keine technische Sperre.
+- **Was die Person wissen muss:** Sichtbarer Text geht an den Anbieter der KI, und geöffnete Mails können als gelesen gelten. Anthropic rät davon ab, Claude in Chrome auf Seiten mit persönlichen Daten anderer zu nutzen ([Hinweise](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely)). Das steht so in der Frage nach der Erlaubnis.
+- **Gespeichert** werden kein Mailtext, keine Betreffzeilen und keine Mailadressen.
+- **Ohne Outlook oder Chrome und in Codex:** Text einer Mail oder Bildschirmfoto in den Chat.
+- Neu und wenig erprobt: An einem echten Postfach ist es noch nicht ausprobiert. Ein erfundenes Postfach liegt in [`testdaten/mail/`](../testdaten/mail/README.md).
+
 ## Stundenplan
 
 Der Befehl `stundenplan` trägt Kurse, Stundenplan und Fristen eines Semesters ein. Es gibt zwei Wege:
@@ -133,8 +147,9 @@ Die Befehle liegen als Kopie im Studien-Ordner. Neue oder geänderte Befehle kom
 
 1. Das Projekt von GitHub laden (grüner Knopf „Code“, „Download ZIP“) und entpacken.
 2. Aus `vault-vorlage/` die Ordner `.claude/skills/` und `.agents/skills/` über die gleichnamigen Ordner im eigenen Studien-Ordner kopieren. Fehlt `.claude/` im eigenen Studien-Ordner, den ganzen Ordner `.claude/` kopieren. Auf dem Mac blendet der Finder Ordner mit Punkt am Anfang aus; Cmd+Shift+Punkt zeigt sie. In diesen Ordnern liegt nichts Eigenes.
-3. **Die Regeldatei**, nötig für `/paket sortieren` und `/praesentation`: `CLAUDE.md` und `AGENTS.md` aus `vault-vorlage/` über die beiden gleichnamigen Dateien im eigenen Studien-Ordner kopieren. **Achtung:** Hast du darin selbst etwas geändert, geht das sonst verloren. Sichere die alten Dateien vorher und trag deine Änderungen danach in beide neuen Dateien ein.
+3. **Die Regeldatei**, nötig für `/paket sortieren`, `/praesentation` und die Studienmail: `CLAUDE.md` und `AGENTS.md` aus `vault-vorlage/` über die beiden gleichnamigen Dateien im eigenen Studien-Ordner kopieren. **Achtung:** Hast du darin selbst etwas geändert, geht das sonst verloren. Sichere die alten Dateien vorher und trag deine Änderungen danach in beide neuen Dateien ein.
 4. **Für `/praesentation`** zusätzlich aus `vault-vorlage/Vorlagen/` den Ordner `Folien/` und die Notiz `Folienplan.md` in den eigenen Ordner `Vorlagen/` kopieren.
+5. **Für die Studienmail** zusätzlich `Mail-Stand.md` aus `vault-vorlage/Vorlagen/` in den eigenen Ordner `Vorlagen/` kopieren.
 
 Deine Notizen bleiben unberührt.
 
