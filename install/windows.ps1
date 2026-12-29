@@ -230,8 +230,8 @@ function Start-KnowLinkedEinrichtung {
                 }
                 catch {
                     Warne "Der Download von $archivUrl hat nicht geklappt."
-                    Warne "Pr${ue}fe die Internetverbindung. Solange das Projekt noch nicht ${oe}ffentlich ist,"
-                    Warne 'geht nur der Start aus einer Kopie des Projekts.'
+                    Warne "Pr${ue}fe die Internetverbindung und versuch es noch einmal."
+                    Warne 'Aus einer Kopie des Projekts geht es auch: install\knowLinked-einrichten.cmd'
                     return $false
                 }
                 Expand-Archive -LiteralPath $zip -DestinationPath $tmp
@@ -315,6 +315,8 @@ function Start-KnowLinkedEinrichtung {
         Sag "     Mit ChatGPT/Codex hei${ss}t der Befehl `$start. Die Befehle bringt der Studien-Ordner mit."
         Sag "  5. Ob Claude deine Gespr${ae}che zum Training nutzen darf, stellst du in Claude"
         Sag "     unter Einstellungen, Datenschutz ein ('Hilf mit, Claude zu verbessern')."
+        Sag '  6. Soll Claude dein Uni-Portal lesen, brauchst du Google Chrome. Die Anleitung:'
+        Sag '     https://knowlinked.de/portal.html'
         if ($offen.Count -gt 0) {
             Write-Host ''
             Sag 'Noch offen:'

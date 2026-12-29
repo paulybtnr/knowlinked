@@ -18,8 +18,6 @@ Für Windows gibt es eine Datei, die du nur doppelt anklickst. Sie öffnet ein F
 4. Für einen Moment blitzt ein schwarzes Fenster auf. Das ist normal. Danach erscheint das Fenster „knowLinked einrichten“.
 5. Im Fenster steht, wohin dein Studien-Ordner kommt. Passt das, klickst du auf „Jetzt einrichten“. Am Ende zeigt das Fenster die drei nächsten Schritte, jeden mit einem Knopf.
 
-> Die Adresse oben gilt ab der ersten veröffentlichten Version. Bis dahin lädst du eine Kopie des Projekts (auf GitHub „Code“, dann „Download ZIP“), entpackst sie und klickst darin `install\knowLinked-einrichten.cmd` doppelt an.
-
 > Getestet ist das bisher mit Firefox an einem Windows-Laptop. Was andere Browser für diese Datei zeigen, wird nachgezogen. Zeigt Windows eine Meldung ohne Knopf zum Fortfahren, geht die Einrichtung auf diesem Gerät noch nicht. Das liegt an einer Schutzfunktion neuer Geräte.
 
 ### Was das Fenster tut
@@ -54,8 +52,6 @@ curl -fsSL https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/m
 ```powershell
 irm https://raw.githubusercontent.com/paulybtnr/knowlinked/main/install/windows.ps1 | iex
 ```
-
-> Die Zeilen laden das Skript direkt von GitHub. Das geht erst, wenn dieses Projekt öffentlich ist. Bis dahin startest du aus einer Kopie des Projekts, siehe unten.
 
 ### Was das Skript tut
 
@@ -110,6 +106,7 @@ Der Prompt steht in [EINRICHTEN-MIT-KI.md](EINRICHTEN-MIT-KI.md). Du kopierst ih
 3. Schritt 2 in „Start hier“ (nach der Einrichtung per Skript oder Fenster): auf „Einrichten starten“ klicken. Obsidian fragt, ob es den Link öffnen darf. Danach öffnet sich Claude im Reiter „Code“ mit deinem Ordner und fragt, ob es ihm vertrauen darf. Bestätige das und drück Enter, der Satz „richte meinen Studien-Ordner ein“ steht schon im Feld. Unter Windows macht der Knopf „Claude öffnen“ im Fenster dasselbe, und das Skript zeigt den Link am Ende auch im Terminal.
 4. Ohne den Link geht es wie bisher: im Code-Tab den Studien-Ordner wählen und `/start` eingeben oder schreiben: „richte meinen Studien-Ordner ein“. In ChatGPT/Codex heißt der Befehl `$start`. Die Befehle bringt der Studien-Ordner für beide mit.
 5. In den Einstellungen deines KI-Anbieters festlegen, ob deine Gespräche zum Training genutzt werden dürfen.
+6. Soll Claude dein Uni-Portal lesen, brauchst du Google Chrome. Den Weg zeigt die [Anleitung mit Bildern](https://knowlinked.de/portal.html). Ohne Chrome gibst du Claude Bildschirmfotos und Dateien.
 
 Der Link enthält den Pfad deines Ordners und gilt deshalb nur auf diesem Rechner. Verschiebst du den Ordner, nimmst du den Weg aus Punkt 4.
 
