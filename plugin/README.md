@@ -4,7 +4,7 @@ Die Befehle für den Studien-Ordner. Sie sind Skills, also Anleitungen in Markdo
 
 | Befehl | Was er tut |
 |---|---|
-| `start` | Einrichtung: liest mit Erlaubnis das Hochschulportal in Etappen (siehe [Portal](#portal-beim-einrichten)) oder fragt ab: Studiengang, Semester, Fächer, Geräte, Sync-Weg. Holt den Studienführer des Studiengangs (siehe [Studienführer](#studienführer)). Legt Semester- und Fach-Ordner mit Fach-Notiz an. Sieht auf Zuruf in der Studienmail nach Terminen (siehe [Studienmail](#studienmail)). |
+| `start` | Einrichtung: liest mit Erlaubnis das Hochschulportal in Etappen (siehe [Portal](#portal-beim-einrichten)) oder fragt ab: Studiengang, Semester, Fächer. Holt den Studienführer des Studiengangs (siehe [Studienführer](#studienführer)). Legt Semester- und Fach-Ordner mit Fach-Notiz an. Fragt am Ende einmal nach dem Tablet und hilft beim Verbinden ([Anleitung mit Bildern](https://knowlinked.de/tablet.html)). Sieht auf Zuruf in der Studienmail nach Terminen (siehe [Studienmail](#studienmail)). |
 | `einlesen` | Skript, Folien, PDF, Foto oder Mitschrift wird zu Wiki-Seiten mit Quellenangabe. Das Original bleibt unverändert. |
 | `frage` | Antwort aus dem eigenen Wiki, mit Verweis auf Wiki-Seite und Quelle. |
 | `lernen` | Abfrage im Chat zu einem Fach oder Thema, mit sofortiger Rückmeldung und Verweis auf die Wiki-Seite. Führt den Lernstand des Fachs, fragt schwache Themen bevorzugt und schreibt auf Wunsch Karteikarten. |

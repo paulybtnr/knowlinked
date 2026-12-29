@@ -48,6 +48,7 @@ Bernstein heißt **Quelle und Verknüpfung**, wie der leuchtende Knoten im Graph
 - Links (`a`), denn ein Link ist eine Verknüpfung,
 - dem Knoten „Dein Studium“ im Bild bei „Warum“ und seinen Linien zu den vier Beispielen,
 - in der Anleitung fürs Portal der Linie vom Portal zum Studien-Ordner und der Linie zwischen Claude-App und Chrome, denn beides sind Verknüpfungen,
+- in der Anleitung fürs Tablet der Linie zwischen Laptop und Tablet, auch über Dropbox, denn sie verbindet beide,
 - der Linie vom Handy zum Laptop im Bild der Übergabe, denn sie ist der Link, den man sich schickt,
 - im Graphen: dem Knoten, der aufleuchtet, und Begriffen als `[[Link]]`.
 
@@ -238,6 +239,15 @@ Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Les
 - **Wo man ist** (`.ort`): Über jedem Schritt stehen „Google Chrome“ und „Claude-App“ als zwei Knoten an einer Kante, in Textfarbe. Gefüllt und halbfett ist das Programm, in dem man gerade ist. Wechselt man, sagt der erste, halbfette Satz, wohin man klickt.
 - **Zeichnungen** (`.skizze`): inline SVG im Raster 360 mal 250, Schrift 13, 14 oder 18 Einheiten als Attribut. Fenster haben Fläche `--flaeche`, Unwichtiges ist ein Balken in `--linie`, der gemeinte Knopf ist gefüllt. Die Namen Google Chrome, Edge und Claude stehen hier im Bild, weil es um genau diese Programme geht; Logos nicht.
 - **Beschriftung:** Jede Zeichnung sagt in `aria-label`, was zu sehen ist.
+
+## Anleitung fürs Tablet
+
+`tablet.html` sieht aus wie die Anleitung fürs Portal und nutzt dieselben Klassen. Anders ist:
+
+- **Zwei Wege:** „Was möchtest du?“ führt zu „Mitschriften holen“ (drei Schritte) und „Tablet verbinden“ (sieben Schritte). Jeder Weg zählt für sich ab Schritt 1.
+- **Wo man ist** (`.ort`): Die zwei Knoten heißen „Laptop“ und „Tablet“, denn hier wechselt man das Gerät. Beginnt ein Schritt am einen und endet am anderen, ist das erste gefüllt, und ein halbfetter Satz nennt den Wechsel.
+- **Ein gezeigter Weg:** In den Bildern steht nur Dropbox. Andere Speicher stehen in einem Aufklappfeld.
+- **Zeichnungen:** Der Laptop hat eine Tastatur-Kante, das Tablet einen Rahmen. Namen von Programmen stehen im Bild, Logos nicht.
 
 ## „So geht’s mit Claude“
 

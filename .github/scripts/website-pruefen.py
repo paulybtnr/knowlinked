@@ -20,8 +20,9 @@ Impressum und Datenschutz (impressum.html, datenschutz.html) sind eigene
 Seiten mit denselben Regeln. Jede Seite verlinkt beide im Fuß, Links auf
 Seiten in website/ müssen auf eine Datei zeigen, die es gibt.
 
-Die Anleitung fürs Portal (portal.html) braucht zu jedem Schritt eine Zeichnung
-und die Marke, in welchem Programm man ist. Jeder Link aus der Vorlage und den
+Die Anleitungen fürs Portal (portal.html) und fürs Tablet (tablet.html) brauchen
+zu jedem Schritt eine Zeichnung und die Marke, in welchem Programm oder an
+welchem Gerät man ist. Jeder Link aus der Vorlage und den
 Befehlen auf eine Seite von knowlinked.de trifft eine Datei und eine Sprungmarke,
 die es gibt, und die Adresse der Erweiterung ist überall dieselbe (pruefe_anleitung).
 
@@ -59,18 +60,28 @@ from urllib.parse import urlparse
 ORDNER = Path("website")
 # Adressen, auf die Links zeigen dürfen. docs.github.com und das Landesamt
 # nennt die Datenschutzerklärung, Google die Anleitung fürs Portal (Chrome und
-# die Erweiterung).
+# die Erweiterung), Dropbox die Anleitung fürs Tablet.
 ERLAUBTE_ZIELE = {"github.com", "docs.github.com", "www.lda.bayern.de",
-                  "www.google.com", "chromewebstore.google.com"}
+                  "www.google.com", "chromewebstore.google.com", "www.dropbox.com"}
 # Adresse der Seite, steht im Kopf von index.html als <link rel="canonical">
 HAUPTADRESSE = "https://knowlinked.de/"
 STARTSEITE = "index.html"
 FEHLERSEITE = "404.html"
 RECHTSSEITEN = ("impressum.html", "datenschutz.html")
 ANLEITUNG = "portal.html"
+TABLETSEITE = "tablet.html"
+# Anleitungen mit Bildern: Reihen von Schritten mit ihrer Anzahl, weitere
+# Sprungmarken, das Wort für die Meldung und die Orte über einem Schritt.
+# Studien-Ordner verlinken die Marken, sie bleiben deshalb gleich.
+ANLEITUNGEN = {
+    ANLEITUNG: ({"schritt": 7}, (), "in welchem Programm",
+                {"Google Chrome": "in Google Chrome", "Claude-App": "in der Claude-App"}),
+    TABLETSEITE: ({"mitschriften": 3, "schritt": 7}, ("mitschriften", "verbinden", "alltag"),
+                  "an welchem Gerät", {"Laptop": "am Laptop", "Tablet": "am Tablet"}),
+}
 LAGENSEITE = "so-gehts.html"
 # Alle Seiten neben Startseite und Fehlerseite
-WEITERE_SEITEN = (*RECHTSSEITEN, ANLEITUNG, LAGENSEITE)
+WEITERE_SEITEN = (*RECHTSSEITEN, *ANLEITUNGEN, LAGENSEITE)
 # Attribute, über die der Browser von selbst etwas lädt oder abschickt
 LADEN = {
     ("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -784,18 +795,32 @@ def pruefe_stand():
 
 
 def pruefe_anleitung():
-    """Schritte der Anleitung fürs Portal und die Links, die von außen darauf zeigen."""
+    """Schritte der Anleitungen mit Bildern und die Links, die von außen darauf zeigen."""
+    for name, (reihen, marken, wort, orte) in ANLEITUNGEN.items():
+        if not (ORDNER / name).is_file():
+            continue      # meldet pruefe_rechtsseiten
+        seite = (ORDNER / name).read_text(encoding="utf-8")
+        for marke in marken:
+            if seite.count(f'id="{marke}"') != 1:
+                melde(f"{name}: die Sprungmarke #{marke} muss genau einmal da sein")
+        alle = re.findall(r'<li id="([\w-]+)-(\d+)" class="anl-teil">(.*?)(?=<li id="|<section |\Z)', seite, re.DOTALL)
+        if len(alle) != seite.count('<li id="'):
+            melde(f"{name}: ein Schritt passt nicht zum Muster <li id=\"…-1\" class=\"anl-teil\">")
+        for reihe, anzahl in reihen.items():
+            schritte = [(n, inhalt) for r, n, inhalt in alle if r == reihe]
+            if [int(n) for n, _ in schritte] != list(range(1, anzahl + 1)):
+                melde(f"{name}: die Schritte müssen als #{reihe}-1 bis #{reihe}-{anzahl} der Reihe nach stehen, je mit Zeichnung")
+            for n, inhalt in schritte:
+                if f"<h3>Schritt {n}: " not in inhalt or inhalt.count("<svg ") != 1:
+                    melde(f"{name}: Schritt {n} (#{reihe}-{n}) braucht seine Nummer in der Überschrift und genau eine Zeichnung")
+                if not re.search(r'<svg [^>]*role="img" aria-label="[^"]+"', inhalt):
+                    melde(f"{name}: der Zeichnung in Schritt {n} (#{reihe}-{n}) fehlt aria-label")
+                da = re.findall(r'<span class="da">([^<]+)</span>', inhalt)
+                if len(da) != 1 or da[0] not in orte or f'aria-label="Du bist jetzt {orte[da[0]]}"' not in inhalt:
+                    melde(f"{name}: bei Schritt {n} (#{reihe}-{n}) fehlt, {wort} man ist (.ort)")
     if not (ORDNER / ANLEITUNG).is_file():
-        return      # meldet pruefe_rechtsseiten
+        return
     seite = (ORDNER / ANLEITUNG).read_text(encoding="utf-8")
-    schritte = re.findall(r'<li id="schritt-(\d+)" class="anl-teil">(.*?)</svg>', seite, re.DOTALL)
-    if not schritte or [int(n) for n, _ in schritte] != list(range(1, len(schritte) + 1)):
-        melde(f"{ANLEITUNG}: die Schritte müssen als #schritt-1, #schritt-2 … der Reihe nach stehen, je mit Zeichnung")
-    for n, inhalt in schritte:
-        if f"<h3>Schritt {n}: " not in inhalt or inhalt.count("<svg ") != 1:
-            melde(f"{ANLEITUNG}: Schritt {n} braucht seine Nummer in der Überschrift und genau eine Zeichnung")
-        if inhalt.count('class="da"') != 1 or 'aria-label="Du bist jetzt in ' not in inhalt:
-            melde(f"{ANLEITUNG}: bei Schritt {n} fehlt, in welchem Programm man ist (.ort)")
     erweiterung = re.compile(r"https://chromewebstore\.google\.com/[\w/-]+")
     adressen = set(erweiterung.findall(seite))
     texte = [p for ort in (Path("plugin"), VORLAGE) for p in ort.rglob("*.md")]

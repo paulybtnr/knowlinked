@@ -67,7 +67,7 @@ Diese Notiz im Wurzelordner (Vorlage `Vorlagen/Portal-Stand.md`) zeigt der Perso
 - **Etappe 4 hat einen eigenen Stand:** `bei Bedarf` heißt, dass noch Unterlagen auf `gefunden` stehen und geladen werden, wenn ihr Fach dran ist. Das ist **keine offene Etappe**, du bietest dort kein Weitermachen an. Beim Laden steht sie auf `läuft`, danach wieder auf `bei Bedarf`, solange noch etwas auf `gefunden` steht, sonst auf `fertig`. Kommt später Neues als `gefunden` dazu, wird aus `fertig` wieder `bei Bedarf`.
 - **Ältere Notizen** haben die Zeile „Wann geladen wird“ nicht. Fehlt sie oder ist sie leer und ist das Laden erlaubt, gilt `Fach für Fach bei Bedarf`, auch wenn Etappe 4 noch auf `offen` oder `läuft` steht. Beim nächsten Schreiben ergänzt du die Zeile und den Stand, ohne danach zu fragen.
 - Eine Etappe ist `unsicher`, wenn ein Kurs darin `unsicher` ist, und `übersprungen`, wenn die Erlaubnis sie nicht umfasst (Etappe 4, wenn die Person selbst lädt).
-- Einmalige Punkte (alte Chats gefragt, Sync vorgeschlagen, Hinweise gegeben, Nachsehen angeboten) stehen unter „Schon besprochen“. Was dort steht, fragst du nicht noch einmal; was fehlt, holst du im Abschluss nach.
+- Einmalige Punkte (alte Chats gefragt, nach dem Tablet gefragt, Hinweise gegeben, Nachsehen angeboten) stehen unter „Schon besprochen“. Was dort steht, fragst du nicht noch einmal; was fehlt, holst du im Abschluss nach.
 - Du schreibst nie „fertig“, wenn du etwas nicht lesen konntest.
 
 **Weitermachen nach einem Abbruch** (Sitzung abgelaufen, App zu, Nutzungslimit, neuer Chat): Lies zuerst `Portal-Stand.md`. `fertig` und `unsicher` liest du nicht noch einmal; bei `unsicher` klärst du die offene Frage. Die Kursliste darfst du immer öffnen, um zu den Kursen zu kommen. Was auf `läuft` steht, wurde unterbrochen: Du liest es neu und vergleichst mit dem, was schon im Ordner liegt. Für Etappe 4 gilt das nur bei `gleich alles`; sonst setzt du sie zurück auf `bei Bedarf`. Geladen wird immer nur, was noch auf `gefunden` steht. Sagt die Person „mach mit dem Portal weiter“ und fehlen nur noch Unterlagen, nennst du je Fach die Zahl und fragst, welches Fach du laden sollst. Bitte die Person, sich wieder anzumelden, und sag in einem Satz, wo du weitermachst.
@@ -173,7 +173,7 @@ Die Unterlagen gehören den Lehrenden. Sie sind für das eigene Lernen da und ko
    - Will sie jetzt laden, bringst du zuerst die Punkte 4 bis 6, denn die Einrichtung wartet nicht auf Dateien. Dann lädst du nach Abschnitt 6.
    - Hast du keine Unterlagen gefunden, entfällt die Frage, und Etappe 4 ist `fertig`.
 3. Sind schon Kursunterlagen da, biete an, sie mit `einlesen` ins Wiki aufzunehmen, **ein Fach nach dem anderen**, und frag, mit welchem es losgeht. Alles auf einmal kann das Nutzungslimit aufbrauchen. Danach zeigt `stundenplan` je Fach, was im Wiki noch fehlt.
-4. Hol aus `start` nach, was noch fehlt: Sync-Vorschlag (Abschnitt 5) und die einmaligen Hinweise (Abschnitt 6).
+4. Hol aus `start` nach, was noch fehlt: die einmalige Frage nach dem Tablet mit Link auf die Anleitung (Wortlaut in `start`, Abschnitt 7) und die Hinweise (Abschnitt 6). Steht unter „Schon besprochen“, dass der Sync vorgeschlagen wurde, zählt die Frage als gestellt.
 5. Biete das regelmäßige Nachsehen an (Abschnitt 9).
 6. Hat die Person am Anfang Ja zur Studienmail gesagt, richte das als letzten Punkt ein, nach `mail.md` neben dieser Datei.
 

@@ -51,5 +51,5 @@ Stand: `offen`, `läuft`, `fertig`, `unsicher` oder `übersprungen`. Bei den Unt
 - 
 
 ## Schon besprochen
-<!-- Alte Chats, Sync, Hinweise, regelmäßiges Nachsehen: je Zeile mit Datum und Antwort -->
+<!-- Alte Chats, Tablet, Hinweise, regelmäßiges Nachsehen: je Zeile mit Datum und Antwort -->
 - 

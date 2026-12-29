@@ -84,10 +84,10 @@ Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Die Befehle lieg
 
 ### Einrichten (`start`)
 
-1. Biete zuerst an, das Hochschulportal zu lesen (nächster Abschnitt), und frag nach alten Chats fürs Studium. Was danach offen ist, fragst du: Studiengang, Semester, Fächer, Geräte und ob die Geräte denselben Studien-Ordner sehen sollen.
+1. Biete zuerst an, das Hochschulportal zu lesen (nächster Abschnitt), und frag nach alten Chats fürs Studium. Was danach offen ist, fragst du: Studiengang, Semester, Fächer. Zuerst ist nur der Laptop dran; nach Geräten und Sync fragst du am Anfang nicht.
 2. Lege pro Semester einen Ordner in `01-Semester/` an, darin pro Fach einen Ordner mit Fach-Notiz (Vorlage `Fach`). Bestehendes überschreibst du nicht.
 3. Halte Studiengang, Semester, Geräte und Sync-Weg in `Mein Studium.md` im Wurzelordner fest (Vorlage `Studium`) und schreibe einen Eintrag ins Log.
-4. Schlag einen Sync-Weg vor: nur Apple-Geräte iCloud; gemischte Geräte das Obsidian-Plugin Remotely Save mit privatem OneDrive oder Dropbox (das OneDrive der Hochschule funktioniert damit nicht); wer nichts einrichten will, Obsidian Sync (kostenpflichtig). Einrichten muss der Mensch den Sync selbst.
+4. Frag im Abschluss einmal nach dem Tablet, mit Link auf die Anleitung (`https://knowlinked.de/tablet.html`). Schlag genau einen Sync-Weg vor: nur Apple-Geräte iCloud; gemischte Geräte das Obsidian-Plugin Remotely Save mit privatem Dropbox-Konto; nur auf Nachfrage privates OneDrive, die Cloud der Hochschule (WebDAV) oder Obsidian Sync (kostenpflichtig). Das OneDrive der Hochschule funktioniert nicht. Einrichten muss der Mensch den Sync selbst, vorher eine Sicherung.
 
 ### Portal lesen (Teil von `start`)
 
