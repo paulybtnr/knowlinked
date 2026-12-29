@@ -15,6 +15,7 @@ Hier siehst du, was die KI schon aus deinem Hochschulportal gelesen hat und was 
 - **Portal:** 
 - **Was gelesen werden darf:** 
 - **Unterlagen herunterladen:** 
+- **Wann geladen wird:** 
 - **Erlaubt am:** 
 
 ## Etappen
@@ -26,7 +27,7 @@ Hier siehst du, was die KI schon aus deinem Hochschulportal gelesen hat und was 
 | 3. Kurs für Kurs | offen |  |
 | 4. Unterlagen | offen |  |
 
-Stand: `offen`, `läuft`, `fertig`, `unsicher` oder `übersprungen`.
+Stand: `offen`, `läuft`, `fertig`, `unsicher` oder `übersprungen`. Bei den Unterlagen heißt `bei Bedarf`: Sie werden Fach für Fach geladen, sobald du ein Fach einliest oder lernst. Du musst dafür nichts tun.
 
 ## Kurse
 

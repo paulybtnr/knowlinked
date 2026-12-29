@@ -11,7 +11,7 @@ Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md`
 
 Du arbeitest mit den Datei-Werkzeugen und, nur im Chrome-Weg, mit Claude in Chrome zum Lesen von Webseiten. Du führst keine Befehle des Systems aus, schreibst keine Skripte, installierst nichts und lädst keine Dateien herunter.
 
-**Beim Einrichten über das Portal** (Befehl `start`, Datei `../start/portal.md`) gelten zwei Ausnahmen, und nur dort, nur nach der Erlaubnis der Person: Neue Notizen entstehen vor der Bestätigung und sind so markiert, und Kursunterlagen dürfen geladen und nach `Quellen/` kopiert werden. Alles andere hier gilt auch dort. Den Studienführer des Studiengangs holt ebenfalls nur `start` (`../start/studienfuehrer.md`). Rufst du `stundenplan` allein auf, gibt es diese Ausnahmen nicht. Liegt in `Quellen/Studiengang/` schon ein Studienführer, liest du ihn als Quelle für Termine und Module mit.
+**Beim Einrichten über das Portal und beim späteren Laden von Unterlagen zu einem Fach** (Befehl `start`, Datei `../start/portal.md`) gelten zwei Ausnahmen, und nur dort, nur nach der Erlaubnis der Person: Neue Notizen entstehen vor der Bestätigung und sind so markiert, und Kursunterlagen dürfen geladen und nach `Quellen/` kopiert werden. Alles andere hier gilt auch dort. Den Studienführer des Studiengangs holt ebenfalls nur `start` (`../start/studienfuehrer.md`). Rufst du `stundenplan` allein auf, gibt es diese Ausnahmen nicht. Liegt in `Quellen/Studiengang/` schon ein Studienführer, liest du ihn als Quelle für Termine und Module mit.
 
 Vorlagen: `Vorlagen/Fach.md`, `Vorlagen/Stundenplan.md`, `Vorlagen/Fristen.md` (`{{title}}` durch den Namen der Notiz, `{{date}}` durch das heutige Datum als `JJJJ-MM-TT` ersetzen). Fehlt `Vorlagen/Stundenplan.md` oder `Vorlagen/Fristen.md`, weil der Studien-Ordner aus einer älteren Vorlage stammt, legst du die Notiz mit dem Kopf `typ` (`stundenplan` oder `fristen`), `titel`, `semester`, `stand_uni`, `erstellt`, `aktualisiert` und den Abschnitten aus Schritt 4 an.
 
@@ -24,7 +24,7 @@ Vorlagen: `Vorlagen/Fach.md`, `Vorlagen/Stundenplan.md`, `Vorlagen/Fristen.md` (
 
 - Den Chrome-Weg gibt es nur, wenn du Werkzeuge von Claude in Chrome hast, die Google Chrome steuern. Hast du keine, nimmst du den Ersatzweg und sagst das in einem Satz. Du richtest Chrome und die Erweiterung nicht selbst ein; möchte die Person sie haben, steht der Weg mit dem Link zur Anleitung in `../start/portal.md`, Abschnitt 1.
 - Der Ersatzweg ist vollständig: Alles, was der Chrome-Weg in den Studien-Ordner bringt, geht auch so.
-- **PDF im Browser:** Den Inhalt eines PDFs, das Chrome anzeigt, kannst du nicht zuverlässig als Text lesen. Ist das Modulhandbuch ein PDF, bittest du die Person, es selbst herunterzuladen und in `Quellen/` zu legen (am besten `Quellen/<Semester>/`); dann liest du es mit den Datei-Werkzeugen wie im Ersatzweg. Du lädst es nicht selbst herunter (Ausnahme nur beim Einrichten über das Portal, siehe oben).
+- **PDF im Browser:** Den Inhalt eines PDFs, das Chrome anzeigt, kannst du nicht zuverlässig als Text lesen. Ist das Modulhandbuch ein PDF, bittest du die Person, es selbst herunterzuladen und in `Quellen/` zu legen (am besten `Quellen/<Semester>/`); dann liest du es mit den Datei-Werkzeugen wie im Ersatzweg. Du lädst es nicht selbst herunter (Ausnahme nur nach `../start/portal.md`, siehe oben).
 - Beide Wege lassen sich mischen: Stundenplan aus dem Portal, Modulhandbuch als PDF.
 
 ## Anmeldung: nur die Person
