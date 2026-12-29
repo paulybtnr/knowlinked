@@ -308,11 +308,12 @@ section { padding-block: clamp(var(--abstand-6), 6vw, var(--abstand-8)); }
    Station ins Fenster passt und niemand „Bewegung reduzieren“ eingestellt
    hat. Nur dann rastet das Scrollen ein: mit dem Finger über scroll-snap,
    mit Maus und Touchpad über pfad.js (scroll-snap zöge die Seite dort nach
-   einer kleinen Drehung am Rad immer wieder zurück). Ohne JavaScript ist es
+   einer kleinen Drehung am Rad immer wieder zurück). .faehrt setzt pfad.js,
+   solange „Weiter“ oder ein Punkt die Seite bewegt. Ohne JavaScript ist es
    eine ganz normale Seite. */
 .startseite { scroll-padding-top: 0; }
 @media (pointer: coarse) {
-  .startseite.rastet { scroll-snap-type: y mandatory; }
+  .startseite.rastet:not(.faehrt) { scroll-snap-type: y mandatory; }
 }
 .startseite body { position: relative; }
 

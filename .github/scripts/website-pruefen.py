@@ -595,9 +595,12 @@ def pruefe_pfad(stil):
             melde(f"pfad.js: {wort} ist nicht vorgesehen, das Scrollen und der Verlauf gehören dem Browser")
     if "prefers-reduced-motion: reduce" not in code:
         melde("pfad.js: „Bewegung reduzieren“ wird nicht gelesen")
-    if not re.search(r"@media \(pointer: coarse\) \{\s*\.startseite\.rastet \{ scroll-snap-type: y mandatory; \}\s*\}", stil) \
+    if not re.search(r"@media \(pointer: coarse\) \{\s*\.startseite\.rastet:not\(\.faehrt\) \{ scroll-snap-type: y mandatory; \}\s*\}", stil) \
             or stil.count("scroll-snap-type") != 1:
-        melde("stil.css: eingerastet wird nur mit dem Finger und nur mit .rastet am Dokument")
+        melde("stil.css: eingerastet wird nur mit dem Finger, nur mit .rastet am Dokument und nicht, solange „Weiter“ fährt (.faehrt)")
+    # Sonst springt Safari auf dem iPhone nach „Weiter“ zurück (BUG-003)
+    if "classList.add('faehrt')" not in code or "classList.remove('faehrt')" not in code:
+        melde("pfad.js: „Weiter“ schaltet das Einrasten nicht mit .faehrt aus und wieder an")
     # Am Handy steht die Übergabe an den Laptop, mit einem Weg zum Knopf
     for kennung in ("link-schicken", "link-meldung", "doch-laptop"):
         if f'id="{kennung}"' not in abschnitte[STATIONEN.index("einrichten")]:

@@ -16,6 +16,8 @@
   const wurzel = document.documentElement;
   const links = Array.prototype.slice.call(pfad.querySelectorAll('a'));
   const stationen = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  const nachlesen = document.getElementById('nachlesen');
+  const halte = nachlesen ? stationen.concat(nachlesen) : stationen;
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Eingerastet wird nur, wenn jede Station ganz ins Fenster passt. Bei
@@ -25,7 +27,40 @@
     wurzel.classList.toggle('rastet', passt && !ruhig.matches);
   }
 
+  // Solange die Seite zu einer Station fährt, ist das Einrasten des Browsers
+  // aus (.faehrt in stil.css). Safari auf dem iPhone merkt sich sonst die
+  // Station, auf der zuletzt ein Finger eingerastet ist, und springt nach
+  // jedem „Weiter“ dorthin zurück. Das Ende der Fahrt erkennt eine kurze
+  // Ruhe beim Scrollen, denn „scrollend“ kennt nicht jeder Browser.
+  let fahrt = 0;          // Uhr bis zum Ende der Fahrt, 0 = keine Fahrt
+  let gewischt = false;   // ein Finger hat in die Fahrt eingegriffen
+  function fahren(frist) {
+    window.clearTimeout(fahrt);
+    fahrt = window.setTimeout(ankommen, frist);
+    wurzel.classList.add('faehrt');
+  }
+  function ankommen() {
+    const oben = halte.map(function (s) { return Math.abs(s.getBoundingClientRect().top); });
+    const n = oben.indexOf(Math.min.apply(null, oben));
+    const frei = nachlesen && nachlesen.getBoundingClientRect().top <= 0;
+    if (gewischt && !frei && oben[n] > 2 && wurzel.classList.contains('rastet')) {
+      hin(halte[n]);
+      return;
+    }
+    fahrt = 0;
+    wurzel.classList.remove('faehrt');
+  }
+  window.addEventListener('scroll', function () { if (fahrt) { fahren(200); } }, { passive: true });
+  window.addEventListener('touchstart', function () {
+    if (fahrt) { gewischt = true; fahren(10000); }
+  }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (art) {
+    window.addEventListener(art, function () { if (fahrt) { fahren(200); } }, { passive: true });
+  });
+
   function hin(ziel, sofort) {
+    gewischt = false;
+    fahren(400);
     ziel.scrollIntoView({ behavior: sofort || ruhig.matches ? 'instant' : 'smooth', block: 'start' });
   }
 
@@ -34,8 +69,6 @@
   // selbst gescrollt hat, nicht nach einem Sprung der Suche im Browser oder der
   // Tabulatortaste. Ab „Zum Nachlesen“ bleibt alles, wie es ist.
   const finger = window.matchMedia('(pointer: coarse)');
-  const nachlesen = document.getElementById('nachlesen');
-  const halte = nachlesen ? stationen.concat(nachlesen) : stationen;
   let ruhe = 0;          // hier stand die Seite zuletzt still
   let selbst = false;    // Rad, Finger oder Taste seit dem letzten Stillstand
   const TASTEN = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '];
