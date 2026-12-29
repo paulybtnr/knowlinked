@@ -22,7 +22,7 @@ Liegt im Wurzelordner `Portal-Stand.md` mit offenen Etappen, sagst du, wie weit 
 
 Fast alles, was du wissen musst, steht im Hochschulportal. Frag deshalb nicht zuerst Studiengang und Fächer ab, sondern stell diese Fragen in einem Block:
 
-1. **Portal:** „Darf ich dein Hochschulportal lesen und daraus deinen Studien-Ordner anlegen? Du meldest dich selbst an, ich ändere dort nichts.“ Die Stufen mit Zweck, die Empfehlung und die Frage nach den Unterlagen stehen in `portal.md`, Abschnitt 2.
+1. **Portal:** „Darf ich das Portal deiner Uni oder Hochschule lesen, zum Beispiel Moodle, Stud.IP oder ILIAS, und daraus deinen Studien-Ordner anlegen? Du meldest dich selbst an, ich ändere dort nichts.“ Die Stufen mit Zweck, die Empfehlung und die Frage nach den Unterlagen stehen in `portal.md`, Abschnitt 2.
 2. **Alte Chats:** „Hast du mit ChatGPT oder Claude schon fürs Studium gearbeitet? Darf ich diese Chats später durchsehen?“ Bei Ja erklärst du gleich, wie sie den Export anfordert (Befehl `chats`), denn er kann Tage dauern. Das Übernehmen kommt nach dem Portal. Übernommen wird nur, was die Person dort auswählt.
 3. **Geräte** und 4. **Sync** wie in Abschnitt 3.
 

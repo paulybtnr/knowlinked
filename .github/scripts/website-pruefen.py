@@ -20,6 +20,11 @@ Impressum und Datenschutz (impressum.html, datenschutz.html) sind eigene
 Seiten mit denselben Regeln. Jede Seite verlinkt beide im Fuß, Links auf
 Seiten in website/ müssen auf eine Datei zeigen, die es gibt.
 
+Die Anleitung fürs Portal (portal.html) braucht zu jedem Schritt eine Zeichnung
+und die Marke, in welchem Programm man ist. Jeder Link aus der Vorlage und den
+Befehlen auf eine Seite von knowlinked.de trifft eine Datei und eine Sprungmarke,
+die es gibt, und die Adresse der Erweiterung ist überall dieselbe (pruefe_anleitung).
+
 Die Startseite ist ein Pfad aus Stationen: Reihenfolge, Punkte und „Weiter“
 gehören zusammen (pruefe_pfad). Die Übung (#ueben, ueben.js) zeigt dieselbe
 Datei und denselben Knopf wie die Einrichtung und lädt nichts (pruefe_uebung).
@@ -48,13 +53,16 @@ from urllib.parse import urlparse
 
 ORDNER = Path("website")
 # Adressen, auf die Links zeigen dürfen. docs.github.com und das Landesamt
-# nennt die Datenschutzerklärung.
-ERLAUBTE_ZIELE = {"github.com", "docs.github.com", "www.lda.bayern.de"}
+# nennt die Datenschutzerklärung, Google die Anleitung fürs Portal (Chrome und
+# die Erweiterung).
+ERLAUBTE_ZIELE = {"github.com", "docs.github.com", "www.lda.bayern.de",
+                  "www.google.com", "chromewebstore.google.com"}
 # Adresse der Seite, steht im Kopf von index.html als <link rel="canonical">
 HAUPTADRESSE = "https://knowlinked.de/"
 STARTSEITE = "index.html"
 FEHLERSEITE = "404.html"
 RECHTSSEITEN = ("impressum.html", "datenschutz.html")
+ANLEITUNG = "portal.html"
 # Attribute, über die der Browser von selbst etwas lädt oder abschickt
 LADEN = {
     ("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -350,9 +358,9 @@ def pruefe_fehlerseite():
 
 
 def pruefe_rechtsseiten():
-    """Impressum und Datenschutz: eigene Seiten, kein Schalter, Weg zurück."""
+    """Impressum, Datenschutz und Anleitung: eigene Seiten, kein Schalter, Weg zurück."""
     seiten = []
-    for name in RECHTSSEITEN:
+    for name in (*RECHTSSEITEN, ANLEITUNG):
         if not (ORDNER / name).is_file():
             melde(f"website/{name} fehlt")
             continue
@@ -767,6 +775,35 @@ def pruefe_stand():
             melde(f"index.html: zu „{name}“ fehlt die Zeile unter „Was die einzelnen Punkte tun“")
 
 
+def pruefe_anleitung():
+    """Schritte der Anleitung fürs Portal und die Links, die von außen darauf zeigen."""
+    if not (ORDNER / ANLEITUNG).is_file():
+        return      # meldet pruefe_rechtsseiten
+    seite = (ORDNER / ANLEITUNG).read_text(encoding="utf-8")
+    schritte = re.findall(r'<li id="schritt-(\d+)" class="anl-teil">(.*?)</svg>', seite, re.DOTALL)
+    if not schritte or [int(n) for n, _ in schritte] != list(range(1, len(schritte) + 1)):
+        melde(f"{ANLEITUNG}: die Schritte müssen als #schritt-1, #schritt-2 … der Reihe nach stehen, je mit Zeichnung")
+    for n, inhalt in schritte:
+        if f"<h3>Schritt {n}: " not in inhalt or inhalt.count("<svg ") != 1:
+            melde(f"{ANLEITUNG}: Schritt {n} braucht seine Nummer in der Überschrift und genau eine Zeichnung")
+        if inhalt.count('class="da"') != 1 or 'aria-label="Du bist jetzt in ' not in inhalt:
+            melde(f"{ANLEITUNG}: bei Schritt {n} fehlt, in welchem Programm man ist (.ort)")
+    erweiterung = re.compile(r"https://chromewebstore\.google\.com/[\w/-]+")
+    adressen = set(erweiterung.findall(seite))
+    texte = [p for ort in (Path("plugin"), VORLAGE) for p in ort.rglob("*.md")]
+    for datei in sorted(texte):
+        inhalt = datei.read_text(encoding="utf-8")
+        adressen |= set(erweiterung.findall(inhalt))
+        for pfad, marke in re.findall(rf"{re.escape(HAUPTADRESSE)}([\w./-]*\w)?(?:#([\w-]+))?", inhalt):
+            ziel = ORDNER / (pfad or STARTSEITE)
+            if not ziel.is_file():
+                melde(f"{datei}: Link auf {HAUPTADRESSE}{pfad}, die Seite gibt es in website/ nicht")
+            elif marke and f'id="{marke}"' not in ziel.read_text(encoding="utf-8"):
+                melde(f"{datei}: {pfad} hat keine Sprungmarke #{marke}")
+    if len(adressen) != 1:
+        melde(f"Die Adresse der Erweiterung muss überall dieselbe sein, gefunden: {', '.join(sorted(adressen))}")
+
+
 def main():
     if not (ORDNER / STARTSEITE).is_file():
         print(f"website/{STARTSEITE} fehlt")
@@ -787,7 +824,7 @@ def main():
     fehlerseite = pruefe_fehlerseite()
     pruefe_fusslinks([seite] + ([fehlerseite] if fehlerseite else []) + pruefe_rechtsseiten())
     for datei in sorted(ORDNER.rglob("*.html")):
-        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE, *RECHTSSEITEN):
+        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE, *RECHTSSEITEN, ANLEITUNG):
             melde(f"{datei}: diese HTML-Datei kennt die Prüfung nicht, bitte website-pruefen.py erweitern")
 
     # Die Zeilen fürs Terminal stehen genau so in der Anleitung
@@ -811,6 +848,7 @@ def main():
     pruefe_pfad(stil)
     pruefe_uebung()
     pruefe_ablauf()
+    pruefe_anleitung()
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")

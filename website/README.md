@@ -1,10 +1,11 @@
 # Website
 
-Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu eine Anleitung mit Bildern fürs Portal, eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Text und Aufbau der Seite |
+| `portal.html` | Anleitung mit Bildern: Google Chrome mit Claude verbinden, siehe „Anleitung fürs Portal“ |
 | `404.html` | Fehlerseite für Adressen, die es nicht gibt |
 | `impressum.html` | Impressum, siehe „Impressum und Datenschutz“ |
 | `datenschutz.html` | Datenschutzerklärung, siehe „Impressum und Datenschutz“ |
@@ -45,6 +46,15 @@ Zehn Abschnitte mit der Klasse `station`, jeder so hoch wie das Fenster, danach 
 - **Wer eine Station ändert,** sieht sie bei 375 × 632 (Handy mit Adressleiste), 768 × 1024, 1280 × 632 und 1440 × 900 an. Passt sie nicht hinein, schaltet sich das Einrasten auf der ganzen Seite ab. Bei sehr kleinen Fenstern (unter 360 × 640) ist das so gewollt.
 - **Handy oder Laptop** entscheidet `stil.css` nach dem Eingabegerät, nicht nach der Breite. „Link an mich schicken“ öffnet das Teilen-Menü des Geräts oder kopiert den Link; die Seite selbst verschickt nichts.
 - **Klassen:** `nur-js` und `nur-ohne-js` für Teile, die nur mit oder nur ohne JavaScript da sind, `data-nur="windows"` und `"mac"` für Teile eines Geräts.
+
+## Anleitung fürs Portal
+
+`portal.html` zeigt in sieben Schritten, wie man Google Chrome mit Claude verbindet, damit Claude das Portal der Uni oder Hochschule lesen kann. Der Befehl `start` schickt die Adresse in den Chat (`plugin/skills/start/portal.md`, Abschnitt 1), „Start hier“ verlinkt sie auch.
+
+- **Erst ausrollen, dann verlassen:** Ein Merge wirkt im Chat sofort, die Seite erst nach dem Ausrollen. Wer Adresse oder Sprungmarken (`#schritt-1` bis `#schritt-7`) ändert, rollt gleich nach dem Merge aus. Alte Studien-Ordner behalten ihre Links, deshalb bleiben Adresse und Marken möglichst so.
+- **Reihenfolge und Programme** stehen auch in der Tabelle in `portal.md`. Wer einen Schritt ändert, zieht sie nach.
+- **Kein Skript:** Die Seite geht ohne JavaScript, man scrollt. Wer zwischen Chrome und Claude-App wechselt, findet seine Stelle wieder.
+- **Knöpfe und Menüs** gehören Google und Anthropic und können sich ändern. Die Zeichnungen zeigen nur, was man wiedererkennen muss.
 
 ## Wissensgraph
 

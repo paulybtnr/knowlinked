@@ -6,7 +6,7 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 |---|---|---|
 | Studien-Ordner einrichten, Semester und Fächer anlegen | `/start` | `$start` |
 | Studienführer holen, Termine daraus übernehmen | `/start` und „hol meinen Studienführer“ | `$start` und „hol meinen Studienführer“ |
-| Hochschulportal lesen oder damit weitermachen | `/start` und „lies mein Portal“ | `$start` und „lies mein Portal“ |
+| Portal deiner Uni oder Hochschule lesen oder damit weitermachen | `/start` und „lies mein Portal“ | `$start` und „lies mein Portal“ |
 | Eine Quelle ins Wiki aufnehmen | `/einlesen` | `$einlesen` |
 | Eine Frage aus dem eigenen Wiki beantworten | `/frage` | `$frage` |
 | Abfragen lassen, Lernstand ansehen, Karteikarten schreiben | `/lernen` | `$lernen` |

@@ -47,6 +47,7 @@ Bernstein heißt **Quelle und Verknüpfung**, wie der leuchtende Knoten im Graph
 - den verknüpften Seiten darunter (Knoten von `.verknuepft`),
 - Links (`a`), denn ein Link ist eine Verknüpfung,
 - dem Knoten „Dein Studium“ im Bild bei „Warum“ und seinen Linien zu den vier Beispielen,
+- in der Anleitung fürs Portal der Linie vom Portal zum Studien-Ordner und der Linie zwischen Claude-App und Chrome, denn beides sind Verknüpfungen,
 - der Linie vom Handy zum Laptop im Bild der Übergabe, denn sie ist der Link, den man sich schickt,
 - im Graphen: dem Knoten, der aufleuchtet, und Begriffen als `[[Link]]`.
 
@@ -228,6 +229,15 @@ Die Startseite `vault-vorlage/Start hier.md` zeigt je Schritt ein gezeichnetes B
 ## Rechtsseiten
 
 Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Lesetext: Kopf mit Wortmarke, eine Textspalte, Fuß. Kein Graph, kein Skript, keine Karte. Klasse `rechtsseite` am `body`, der Text steht in `.rechtstext`. `h1` nimmt dort `--groesse-titel`, die Abschnitte (`h2`) `--groesse-mittel`, damit lange Texte ruhig bleiben. Der Link der gerade offenen Seite im Fuß steht in Leise (`aria-current="page"`).
+
+## Anleitung fürs Portal
+
+`portal.html` führt Menschen ohne IT-Erfahrung durch sieben Schritte. Klasse `anleitung` am `body`, kein Graph, kein Skript, kein Einrasten.
+
+- **Ein Schritt, ein Bild:** eine Überschrift mit Nummer, höchstens drei kurze Absätze, eine Zeichnung. Ausnahmen stehen in einem Aufklappfeld. Unter 60 rem steht das Bild unter den Worten, darüber rechts.
+- **Wo man ist** (`.ort`): Über jedem Schritt stehen „Google Chrome“ und „Claude-App“ als zwei Knoten an einer Kante, in Textfarbe. Gefüllt und halbfett ist das Programm, in dem man gerade ist. Wechselt man, sagt der erste, halbfette Satz, wohin man klickt.
+- **Zeichnungen** (`.skizze`): inline SVG im Raster 360 mal 250, Schrift 13, 14 oder 18 Einheiten als Attribut. Fenster haben Fläche `--flaeche`, Unwichtiges ist ein Balken in `--linie`, der gemeinte Knopf ist gefüllt. Die Namen Google Chrome, Edge und Claude stehen hier im Bild, weil es um genau diese Programme geht; Logos nicht.
+- **Beschriftung:** Jede Zeichnung sagt in `aria-label`, was zu sehen ist.
 
 ## Der Graph
 

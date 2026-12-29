@@ -14,15 +14,23 @@ Es gelten die Regeldatei im Wurzelordner und **diese Abschnitte aus dem Befehl `
 | Claude, aber ohne diese Werkzeuge | Beim Einrichten der Erweiterung helfen (unten). Will die Person nicht oder klappt es nicht: **Ersatzweg** (Abschnitt 8) |
 | Codex, anderer Browser als Google Chrome, Tablet, Handy | **Ersatzweg**. Du sagst das in einem Satz und machst direkt weiter |
 
-**Claude in Chrome einrichten.** Klicken und anmelden muss die Person selbst. Nenn die Schritte als Liste zum Abhaken und warte auf „fertig“:
+**Claude in Chrome einrichten.** Klicken und anmelden muss die Person selbst. Vielen ist das neu, und das Wechseln zwischen Chrome und der Claude-App verwirrt. Schick deshalb keine Liste, sondern nur diesen Text:
 
-- [ ] Google Chrome ist auf dem Rechner. Die Erweiterung braucht ein bezahltes Abo von Claude (ab Pro).
-- [ ] In der Claude-App in den Einstellungen bei den Connectors „Claude in Chrome“ öffnen und einschalten.
-- [ ] Die Erweiterung in Google Chrome installieren: `https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn`
-- [ ] In der Erweiterung mit demselben Claude-Konto anmelden wie in der Claude-App, sonst finden sich beide nicht.
-- [ ] Im Chat im Menü für Connectors „Claude in Chrome“ einschalten, falls es dort aus ist.
+> Damit ich dein Portal lesen kann, verbinden wir einmal Google Chrome mit Claude. Hier siehst du jeden Klick als Bild: [Anleitung öffnen](https://knowlinked.de/portal.html). Du brauchst dafür Claude mit Abo, ab Claude Pro.
+>
+> Schreib mir „fertig“, wenn du Schritt 5 geschafft hast. Hängst du fest, schreib mir einfach, was du gerade siehst.
 
-Danach prüfst du, ob du die Werkzeuge hast. Wenn nicht: Claude-App und Chrome einmal neu starten, diesen Ordner wieder öffnen und „mach mit dem Portal weiter“ schreiben. Hilft das nicht, nimmst du den Ersatzweg. Die Namen der Menüs können sich ändern; dann beschreibst du, was gesucht wird, statt einen Knopf zu erfinden.
+Hängt die Person fest oder öffnet sich die Seite nicht, hilfst du mit **genau einem Schritt auf einmal** und wartest auf die Antwort. Sag immer zuerst, in welchem Programm sie gerade sein soll, und häng den Link zum Schritt an (`https://knowlinked.de/portal.html#schritt-3`):
+
+| Schritt | Programm | Was die Person tut |
+|---|---|---|
+| 1 | Google Chrome | Chrome öffnen, nicht Edge oder Safari |
+| 2 | Google Chrome | die Erweiterung hinzufügen: `https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn` |
+| 3 | Google Chrome | oben rechts auf das Puzzleteil klicken und Claude anheften |
+| 4 | Google Chrome | auf das Symbol von Claude klicken und sich mit demselben Konto anmelden wie in der Claude-App, sonst finden sich beide nicht |
+| 5 | Claude-App | in den Einstellungen bei den Connectors „Claude in Chrome“ einschalten; ist es im Chat im Menü für Connectors aus, auch dort |
+
+Nach „fertig“ prüfst du, ob du die Werkzeuge hast. Wenn nicht: Claude-App und Chrome einmal neu starten, diesen Ordner wieder öffnen und „mach mit dem Portal weiter“ schreiben. Hilft das nicht, nimmst du den Ersatzweg. Die Namen der Menüs können sich ändern; dann beschreibst du, was gesucht wird, statt einen Knopf zu erfinden.
 
 ## 2. Erlaubnis holen
 
@@ -45,7 +53,7 @@ Sag dazu in zwei Sätzen: Neue Ordner und Notizen legst du gleich an und markier
 
 Trag die Erlaubnis gleich ein; damit entsteht `Portal-Stand.md`. Bei „Portal“ steht die Startadresse, gekürzt wie bei Belegen.
 
-Dann meldet sich die Person selbst an, wie in `stundenplan` beschrieben, und sagt „angemeldet“. Kommt trotzdem eine Anmeldeseite, liest du nichts, lässt den Tab für sie offen, schreibst „Anmeldung fehlt“ unter „Noch zu klären“ und wartest. Eine Etappe, in der du noch nichts gelesen hast, bleibt `offen`.
+Dann meldet sich die Person selbst an, wie in `stundenplan` beschrieben, und sagt „angemeldet“. Du bittest sie so: „Öffne dein Portal in Google Chrome und melde dich dort an. Komm danach hierher zurück und schreib ‚angemeldet‘. [So sieht das aus](https://knowlinked.de/portal.html#schritt-6).“ Kommt trotzdem eine Anmeldeseite, liest du nichts, lässt den Tab für sie offen, schreibst „Anmeldung fehlt“ unter „Noch zu klären“ und wartest. Eine Etappe, in der du noch nichts gelesen hast, bleibt `offen`.
 
 ## 3. Der Stand: `Portal-Stand.md`
 
