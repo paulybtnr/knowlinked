@@ -20,6 +20,8 @@ Du kannst der KI alles in ganzen Sätzen sagen. Für die häufigsten Aufgaben gi
 
 Ein **Wissenspaket** ist Lernmaterial, das andere mit dir geteilt haben: entweder selbst geschriebene Notizen oder eine Sammlung mit Zusammenfassungen und alten Klausuren.
 
+Welcher Satz passt, wenn ein Skript, eine Klausur oder ein Referat ansteht, zeigt die Seite [So geht’s mit Claude](https://knowlinked.de/so-gehts.html), mit Beispielen zum Durchklicken.
+
 Die Befehle sind schon in diesem Ordner enthalten, für Claude und für ChatGPT/Codex. Du musst dafür nichts installieren. Tippe in Claude einen Schrägstrich, dann siehst du die Liste.
 
 Zurück zu [[Start hier]].

@@ -1,11 +1,13 @@
 # Website
 
-Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu eine Anleitung mit Bildern fürs Portal, eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu eine Anleitung mit Bildern fürs Portal, die Seite „So geht’s mit Claude“ für die Zeit nach der Einrichtung, eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Text und Aufbau der Seite |
 | `portal.html` | Anleitung mit Bildern: Google Chrome mit Claude verbinden, siehe „Anleitung fürs Portal“ |
+| `so-gehts.html` | was man Claude nach der Einrichtung schreibt, nach Situationen, siehe „So geht’s mit Claude“ |
+| `so-gehts.js` | die Knöpfe zum Kopieren und die Beispiel-Chats auf dieser Seite |
 | `404.html` | Fehlerseite für Adressen, die es nicht gibt |
 | `impressum.html` | Impressum, siehe „Impressum und Datenschutz“ |
 | `datenschutz.html` | Datenschutzerklärung, siehe „Impressum und Datenschutz“ |
@@ -55,6 +57,15 @@ Zehn Abschnitte mit der Klasse `station`, jeder so hoch wie das Fenster, danach 
 - **Reihenfolge und Programme** stehen auch in der Tabelle in `portal.md`. Wer einen Schritt ändert, zieht sie nach.
 - **Kein Skript:** Die Seite geht ohne JavaScript, man scrollt. Wer zwischen Chrome und Claude-App wechselt, findet seine Stelle wieder.
 - **Knöpfe und Menüs** gehören Google und Anthropic und können sich ändern. Die Zeichnungen zeigen nur, was man wiedererkennen muss.
+
+## So geht’s mit Claude
+
+`so-gehts.html` zeigt acht Situationen aus dem Studium, je mit einem Satz zum Kopieren. Drei davon haben einen Beispiel-Chat zum Durchklicken. Es verlinken sie die Station „Loslegen“ und „Zum Nachlesen“, im Studien-Ordner „Start hier“ und „Die Befehle“.
+
+- **Erst ausrollen, dann verlassen:** wie bei der Anleitung fürs Portal. Adresse und Sprungmarken (`LAGEN` in der Prüfung) bleiben gleich, alte Studien-Ordner behalten ihre Links.
+- **Alles steht in `so-gehts.html`,** auch die Chats. `so-gehts.js` blendet sie nur schrittweise ein. Ohne JavaScript stehen sie ganz da, und die Knöpfe fehlen. `seite.js` gehört nicht auf diese Seite, `so-gehts.js` setzt `mit-js` selbst.
+- **Befehle und Sätze** vergleicht die Prüfung mit `vault-vorlage/`: Der Befehl muss da sein, und sein Satz muss wörtlich in seiner `SKILL.md` oder in „Die Befehle“ stehen. Die Liste am Ende nennt jeden Befehl genau einmal.
+- **Was ein Mensch nachzieht:** ob die Beispiel-Chats und „Gut zu wissen“ noch zu den Befehlen passen, wenn sich einer ändert.
 
 ## Wissensgraph
 
@@ -109,6 +120,7 @@ Umstellen auf `offen` erst, wenn das Projekt auf GitHub öffentlich ist.
 
 - **Neue Befehle:** Unter „Zum Nachlesen“, „Was schon geht“, wandert der Punkt von „Kommt noch“ (`#kommt-noch`, entfällt samt Überschrift, wenn nichts geplant ist) nach „Schon da“ und bekommt `data-befehl` mit dem Namen des Skills; darunter steht zu jedem Punkt eine Zeile. Die Prüfung im Repo vergleicht „Schon da“ mit den Befehlen in `vault-vorlage/.claude/skills/`.
 - **Geänderte oder entfernte Befehle:** Auch die Station „Was geht“ (`.geht`) nennt Befehle. Die Prüfung meldet jeden, den es in der Vorlage nicht gibt; ob der Satz darunter noch stimmt, liest ein Mensch nach.
+- **Befehle auf „So geht’s mit Claude“:** Ein neuer Befehl kommt dort in die Liste am Ende, ein geänderter Satz auch zu seiner Situation.
 - **Zeilen fürs Terminal:** Sie müssen wörtlich denen in `install/README.md` gleichen. Die Prüfung im Repo vergleicht das.
 - **Datei für Windows:** Knopf, Ziel-Adresse und Hinweis stehen zusammen im Block `#laden-windows` und lassen sich als Ganzes tauschen, falls später eine andere Datei geladen wird. Der Knopf zeigt auf die Adresse der Datei am neuesten Release. Sie muss wörtlich der in `install/README.md` gleichen, auch das vergleicht die Prüfung. Die Adresse gibt es erst, wenn eine Version veröffentlicht ist und `release-anhang.yml` die Datei angehängt hat.
 - **Schritte der Einrichtung:** Übung (`#ueb-feld`), Bilder der Einrichtung und die Station „Loslegen“ folgen `install/windows-fenster.ps1`, `install/mac.sh` und `install/README.md`. Knopf und Dateiname in der Übung vergleicht die Prüfung mit dem echten Knopf, alles andere zieht ein Mensch nach.

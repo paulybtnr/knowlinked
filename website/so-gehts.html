@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<!--
+  Die Seite für die Zeit nach der Einrichtung: acht Situationen aus dem
+  Studium, je mit einem Satz zum Kopieren, drei davon mit einem Beispiel-Chat
+  zum Durchklicken (so-gehts.js), am Ende alle Befehle. „Start hier“ und „Die
+  Befehle“ im Studien-Ordner verlinken sie; Adresse und Sprungmarken bleiben
+  deshalb gleich. Ohne JavaScript steht alles offen da. Mehr dazu in README.md
+  in diesem Ordner.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>So geht’s mit Claude: knowLinked</title>
+  <meta name="description" content="Dein Studien-Ordner ist eingerichtet, und jetzt? Sätze zum Kopieren für Skript, Klausur, Referat und mehr, mit Beispielen zum Durchklicken.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#15161c">
+  <link rel="stylesheet" href="stil.css">
+  <script src="so-gehts.js" defer></script>
+</head>
+<body class="anleitung so-gehts">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="marke" href="/" aria-label="knowLinked, zur Startseite"><picture><source srcset="wortmarke-hell.svg" media="(prefers-color-scheme: light)"><img src="wortmarke-dunkel.svg" width="181" height="20" alt="knowLinked"></picture></a>
+  </header>
+
+  <main id="inhalt">
+    <div class="anl-teil so-anfang">
+      <div>
+        <h1>So geht’s mit Claude.</h1>
+        <p class="einstieg">Alles ist eingerichtet. Jetzt schreibst du Claude einfach, was gerade ansteht.</p>
+        <p>Such dir deine Lage aus, kopier den Satz und füg ihn in Claude ein, in deinem Studien-Ordner. Fach und Thema ersetzt du durch deine.</p>
+        <p>Was Claude aus deinen Skripten, Folien und Mitschriften schreibt, ist dein <strong>Wiki</strong>: Seiten zu Themen und Begriffen, miteinander verlinkt und mit Quelle.</p>
+      </div>
+      <nav aria-labelledby="ansteht">
+        <h2 id="ansteht">Was steht an?</h2>
+        <ul class="lagen">
+          <li><a href="#skript">Neues Skript bekommen</a></li>
+          <li><a href="#frage">Etwas nicht verstanden</a></li>
+          <li><a href="#klausur">Morgen ist Klausur</a></li>
+          <li><a href="#referat">Referat steht an</a></li>
+          <li><a href="#semester">Neues Semester, neue Kurse</a></li>
+          <li><a href="#sammlung">Altklausuren oder Zusammenfassungen bekommen</a></li>
+          <li><a href="#chats">Gutes steckt noch in alten KI-Chats</a></li>
+          <li><a href="#hausarbeit">Hausarbeit schreiben</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section id="skript" class="anl-teil lage" aria-labelledby="skript-titel">
+      <div>
+        <h2 id="skript-titel">Neues Skript bekommen.</h2>
+        <p>Leg die Datei in den Ordner <strong>Quellen</strong> und schreib:</p>
+        <div class="satz">
+          <p id="satz-1">lies das neue Skript ein</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-1" aria-describedby="satz-1" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="einlesen">Als Befehl: /einlesen in Claude, $einlesen in ChatGPT/Codex</p>
+        <p>Danach stehen die wichtigsten Themen und Begriffe als eigene Seiten in deinem Wiki, jede Aussage mit Quelle.</p>
+      </div>
+      <div>
+        <h3>So läuft das ab</h3>
+        <ol class="gespraech bsp" id="chat-skript">
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">lies das neue Skript ein</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Ich habe „Statistik Skript Kapitel 3.pdf“ gelesen. Daraus würden 12 Seiten:</p>
+              <p><strong>Neu:</strong> Zusammenfassung, Haeufigkeitsverteilung, Mittelwert, Median, Modus, Spannweite, Quartile, Varianz, Standardabweichung, Normalverteilung<br><strong>Ergänzt:</strong> Stichprobe, Skalenniveaus</p>
+              <p>Soll ich das so anlegen?</p>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">ja, leg los</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Fertig: 10 Seiten sind neu, 2 ergänzt. Zum Beispiel:</p>
+              <ul class="verknuepft" aria-label="Neue Seiten im Wiki">
+                <li>Median</li>
+                <li>Standardabweichung</li>
+                <li>Normalverteilung</li>
+              </ul>
+              <p>Unklar blieb die Formel auf S. 41, sie ist im Scan nicht lesbar. Hast du eine Frage zum Stoff?</p>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">Wann nehme ich den Median und wann den Mittelwert?</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Den Median, wenn einzelne Werte stark aus der Reihe fallen. Sie verzerren den Mittelwert, den Median kaum.</p>
+              <p class="quelle">Median; Quelle: Statistik Skript Kapitel 3.pdf, S. 38</p>
+            </div>
+          </li>
+        </ol>
+        <p class="fussnote">Ausgedachtes Beispiel, hier läuft keine KI.</p>
+      </div>
+    </section>
+
+    <section id="frage" class="anl-teil lage" aria-labelledby="frage-titel">
+      <div>
+        <h2 id="frage-titel">Etwas nicht verstanden.</h2>
+        <p>Frag wie einen Menschen, der dein Skript gelesen hat:</p>
+        <div class="satz">
+          <p id="satz-2">Was steht bei mir zu Reliabilität?</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-2" aria-describedby="satz-2" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="frage">Als Befehl: /frage in Claude, $frage in ChatGPT/Codex</p>
+        <p>Danach hast du eine kurze Antwort aus deinen eigenen Unterlagen, mit Wiki-Seite und Quelle zum Nachschlagen.</p>
+      </div>
+      <div>
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Claude antwortet aus dem, was schon in deinem Studien-Ordner liegt. Steht dort nichts dazu, sagt es das zuerst.</li>
+          <li>Das klappt auch: „erklär mir das aus meinen Unterlagen“ oder „wo stand das mit der Stichprobe?“</li>
+          <li>Eine KI kann sich irren. Schau bei Wichtigem an der genannten Stelle nach.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="klausur" class="anl-teil lage" aria-labelledby="klausur-titel">
+      <div>
+        <h2 id="klausur-titel">Morgen ist Klausur.</h2>
+        <p>Erst schreibst du eine zur Probe:</p>
+        <div class="satz">
+          <p id="satz-3">bau mir eine Probeklausur für Statistik</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-3" aria-describedby="satz-3" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="klausur">Als Befehl: /klausur in Claude, $klausur in ChatGPT/Codex</p>
+        <p>Danach liegt eine Probeklausur in deinem Ordner <strong>03-Klausuren</strong>, noch ohne Lösungen.</p>
+        <p>Dann übst du, was noch nicht sitzt:</p>
+        <div class="satz">
+          <p id="satz-4">frag mich zu Statistik ab</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-4" aria-describedby="satz-4" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="lernen">Als Befehl: /lernen in Claude, $lernen in ChatGPT/Codex</p>
+        <p>Danach hast du fünf Fragen beantwortet und weißt, welche Themen noch schwach sind.</p>
+        <p class="fussnote">Beides nimmt nur Stoff, der schon eingelesen ist. Damit die Probeklausur aufgebaut ist wie die echte, braucht Claude eine Altklausur.</p>
+      </div>
+      <div>
+        <h3>So läuft das ab</h3>
+        <ol class="gespraech bsp" id="chat-klausur">
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">bau mir eine Probeklausur für Statistik</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Mein Plan nach deiner Altklausur von 2025: 90 Minuten, 60 Punkte. Teil A Ankreuzen (20), Teil B Begriffe erklären (15), Teil C Rechnen (25).</p>
+              <p>Die Probeklausur liegt jetzt in 03-Klausuren, ohne Lösungen. Schreib deine Antworten dort unter jede Aufgabe oder hier in den Chat.</p>
+            </div>
+          </li>
+          <li>
+            <p class="bsp-zeit">90 Minuten später</p>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">werte meine Probeklausur aus</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> 41 von 60 Punkten, das sind 68 Prozent. In der Altklausur steht kein Notenschlüssel, deshalb gebe ich keine Note.</p>
+              <p><strong>Aufgabe 4, 2 von 6 Punkten:</strong> Es fehlte, warum man die Wurzel zieht. Dadurch hat die Standardabweichung wieder dieselbe Einheit wie die Daten.</p>
+              <p class="quelle">Standardabweichung; Quelle: Statistik Skript Kapitel 3.pdf, S. 44</p>
+              <p>Zum Wiederholen:</p>
+              <ul class="verknuepft" aria-label="Themen zum Wiederholen">
+                <li>Standardabweichung</li>
+                <li>Median</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">frag mich zu Statistik ab</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> <strong>Frage 1 von 5:</strong> Was ist der Median?</p>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">der Wert in der Mitte</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> <strong>Teilweise.</strong> Es fehlt, dass die Werte dafür der Größe nach sortiert sein müssen. Der Median ist der mittlere Wert der sortierten Reihe.</p>
+              <p class="quelle">Median; Quelle: Statistik Skript Kapitel 3.pdf, S. 38</p>
+              <p><strong>Frage 2 von 5:</strong> Welche Einheit hat die Standardabweichung?</p>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">dieselbe wie die Daten</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> <strong>Richtig.</strong> Sie hat dieselbe Einheit wie die Daten.</p>
+              <p class="quelle">Standardabweichung; Quelle: Statistik Skript Kapitel 3.pdf, S. 44</p>
+              <p><strong>Frage 3 von 5:</strong> Was sagt der Modus?</p>
+            </div>
+          </li>
+        </ol>
+        <p class="fussnote">Ausgedachtes Beispiel, hier läuft keine KI.</p>
+      </div>
+    </section>
+
+    <section id="referat" class="anl-teil lage" aria-labelledby="referat-titel">
+      <div>
+        <h2 id="referat-titel">Referat steht an.</h2>
+        <p>Den Stoff hast du schon, jetzt fehlen die Folien:</p>
+        <div class="satz">
+          <p id="satz-5">mach mir eine Präsentation zu Gütekriterien</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-5" aria-describedby="satz-5" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="praesentation">Als Befehl: /praesentation in Claude, $praesentation in ChatGPT/Codex</p>
+        <p>Danach liegt eine PowerPoint-Datei in deinem Ordner <strong>02-Arbeiten</strong>, mit Quellen auf den Folien. Du bearbeitest sie ganz normal weiter.</p>
+        <p class="fussnote">Schau vorher nach, was deine Hochschule mit KI erlaubt. Sind fertige Texte verboten, baut Claude nur ein Gerüst, und du schreibst die Folien selbst.</p>
+      </div>
+      <div>
+        <h3>So läuft das ab</h3>
+        <ol class="gespraech bsp" id="chat-referat">
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">mach mir eine Präsentation zu Gütekriterien</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Zwei Fragen vorab: Wie lange redest du? Und was erlaubt deine Hochschule: fertige Texte von einer KI oder nicht, und musst du es angeben?</p>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">10 Minuten, fertige Texte sind erlaubt, ich muss KI angeben</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Das ist mein Folienplan:</p>
+              <ol class="bsp-folien" aria-label="Folienplan">
+                <li>Gütekriterien (Titelfolie)</li>
+                <li>Drei Kriterien zeigen, ob eine Messung taugt (S. 30)</li>
+                <li>Objektiv: Es ist egal, wer misst (S. 31)</li>
+                <li>Reliabel: Wiederholen bringt dasselbe Ergebnis (S. 34)</li>
+                <li>Valide: Gemessen wird, was gemessen werden soll (S. 37)</li>
+                <li>Ohne Reliabilität keine Validität (S. 38)</li>
+                <li>Fazit (S. 34 und 37)</li>
+                <li>Quellen, mit Hinweis auf die KI</li>
+              </ol>
+              <p class="quelle">Quelle: Methoden 1 Skript, S. 30 bis 38</p>
+              <p>Soll ich daraus die PowerPoint-Datei bauen? Du kannst vorher alles ändern.</p>
+            </div>
+          </li>
+          <li>
+            <p class="du"><span class="wer">Du</span> <span class="bsp-satz">ja, bau sie</span></p>
+            <div class="ki">
+              <p><span class="wer">KI</span> Fertig: „Folien Guetekriterien.pptx“ liegt in 02-Arbeiten und hat 8 Folien im schlichten Standarddesign.</p>
+              <p>Schau sie bitte einmal in PowerPoint durch. Wie sie dort aussieht, habe ich nicht geprüft.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="fussnote">Ausgedachtes Beispiel, hier läuft keine KI.</p>
+      </div>
+    </section>
+
+    <section id="semester" class="anl-teil lage" aria-labelledby="semester-titel">
+      <div>
+        <h2 id="semester-titel">Neues Semester, neue Kurse.</h2>
+        <p>Mit Google Chrome schaut Claude selbst nach:</p>
+        <div class="satz">
+          <p id="satz-6">lies mein Portal</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-6" aria-describedby="satz-6" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="start">Als Befehl: /start in Claude, $start in ChatGPT/Codex</p>
+        <p>Danach stehen deine Kurse, Termine und Fristen im Studien-Ordner, sobald du sie bestätigt hast.</p>
+        <p>Ohne Portal gibst du Claude das Modulhandbuch und ein Bildschirmfoto von deinem Stundenplan:</p>
+        <div class="satz">
+          <p id="satz-7">trag meine Kurse ein</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-7" aria-describedby="satz-7" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="stundenplan">Als Befehl: /stundenplan in Claude, $stundenplan in ChatGPT/Codex</p>
+        <p>Danach stehen deine Kurse und dein Stundenplan genauso da.</p>
+      </div>
+      <div>
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Ins Portal kommt Claude nur mit der Erweiterung „Claude in Chrome“ und nur, wenn du es erlaubst. <a href="portal.html">So verbindest du beides</a>.</li>
+          <li>In ChatGPT/Codex oder ohne Chrome gibst du Bildschirmfotos, Dateien oder kopierten Text.</li>
+          <li>Deine Fristen sind eine Liste zum Abhaken. Erinnert wirst du nicht.</li>
+          <li>Skripte liegen noch im Portal? Mit Chrome und deiner Erlaubnis kannst du sie Fach für Fach holen lassen: „lade die Unterlagen für Statistik“.</li>
+          <li>Termine stecken in der Studienmail? „sieh in meiner Studienmail nach“. Auch das geht nur mit Chrome und eigener Erlaubnis. Von selbst sieht Claude nie hinein.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sammlung" class="anl-teil lage" aria-labelledby="sammlung-titel">
+      <div>
+        <h2 id="sammlung-titel">Altklausuren oder Zusammenfassungen bekommen.</h2>
+        <p>Lade alles selbst herunter, leg es in den Ordner <strong>Pakete</strong> und schreib:</p>
+        <div class="satz">
+          <p id="satz-8">sortiere die Sammlung</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-8" aria-describedby="satz-8" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="paket">Als Befehl: /paket sortieren in Claude, $paket sortieren in ChatGPT/Codex</p>
+        <p>Danach liegt alles nach Fach und Art sortiert in deinem Studien-Ordner. Vorher siehst du den Plan und sagst Ja.</p>
+      </div>
+      <div>
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Einen Link öffnet Claude nicht. Eine ZIP-Datei kannst du so lassen, wie sie ist.</li>
+          <li>Das Material gehört anderen. Ob du es nutzen darfst, kann Claude nicht beurteilen. Abgelegt wird es nur für dein eigenes Lernen.</li>
+          <li>Eine Altklausur kann danach das Vorbild sein für deine <a href="#klausur">Probeklausur</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="chats" class="anl-teil lage" aria-labelledby="chats-titel">
+      <div>
+        <h2 id="chats-titel">Gutes steckt noch in alten KI-Chats.</h2>
+        <p>Du hast dir schon mal etwas gut erklären lassen? Hol es rüber:</p>
+        <div class="satz">
+          <p id="satz-9">hol meine alten ChatGPT-Chats rein</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-9" aria-describedby="satz-9" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p class="lage-befehl" data-befehl="chats">Als Befehl: /chats in Claude, $chats in ChatGPT/Codex</p>
+        <p>Danach steht das Wissen aus den Chats, die du ausgewählt hast, in deinem Wiki, mit Vermerk, aus welchem Chat es kommt.</p>
+      </div>
+      <div>
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Vorher brauchst du zwei Dinge: den Export deiner Chats vom Anbieter und in Obsidian das Plugin „Nexus AI Chat Importer“. Claude erklärt dir beides.</li>
+          <li>Fordere den Export früh an. Bei ChatGPT kommt er oft erst nach Stunden oder Tagen.</li>
+          <li>Du bekommst eine Liste und wählst aus. Was du nicht auswählst, kommt nicht ins Wiki.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="hausarbeit" class="anl-teil lage" aria-labelledby="hausarbeit-titel">
+      <div>
+        <h2 id="hausarbeit-titel">Hausarbeit schreiben.</h2>
+        <p>Dafür gibt es keinen Befehl, ein Satz reicht:</p>
+        <div class="satz">
+          <p id="satz-10">hilf mir, meine Hausarbeit zu Kinderarmut zu gliedern</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-10" aria-describedby="satz-10" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p>Danach hast du einen Vorschlag für die Gliederung, den du umbaust, bis er passt.</p>
+        <p>Und wenn dein Text steht:</p>
+        <div class="satz">
+          <p id="satz-11">lies meine Hausarbeit gegen und sag mir, was unklar ist</p>
+          <button type="button" class="knopf leer satz-knopf" data-kopiert="satz-11" aria-describedby="satz-11" hidden>Kopieren</button>
+        </div>
+        <p class="meldung" role="status"></p>
+        <p>Danach weißt du, welche Stellen du noch einmal anfassen solltest.</p>
+      </div>
+      <div>
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Den Text schreibst du selbst. Claude hilft beim Gliedern, Erklären und Gegenlesen.</li>
+          <li>Es gelten die Regeln deiner Hochschule. Schau vorher nach, was mit KI erlaubt ist und was du angeben musst.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="befehle" class="lage" aria-labelledby="befehle-titel">
+      <h2 id="befehle-titel">Alle Befehle zum Nachschlagen.</h2>
+      <p>Auswendig lernen musst du nichts, normale Sätze gehen immer. Ein Befehl ist nur die Abkürzung: in Claude mit <strong>/</strong> davor, in ChatGPT/Codex mit <strong>$</strong>. Tipp in Claude einen Schrägstrich, dann siehst du die Liste.</p>
+      <ul class="geht" id="alle-befehle">
+        <li data-befehl="start">
+          <h3>Einrichten</h3>
+          <span class="geht-befehl">/start oder $start</span>
+          <p>Semester und Fächer anlegen, Portal oder Studienmail lesen</p>
+        </li>
+        <li data-befehl="einlesen">
+          <h3>Einlesen</h3>
+          <span class="geht-befehl">/einlesen oder $einlesen</span>
+          <p>aus einer Quelle Wiki-Seiten machen</p>
+        </li>
+        <li data-befehl="frage">
+          <h3>Fragen</h3>
+          <span class="geht-befehl">/frage oder $frage</span>
+          <p>Antworten aus deinem Wiki, mit Quelle</p>
+        </li>
+        <li data-befehl="lernen">
+          <h3>Lernen</h3>
+          <span class="geht-befehl">/lernen oder $lernen</span>
+          <p>dich abfragen lassen, Lernstand ansehen, Karteikarten</p>
+        </li>
+        <li data-befehl="klausur">
+          <h3>Probeklausur</h3>
+          <span class="geht-befehl">/klausur oder $klausur</span>
+          <p>eine bauen und auswerten lassen</p>
+        </li>
+        <li data-befehl="praesentation">
+          <h3>Präsentation</h3>
+          <span class="geht-befehl">/praesentation oder $praesentation</span>
+          <p>PowerPoint aus deinem Wiki</p>
+        </li>
+        <li data-befehl="stundenplan">
+          <h3>Stundenplan</h3>
+          <span class="geht-befehl">/stundenplan oder $stundenplan</span>
+          <p>Kurse, Termine und Fristen eintragen</p>
+        </li>
+        <li data-befehl="paket">
+          <h3>Wissenspakete</h3>
+          <span class="geht-befehl">/paket oder $paket</span>
+          <p>Material von anderen sortieren und nutzen</p>
+        </li>
+        <li data-befehl="chats">
+          <h3>Alte KI-Chats</h3>
+          <span class="geht-befehl">/chats oder $chats</span>
+          <p>Uni-Wissen aus früheren Chats übernehmen</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <ul class="fusslinks">
+      <li><a href="/">Startseite</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p class="fussnote">Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Google Chrome, Claude, ChatGPT, Obsidian und PowerPoint sind Marken ihrer jeweiligen Inhaber. knowLinked ist ein unabhängiges Projekt.</p>
+  </footer>
+</body>
+</html>

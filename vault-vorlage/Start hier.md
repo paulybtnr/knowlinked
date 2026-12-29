@@ -57,4 +57,6 @@ flowchart LR
 - [ ] Stell eine Frage zu deinem Skript und prüfe, ob die Quellenangabe stimmt.
 - [ ] Lass dich zu dem Skript abfragen. Hast du eine Altklausur, leg sie in `Quellen/` und lass dir eine Probeklausur bauen.
 
+Was du Claude sonst schreiben kannst, für Klausur, Referat und mehr: [So geht’s mit Claude](https://knowlinked.de/so-gehts.html), mit Sätzen zum Kopieren und Beispielen zum Durchklicken.
+
 Zum Nachschlagen: [[Die Ordner]], [[Die Befehle]] und [[Gut zu wissen]].
