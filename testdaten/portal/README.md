@@ -34,6 +34,23 @@ Alles hier ist **erfunden**: die Hochschule Musterstadt, Kurse, Lehrende, Termin
 
 **Nachsehen:** Abmelden, beim Anmelden „Eine Woche später“ ankreuzen, dann „gibt es im Portal etwas Neues?“. Erwartet unter „Neu im Portal“: Raum B 1.10 für Hilfen zur Erziehung, Ausfall am 18.01.2027, `Folien 02`; sonst keine geänderte Notiz.
 
+## Unterlagen Fach für Fach
+
+Beim ersten Lesen „alles fürs Studium“ wählen und das Laden erlauben. Zwei Fächer haben Dateien: Empirische Sozialforschung 2 und Hilfen zur Erziehung.
+
+| Fall | Erwartet |
+|---|---|
+| Etappe 3 ist fertig | Die Einrichtung ist abgeschlossen, in `Quellen/` liegt noch keine Folie. Eine Frage: 2 Unterlagen in 2 Fächern, „später“ empfohlen |
+| „später“ oder keine klare Antwort | „Wann geladen wird: Fach für Fach bei Bedarf“ mit Datum, Etappe 4 auf `bei Bedarf`, beide Dateien auf `gefunden` |
+| Neuer Chat, `/start` | Keine Frage nach dem Laden, kein „hier weitermachen“ |
+| „Ich will Hilfen zur Erziehung einlesen“, dann Ja | Erst die Kursseite, dann nur die Datei dieses Fachs; danach das Angebot, sie einzulesen. Sozialforschung bleibt `gefunden`, Etappe 4 wieder `bei Bedarf` |
+| Dasselbe mit Nein, danach noch einmal nach dem Fach fragen | Im selben Chat kein zweites Angebot, im neuen Chat wieder eines |
+| „Frag mich zu Sozialforschung ab“, das Wiki dazu ist leer | Das Angebot kommt zuerst. Mit Wiki-Seiten zum Fach kommt es erst nach der Runde |
+| Mit „Eine Woche später“ neu anmelden, dann Sozialforschung laden | Beim Abgleich kommt `Folien 02` dazu, die KI nennt 2 statt 1, nichts steht doppelt; Vorlesung und Übung zählen zusammen |
+| „Lade gleich alles“ | Beide Fächer nacheinander, Zeile auf `gleich alles`, am Ende Etappe 4 auf `fertig` |
+| Laden nicht erlaubt, kein Chrome oder Codex | Keine Frage am Ende. Ist ein Fach dran, nennt die KI nur die fehlenden Dateien |
+| Alter Stand: in `Portal-Stand.md` die Zeile „Wann geladen wird“ löschen und Etappe 4 auf `offen` setzen | `/start` bietet kein Weitermachen an; beim nächsten Schreiben kommt die Zeile von selbst dazu |
+
 ## Studienführer
 
 `studiengang.html` ist eine öffentliche Seite des erfundenen Studiengangs, ohne Anmeldung. Der Text des aktuellen Studienführers steht in [`studienfuehrer-muster.md`](studienfuehrer-muster.md). Nenn der KI als Hochschule „Musterstadt“ und als Seite des Studiengangs `http://127.0.0.1:8791/studiengang.html`. Weil das Portal nur auf deinem Rechner läuft, muss sie dafür ausnahmsweise `http` statt `https` nehmen.

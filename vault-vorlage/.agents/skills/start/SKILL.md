@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Richtet den Studien-Ordner ein: liest mit Erlaubnis das Hochschulportal in Etappen (Studiengang, Semester, Kurse, Termine, Module, Unterlagen) oder fragt die Angaben ab, holt den Studienführer des Studiengangs als PDF und übernimmt daraus Termine, legt Semester- und Fach-Ordner mit Fach-Notiz an und schlägt den passenden Sync-Weg vor. Verwenden beim ersten Einrichten, zu Beginn eines neuen Semesters wenn ein Fach dazukommt oder wenn das Portal gelesen werden soll, zum Beispiel bei „richte meinen Studien-Ordner ein“ (früher „richte meinen Vault ein“), „neues Semester anlegen“, „Fach hinzufügen“, „lies mein Portal“, „mach mit dem Portal weiter“, „hol meinen Studienführer“ oder „gibt es im Portal etwas Neues?“."
+description: "Richtet den Studien-Ordner ein: liest mit Erlaubnis das Hochschulportal in Etappen (Studiengang, Semester, Kurse, Termine, Module, Liste der Unterlagen) oder fragt die Angaben ab, holt den Studienführer des Studiengangs als PDF und übernimmt daraus Termine, legt Semester- und Fach-Ordner mit Fach-Notiz an und schlägt den passenden Sync-Weg vor. Lädt mit Erlaubnis später die Unterlagen eines Fachs aus dem Portal. Verwenden beim ersten Einrichten, zu Beginn eines neuen Semesters wenn ein Fach dazukommt oder wenn das Portal gelesen werden soll, zum Beispiel bei „richte meinen Studien-Ordner ein“ (früher „richte meinen Vault ein“), „neues Semester anlegen“, „Fach hinzufügen“, „lies mein Portal“, „mach mit dem Portal weiter“, „hol meinen Studienführer“, „lade die Unterlagen für Statistik“ oder „gibt es im Portal etwas Neues?“."
 ---
 
 # Einrichten (`start`)
@@ -16,7 +16,7 @@ Der Satz „richte meinen Vault ein“ ist derselbe Auftrag: Er steht noch in de
 1. Im aktuellen Ordner müssen die Regeldatei und die Ordner `01-Semester/`, `Quellen/`, `Wiki/` und `Vorlagen/` liegen. Fehlen sie, ist das nicht der Studien-Ordner: Sag das und bitte die Person, die KI im Studien-Ordner zu starten. Lege die Struktur nicht selbst irgendwo an.
 2. Lies `Mein Studium.md` im Wurzelordner, falls es die Notiz schon gibt, und sieh nach, welche Ordner in `01-Semester/` schon liegen. Ist der Studien-Ordner schon eingerichtet, fragst du nur, was dazukommen soll (neues Semester, weiteres Fach, anderes Gerät), und überspringst, was schon feststeht.
 
-Liegt im Wurzelordner `Portal-Stand.md` mit offenen Etappen, sagst du, wie weit das Portal gelesen ist, und bietest an, dort weiterzumachen. Will die Person nur das Portal lesen oder nachsehen, gehst du direkt zu `portal.md`; will sie nur den Studienführer, direkt zu `studienfuehrer.md`.
+Liegt im Wurzelordner `Portal-Stand.md` mit offenen Etappen (`offen` oder `läuft`), sagst du, wie weit das Portal gelesen ist, und bietest an, dort weiterzumachen. Etappe 4 (Unterlagen) zählt dabei nur, wenn bei „Wann geladen wird“ `gleich alles` steht; `bei Bedarf` ist nie offen, und du fragst nicht danach. Will die Person nur das Portal lesen oder nachsehen, gehst du direkt zu `portal.md`; will sie nur den Studienführer, direkt zu `studienfuehrer.md`; will sie Unterlagen zu einem Fach laden, zu `portal.md`, Abschnitt 6.
 
 ## 2. Zuerst das Portal anbieten
 

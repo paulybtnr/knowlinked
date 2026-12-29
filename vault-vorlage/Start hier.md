@@ -45,7 +45,7 @@ flowchart LR
 > 4. **Lernen:** „Frag mich zu … ab“ oder „Bau mir eine Probeklausur“. Was nicht sitzt, merkt sich die KI im Lernstand des Fachs.
 
 > [!info]- Was beim Einrichten passiert
-> 1. **Portal:** Die KI fragt, ob sie das Portal deiner Uni oder Hochschule lesen darf. Du meldest dich in Google Chrome selbst an. Sie ändert dort nichts und lädt Folien nur, wenn du es erlaubst.
+> 1. **Portal:** Die KI fragt, ob sie das Portal deiner Uni oder Hochschule lesen darf. Du meldest dich in Google Chrome selbst an. Sie ändert dort nichts und lädt Folien und Skripte nur, wenn du es erlaubst, und dann Fach für Fach, sobald du ein Fach brauchst.
 > 2. **Erste Ergebnisse:** Zuerst entstehen deine Fächer, dann Stundenplan und Fristen, dann ein Kurs nach dem anderen. Was du noch nicht bestätigt hast, ist markiert. Wie weit sie ist, steht in der Notiz „Portal-Stand“.
 > 3. **Rückfragen:** Zwischendurch fragt sie kurz, ob sie alles richtig verstanden hat.
 > 4. **Geräte:** Sie fragt nach deinen Geräten und schlägt vor, wie alle denselben Studien-Ordner sehen.

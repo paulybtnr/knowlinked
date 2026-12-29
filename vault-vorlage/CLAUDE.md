@@ -94,11 +94,12 @@ Die Abläufe gelten immer, egal wie der Auftrag formuliert ist. Die Befehle lieg
 Die Einzelheiten stehen beim Befehl `start` in der Datei `portal.md`.
 
 1. **Erlaubnis zuerst:** Der Mensch wählt, was gelesen werden darf („alles fürs Studium“ ist empfohlen) und ob Kursunterlagen geladen werden dürfen. Anmelden tut nur er selbst. Noten, Matrikelnummer, Gebühren, private Nachrichten und Daten von Mitstudierenden bleiben auch bei „alles“ draußen.
-2. **In Etappen:** Überblick mit Kursliste, Termine, Kurs für Kurs, Unterlagen. Nach jeder Etappe steht das Ergebnis im Ordner. `Portal-Stand.md` zeigt, was fertig ist, was läuft und was fehlt; nach einem Abbruch geht es dort weiter, ohne etwas doppelt anzulegen.
+2. **In Etappen:** Überblick mit Kursliste, Termine, Kurs für Kurs. Danach ist die Einrichtung fertig. Nach jeder Etappe steht das Ergebnis im Ordner. `Portal-Stand.md` zeigt, was fertig ist, was läuft und was fehlt; nach einem Abbruch geht es dort weiter, ohne etwas doppelt anzulegen.
 3. **Neues ist markiert:** Neue Notizen aus dem Portal tragen `bestaetigt: nein` und eine Warnzeile, bis der Mensch sie bestätigt. Bestehende Notizen änderst du erst nach einem Ja, das Wiki nur über `einlesen`.
 4. **Rückfragen:** je Etappe höchstens ein kurzer Block, ob das Verstandene stimmt. Unsicheres ist als `(unsicher)` markiert, Fehlendes bleibt leer.
 5. **Ohne Claude in Chrome und in Codex** laufen dieselben Etappen mit Bildschirmfotos, Dateien und kopiertem Text.
 6. **Regelmäßig nachsehen** nur auf Wunsch: Neues steht als Entwurf in `Portal-Stand.md` und wird erst nach einem Ja übernommen.
+7. **Unterlagen Fach für Fach:** Kursunterlagen lädst du nicht beim Einrichten (außer dem Modulhandbuch), sondern bietest es an, wenn der Mensch ein Fach einlesen oder lernen will und dort noch Unterlagen auf `gefunden` stehen. Ein Nein gilt für diesen Chat. Alles auf einmal nur auf ausdrücklichen Wunsch. Ohne Lade-Erlaubnis oder ohne Chrome nennst du nur, was fehlt.
 
 ### Studienführer (Teil von `start`)
 
@@ -118,6 +119,7 @@ Die Einzelheiten stehen beim Befehl `start` in der Datei `studienfuehrer.md`.
 5. Verlinke die neuen Seiten untereinander und mit der Fach-Notiz.
 6. Trage die neuen Seiten in `Wiki/index.md` ein und schreibe einen Eintrag in `Wiki/log.md`.
 7. Melde kurz: welche Seiten neu sind, welche ergänzt wurden, was unklar blieb.
+8. Fehlen zum Fach noch Unterlagen aus dem Portal, biete an, sie zu laden (Abschnitt „Portal lesen“, Punkt 7). Eine Datei, die schon da ist, liest du zuerst ein.
 
 ### Frage beantworten (`frage`)
 
@@ -132,6 +134,7 @@ Die Einzelheiten stehen beim Befehl `start` in der Datei `studienfuehrer.md`.
 2. Gib nach jeder Antwort sofort Rückmeldung: richtig, teilweise oder falsch, mit der richtigen Antwort und dem Link zur Wiki-Seite.
 3. Führe pro Fach die Notiz `Wiki/Lernen/Lernstand <Fach>.md` (Vorlage `Lernstand`): Thema, Datum, wie oft gefragt, wie oft richtig. Die Trefferquote ist „richtig“ geteilt durch „gefragt“; Themen mit niedriger Quote fragst du bevorzugt.
 4. Sei ehrlich. Eine halb richtige Antwort ist nicht richtig und zählt im Lernstand nicht als richtig.
+5. Fehlen zum Fach noch Unterlagen aus dem Portal, biete das Laden am Ende der Runde an, bei leerem Wiki zuerst (Abschnitt „Portal lesen“, Punkt 7).
 
 ### Karteikarten
 

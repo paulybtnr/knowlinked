@@ -7,7 +7,7 @@ description: "Liest eine Quelle in das Wiki des Studien-Ordners ein: Aus Skript,
 
 Du machst aus einer Quelle Wiki-Seiten. Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md` oder `AGENTS.md`, beide haben denselben Inhalt): Aufbau der Wiki-Seiten, Belege, Namen, Index und Log. Widerspricht etwas hier der Regeldatei, gilt die Regeldatei.
 
-Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, kopieren). Du führst keine Skripte aus und installierst nichts. Kannst du eine Datei nur mit einem einzelnen Kopierbefehl des Systems kopieren, ist das in Ordnung; sonst legt die Person sie selbst nach `Quellen/`.
+Du arbeitest nur mit den Datei-Werkzeugen (lesen, schreiben, kopieren). Du führst keine Skripte aus und installierst nichts. Kannst du eine Datei nur mit einem einzelnen Kopierbefehl des Systems kopieren, ist das in Ordnung; sonst legt die Person sie selbst nach `Quellen/`. Einzige Ausnahme: Lädst du nach einem Ja Unterlagen aus dem Portal (Abschnitt 1), gilt dafür `../start/portal.md`.
 
 ## Eiserne Regel
 
@@ -20,6 +20,10 @@ Die Quelle wird **nur gelesen**. Du bearbeitest, benennst, verschiebst und lösc
 3. **Mitschrift** (eigene Markdown-Notiz in `01-Semester/<Semester>/<Fach>/`): Sie ist selbst die Quelle und bleibt, wo sie ist. Sie wird nicht nach `Quellen/` kopiert. Liegt eine Mitschrift als Markdown-Notiz noch woanders, etwa in `00-Eingang/`, kopierst du sie ebenfalls nicht nach `Quellen/`: Du schlägst vor, sie in den Ordner ihres Fachs zu verschieben, und liest sie nach dem Ja von dort ein. Ohne Ja liest du sie dort ein, wo sie liegt. Das Foto einer handschriftlichen Mitschrift ist dagegen eine Datei und gehört nach `Quellen/`.
 4. **Schon eingelesen?** Suche in `Wiki/Zusammenfassungen/` nach einer Seite, deren Feld `quellen` diese Quelle nennt. Gibt es sie, legst du keine zweite an, sondern sagst das und fragst, ob du die bestehende Seite ergänzen sollst.
 5. **Fach:** Ordne die Quelle einem Fach zu (Unterordner, Dateiname, Fach-Notizen in `01-Semester/`). Ist es nicht eindeutig, frag nach. Gibt es für das Fach noch keine Fach-Notiz, weise darauf hin, dass sie sich mit dem Befehl `start` anlegen lässt, und lies trotzdem ein.
+6. **Noch Unterlagen im Portal?** Steht fest, um welches Fach es geht, sieh in `Portal-Stand.md` nach, falls es die Notiz gibt. Stehen zu diesem Fach Unterlagen auf `gefunden`, bietest du an, genau dieses Fach zu laden, und nennst die Zahl. Angebot und Laden laufen nach `../start/portal.md`, Abschnitt 6; lies die Datei, bevor du es anbietest.
+   - Nennt die Person eine Datei, die schon da ist, liest du sie sofort ein und erwähnst die fehlenden Unterlagen erst danach in einem Satz.
+   - Nach einem Nein liest du ein, was da ist, und fragst für dieses Fach im selben Chat nicht noch einmal.
+   - Ist das Laden nicht erlaubt oder hast du kein Claude in Chrome (in Codex immer), nennst du nur die Unterlagen dieses Fachs, die noch in `Quellen/` fehlen.
 
 ## 2. Lesen
 
