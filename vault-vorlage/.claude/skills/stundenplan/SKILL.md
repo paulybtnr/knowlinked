@@ -11,7 +11,7 @@ Es gelten die Regeln aus der Regeldatei ganz oben im Studien-Ordner (`CLAUDE.md`
 
 Du arbeitest mit den Datei-Werkzeugen und, nur im Chrome-Weg, mit Claude in Chrome zum Lesen von Webseiten. Du führst keine Befehle des Systems aus, schreibst keine Skripte, installierst nichts und lädst keine Dateien herunter.
 
-**Beim Einrichten über das Portal** (Befehl `start`, Datei `../start/portal.md`) gelten zwei Ausnahmen, und nur dort, nur nach der Erlaubnis der Person: Neue Notizen entstehen vor der Bestätigung und sind so markiert, und Kursunterlagen dürfen geladen und nach `Quellen/` kopiert werden. Alles andere hier gilt auch dort. Rufst du `stundenplan` allein auf, gibt es diese Ausnahmen nicht.
+**Beim Einrichten über das Portal** (Befehl `start`, Datei `../start/portal.md`) gelten zwei Ausnahmen, und nur dort, nur nach der Erlaubnis der Person: Neue Notizen entstehen vor der Bestätigung und sind so markiert, und Kursunterlagen dürfen geladen und nach `Quellen/` kopiert werden. Alles andere hier gilt auch dort. Den Studienführer des Studiengangs holt ebenfalls nur `start` (`../start/studienfuehrer.md`). Rufst du `stundenplan` allein auf, gibt es diese Ausnahmen nicht. Liegt in `Quellen/Studiengang/` schon ein Studienführer, liest du ihn als Quelle für Termine und Module mit.
 
 Vorlagen: `Vorlagen/Fach.md`, `Vorlagen/Stundenplan.md`, `Vorlagen/Fristen.md` (`{{title}}` durch den Namen der Notiz, `{{date}}` durch das heutige Datum als `JJJJ-MM-TT` ersetzen). Fehlt `Vorlagen/Stundenplan.md` oder `Vorlagen/Fristen.md`, weil der Studien-Ordner aus einer älteren Vorlage stammt, legst du die Notiz mit dem Kopf `typ` (`stundenplan` oder `fristen`), `titel`, `semester`, `stand_uni`, `erstellt`, `aktualisiert` und den Abschnitten aus Schritt 4 an.
 
