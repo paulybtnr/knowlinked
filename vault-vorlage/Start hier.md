@@ -48,7 +48,7 @@ flowchart LR
 > 1. **Portal:** Die KI fragt, ob sie das Portal deiner Uni oder Hochschule lesen darf. Du meldest dich in Google Chrome selbst an. Sie ändert dort nichts und lädt Folien und Skripte nur, wenn du es erlaubst, und dann Fach für Fach, sobald du ein Fach brauchst.
 > 2. **Erste Ergebnisse:** Zuerst entstehen deine Fächer, dann Stundenplan und Fristen, dann ein Kurs nach dem anderen. Was du noch nicht bestätigt hast, ist markiert. Wie weit sie ist, steht in der Notiz „Portal-Stand“.
 > 3. **Rückfragen:** Zwischendurch fragt sie kurz, ob sie alles richtig verstanden hat.
-> 4. **Geräte:** Sie fragt nach deinen Geräten und schlägt vor, wie alle denselben Studien-Ordner sehen.
+> 4. **Tablet:** Zuerst ist nur der Laptop dran. Am Ende fragt sie, ob du ein Tablet hast. Du kannst es dann oder später dazunehmen: [Anleitung mit Bildern](https://knowlinked.de/tablet.html).
 >
 > Ohne Chrome, mit ChatGPT/Codex oder wenn du das nicht möchtest, gibst du ihr Bildschirmfotos und Dateien oder beantwortest ein paar Fragen.
 

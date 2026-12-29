@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!--
+  Anleitung mit Bildern: Mitschriften vom Tablet holen und Tablet und Laptop
+  mit Remotely Save abgleichen. Der Befehl „start“ schickt diese Adresse in den
+  Chat und springt zu einzelnen Schritten (#mitschriften, #schritt-1 bis
+  #schritt-7), siehe plugin/skills/start/SKILL.md, Abschnitt 5. Ändert sich die
+  Reihenfolge, zieht die Datei mit. Mehr dazu in README.md in diesem Ordner.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Tablet und Laptop verbinden: knowLinked</title>
+  <meta name="description" content="Anleitung mit Bildern: Mitschriften vom Tablet in deinen Studien-Ordner holen und den Ordner auf Tablet und Laptop mit Obsidian abgleichen.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#15161c">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="anleitung">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="marke" href="/" aria-label="knowLinked, zur Startseite"><picture><source srcset="wortmarke-hell.svg" media="(prefers-color-scheme: light)"><img src="wortmarke-dunkel.svg" width="181" height="20" alt="knowLinked"></picture></a>
+  </header>
+
+  <main id="inhalt">
+    <div class="anl-anfang">
+      <h1>Dein Tablet kommt dazu.</h1>
+      <p class="einstieg">So holst du Mitschriften vom Tablet und schreibst dort in deinem Studien-Ordner weiter. Jeder Schritt hat ein Bild.</p>
+    </div>
+    <section id="warum" class="anl-teil" aria-labelledby="warum-titel">
+      <div>
+        <h2 id="warum-titel">Erst der Laptop, dann das Tablet.</h2>
+        <p>Zuerst richtest du alles am Laptop ein. Dort holt Claude deine Kurse, Termine und Unterlagen, und dort arbeitest du mit der KI.</p>
+        <p>Das Tablet kommt danach dazu, heute oder in zwei Wochen. Deine Mitschriften bleiben so lange einfach, wo sie sind.</p>
+      </div>
+      <div>
+        <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Zuerst der Laptop mit Kursen, Terminen und Unterlagen. Später kommt das Tablet dazu.">
+          <rect class="flaeche" x="28" y="40" width="176" height="122" rx="12" />
+          <path class="voll" d="M12 166h208l-10 11H22z"/>
+          <text x="44" y="66">1. Laptop</text>
+          <path class="strich" d="M46 86l5 5 9-11"/>
+          <text x="70" y="91" class="leise" font-size="13">Kurse</text>
+          <path class="strich" d="M46 112l5 5 9-11"/>
+          <text x="70" y="117" class="leise" font-size="13">Termine</text>
+          <path class="strich" d="M46 138l5 5 9-11"/>
+          <text x="70" y="143" class="leise" font-size="13">Unterlagen</text>
+          <rect class="flaeche" x="252" y="60" width="94" height="122" rx="14" stroke-dasharray="5 5"/>
+          <rect class="feld" x="260" y="68" width="78" height="106" rx="7" stroke-dasharray="5 5"/>
+          <text x="299" y="116" text-anchor="middle">2. Tablet</text>
+          <text x="299" y="136" class="leise" font-size="13" text-anchor="middle">später</text>
+          <path class="link" d="M204 110C224 110 232 118 252 118"/>
+          <circle class="link-knoten" cx="204" cy="110" r="7"/>
+          <circle class="link-knoten" cx="252" cy="118" r="6"/>
+        </svg>
+      </div>
+    </section>
+    <section id="was-willst-du" class="anl-teil" aria-labelledby="was-willst-du-titel">
+      <div>
+        <h2 id="was-willst-du-titel">Was möchtest du?</h2>
+        <p><strong>Du hast schon Mitschriften auf dem Tablet?</strong> Hol sie als PDF auf den Laptop. Dafür musst du nichts verbinden.<br><a class="textlink" href="#mitschriften">Mitschriften holen, drei Schritte</a></p>
+        <p><strong>Du willst am Tablet lesen und mitschreiben?</strong> Dann verbindest du beide Geräte einmal.<br><a class="textlink" href="#verbinden">Tablet verbinden, sieben Schritte</a></p>
+        <p>Du kannst auch beides machen. Fang mit den Mitschriften an, das geht schneller.</p>
+      </div>
+      <div>
+        <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Zwei Wege: vorhandene Mitschriften als PDF holen oder das Tablet mit dem Laptop verbinden.">
+          <rect class="flaeche" x="8" y="24" width="344" height="92" rx="14" />
+          <g transform="translate(28 41)">
+            <path class="feld" d="M0 4a4 4 0 0 1 4-4h26l12 12v42a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/>
+            <path class="strich" d="M30 0v12h12"/>
+            <text x="21" y="40" font-size="13" text-anchor="middle">PDF</text>
+          </g>
+          <text x="90" y="64">Mitschriften holen</text>
+          <text x="90" y="86" class="leise" font-size="13">einmal, als PDF</text>
+          <rect class="flaeche" x="8" y="134" width="344" height="92" rx="14" />
+          <path class="strich" d="M39 177a10.5 10.5 0 0 1 19-3m1-6v7h-7M59 183a10.5 10.5 0 0 1-19 3m-1 6v-7h7"/>
+          <text x="90" y="174">Tablet verbinden</text>
+          <text x="90" y="196" class="leise" font-size="13">lesen und mitschreiben</text>
+        </svg>
+      </div>
+    </section>
+    <h2 id="mitschriften">Hol deine Mitschriften auf den Laptop.</h2>
+    <p>Das geht mit jeder Notiz-App, die PDFs speichern kann, zum Beispiel Samsung Notes.</p>
+    <ol class="anl-schritte">
+      <li id="mitschriften-1" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Tablet"><span>Laptop</span><span class="da">Tablet</span></div>
+          <h3>Schritt 1: Speichere sie als PDF.</h3>
+          <p>Öffne die Mitschrift in deiner Notiz-App. In Samsung Notes tippst du oben auf die drei Punkte, dann auf „Als Datei speichern“ und „PDF“.</p>
+          <p>Am besten steht das Fach im Namen, zum Beispiel „Statistik 1 Sitzung 3“.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="In der Notiz-App öffnest du das Menü mit den drei Punkten und speicherst die Mitschrift als PDF.">
+            <rect class="flaeche" x="20" y="14" width="320" height="222" rx="14" />
+            <rect class="feld" x="28" y="22" width="304" height="206" rx="7" />
+            <text x="44" y="50">Statistik 1 Sitzung 3</text>
+            <path class="strich" d="M44 78q10-12 20 0t20 0 20 0 20 0M44 104q10-12 20 0t20 0 20 0M44 130q10-12 20 0t20 0 20 0 20 0"/>
+            <g class="voll">
+              <circle cx="312" cy="38" r="2.5"/>
+              <circle cx="312" cy="46" r="2.5"/>
+              <circle cx="312" cy="54" r="2.5"/>
+            </g>
+            <rect class="flaeche" x="178" y="68" width="142" height="104" rx="10" />
+            <rect class="grau" x="192" y="84" width="70" height="7" rx="3.5" />
+            <rect class="voll" x="184" y="102" width="130" height="32" rx="8" />
+            <text x="194" y="123" class="hell" font-size="13">Als PDF speichern</text>
+            <rect class="grau" x="192" y="150" width="88" height="7" rx="3.5" />
+            <path class="zeiger" d="M296 130l4 30 8-8 11 1z"/>
+          </svg>
+        </div>
+      </li>
+      <li id="mitschriften-2" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Tablet"><span>Laptop</span><span class="da">Tablet</span></div>
+          <h3>Schritt 2: Bring sie auf den Laptop.</h3>
+          <p>Schick dir die PDFs vom Tablet aus per Mail oder nimm ein USB-Kabel.</p>
+          <p><strong>Dann weiter am Laptop:</strong> Leg die PDFs in deinem Studien-Ordner in den Ordner <strong>00-Eingang</strong>.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Die PDF geht vom Tablet auf den Laptop, dort in den Ordner 00-Eingang.">
+            <rect class="flaeche" x="10" y="56" width="92" height="124" rx="14" />
+            <rect class="feld" x="18" y="64" width="76" height="108" rx="7" />
+            <g transform="translate(35 89)">
+              <path class="feld" d="M0 4a4 4 0 0 1 4-4h26l12 12v42a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/>
+              <path class="strich" d="M30 0v12h12"/>
+              <text x="21" y="40" font-size="13" text-anchor="middle">PDF</text>
+            </g>
+            <path class="link" d="M102 118H168"/>
+            <circle class="link-knoten" cx="102" cy="118" r="6"/>
+            <rect class="flaeche" x="168" y="44" width="170" height="132" rx="12" />
+            <path class="voll" d="M152 180h202l-10 11H162z"/>
+            <circle class="link-knoten" cx="168" cy="118" r="8"/>
+            <text x="182" y="70">Studien-Ordner</text>
+            <rect class="feld" x="180" y="82" width="146" height="34" rx="7" />
+            <text x="192" y="104">00-Eingang</text>
+            <rect class="feld" x="180" y="124" width="146" height="34" rx="7" />
+            <text x="192" y="146" class="leise" font-size="13">Sitzung 3.pdf</text>
+          </svg>
+        </div>
+      </li>
+      <li id="mitschriften-3" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Laptop"><span class="da">Laptop</span><span>Tablet</span></div>
+          <h3>Schritt 3: Lass Claude sie einlesen.</h3>
+          <p>Schreib in der Claude-App: <strong>„Lies meine Mitschriften aus dem Eingang ein.“</strong> Claude fragt, zu welchem Fach sie gehören.</p>
+          <p>Handschrift liest Claude als Bild. Schau kurz nach, ob alles stimmt. Was es nicht lesen kann, soll es dir sagen.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Im Chat schreibst du: Lies meine Mitschriften aus dem Eingang ein. Claude fragt nach dem Fach.">
+            <rect class="flaeche" x="8" y="14" width="344" height="222" rx="14" />
+            <text x="24" y="38">Claude-App</text>
+            <rect class="grau" x="8" y="48" width="344" height="1.5" rx="0" />
+            <rect class="voll" x="82" y="64" width="256" height="54" rx="18" />
+            <text x="98" y="87" class="hell">Lies meine Mitschriften</text>
+            <text x="98" y="106" class="hell">aus dem Eingang ein.</text>
+            <text x="24" y="150">Gehört „Sitzung 3“ zu Statistik 1?</text>
+            <rect class="voll" x="24" y="170" width="90" height="36" rx="18" />
+            <text x="69.0" y="193" class="hell" text-anchor="middle">Ja</text>
+          </svg>
+        </div>
+      </li>
+    </ol>
+    <h2 id="verbinden">Verbinde Tablet und Laptop.</h2>
+    <p>Danach siehst du auf beiden Geräten denselben Studien-Ordner. Ein Zusatz für Obsidian gleicht ihn ab. Er heißt <strong>Remotely Save</strong> und ist kostenlos.</p>
+    <p>Über jedem Schritt steht, an welchem Gerät du gerade bist. Bis Schritt 4 brauchst du nur den Laptop.</p>
+    <details class="mehr">
+      <summary>Du hast ein iPad?</summary>
+      <p><strong>iPad und Mac:</strong> Hier gibt es mit iCloud einen anderen Weg. Schreib Claude: „Hilf mir, mein iPad zu verbinden.“</p>
+      <p><strong>iPad und Windows-Laptop:</strong> Geh die Schritte hier durch. Obsidian findest du im App Store.</p>
+    </details>
+    <ol class="anl-schritte">
+      <li id="schritt-1" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Laptop"><span class="da">Laptop</span><span>Tablet</span></div>
+          <h3>Schritt 1: Nimm ein privates Dropbox-Konto.</h3>
+          <p>Dropbox ist ein Speicher im Internet. Er reicht deine Notizen zwischen den Geräten weiter, sie liegen dann also auch dort. Kostenlos sind 2 GB dabei: <a href="https://www.dropbox.com/">dropbox.com</a></p>
+          <p>Kopier deinen Studien-Ordner vorher einmal auf einen USB-Stick. So hast du eine Sicherung.</p>
+          <details class="mehr">
+            <summary>Dein Studien-Ordner liegt schon in OneDrive oder iCloud?</summary>
+            <p>Dann würden zwei Programme dieselben Dateien abgleichen, und das gibt Durcheinander. Schreib zuerst Claude: „Mein Studien-Ordner liegt in OneDrive. Hilf mir, ihn umzuziehen.“</p>
+          </details>
+          <details class="mehr">
+            <summary>Lieber etwas anderes als Dropbox?</summary>
+            <p><strong>Privates OneDrive, kostenlos:</strong> 5 GB sind dabei. Wähl in Schritt 3 „OneDrive for personal“ und stell weiter unten „Concurrency“ auf 1. Bei unserem Versuch blieb die Anmeldung hängen. Klappt sie bei dir auch nicht, nimm Dropbox. Das OneDrive deiner Uni oder Hochschule funktioniert hier nicht.</p>
+            <p><strong>Cloud deiner Uni oder Hochschule, oft kostenlos:</strong> Manche haben einen eigenen Speicher mit Nextcloud, in Nordrhein-Westfalen zum Beispiel sciebo. Das Einrichten ist etwas mehr Arbeit. Schreib Claude: „Hilf mir, Remotely Save mit der Cloud meiner Uni zu verbinden.“ Nach dem Studium wird das Konto meist gelöscht, dein Ordner auf dem Laptop bleibt.</p>
+            <p><strong>Obsidian Sync, kostet etwas:</strong> Der Abgleich von Obsidian selbst. Du brauchst Remotely Save dann nicht. Er kostet ab 4 Dollar im Monat bei Zahlung pro Jahr, für Studierende gibt es 40 Prozent Rabatt.</p>
+            <p>Google Drive geht mit Remotely Save nur in der Bezahlversion.</p>
+          </details>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Dropbox liegt zwischen Laptop und Tablet und reicht die Notizen weiter.">
+            <path class="link" d="M96 158C96 112 104 88 122 80M238 80C262 90 284 110 284 146"/>
+            <rect class="feld" x="112" y="34" width="136" height="66" rx="30" />
+            <text x="180" y="72" text-anchor="middle">Dropbox</text>
+            <rect class="flaeche" x="30" y="150" width="132" height="72" rx="12" />
+            <path class="voll" d="M14 226h164l-10 11H24z"/>
+            <text x="96" y="191" text-anchor="middle">Laptop</text>
+            <rect class="flaeche" x="244" y="140" width="80" height="96" rx="14" />
+            <rect class="feld" x="252" y="148" width="64" height="80" rx="7" />
+            <text x="284" y="193" text-anchor="middle">Tablet</text>
+            <circle class="link-knoten" cx="96" cy="150" r="7"/>
+            <circle class="link-knoten" cx="284" cy="140" r="7"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-2" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Laptop"><span class="da">Laptop</span><span>Tablet</span></div>
+          <h3>Schritt 2: Füg Remotely Save hinzu.</h3>
+          <p>Öffne deinen Studien-Ordner in Obsidian. Klick unten links auf das <strong>Zahnrad</strong> und dann auf <strong>„Community-Plugins“</strong>. Schalte sie ein, falls Obsidian danach fragt.</p>
+          <p>Klick auf „Durchsuchen“, such <strong>Remotely Save</strong> und klick auf „Installieren“, danach auf „Aktivieren“.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="In den Einstellungen von Obsidian suchst du unter Community-Plugins nach Remotely Save und installierst es.">
+            <rect class="flaeche" x="8" y="14" width="344" height="222" rx="14" />
+            <rect class="grau" x="150" y="14" width="1.5" height="222" rx="0" />
+            <text x="22" y="42">Einstellungen</text>
+            <rect class="grau" x="24" y="62" width="70" height="7" rx="3.5" />
+            <rect class="grau" x="24" y="84" width="86" height="7" rx="3.5" />
+            <rect class="feld" x="14" y="104" width="130" height="32" rx="8" />
+            <text x="20" y="125" font-size="12">Community-Plugins</text>
+            <rect class="grau" x="24" y="154" width="60" height="7" rx="3.5" />
+            <rect class="feld" x="164" y="30" width="174" height="30" rx="15" />
+            <text x="178" y="50" class="leise" font-size="13">Remotely Save</text>
+            <rect class="feld" x="164" y="76" width="174" height="118" rx="10" />
+            <text x="178" y="104">Remotely Save</text>
+            <rect class="grau" x="178" y="118" width="120" height="7" rx="3.5" />
+            <rect class="voll" x="178" y="138" width="124" height="36" rx="18" />
+            <text x="240.0" y="161" class="hell" text-anchor="middle">Installieren</text>
+            <path class="zeiger" d="M284 162l4 30 8-8 11 1z"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-3" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Laptop"><span class="da">Laptop</span><span>Tablet</span></div>
+          <h3>Schritt 3: Verbinde es mit Dropbox.</h3>
+          <p>Klick in den Einstellungen links unten auf <strong>„Remotely Save“</strong>. Hier ist alles auf Englisch, du brauchst nur zwei Stellen:</p>
+          <p>Wähl bei „Choose A Remote Service“ <strong>„Dropbox“</strong> aus. Klick dann auf <strong>„Auth“</strong> und auf den Link, der erscheint.</p>
+          <p>Im Browser meldest du dich bei Dropbox an und erlaubst den Zugriff. Danach geht es zurück zu Obsidian.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="In Remotely Save wählst du Dropbox und klickst auf Auth.">
+            <rect class="flaeche" x="8" y="14" width="344" height="222" rx="14" />
+            <text x="24" y="44">Remotely Save</text>
+            <rect class="grau" x="8" y="58" width="344" height="1.5" rx="0" />
+            <text x="24" y="92" class="leise" font-size="13">Choose A Remote</text>
+            <text x="24" y="109" class="leise" font-size="13">Service</text>
+            <rect class="feld" x="150" y="80" width="190" height="36" rx="8" />
+            <text x="164" y="103">Dropbox</text>
+            <path class="strich" d="M318 95l6 6 6-6"/>
+            <rect class="grau" x="24" y="134" width="312" height="1.5" rx="0" />
+            <text x="24" y="176" class="leise" font-size="13">Auth</text>
+            <rect class="voll" x="236" y="153" width="100" height="36" rx="18" />
+            <text x="286.0" y="176" class="hell" text-anchor="middle">Auth</text>
+            <path class="zeiger" d="M308 176l4 30 8-8 11 1z"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-4" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Laptop"><span class="da">Laptop</span><span>Tablet</span></div>
+          <h3>Schritt 4: Gleich zum ersten Mal ab.</h3>
+          <p><strong>Verbunden heißt noch nicht abgeglichen.</strong> Das startest du selbst: Schließ die Einstellungen. Ganz links in Obsidian ist jetzt ein neues Symbol mit <strong>zwei runden Pfeilen</strong>. Klick darauf.</p>
+          <p>Beim ersten Mal kann das dauern. Lass Obsidian offen, bis die Meldung oben rechts sagt, dass es fertig ist.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Am linken Rand von Obsidian klickst du auf das Symbol mit den runden Pfeilen.">
+            <rect class="flaeche" x="8" y="14" width="344" height="222" rx="14" />
+            <rect class="grau" x="60" y="14" width="1.5" height="222" rx="0" />
+            <rect class="grau" x="24" y="36" width="20" height="20" rx="5" />
+            <rect class="grau" x="24" y="70" width="20" height="20" rx="5" />
+            <circle class="strich" cx="34" cy="122" r="21"/>
+            <path class="strich" d="M24 119a10.5 10.5 0 0 1 19-3m1-6v7h-7M44 125a10.5 10.5 0 0 1-19 3m-1 6v-7h7"/>
+            <text x="78" y="48">Studien-Ordner</text>
+            <rect class="grau" x="78" y="68" width="80" height="7" rx="3.5" />
+            <rect class="grau" x="78" y="90" width="100" height="7" rx="3.5" />
+            <rect class="grau" x="78" y="112" width="70" height="7" rx="3.5" />
+            <path class="strich" d="M176 160C130 160 90 154 64 134m13-1l-13 1 3 12"/>
+            <text x="184" y="165">Hier klicken</text>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-5" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Tablet"><span>Laptop</span><span class="da">Tablet</span></div>
+          <h3>Schritt 5: Hol Obsidian aufs Tablet.</h3>
+          <p><strong>Nimm jetzt das Tablet.</strong> Installiere Obsidian aus dem Play Store und leg darin einen neuen, leeren Studien-Ordner an. Obsidian nennt ihn „Vault“.</p>
+          <p>Er muss <strong>genauso heißen wie am Laptop</strong>, sonst gleicht nichts ab. Den Namen siehst du am Laptop in Obsidian unten links, zum Beispiel „Studium“. Heißt er am Tablet schon anders, leg einen neuen an.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Der Ordner heißt auf dem Laptop und auf dem Tablet gleich, zum Beispiel Studium.">
+            <rect class="flaeche" x="26" y="50" width="150" height="116" rx="12" />
+            <path class="voll" d="M10 170h182l-10 11H20z"/>
+            <text x="101" y="84" class="leise" font-size="13" text-anchor="middle">Laptop</text>
+            <rect class="feld" x="44" y="98" width="114" height="38" rx="8" />
+            <text x="101" y="122" text-anchor="middle">Studium</text>
+            <rect class="flaeche" x="222" y="36" width="122" height="158" rx="14" />
+            <rect class="feld" x="230" y="44" width="106" height="142" rx="7" />
+            <text x="283" y="80" class="leise" font-size="13" text-anchor="middle">Tablet</text>
+            <rect class="flaeche" x="238" y="98" width="90" height="38" rx="8" />
+            <text x="283" y="122" text-anchor="middle">Studium</text>
+            <path class="strich" d="M190 112h18M190 121h18"/>
+            <text x="180" y="228" text-anchor="middle">genau derselbe Name</text>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-6" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Tablet"><span>Laptop</span><span class="da">Tablet</span></div>
+          <h3>Schritt 6: Mach dort Schritt 2 und 3 noch einmal.</h3>
+          <p>Auch das Tablet braucht Remotely Save. Geh am Tablet noch einmal durch <a href="#schritt-2">Schritt 2</a> und <a href="#schritt-3">Schritt 3</a>.</p>
+          <p>Melde dich mit <strong>demselben Konto</strong> an wie am Laptop, sonst finden sich die beiden nicht.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Am Tablet installierst du Remotely Save und meldest dich mit demselben Konto an.">
+            <rect class="flaeche" x="50" y="14" width="260" height="222" rx="14" />
+            <rect class="feld" x="58" y="22" width="244" height="206" rx="7" />
+            <text x="76" y="54">Am Tablet</text>
+            <path class="strich" d="M78 88l5 5 9-11"/>
+            <text x="104" y="93" class="leise" font-size="13">Remotely Save installieren</text>
+            <path class="strich" d="M78 124l5 5 9-11"/>
+            <text x="104" y="129" class="leise" font-size="13">Dropbox auswählen</text>
+            <path class="strich" d="M78 160l5 5 9-11"/>
+            <text x="104" y="165" class="leise" font-size="13">mit „Auth“ anmelden</text>
+            <rect class="voll" x="76" y="184" width="208" height="32" rx="16" />
+            <text x="180" y="205" class="hell" text-anchor="middle">dasselbe Konto</text>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-7" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt am Tablet"><span>Laptop</span><span class="da">Tablet</span></div>
+          <h3>Schritt 7: Gleich am Tablet ab.</h3>
+          <p>Am Tablet sieht Obsidian anders aus als am Laptop. So klappt es immer: Öffne eine Notiz, leg den Finger oben auf die Notiz und <strong>zieh nach unten</strong>. Es öffnet sich ein Suchfeld.</p>
+          <p>Tipp dort <strong>sync</strong> ein und wähl <strong>„Remotely Save: start sync“</strong>.</p>
+          <p>Nach und nach erscheinen deine Ordner. Öffne „Start hier“. Siehst du dort dasselbe wie am Laptop, bist du fertig.</p>
+          <details class="mehr">
+            <summary>Gibt es die runden Pfeile auch am Tablet?</summary>
+            <p>Ja, wenn die Leiste am linken Rand zu sehen ist. Wisch dafür in der Notiz nach rechts. Auf manchen Tablets ist sie ausgeblendet, dann nimm das Suchfeld.</p>
+          </details>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Am Tablet ziehst du in einer Notiz von oben nach unten, suchst nach sync und wählst Remotely Save: start sync.">
+            <rect class="flaeche" x="40" y="14" width="280" height="222" rx="14" />
+            <rect class="feld" x="48" y="22" width="264" height="206" rx="7" />
+            <rect class="flaeche" x="60" y="36" width="240" height="34" rx="8" />
+            <text x="74" y="58">sync</text>
+            <rect class="voll" x="60" y="80" width="240" height="36" rx="8" />
+            <text x="72" y="103" class="hell" font-size="13">Remotely Save: start sync</text>
+            <rect class="grau" x="72" y="132" width="150" height="7" rx="3.5" />
+            <rect class="grau" x="72" y="152" width="110" height="7" rx="3.5" />
+            <path class="strich" d="M262 134v66m-9-10l9 10 9-10"/>
+            <text x="72" y="208" class="leise" font-size="13">nach unten ziehen</text>
+          </svg>
+        </div>
+      </li>
+    </ol>
+    <section id="alltag" class="anl-teil" aria-labelledby="alltag-titel">
+      <div>
+        <h2 id="alltag-titel">So schreibst du ab jetzt mit.</h2>
+        <p><strong>Gleich immer zuerst an dem Gerät ab, an dem du etwas geändert hast, danach am anderen.</strong> Sonst fehlt dort das Neue.</p>
+        <p><strong>In der Vorlesung:</strong> Öffne Obsidian am Tablet, starte den Abgleich wie in <a href="#schritt-7">Schritt 7</a> und leg im Ordner <strong>00-Eingang</strong> eine neue Notiz an. Starte ihn am Ende noch einmal, solange Obsidian offen ist.</p>
+        <p><strong>Daheim:</strong> Klick am Laptop auf die runden Pfeile und schreib Claude: „Lies meine neue Mitschrift ein.“</p>
+        <p>Schreib nicht an beiden Geräten gleichzeitig in derselben Notiz. Die KI arbeitet nur am Laptop.</p>
+        <details class="mehr">
+          <summary>Geht das auch von selbst?</summary>
+          <p>Zum Teil. Stell in den Einstellungen von Remotely Save „Run Once On Start Up Automatically“ auf „sync once after 10 seconds of start up“, an jedem Gerät einmal. Dann gleicht es beim nächsten Öffnen von Obsidian ab. Nach dem Schreiben startest du den Abgleich weiter selbst.</p>
+        </details>
+        <details class="mehr">
+          <summary>Es klappt nicht?</summary>
+          <ol class="ablauf">
+            <li>Heißt der Ordner auf beiden Geräten genau gleich, auch groß und klein geschrieben?</li>
+            <li>Ist es auf beiden Geräten dasselbe Dropbox-Konto?</li>
+            <li>Hast du an beiden Geräten abgeglichen, zuerst an dem mit der Änderung? Beim ersten Mal ist das der Laptop. Verbinden allein reicht nicht.</li>
+          </ol>
+          <p>Sonst schreib Claude am Laptop die Nummer des Schritts und was du gerade siehst.</p>
+        </details>
+      </div>
+      <div>
+        <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="In der Vorlesung schreibst du am Tablet mit, daheim liest Claude die Mitschrift am Laptop ein.">
+          <text x="68" y="34" text-anchor="middle">Vorlesung</text>
+          <rect class="flaeche" x="12" y="48" width="112" height="140" rx="14" />
+          <rect class="feld" x="20" y="56" width="96" height="124" rx="7" />
+          <rect class="grau" x="32" y="78" width="60" height="7" rx="3.5" />
+          <rect class="grau" x="32" y="98" width="72" height="7" rx="3.5" />
+          <rect class="grau" x="32" y="118" width="50" height="7" rx="3.5" />
+          <path class="strich" d="M58 151a10.5 10.5 0 0 1 19-3m1-6v7h-7M78 157a10.5 10.5 0 0 1-19 3m-1 6v-7h7"/>
+          <path class="link" d="M124 118H190"/>
+          <circle class="link-knoten" cx="124" cy="118" r="6"/>
+          <text x="265" y="34" text-anchor="middle">Daheim</text>
+          <rect class="flaeche" x="190" y="48" width="150" height="132" rx="12" />
+          <path class="voll" d="M174 184h182l-10 11H184z"/>
+          <circle class="link-knoten" cx="190" cy="118" r="8"/>
+          <rect class="voll" x="204" y="66" width="122" height="44" rx="14" />
+          <text x="216" y="85" class="hell" font-size="13">Lies meine neue</text>
+          <text x="216" y="102" class="hell" font-size="13">Mitschrift ein.</text>
+          <rect class="grau" x="204" y="128" width="90" height="7" rx="3.5" />
+          <rect class="grau" x="204" y="146" width="110" height="7" rx="3.5" />
+        </svg>
+      </div>
+    </section>
+    <p class="fussnote">Die Bilder sind Zeichnungen, auf deinem Bildschirm können Knöpfe etwas anders heißen. Die Beispiele sind ausgedacht.</p>
+    <p class="fussnote">Ausprobiert ist bisher der Weg mit Dropbox, mit einem Windows-Laptop und einem Android-Tablet. Das iPad, die Cloud einer Uni und Obsidian Sync haben wir noch nicht geprüft.</p>
+  </main>
+
+  <footer class="fuss">
+    <ul class="fusslinks">
+      <li><a href="/">Startseite</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p class="fussnote">Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Obsidian, Remotely Save, Claude, Dropbox, OneDrive, iCloud, iPad, Google Drive, Google Play, Samsung Notes, Nextcloud und sciebo sind Namen oder Marken ihrer jeweiligen Inhaber. knowLinked ist ein unabhängiges Projekt.</p>
+  </footer>
+</body>
+</html>

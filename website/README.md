@@ -1,11 +1,12 @@
 # Website
 
-Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu eine Anleitung mit Bildern fürs Portal, die Seite „So geht’s mit Claude“ für die Zeit nach der Einrichtung, eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
+Die Landingpage von knowLinked unter `https://knowlinked.de`: eine einzelne, statische Seite auf Deutsch, aufgebaut als Pfad aus zehn Stationen, dazu je eine Anleitung mit Bildern fürs Portal und fürs Tablet, die Seite „So geht’s mit Claude“ für die Zeit nach der Einrichtung, eine Fehlerseite für Adressen, die es nicht gibt, sowie Impressum und Datenschutzerklärung. Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Text und Aufbau der Seite |
 | `portal.html` | Anleitung mit Bildern: Google Chrome mit Claude verbinden, siehe „Anleitung fürs Portal“ |
+| `tablet.html` | Anleitung mit Bildern: Mitschriften vom Tablet holen, Tablet und Laptop verbinden, siehe „Anleitung fürs Tablet“ |
 | `so-gehts.html` | was man Claude nach der Einrichtung schreibt, nach Situationen, siehe „So geht’s mit Claude“ |
 | `so-gehts.js` | die Knöpfe zum Kopieren und die Beispiel-Chats auf dieser Seite |
 | `404.html` | Fehlerseite für Adressen, die es nicht gibt |
@@ -57,6 +58,17 @@ Zehn Abschnitte mit der Klasse `station`, jeder so hoch wie das Fenster, danach 
 - **Reihenfolge und Programme** stehen auch in der Tabelle in `portal.md`. Wer einen Schritt ändert, zieht sie nach.
 - **Kein Skript:** Die Seite geht ohne JavaScript, man scrollt. Wer zwischen Chrome und Claude-App wechselt, findet seine Stelle wieder.
 - **Knöpfe und Menüs** gehören Google und Anthropic und können sich ändern. Die Zeichnungen zeigen nur, was man wiedererkennen muss.
+
+## Anleitung fürs Tablet
+
+`tablet.html` folgt demselben Muster wie `portal.html`, ohne Skript. Sie zeigt zwei Wege: vorhandene Mitschriften als PDF holen (drei Schritte) und das Tablet über Remotely Save mit dem Laptop verbinden (sieben Schritte). Der Befehl `start` schickt sie am Ende der Einrichtung in den Chat (`plugin/skills/start/SKILL.md`, Abschnitte 5 und 7). Auch „Zum Nachlesen“, „Start hier“ und „Gut zu wissen“ verlinken sie.
+
+- **Erst ausrollen, dann verlassen:** wie bei der Anleitung fürs Portal. Diese Sprungmarken bleiben gleich, alte Studien-Ordner behalten ihre Links: `#mitschriften`, `#mitschriften-1` bis `-3`, `#verbinden`, `#schritt-1` bis `#schritt-7`, `#alltag`. Sie stehen in `ANLEITUNGEN` in der Prüfung.
+- **Reihenfolge und Geräte** stehen auch in der Tabelle in `start`, Abschnitt 5. Wer einen Schritt ändert, zieht sie nach.
+- **Preise und Speichergrößen** (Dropbox, OneDrive, Obsidian Sync) stehen nur auf dieser Seite, Stand 29.12.2026 nach den Seiten der Anbieter. Ab und zu nachsehen.
+- **Sätze an Claude,** die die Seite vorschlägt, muss `start` oder `einlesen` beantworten können.
+- **Was geprüft ist:** der Weg mit Dropbox zwischen einem Windows-Laptop und einem Android-Tablet (29.12.2026). Privates OneDrive blieb bei der Anmeldung hängen. Was noch nicht geprüft ist, steht am Ende der Seite; ist es geprüft, zieht der Satz nach.
+- **Remotely Save** ist ein fremdes Plugin mit englischer Oberfläche und hatte am 29.12.2026 seit etwa zwei Jahren kein Update. Ändert es sich, ändern sich die Zeichnungen.
 
 ## So geht’s mit Claude
 

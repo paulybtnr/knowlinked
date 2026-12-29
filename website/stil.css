@@ -1218,7 +1218,7 @@ code { font-family: var(--mono); }
 .rechtstext .stand { margin-top: var(--abstand-6); color: var(--leise); font-size: var(--groesse-klein); }
 .fusslinks a[aria-current="page"] { color: var(--leise); }
 
-/* Anleitung fürs Portal (portal.html): Teile mit Worten und Zeichnung. Schmal
+/* Anleitungen mit Bildern (portal.html, tablet.html): Teile mit Worten und Zeichnung. Schmal
    steht das Bild unter den Worten, ab 60 rem rechts daneben. */
 .anleitung main { padding-block: var(--abstand-4) var(--abstand-7); }
 .anleitung h1 { font-size: var(--groesse-titel); }
@@ -1233,7 +1233,7 @@ code { font-family: var(--mono); }
   .anleitung .anl-teil { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--abstand-7); align-items: center; }
 }
 
-/* In welchem Programm man gerade ist: zwei Knoten an einer Kante, der
+/* In welchem Programm oder an welchem Gerät man gerade ist: zwei Knoten an einer Kante, der
    gefüllte mit dem halbfetten Namen ist der, an dem man steht. */
 .ort { display: flex; align-items: center; margin-bottom: var(--abstand-4); color: var(--leise); font-size: var(--groesse-klein); }
 .ort span { display: flex; align-items: center; gap: var(--abstand-2); }
