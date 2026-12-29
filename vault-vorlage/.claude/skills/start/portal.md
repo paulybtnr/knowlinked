@@ -170,11 +170,12 @@ Die Unterlagen gehören den Lehrenden. Sie sind für das eigene Lernen da und ko
 2. **Einmal fragen, wann geladen wird.** Nur wenn das Laden erlaubt ist und Unterlagen auf `gefunden` stehen. Setz vorher Etappe 4 auf `bei Bedarf` und prüf die Zeile „Wann geladen wird“; so ist „später“ schon festgehalten, wenn keine Antwort kommt. Dann: „Ich habe 23 Unterlagen in 5 Fächern gefunden. Ich lade sie Fach für Fach, sobald du ein Fach einliest oder lernst (empfohlen). Oder soll ich jetzt schon ein Fach oder alle laden?“
    - **Ohne klare Antwort gilt „später“.** Du wartest nicht darauf und fragst auch in einem neuen Chat nicht noch einmal.
    - Bei „ein Fach“ bleibt die Zeile, wie sie ist. Bei „alle“ steht dort `gleich alles` mit Datum, und Etappe 4 steht sofort auf `läuft`. Hat die Person das schon am Anfang gesagt, entfällt nur die Frage.
-   - Will sie jetzt laden, bringst du zuerst die Punkte 4 und 5, denn die Einrichtung wartet nicht auf Dateien. Dann lädst du nach Abschnitt 6.
+   - Will sie jetzt laden, bringst du zuerst die Punkte 4 bis 6, denn die Einrichtung wartet nicht auf Dateien. Dann lädst du nach Abschnitt 6.
    - Hast du keine Unterlagen gefunden, entfällt die Frage, und Etappe 4 ist `fertig`.
 3. Sind schon Kursunterlagen da, biete an, sie mit `einlesen` ins Wiki aufzunehmen, **ein Fach nach dem anderen**, und frag, mit welchem es losgeht. Alles auf einmal kann das Nutzungslimit aufbrauchen. Danach zeigt `stundenplan` je Fach, was im Wiki noch fehlt.
 4. Hol aus `start` nach, was noch fehlt: Sync-Vorschlag (Abschnitt 5) und die einmaligen Hinweise (Abschnitt 6).
 5. Biete das regelmäßige Nachsehen an (Abschnitt 9).
+6. Hat die Person am Anfang Ja zur Studienmail gesagt, richte das als letzten Punkt ein, nach `mail.md` neben dieser Datei.
 
 Die Person meldest du nicht ab; du schließt nur deine eigenen Tabs.
 
