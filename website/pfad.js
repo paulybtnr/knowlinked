@@ -33,32 +33,46 @@
   // jedem „Weiter“ dorthin zurück. Das Ende der Fahrt erkennt eine kurze
   // Ruhe beim Scrollen, denn „scrollend“ kennt nicht jeder Browser.
   let fahrt = 0;          // Uhr bis zum Ende der Fahrt, 0 = keine Fahrt
-  let gewischt = false;   // ein Finger hat in die Fahrt eingegriffen
+  let wohin = null;       // das Ziel der Fahrt
+  let beruehrt = false;   // ein Finger hat die Fahrt angehalten
+  let gewischt = false;   // und dabei gewischt, nicht nur getippt
+  let fingerY = 0;
   function fahren(frist) {
     window.clearTimeout(fahrt);
     fahrt = window.setTimeout(ankommen, frist);
     wurzel.classList.add('faehrt');
   }
+  function abstand(s) { return Math.abs(s.getBoundingClientRect().top); }
+  // Nach einem Tippen geht es weiter zum Ziel, nach einem Wischen zur nächsten
+  // Station. In „Zum Nachlesen“ bleibt man, wo man hingewischt hat.
   function ankommen() {
-    const oben = halte.map(function (s) { return Math.abs(s.getBoundingClientRect().top); });
-    const n = oben.indexOf(Math.min.apply(null, oben));
-    const frei = nachlesen && nachlesen.getBoundingClientRect().top <= 0;
-    if (gewischt && !frei && oben[n] > 2 && wurzel.classList.contains('rastet')) {
-      hin(halte[n]);
-      return;
+    if (beruehrt && wurzel.classList.contains('rastet')) {
+      const frei = gewischt && nachlesen && nachlesen.getBoundingClientRect().top <= 0;
+      const ziel = gewischt ? halte.reduce(function (a, b) { return abstand(b) < abstand(a) ? b : a; }) : wohin;
+      if (!frei && abstand(ziel) > 2) { hin(ziel); return; }
     }
     fahrt = 0;
     wurzel.classList.remove('faehrt');
   }
   window.addEventListener('scroll', function () { if (fahrt) { fahren(200); } }, { passive: true });
-  window.addEventListener('touchstart', function () {
-    if (fahrt) { gewischt = true; fahren(10000); }
+  window.addEventListener('touchstart', function (ereignis) {
+    if (!fahrt) { return; }
+    beruehrt = true;
+    fingerY = ereignis.changedTouches[0].clientY;
+    fahren(10000);
   }, { passive: true });
+  // „touchcancel“ heißt: Der Browser scrollt jetzt selbst mit dem Finger
   ['touchend', 'touchcancel'].forEach(function (art) {
-    window.addEventListener(art, function () { if (fahrt) { fahren(200); } }, { passive: true });
+    window.addEventListener(art, function (ereignis) {
+      if (!fahrt) { return; }
+      if (art === 'touchcancel' || Math.abs(ereignis.changedTouches[0].clientY - fingerY) > 10) { gewischt = true; }
+      fahren(200);
+    }, { passive: true });
   });
 
   function hin(ziel, sofort) {
+    wohin = ziel;
+    beruehrt = false;
     gewischt = false;
     fahren(400);
     ziel.scrollIntoView({ behavior: sofort || ruhig.matches ? 'instant' : 'smooth', block: 'start' });
