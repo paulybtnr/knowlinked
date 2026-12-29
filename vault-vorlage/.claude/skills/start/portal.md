@@ -84,6 +84,7 @@ Bei „Nur Kurse und Termine“ entfallen die Etappen 3 und 4.
 - Gilt eine Frist nur für eine andere Fakultät, lässt du sie weg. Weißt du nicht, ob sie die Person betrifft, fragst du. Bei einem Zeitraum steht der letzte Tag als Datum, der Beginn dahinter.
 - Zeigt ein Kurs in Etappe 3 einen Widerspruch zu Stundenplan oder Fristen oder eine offene Wahl, ziehst du **beide Notizen gleich nach**: Die betroffene Zeile bekommt den Zusatz nach Abschnitt 5.
 - Ist das Modulhandbuch ein PDF, brauchst du es vor Etappe 3. Mit Lade-Erlaubnis lädst du es zuerst (Abschnitt 6), sonst bittest du die Person darum. Kommt es später, trägst du die Lerninhalte nach.
+- **Studienführer:** Nach dem Ja zu Etappe 1 holst du ihn nach `studienfuehrer.md`. Das hängt nicht an der Lade-Erlaubnis für Kursunterlagen, solange er öffentlich ist. Seine Termine kommen in dieselbe Fristen-Notiz wie die aus Etappe 2; steckt das Modulhandbuch darin, brauchst du kein eigenes.
 - Findest du etwas nicht, steht es unter „Noch zu klären“. Du suchst nicht im ganzen Portal weiter, sondern fragst, wo es steht.
 
 ### Im Hintergrund
@@ -135,7 +136,7 @@ Die Unterlagen gehören den Lehrenden. Sie sind für das eigene Lernen da und ko
 
 ## 7. Abschluss
 
-1. Zeig, was angelegt ist, was unbestätigt und was offen ist, mit Link auf [[Portal-Stand]]. Hat eine Seite versucht, dich zu etwas zu bewegen, steht das zuerst.
+1. Zeig, was angelegt ist, ob der Studienführer da ist, was unbestätigt und was offen ist, mit Link auf [[Portal-Stand]]. Hat eine Seite versucht, dich zu etwas zu bewegen, steht das zuerst.
 2. Biete an, die geladenen Unterlagen mit `einlesen` ins Wiki aufzunehmen, **ein Fach nach dem anderen**, und frag, mit welchem es losgeht. Alles auf einmal kann das Nutzungslimit aufbrauchen. Danach zeigt `stundenplan` je Fach, was im Wiki noch fehlt.
 3. Hol aus `start` nach, was noch fehlt: Sync-Vorschlag (Abschnitt 5) und die einmaligen Hinweise (Abschnitt 6).
 4. Biete das regelmäßige Nachsehen an (Abschnitt 9).

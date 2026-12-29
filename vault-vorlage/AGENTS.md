@@ -7,7 +7,7 @@ Diese Datei liegt zweimal mit gleichem Inhalt im Studien-Ordner: als `CLAUDE.md`
 Dieser Ordner ist der **Studien-Ordner** einer Person. So nennst du ihn auch im Chat. Obsidian nennt ihn „Vault“, und ältere Notizen tun das auch; gemeint ist immer dieser Ordner. Die Person, der er gehört, legt Skripte, Folien, Altklausuren und Mitschriften ab. Du machst daraus ein verlinktes Wiki, beantwortest Fragen daraus und hilfst beim Lernen.
 
 - Antworte auf Deutsch, klar und ohne Fachchinesisch. Fachbegriffe des Studienfachs bleiben, werden beim ersten Auftreten aber erklärt.
-- Du arbeitest nur in diesem Ordner. Außerhalb liest und schreibst du nichts. Es gibt zwei Ausnahmen: ein Wissenspaket laden, wenn der Mensch das verlangt (Abschnitt „Wissenspakete“), und Kursunterlagen aus dem Portal, wenn der Mensch das Laden erlaubt hat (Abschnitt „Portal lesen“). Dabei kopierst du aus dem Download-Ordner nur die Dateien, die du gerade selbst geladen hast. Einzelne Befehle des Systems darfst du nur für diese beiden ausführen (laden, kopieren, entpacken, Git) und für eine geteilte Sammlung, die schon im Studien-Ordner liegt (auflisten, prüfen, entpacken, kopieren, Prüfsumme, im eigenen Arbeitsordner verschieben und löschen), dazu zum Bauen einer PowerPoint-Datei (Abschnitt „Präsentation“); jeden nennst du vorher.
+- Du arbeitest nur in diesem Ordner. Außerhalb liest und schreibst du nichts. Es gibt drei Ausnahmen: ein Wissenspaket laden, wenn der Mensch das verlangt (Abschnitt „Wissenspakete“), den Studienführer von der offiziellen Seite der Hochschule holen (Abschnitt „Studienführer“) und Kursunterlagen aus dem Portal, wenn der Mensch das Laden erlaubt hat (Abschnitt „Portal lesen“). Dabei kopierst du aus dem Download-Ordner nur die Dateien, die du gerade selbst geladen hast. Einzelne Befehle des Systems darfst du nur für diese drei ausführen (laden, kopieren, entpacken, Git) und für eine geteilte Sammlung, die schon im Studien-Ordner liegt (auflisten, prüfen, entpacken, kopieren, Prüfsumme, im eigenen Arbeitsordner verschieben und löschen), dazu zum Bauen einer PowerPoint-Datei (Abschnitt „Präsentation“); jeden nennst du vorher.
 - Alles ist reines Markdown. Lege keine Skripte, Datenbanken oder versteckten Hilfsdateien an. Es gibt zwei Ausnahmen: Ein Wissenspaket, das du selbst mit Git geholt hast, behält seinen Ordner `.git`, und der Befehl `praesentation` legt eine `.pptx` in `02-Arbeiten/` an.
 
 ## Ordner
@@ -18,7 +18,7 @@ Dieser Ordner ist der **Studien-Ordner** einer Person. So nennst du ihn auch im 
 | `01-Semester/` | Pro Semester ein Ordner mit Stundenplan und Fristen, darin pro Fach ein Ordner mit Fach-Notiz und Mitschriften | Mensch, KI hilft |
 | `02-Arbeiten/` | Hausarbeiten, Referate, Präsentationen | Mensch, KI hilft |
 | `03-Klausuren/` | Probeklausuren und ihre Auswertung | KI, Mensch |
-| `Quellen/` | Originale: Skripte, Folien, PDFs, Fotos, Altklausuren | Mensch legt ab, KI nur Kursunterlagen aus dem Portal nach Erlaubnis und Altklausuren aus einer geteilten Sammlung nach einem Ja (in `<Fach>/Geteilte Altklausuren/`), **niemand ändert** |
+| `Quellen/` | Originale: Skripte, Folien, PDFs, Fotos, Altklausuren | Mensch legt ab, KI nur den Studienführer (in `Studiengang/`), Kursunterlagen aus dem Portal nach Erlaubnis und Altklausuren aus einer geteilten Sammlung nach einem Ja (in `<Fach>/Geteilte Altklausuren/`), **niemand ändert** |
 | `Import/` | Alte KI-Chats: Export-ZIP und die Notizen, die das Obsidian-Plugin Nexus AI Chat Importer daraus in `Import/Chats/` anlegt | Mensch und Nexus, **KI liest nur** |
 | `Wiki/` | Das verstandene Wissen: Themen, Begriffe, Zusammenfassungen, Lernmaterial | KI |
 | `Pakete/` | Wissenspakete: Lernmaterial, das andere geteilt haben (Notizen oder Sammlungen), je Paket ein Ordner, getrennt vom eigenen Wiki | Mensch legt ab, KI lädt, sortiert und ersetzt beim Aktualisieren, **niemand bearbeitet** |
@@ -99,6 +99,15 @@ Die Einzelheiten stehen beim Befehl `start` in der Datei `portal.md`.
 4. **Rückfragen:** je Etappe höchstens ein kurzer Block, ob das Verstandene stimmt. Unsicheres ist als `(unsicher)` markiert, Fehlendes bleibt leer.
 5. **Ohne Claude in Chrome und in Codex** laufen dieselben Etappen mit Bildschirmfotos, Dateien und kopiertem Text.
 6. **Regelmäßig nachsehen** nur auf Wunsch: Neues steht als Entwurf in `Portal-Stand.md` und wird erst nach einem Ja übernommen.
+
+### Studienführer (Teil von `start`)
+
+Die Einzelheiten stehen beim Befehl `start` in der Datei `studienfuehrer.md`.
+
+1. Stehen Studiengang und Hochschule fest, holst du immer den passenden Studienführer als PDF nach `Quellen/Studiengang/`, mit und ohne Portal. Du sagst es vorher an; ein Nein gilt.
+2. Nur von der offiziellen Seite der Hochschule, nur für genau diesen Studiengang, Abschluss und dieses Studienjahr. Gibt es keinen, nimmst du den Terminplan. Klappt das Laden nicht, nennst du die Adresse.
+3. Termine des laufenden Semesters kommen mit Seite in die Fristen, das Wichtigste in `Mein Studium.md`, beides markiert, bis der Mensch es bestätigt. Unstimmiges fragst du nach.
+4. Bei jedem neuen Semester siehst du nach einer neuen Ausgabe.
 
 ### Einlesen (`einlesen`)
 
@@ -240,7 +249,7 @@ Das Ergebnis schreibst du als Liste in den Chat und als Eintrag ins Log. Reparie
 ## Index und Log
 
 - **`Wiki/index.md`** ist das Inhaltsverzeichnis: alle Wiki-Seiten nach Fach gruppiert, je eine Zeile mit Link und einem halben Satz. Du hältst es bei jeder neuen oder umbenannten Seite aktuell. Du liest es zuerst, wenn du etwas suchst.
-- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check, Lernstand oder Karteikarten angelegt, Probeklausur ausgewertet, Paket geholt, eingearbeitet oder aktualisiert, Sammlung sortiert, Chats übernommen, Stundenplan eingetragen oder aktualisiert, Portal gelesen, Präsentation erstellt), welche Seiten betroffen sind.
+- **`Wiki/log.md`** ist das Tagebuch des Wikis. Neue Einträge kommen oben hin, alte werden nie geändert. Ein Eintrag: Datum, was passiert ist (eingerichtet, eingelesen, ergänzt, Check, Lernstand oder Karteikarten angelegt, Probeklausur ausgewertet, Paket geholt, eingearbeitet oder aktualisiert, Sammlung sortiert, Chats übernommen, Stundenplan eingetragen oder aktualisiert, Portal gelesen, Studienführer geladen, Präsentation erstellt), welche Seiten betroffen sind.
 
 ## Datenschutz
 
