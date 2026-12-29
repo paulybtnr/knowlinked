@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<!--
+  Anleitung mit Bildern: Google Chrome mit Claude verbinden, damit Claude das
+  Portal lesen kann. Der Befehl „start“ schickt diese Adresse in den Chat und
+  springt zu einzelnen Schritten (#schritt-1 bis #schritt-7), siehe
+  plugin/skills/start/portal.md. Ändert sich die Reihenfolge, zieht die Datei
+  mit. Mehr dazu in README.md in diesem Ordner.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Claude liest dein Portal: knowLinked</title>
+  <meta name="description" content="Anleitung mit Bildern: Google Chrome mit Claude verbinden, damit Claude Kurse, Termine und Fristen im Portal deiner Uni oder Hochschule lesen kann.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#15161c">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="anleitung">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="marke" href="/" aria-label="knowLinked, zur Startseite"><picture><source srcset="wortmarke-hell.svg" media="(prefers-color-scheme: light)"><img src="wortmarke-dunkel.svg" width="181" height="20" alt="knowLinked"></picture></a>
+  </header>
+
+  <main id="inhalt">
+    <div class="anl-anfang">
+      <h1>Claude liest dein Portal.</h1>
+      <p class="einstieg">Dafür verbindest du einmal Google Chrome mit Claude. Hier siehst du jeden Klick als Bild.</p>
+      <p>Tipp: Öffne diese Seite auf dem Handy und leg es neben den Laptop, dann musst du nicht hin und her wechseln: <strong>knowlinked.de/portal.html</strong></p>
+      <p><a class="textlink" href="#schritt-1">Direkt zu Schritt 1</a></p>
+    </div>
+
+    <section id="warum" class="anl-teil" aria-labelledby="warum-titel">
+      <div>
+        <h2 id="warum-titel">Du tippst nichts ab.</h2>
+        <p>Deine Kurse, Termine und Fristen stehen schon im Portal deiner Uni oder Hochschule, zum Beispiel in Moodle, Stud.IP oder ILIAS. Claude liest sie dort und legt daraus deine Fächer, deinen Stundenplan und deine Fristen an.</p>
+        <p>Das musst du nicht so machen. Du kannst Claude auch Bildschirmfotos geben, das dauert nur länger.</p>
+      </div>
+      <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Aus dem Portal werden Fächer, Stundenplan und Fristen in deinem Studien-Ordner.">
+            <rect class="flaeche" x="8" y="30" width="140" height="176" rx="12"/>
+            <path class="grau" d="M8 56h140v1.5H8z"/>
+            <text x="20" y="49">Dein Portal</text>
+            <rect class="feld" x="20" y="68" width="74" height="22" rx="5"/>
+            <rect class="feld" x="62" y="98" width="74" height="22" rx="5"/>
+            <rect class="feld" x="20" y="128" width="54" height="22" rx="5"/>
+            <rect class="feld" x="82" y="128" width="54" height="22" rx="5"/>
+            <rect class="feld" x="34" y="160" width="90" height="22" rx="5"/>
+            <path class="flaeche" d="M206 48a10 10 0 0 1 10-10h38l12 14h76a10 10 0 0 1 10 10v134a10 10 0 0 1-10 10H216a10 10 0 0 1-10-10z"/>
+            <text x="220" y="76">Studien-Ordner</text>
+            <rect class="feld" x="220" y="88" width="118" height="30" rx="6"/>
+            <text x="232" y="108">Fächer</text>
+            <rect class="feld" x="220" y="124" width="118" height="30" rx="6"/>
+            <text x="232" y="144">Stundenplan</text>
+            <rect class="feld" x="220" y="160" width="118" height="30" rx="6"/>
+            <text x="232" y="180">Fristen</text>
+            <path class="link" d="M148 118C172 118 176 118 206 118"/>
+            <circle class="link-knoten" cx="148" cy="118" r="6"/>
+            <circle class="link-knoten" cx="206" cy="118" r="8"/>
+          </svg>
+      </div>
+    </section>
+    <section id="was-claude-liest" class="anl-teil" aria-labelledby="was-claude-liest-titel">
+      <div>
+        <h2 id="was-claude-liest-titel">Du bestimmst, was Claude liest.</h2>
+        <p>Claude fragt vorher und soll nur lesen, was du erlaubst. Es meldet dich nirgends an oder ab und gibt nichts für dich ab. Folien und Skripte lädt es nur, wenn du das extra erlaubst.</p>
+        <p class="fussnote"><strong>Hinweis:</strong> Wie du Claude nutzt, entscheidest du selbst. Beachte dabei die Regeln deiner Uni oder Hochschule. knowLinked übernimmt dafür keine rechtliche Verantwortung.</p>
+      </div>
+      <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Claude liest Kurse, Termine, Fristen und die Liste der Unterlagen. Noten, Nachrichten und Matrikelnummer bleiben draußen.">
+            <rect class="flaeche" x="8" y="20" width="166" height="204" rx="14"/>
+            <text x="24" y="48">Das liest Claude</text>
+            <path class="strich" d="M26 76l5 5 9-11M26 112l5 5 9-11M26 148l5 5 9-11M26 184l5 5 9-11"/>
+            <text class="leise" x="52" y="81" font-size="13">Kurse</text>
+            <text class="leise" x="52" y="117" font-size="13">Termine</text>
+            <text class="leise" x="52" y="153" font-size="13">Fristen</text>
+            <text class="leise" x="52" y="189" font-size="13">Unterlagen</text>
+            <rect class="feld" x="186" y="20" width="166" height="204" rx="14" stroke-dasharray="5 5"/>
+            <text x="202" y="48">Das bleibt draußen</text>
+            <path class="strich" d="M204 72l10 10m0-10l-10 10M204 108l10 10m0-10l-10 10M204 144l10 10m0-10l-10 10M204 180l10 10m0-10l-10 10"/>
+            <text class="leise" x="228" y="81" font-size="13">Noten</text>
+            <text class="leise" x="228" y="117" font-size="13">Nachrichten</text>
+            <text class="leise" x="228" y="153" font-size="13">Matrikelnummer</text>
+            <text class="leise" x="228" y="189" font-size="13">Mitstudierende</text>
+          </svg>
+      </div>
+    </section>
+    <section id="was-du-brauchst" class="anl-teil" aria-labelledby="was-du-brauchst-titel">
+      <div>
+        <h2 id="was-du-brauchst-titel">Drei Dinge, dann geht es los.</h2>
+        <p><strong>Google Chrome</strong> auf deinem Laptop. Mit anderen Browsern wie Edge, Safari oder Firefox klappt es nicht.</p>
+        <p><strong>Claude mit Abo</strong>, ab Claude Pro.</p>
+        <p><strong>Deine Zugangsdaten fürs Portal</strong> und das Handy, falls du dort einen Code bekommst.</p>
+      </div>
+      <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Drei Dinge: Google Chrome am Laptop, Claude mit Abo und die Anmeldung fürs Portal.">
+            <rect class="flaeche" x="70" y="16" width="220" height="128" rx="12"/>
+            <path class="voll" d="M44 150h272l-14 14H58z"/>
+            <rect class="feld" x="84" y="30" width="192" height="100" rx="6"/>
+            <path class="grau" d="M84 50h192v1.5H84z"/>
+            <circle class="grau" cx="96" cy="40" r="4"/>
+            <circle class="grau" cx="110" cy="40" r="4"/>
+            <text x="180" y="96" text-anchor="middle">Google Chrome</text>
+            <circle class="voll" cx="72" cy="206" r="18"/>
+            <path class="haken" d="M64 206l6 6 11-13"/>
+            <text x="98" y="203">Claude</text>
+            <text class="leise" x="98" y="221" font-size="13">mit Abo, ab Pro</text>
+            <circle class="strich" cx="212" cy="206" r="10"/>
+            <path class="strich" d="M222 206h24m-6 0v8m-8-8v6"/>
+            <text x="258" y="203">Portal</text>
+            <text class="leise" x="258" y="221" font-size="13">Zugang, Handy</text>
+          </svg>
+      </div>
+    </section>
+    <h2 id="schritte">So verbindest du Chrome mit Claude.</h2>
+    <p>Über jedem Schritt steht, in welchem Programm du gerade bist: in Google Chrome oder in der Claude-App.</p>
+    <ol class="anl-schritte">
+      <li id="schritt-1" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in Google Chrome"><span class="da">Google Chrome</span><span>Claude-App</span></div>
+          <h3>Schritt 1: Öffne Google Chrome.</h3>
+          <p>Auf einem neuen Laptop öffnet sich oft ein anderer Browser, unter Windows Edge, auf dem Mac Safari. Schau kurz nach, ob du wirklich in Google Chrome bist.</p>
+          <p>Noch nicht da? Lade es bei Google: <a href="https://www.google.com/chrome/">google.com/chrome</a></p>
+          <p>Öffne dann diese Seite in Chrome. Tipp dafür oben in die Adresszeile: <strong>knowlinked.de/portal.html</strong></p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Nimm das Fenster von Google Chrome, nicht das von Edge.">
+            <g class="blass">
+            <rect class="feld" x="196" y="34" width="156" height="118" rx="12"/>
+            <path class="grau" d="M196 58h156v1.5H196z"/>
+            <circle class="grau" cx="210" cy="46" r="4"/>
+            <circle class="grau" cx="224" cy="46" r="4"/>
+            <text x="284" y="112" text-anchor="middle">Edge</text></g>
+            <path class="strich" d="M264 172l20 20m0-20l-20 20"/>
+            <rect class="flaeche" x="8" y="22" width="206" height="150" rx="12"/>
+            <path class="grau" d="M8 50h206v1.5H8z"/>
+            <circle class="grau" cx="24" cy="36" r="4"/>
+            <circle class="grau" cx="38" cy="36" r="4"/>
+            <rect class="feld" x="56" y="28" width="142" height="16" rx="8"/>
+            <text x="111" y="112" text-anchor="middle">Google Chrome</text>
+            <circle class="voll" cx="111" cy="196" r="18"/>
+            <path class="haken" d="M103 196l6 6 11-13"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-2" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in Google Chrome"><span class="da">Google Chrome</span><span>Claude-App</span></div>
+          <h3>Schritt 2: Füg Claude zu Chrome hinzu.</h3>
+          <p>Eine Erweiterung ist ein kleiner Zusatz für den Browser. Ohne sie sieht Claude nicht, was in Chrome offen ist.</p>
+          <p>Öffne in Chrome die <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn">Seite der Erweiterung</a>, klick auf „Hinzufügen“ und bestätige die Rückfrage.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Im Chrome Web Store klickst du bei Claude auf Hinzufügen.">
+            <rect class="flaeche" x="20" y="18" width="320" height="200" rx="14"/>
+            <path class="grau" d="M20 50h320v1.5H20z"/>
+            <circle class="grau" cx="38" cy="34" r="4"/>
+            <circle class="grau" cx="52" cy="34" r="4"/>
+            <rect class="feld" x="72" y="25" width="216" height="18" rx="9"/>
+            <path class="strich" d="M306 29h5a4 4 0 1 1 8 0h5v5a4 4 0 1 1 0 6v4h-18z"/>
+            <rect class="feld" x="44" y="78" width="60" height="60" rx="14"/>
+            <path class="strich" d="M58 96h10a7 7 0 1 1 12 0h10v28H58z"/>
+            <text x="122" y="100" font-size="18">Claude</text>
+            <text class="leise" x="122" y="122" font-size="13">Erweiterung für Chrome</text>
+            <rect class="voll" x="122" y="148" width="146" height="40" rx="20"/>
+            <text class="hell" x="195" y="173" text-anchor="middle">Hinzufügen</text>
+            <path class="zeiger" d="M250 176l4 30 8-8 11 1z"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-3" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in Google Chrome"><span class="da">Google Chrome</span><span>Claude-App</span></div>
+          <h3>Schritt 3: Finde das Symbol von Claude.</h3>
+          <p>Klick oben rechts in Chrome auf das <strong>Puzzleteil</strong>. Es öffnet sich eine Liste mit deinen Erweiterungen.</p>
+          <p>Klick neben „Claude“ auf die <strong>Stecknadel</strong>. Dann steht das Symbol immer oben rechts, und du musst es nicht mehr suchen.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Oben rechts in Chrome sitzt das Puzzleteil. Ein Klick darauf öffnet eine Liste, darin steht Claude mit einer Stecknadel daneben.">
+            <rect class="flaeche" x="8" y="18" width="344" height="214" rx="14"/>
+            <path class="grau" d="M8 62h344v1.5H8z"/>
+            <circle class="grau" cx="26" cy="40" r="4"/>
+            <circle class="grau" cx="40" cy="40" r="4"/>
+            <rect class="feld" x="58" y="30" width="196" height="20" rx="10"/>
+            <circle class="grau" cx="330" cy="40" r="8"/>
+            <circle class="strich" cx="288" cy="40" r="19"/>
+            <path class="strich" d="M280 34h4a4 4 0 1 1 7 0h5v5a4 4 0 1 1 0 6v4h-16z"/>
+            <text x="24" y="98">Klick hier auf</text>
+            <text x="24" y="117">das Puzzleteil</text>
+            <path class="strich" d="M130 100C190 100 238 92 268 62m-11 1l12-2 1 12"/>
+            <rect class="feld" x="142" y="126" width="196" height="92" rx="12"/>
+            <text class="leise" x="156" y="149" font-size="13">Erweiterungen</text>
+            <rect class="flaeche" x="152" y="160" width="176" height="44" rx="9"/>
+            <circle class="voll" cx="174" cy="182" r="10"/>
+            <text x="194" y="187">Claude</text>
+            <path class="strich" d="M300 172h12m-10 0v8l-4 6h16l-4-6v-8m-4 14v8"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-4" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in Google Chrome"><span class="da">Google Chrome</span><span>Claude-App</span></div>
+          <h3>Schritt 4: Melde dich dort bei Claude an.</h3>
+          <p>Klick auf das <strong>Symbol von Claude</strong> oben rechts. In Chrome öffnet sich rechts eine Leiste, dort meldest du dich an.</p>
+          <p>Nimm <strong>dasselbe Konto wie in der Claude-App</strong>, sonst finden sich die beiden nicht. Das ist dein Claude-Konto, nicht dein Konto bei Uni oder Hochschule.</p>
+          <details class="mehr">
+            <summary>Tipp: Claude per Tastenkürzel öffnen</summary>
+            <p>Das ist freiwillig, der Klick auf das Symbol reicht.</p>
+            <ol class="ablauf">
+              <li>Kopier diese Adresse: <code>chrome://extensions/shortcuts</code></li>
+              <li>Füg sie in Chrome oben in die Adresszeile ein und drück Enter. Anklicken lässt sie sich nicht.</li>
+              <li>Such „Claude“. Steht beim Öffnen schon ein Kürzel, nimm einfach das.</li>
+              <li>Sonst klick in das Feld und drück deine Tasten, zum Beispiel Alt und C. Strg oder Alt muss dabei sein, auf dem Mac Cmd oder Ctrl.</li>
+            </ol>
+          </details>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Ein Klick auf das Claude-Symbol öffnet rechts in Chrome eine Leiste. Dort meldest du dich mit demselben Konto an wie in der Claude-App.">
+            <rect class="flaeche" x="8" y="14" width="344" height="166" rx="14"/>
+            <path class="grau" d="M8 54h344v1.5H8zM196 55h1.5v125H196z"/>
+            <circle class="grau" cx="26" cy="34" r="4"/>
+            <circle class="grau" cx="40" cy="34" r="4"/>
+            <rect class="feld" x="58" y="24" width="190" height="20" rx="10"/>
+            <circle class="strich" cx="284" cy="34" r="16"/>
+            <circle class="voll" cx="284" cy="34" r="9"/>
+            <path class="strich" d="M318 28h4a4 4 0 1 1 7 0h5v5a4 4 0 1 1 0 6v4h-16z"/>
+            <rect class="grau" x="26" y="76" width="120" height="7" rx="3.5"/>
+            <rect class="grau" x="26" y="96" width="90" height="7" rx="3.5"/>
+            <rect class="grau" x="26" y="116" width="130" height="7" rx="3.5"/>
+            <text x="274" y="86" text-anchor="middle">Claude</text>
+            <rect class="voll" x="216" y="100" width="116" height="36" rx="18"/>
+            <text class="hell" x="274" y="123" text-anchor="middle">Anmelden</text>
+            <text class="leise" x="274" y="160" text-anchor="middle" font-size="13">dasselbe Konto</text>
+            <rect class="flaeche" x="26" y="200" width="150" height="38" rx="10"/>
+            <text x="44" y="224">Claude-App</text>
+            <path class="link" d="M176 219H196C236 219 274 212 274 172"/>
+            <circle class="link-knoten" cx="176" cy="219" r="8"/>
+            <circle class="link-knoten" cx="274" cy="172" r="6"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-5" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in der Claude-App"><span>Google Chrome</span><span class="da">Claude-App</span></div>
+          <h3>Schritt 5: Schalte die Verbindung ein.</h3>
+          <p><strong>Wechsel zur Claude-App: Klick unten auf dem Bildschirm auf Claude.</strong></p>
+          <p>Öffne in der Claude-App die Einstellungen, dann „Connectors“. Dort schaltest du „Claude in Chrome“ ein.</p>
+          <p>Geh danach zurück in deinen Chat und schreib: <strong>„fertig“</strong>. Claude prüft die Verbindung und fragt dich, was es lesen darf.</p>
+          <details class="mehr">
+            <summary>Claude findet dein Chrome nicht?</summary>
+            <ol class="ablauf">
+              <li>Prüf, ob du in Chrome und in der Claude-App mit demselben Konto angemeldet bist.</li>
+              <li>Schau im Chat im Menü für Connectors nach, ob „Claude in Chrome“ dort auch eingeschaltet ist.</li>
+              <li>Schließ Chrome und die Claude-App ganz und öffne beide wieder. Öffne deinen Studien-Ordner und schreib: „mach mit dem Portal weiter“.</li>
+            </ol>
+            <p>Klappt es trotzdem nicht, schreib Claude, was du siehst. Mit Bildschirmfotos geht es auch.</p>
+          </details>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="In der Claude-App bei Connectors den Schalter Claude in Chrome einschalten.">
+            <rect class="flaeche" x="14" y="18" width="332" height="206" rx="14"/>
+            <path class="grau" d="M122 18h1.5v206H122z"/>
+            <text x="21" y="48">Einstellungen</text>
+            <rect class="grau" x="28" y="66" width="62" height="7" rx="3.5"/>
+            <rect class="grau" x="28" y="88" width="74" height="7" rx="3.5"/>
+            <rect class="feld" x="22" y="108" width="94" height="30" rx="8"/>
+            <text x="30" y="128">Connectors</text>
+            <text x="140" y="48">Connectors</text>
+            <rect class="feld" x="138" y="66" width="194" height="52" rx="10"/>
+            <text x="150" y="97">Claude in Chrome</text>
+            <rect class="voll" x="280" y="80" width="42" height="24" rx="12"/>
+            <circle cx="310" cy="92" r="9" class="loch"/>
+            <rect class="feld" x="138" y="128" width="194" height="36" rx="10"/>
+            <rect class="grau" x="150" y="142" width="80" height="7" rx="3.5"/>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-6" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in Google Chrome"><span class="da">Google Chrome</span><span>Claude-App</span></div>
+          <h3>Schritt 6: Melde dich selbst im Portal an.</h3>
+          <p><strong>Zurück zu Chrome: Klick unten auf dem Bildschirm auf Chrome.</strong></p>
+          <p>Öffne dein Portal in Chrome und melde dich an wie immer. Lass die Seite danach offen.</p>
+          <p>Claude fragt nie nach deinem Passwort und gibt es nie für dich ein. Schreib es auch nie in den Chat.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="In Chrome ist dein Portal offen. Du gibst Name und Passwort selbst ein.">
+            <g transform="translate(72 8)">
+            <rect class="flaeche" x="10" y="18" width="196" height="194" rx="14"/>
+            <path class="grau" d="M10 46h196v1.5H10z"/>
+            <circle class="grau" cx="26" cy="32" r="4"/>
+            <circle class="grau" cx="40" cy="32" r="4"/>
+            <text x="30" y="74">Dein Portal</text>
+            <rect class="feld" x="28" y="86" width="160" height="30" rx="7"/>
+            <rect class="grau" x="40" y="98" width="70" height="7" rx="3.5"/>
+            <rect class="feld" x="28" y="124" width="160" height="30" rx="7"/>
+            <g class="voll">
+            <circle cx="44" cy="139" r="4"/>
+            <circle cx="58" cy="139" r="4"/>
+            <circle cx="72" cy="139" r="4"/>
+            <circle cx="86" cy="139" r="4"/>
+            <circle cx="100" cy="139" r="4"/></g>
+            <rect class="voll" x="28" y="164" width="104" height="32" rx="16"/>
+            <text class="hell" x="80" y="185" text-anchor="middle">Anmelden</text>
+            </g>
+          </svg>
+        </div>
+      </li>
+      <li id="schritt-7" class="anl-teil">
+        <div>
+          <div class="ort" role="img" aria-label="Du bist jetzt in der Claude-App"><span>Google Chrome</span><span class="da">Claude-App</span></div>
+          <h3>Schritt 7: Schreib „angemeldet“.</h3>
+          <p><strong>Wechsel wieder zur Claude-App.</strong></p>
+          <p>Claude liest los. Fragt es, ob es auf der Seite deines Portals arbeiten darf, erlaubst du das. Lass Chrome und die Claude-App offen.</p>
+          <p>Zuerst siehst du deine Kurse. Alles Neue ist als „noch nicht bestätigt“ markiert, bis du Ja sagst.</p>
+        </div>
+        <div>
+          <svg class="skizze" font-size="14" font-weight="600" viewBox="0 0 360 250" role="img" aria-label="Im Chat der Claude-App schreibst du: angemeldet. Claude zeigt deine Kurse und fragt, ob sie stimmen.">
+            <rect class="flaeche" x="8" y="10" width="344" height="230" rx="14"/>
+            <path class="grau" d="M8 40h344v1.5H8z"/>
+            <text x="24" y="31">Claude-App</text>
+            <rect class="voll" x="222" y="54" width="112" height="36" rx="18"/>
+            <text class="hell" x="278" y="77" text-anchor="middle">angemeldet</text>
+            <text x="24" y="116">Sind das deine Kurse?</text>
+            <rect class="feld" x="24" y="128" width="150" height="26" rx="7"/>
+            <text class="leise" x="36" y="146" font-size="13">Statistik 1</text>
+            <rect class="feld" x="24" y="160" width="150" height="26" rx="7"/>
+            <text class="leise" x="36" y="178" font-size="13">Sozialrecht</text>
+            <rect class="feld" x="24" y="192" width="150" height="26" rx="7"/>
+            <text class="leise" x="36" y="210" font-size="13">Ethik</text>
+            <rect class="voll" x="244" y="186" width="90" height="36" rx="18"/>
+            <text class="hell" x="289" y="209" text-anchor="middle">Ja, passt</text>
+          </svg>
+        </div>
+      </li>
+    </ol>
+    <p>Hängst du an einem Schritt fest? Schreib Claude die Nummer und was du gerade siehst.</p>
+    <p class="fussnote">Die Bilder sind Zeichnungen, auf deinem Bildschirm können Knöpfe etwas anders heißen. Die Kurse sind ausgedacht.</p>
+  </main>
+
+  <footer class="fuss">
+    <ul class="fusslinks">
+      <li><a href="/">Startseite</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p class="fussnote">Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Google Chrome und Claude sind Marken ihrer jeweiligen Inhaber. knowLinked ist ein unabhängiges Projekt.</p>
+  </footer>
+</body>
+</html>

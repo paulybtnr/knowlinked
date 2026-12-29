@@ -1218,6 +1218,47 @@ code { font-family: var(--mono); }
 .rechtstext .stand { margin-top: var(--abstand-6); color: var(--leise); font-size: var(--groesse-klein); }
 .fusslinks a[aria-current="page"] { color: var(--leise); }
 
+/* Anleitung fürs Portal (portal.html): Teile mit Worten und Zeichnung. Schmal
+   steht das Bild unter den Worten, ab 60 rem rechts daneben. */
+.anleitung main { padding-block: var(--abstand-4) var(--abstand-7); }
+.anleitung h1 { font-size: var(--groesse-titel); }
+.anleitung .anl-teil { display: grid; gap: var(--abstand-5); max-width: none; padding-block: var(--abstand-6); }
+.anleitung .anl-teil > div { min-width: 0; }
+.anleitung .anl-teil p { max-width: 36rem; }
+.anleitung main > h2 { margin-top: var(--abstand-7); }
+.anl-schritte { margin: 0; padding: 0; list-style: none; }
+.anl-schritte > li + li { border-top: 1px solid var(--linie); }
+@media (min-width: 60.01rem) {
+  .anleitung .kopf, .anleitung main { width: min(100% - 2 * var(--abstand-5), var(--rahmen)); }
+  .anleitung .anl-teil { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--abstand-7); align-items: center; }
+}
+
+/* In welchem Programm man gerade ist: zwei Knoten an einer Kante, der
+   gefüllte mit dem halbfetten Namen ist der, an dem man steht. */
+.ort { display: flex; align-items: center; margin-bottom: var(--abstand-4); color: var(--leise); font-size: var(--groesse-klein); }
+.ort span { display: flex; align-items: center; gap: var(--abstand-2); }
+.ort span::before { content: ""; width: 0.875rem; height: 0.875rem; border: 2px solid var(--leise); border-radius: 50%; }
+.ort .da { color: var(--text); font-weight: 600; }
+.ort .da::before { border-color: var(--text); background: var(--text); }
+.ort span + span::after { content: ""; order: -1; width: var(--abstand-5); height: 2px; margin-left: var(--abstand-3); background: var(--linie); }
+
+/* Zeichnungen der Anleitung, Raster 360 mal 250 */
+.skizze { display: block; width: 100%; max-width: 32rem; height: auto; margin-inline: auto; }
+.skizze text { fill: var(--text); }
+.skizze text.leise { fill: var(--leise); font-weight: 400; }
+.skizze text.hell { fill: var(--grund); }
+.skizze .flaeche { fill: var(--flaeche); stroke: var(--linie); stroke-width: 1.5; }
+.skizze .feld { fill: var(--grund); stroke: var(--linie); stroke-width: 1.5; }
+.skizze .voll { fill: var(--text); }
+.skizze .grau { fill: var(--linie); }
+.skizze .loch { fill: var(--grund); }
+.skizze .strich, .skizze .haken { fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.skizze .haken { stroke: var(--grund); }
+.skizze .zeiger { fill: var(--text); stroke: var(--grund); stroke-width: 1.5; }
+.skizze .blass { opacity: 0.6; }
+.skizze .link { fill: none; stroke: var(--akzent); stroke-width: 3; stroke-linecap: round; }
+.skizze .link-knoten { fill: var(--akzent); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .knopf, .pfad a::before, .pfad ol::after { transition: none; }

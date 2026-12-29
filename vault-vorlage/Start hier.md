@@ -12,6 +12,8 @@
 
 **Einrichten starten**: Bestätige in Claude den Ordner und drück Enter, der Satz steht schon im Feld.
 
+Claude fragt dann, ob es das Portal deiner Uni oder Hochschule lesen darf. So musst du Kurse und Termine nicht abtippen. Dafür brauchst du Google Chrome und verbindest es einmal mit Claude: [Anleitung mit Bildern](https://knowlinked.de/portal.html).
+
 > [!question]- Claude hat sich nur geöffnet, oder es passiert nichts?
 > - **Das Feld ist leer:** Claude war noch nicht angemeldet. Melde dich an und mach Schritt 2 danach noch einmal.
 > - **Obsidian fragt nach:** Klick auf „Link öffnen“. Danach fragt Claude, ob es diesem Ordner vertrauen darf.
@@ -43,7 +45,7 @@ flowchart LR
 > 4. **Lernen:** „Frag mich zu … ab“ oder „Bau mir eine Probeklausur“. Was nicht sitzt, merkt sich die KI im Lernstand des Fachs.
 
 > [!info]- Was beim Einrichten passiert
-> 1. **Portal:** Die KI fragt, ob sie dein Hochschulportal lesen darf. Du meldest dich in Google Chrome selbst an. Sie ändert dort nichts und lädt Folien nur, wenn du es erlaubst.
+> 1. **Portal:** Die KI fragt, ob sie das Portal deiner Uni oder Hochschule lesen darf. Du meldest dich in Google Chrome selbst an. Sie ändert dort nichts und lädt Folien nur, wenn du es erlaubst.
 > 2. **Erste Ergebnisse:** Zuerst entstehen deine Fächer, dann Stundenplan und Fristen, dann ein Kurs nach dem anderen. Was du noch nicht bestätigt hast, ist markiert. Wie weit sie ist, steht in der Notiz „Portal-Stand“.
 > 3. **Rückfragen:** Zwischendurch fragt sie kurz, ob sie alles richtig verstanden hat.
 > 4. **Geräte:** Sie fragt nach deinen Geräten und schlägt vor, wie alle denselben Studien-Ordner sehen.
