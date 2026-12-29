@@ -25,6 +25,11 @@ und die Marke, in welchem Programm man ist. Jeder Link aus der Vorlage und den
 Befehlen auf eine Seite von knowlinked.de trifft eine Datei und eine Sprungmarke,
 die es gibt, und die Adresse der Erweiterung ist überall dieselbe (pruefe_anleitung).
 
+„So geht’s mit Claude“ (so-gehts.html) zeigt acht Situationen, je mit einem Satz
+zum Kopieren. Befehle und ihre Sätze gibt es in der Vorlage, die Liste am Ende
+nennt jeden Befehl genau einmal, und die Beispiel-Chats sagen, dass sie
+ausgedacht sind (pruefe_lagen).
+
 Die Startseite ist ein Pfad aus Stationen: Reihenfolge, Punkte und „Weiter“
 gehören zusammen (pruefe_pfad). Die Übung (#ueben, ueben.js) zeigt dieselbe
 Datei und denselben Knopf wie die Einrichtung und lädt nichts (pruefe_uebung).
@@ -63,6 +68,9 @@ STARTSEITE = "index.html"
 FEHLERSEITE = "404.html"
 RECHTSSEITEN = ("impressum.html", "datenschutz.html")
 ANLEITUNG = "portal.html"
+LAGENSEITE = "so-gehts.html"
+# Alle Seiten neben Startseite und Fehlerseite
+WEITERE_SEITEN = (*RECHTSSEITEN, ANLEITUNG, LAGENSEITE)
 # Attribute, über die der Browser von selbst etwas lädt oder abschickt
 LADEN = {
     ("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -358,9 +366,9 @@ def pruefe_fehlerseite():
 
 
 def pruefe_rechtsseiten():
-    """Impressum, Datenschutz und Anleitung: eigene Seiten, kein Schalter, Weg zurück."""
+    """Impressum, Datenschutz, Anleitung und „So geht’s“: eigene Seiten, kein Schalter, Weg zurück."""
     seiten = []
-    for name in (*RECHTSSEITEN, ANLEITUNG):
+    for name in WEITERE_SEITEN:
         if not (ORDNER / name).is_file():
             melde(f"website/{name} fehlt")
             continue
@@ -804,6 +812,80 @@ def pruefe_anleitung():
         melde(f"Die Adresse der Erweiterung muss überall dieselbe sein, gefunden: {', '.join(sorted(adressen))}")
 
 
+# Die Situationen auf so-gehts.html in ihrer Reihenfolge. Studien-Ordner
+# verlinken die Seite, die Sprungmarken bleiben deshalb gleich.
+LAGEN = ["skript", "frage", "klausur", "referat", "semester", "sammlung", "chats", "hausarbeit"]
+LAGEN_MIT_CHAT = {"skript", "klausur", "referat"}
+LAGEN_OHNE_BEFEHL = {"hausarbeit"}
+
+
+def pruefe_lagen():
+    """„So geht’s mit Claude“: Situationen, Sätze, Befehle und Beispiel-Chats."""
+    skript = ORDNER / "so-gehts.js"
+    if not (ORDNER / LAGENSEITE).is_file():
+        return      # meldet pruefe_rechtsseiten
+    seite = re.sub(r"<!--.*?-->", "", (ORDNER / LAGENSEITE).read_text(encoding="utf-8"), flags=re.DOTALL)
+    if not skript.is_file() or '<script src="so-gehts.js" defer></script>' not in seite:
+        melde(f"{LAGENSEITE}: so-gehts.js oder sein <script> fehlt")
+        return
+    gibt_es = sorted(p.parent.name for p in (VORLAGE / ".claude/skills").glob("*/SKILL.md"))
+    hilfe = (VORLAGE / "Hilfe/Die Befehle.md").read_text(encoding="utf-8").casefold()
+
+    lagen = re.findall(r'<section id="([^"]+)" class="anl-teil lage"[^>]*>(.*?)</section>', seite, re.DOTALL)
+    liste = re.search(r'<ul class="lagen">(.*?)</ul>', seite, re.DOTALL)
+    if [k for k, _ in lagen] != LAGEN or not liste or re.findall(r'href="#([^"]+)"', liste.group(1)) != LAGEN:
+        melde(f"{LAGENSEITE}: Abschnitte und Liste „Was steht an?“ nennen der Reihe nach {', '.join(LAGEN)}")
+        return
+    for kennung, inhalt in lagen:
+        wo = f"{LAGENSEITE}, #{kennung}"
+        # Jeder Satz mit seinem Knopf, der Meldung und, falls es ihn gibt, dem Befehl
+        saetze = re.findall(r'<p id="(satz-\d+)">([^<]+)</p>\s*<button type="button"[^>]* data-kopiert="(satz-\d+)"[^>]* hidden>Kopieren</button>'
+                            r'\s*</div>\s*<p class="meldung" role="status"></p>(?:\s*<p class="lage-befehl" data-befehl="([^"]*)">([^<]*)</p>)?', inhalt)
+        if not saetze or len(saetze) != inhalt.count('<div class="satz">') or any(a != b for a, _, b, _, _ in saetze):
+            melde(f"{wo}: jeder Satz braucht seinen Knopf „Kopieren“ (ohne Skript versteckt) und darunter die Meldung")
+        for _, satz, _, befehl, text in saetze:
+            if not befehl:
+                if kennung not in LAGEN_OHNE_BEFEHL:
+                    melde(f"{wo}: zu „{satz}“ fehlt der Befehl")
+                continue
+            if befehl not in gibt_es:
+                melde(f"{wo}: den Befehl „{befehl}“ gibt es in vault-vorlage/.claude/skills/ nicht")
+                continue
+            if set(re.findall(r"([/$][a-z]+)\b(?: in | sortieren in )", text)) != {f"/{befehl}", f"${befehl}"}:
+                melde(f"{wo}: bei „{befehl}“ stehen nicht beide Schreibweisen, /{befehl} und ${befehl}")
+            beschreibung = (VORLAGE / ".claude/skills" / befehl / "SKILL.md").read_text(encoding="utf-8").casefold()
+            if f"„{satz.casefold()}“" not in beschreibung and f"„{satz.casefold()}“" not in hilfe:
+                melde(f"{wo}: der Satz „{satz}“ steht weder beim Befehl {befehl} noch in „Die Befehle“")
+        # Die Beispiel-Chats: ausgedacht, ohne KI, Belege in der Form der Befehle
+        chat = re.search(r'<ol class="gespraech bsp" id="[^"]+">(.*)</ol>(.*)', inhalt, re.DOTALL)
+        if bool(chat) != (kennung in LAGEN_MIT_CHAT):
+            melde(f"{wo}: Beispiel-Chats stehen genau bei {', '.join(sorted(LAGEN_MIT_CHAT))}")
+        if not chat:
+            continue
+        if "Ausgedachtes Beispiel, hier läuft keine KI." not in chat.group(2):
+            melde(f"{wo}: unter dem Beispiel-Chat fehlt, dass es ausgedacht ist und keine KI läuft")
+        if not chat.group(1).count('class="bsp-satz"') == chat.group(1).count('<div class="ki">') >= 2:
+            melde(f"{wo}: im Beispiel-Chat gehört zu jedem Satz genau eine Antwort")
+        for beleg in re.findall(r'<p class="quelle">([^<]*)</p>', chat.group(1)):
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 -]*; Quelle: .+\.pdf, S\. \d+|Quelle: .+, S\. \d+( bis \d+)?", beleg):
+                melde(f"{wo}: der Beleg „{beleg}“ hat nicht die Form „Seite; Quelle: Datei.pdf, S. 14“, Seitennamen ohne Umlaute")
+
+    # Die Liste zum Nachschlagen nennt jeden Befehl genau einmal
+    alle = re.search(r'<ul class="geht" id="alle-befehle">(.*?)</ul>', seite, re.DOTALL)
+    eintraege = re.findall(r'<li data-befehl="([^"]*)">(.*?)</li>', alle.group(1), re.DOTALL) if alle else []
+    if sorted(b for b, _ in eintraege) != gibt_es or alle.group(1).count("<li") != len(eintraege):
+        melde(f"{LAGENSEITE}: die Liste der Befehle nennt {', '.join(sorted(b for b, _ in eintraege))}, in der Vorlage gibt es {', '.join(gibt_es)}")
+    for befehl, inhalt in eintraege:
+        if f'<span class="geht-befehl">/{befehl} oder ${befehl}</span>' not in inhalt:
+            melde(f"{LAGENSEITE}: in der Liste stehen bei „{befehl}“ nicht beide Schreibweisen")
+    if re.search(r"\bKontext", seite):
+        melde(f"{LAGENSEITE}: das Wort „Kontext“ kommt hier nicht vor")
+    # Kein Feld zum Tippen: Es verspräche einen Chat, den es nicht gibt
+    if re.search(r"<(input|textarea|form)\b|contenteditable", seite + skript.read_text(encoding="utf-8")) \
+            or re.search(r"el\('(input|textarea|form)'", skript.read_text(encoding="utf-8")):
+        melde(f"{LAGENSEITE}: ein Feld zum Tippen oder ein Formular ist nicht vorgesehen")
+
+
 def main():
     if not (ORDNER / STARTSEITE).is_file():
         print(f"website/{STARTSEITE} fehlt")
@@ -824,7 +906,7 @@ def main():
     fehlerseite = pruefe_fehlerseite()
     pruefe_fusslinks([seite] + ([fehlerseite] if fehlerseite else []) + pruefe_rechtsseiten())
     for datei in sorted(ORDNER.rglob("*.html")):
-        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE, *RECHTSSEITEN, ANLEITUNG):
+        if datei.relative_to(ORDNER).as_posix() not in (STARTSEITE, FEHLERSEITE, *WEITERE_SEITEN):
             melde(f"{datei}: diese HTML-Datei kennt die Prüfung nicht, bitte website-pruefen.py erweitern")
 
     # Die Zeilen fürs Terminal stehen genau so in der Anleitung
@@ -849,6 +931,7 @@ def main():
     pruefe_uebung()
     pruefe_ablauf()
     pruefe_anleitung()
+    pruefe_lagen()
     for zeile in zeilen:
         if zeile not in text:
             melde(f"index.html nennt die Zeile aus install/README.md nicht wörtlich: {zeile}")

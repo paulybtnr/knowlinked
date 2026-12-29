@@ -239,6 +239,16 @@ Impressum und Datenschutz (`impressum.html`, `datenschutz.html`) sind reiner Les
 - **Zeichnungen** (`.skizze`): inline SVG im Raster 360 mal 250, Schrift 13, 14 oder 18 Einheiten als Attribut. Fenster haben Fläche `--flaeche`, Unwichtiges ist ein Balken in `--linie`, der gemeinte Knopf ist gefüllt. Die Namen Google Chrome, Edge und Claude stehen hier im Bild, weil es um genau diese Programme geht; Logos nicht.
 - **Beschriftung:** Jede Zeichnung sagt in `aria-label`, was zu sehen ist.
 
+## „So geht’s mit Claude“
+
+`so-gehts.html` hilft nach der Einrichtung: Wer ein neues Skript, eine Klausur oder ein Referat vor sich hat, findet einen Satz für Claude. Klassen `anleitung so-gehts` am `body`, derselbe Rahmen wie die Anleitung fürs Portal, kein Graph, kein Einrasten.
+
+- **Die Lage zuerst, der Befehl klein:** Oben steht „Was steht an?“ mit acht Links, darunter je Situation ein Abschnitt. Links stehen Überschrift, Satz, Befehl in beiden Schreibweisen (`--leise`, `--groesse-klein`) und was danach da ist, rechts ein Beispiel-Chat oder „Gut zu wissen“. Unter 60 rem steht das Rechte darunter. Die Liste aller Befehle kommt zum Schluss.
+- **Der Satz** (`.satz`) steht in einem Feld wie die Eingabe eines Chats: `--flaeche`, Rand `--linie`, `--radius-gross`, halbfett in `--groesse-mittel`. „Kopieren“ hat hier nur einen Rand (`.knopf.leer`), weil es den Knopf je Situation gibt. Die Meldung erscheint darunter, ihr Platz ist frei gehalten.
+- **Beispiel-Chat** (`.gespraech.bsp`): Der nächste Satz steht im Eingabefeld der Szenen (`button.vf-eingabe`), ein Druck darauf zeigt Satz und Antwort darüber. Man tippt nichts. Darunter stehen „Schritt 1 von 3“ und immer „Ausgedachtes Beispiel, hier läuft keine KI.“ Am Ende gibt es „Nochmal“. Bernstein tragen nur Belege und Wiki-Seiten.
+- **Bewegung:** Eine Antwort kommt einmal von unten (`--weich`), bei „Bewegung reduzieren“ steht sie sofort da.
+- **Worte:** „Wiki“ wird oben in einem Satz erklärt, „Kontext“ kommt nicht vor, Netz-Zeichnungen auch nicht. Die Seite verspricht nur, was die Befehle tun.
+
 ## Der Graph
 
 - Jeder Punkt ist ein Begriff aus dem Studium, keine Namen, nichts, das nach einem echten Fall klingt. Die Liste steht am Anfang von `graph.js`.
