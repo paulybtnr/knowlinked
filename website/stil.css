@@ -889,6 +889,30 @@ button.vf-eingabe:focus-visible { border-radius: var(--radius-gross); }
 }
 .sinnbild .voll { fill: var(--text); stroke: none; }
 
+/* Laptop und Tablet als Paar: zwei Zeichnungen aus Linien im Raster 240 mal
+   150, beide auf derselben Tischlinie, darunter Name und Satz. Schmal
+   untereinander, ab 44 rem nebeneinander. Es bewegt sich nichts. */
+.paar { display: grid; gap: var(--abstand-6); margin: var(--abstand-4) 0 var(--abstand-5); }
+.paar-bild {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-bottom: var(--abstand-3);
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paar-bild .titel { stroke-width: 3; }
+.paar-bild .voll { fill: var(--text); stroke: none; }
+.paar-teil h3 { margin-bottom: var(--abstand-1); font-size: var(--groesse-normal); }
+.paar-teil p { margin: 0; color: var(--leise); }
+@media (min-width: 44rem) {
+  .paar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Drei Schritte: Nummern als Knoten in der Textfarbe */
 .schritte {
   list-style: none;
